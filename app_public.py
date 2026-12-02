@@ -81,19 +81,25 @@ APP_SUBTITLE_EN = "Intelligent Workspace & Artifact Studio"
 # Voliteľný priamy kľúč (nepovinné — preferujte Streamlit Secrets / env premenné)
 HARDCODED_API_KEY = ""
 
-DEFAULT_MODEL = "gemini-4-hydrogen"
+DEFAULT_MODEL = "gemini-3.1-flash-lite"
 SUPPORTED_MODELS: List[Dict[str, str]] = [
     {
-        "id": "gemini-4-hydrogen",
-        "label": "Gemini 4 Hydrogen (Odporúčaný)",
-        "desc_sk": "Najrýchlejšia odozva a vyvážená kvalita pre kód, text aj analýzy.",
-        "desc_en": "Fastest latency with balanced quality for code, text, and analysis.",
+        "id": "gemini-3.1-flash-lite",
+        "label": "Gemini 3.1 Flash Lite (Bleskový < 5s)",
+        "desc_sk": "Najrýchlejšia odozva (pod 5s) pre okamžité odpovede, kód aj analýzy.",
+        "desc_en": "Ultra-fast sub-5s latency for instant answers, code, and analysis.",
     },
     {
-        "id": "gemini-3.1-flash-lite",
-        "label": "Gemini 3.1 Flash Lite",
-        "desc_sk": "Mimoriadne úsporný a rýchly model pre svižné úlohy a záložný chod.",
-        "desc_en": "Ultra-fast, lightweight model ideal for rapid tasks and fallback.",
+        "id": "gemini-4-hydrogen",
+        "label": "Gemini 4 Hydrogen (Vyvážený Flash)",
+        "desc_sk": "Rýchla odozva a vyvážená kvalita pre kód, text aj analýzy.",
+        "desc_en": "Fast latency with balanced quality for code, text, and analysis.",
+    },
+    {
+        "id": "gemini-2.5-flash",
+        "label": "Gemini 2.5 Flash (Stabilný verejný kľúč)",
+        "desc_sk": "Rýchly GA model s vysokou kompatibilitou pre verejné Google AI Studio kľúče.",
+        "desc_en": "High-speed GA model broadly compatible with public Google AI Studio keys.",
     },
     {
         "id": "gemini-4-neon",
@@ -533,6 +539,8 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_label": "Režim asistenta",
         "model_label": "Jazykový model",
         "web_search": "Web vyhľadávanie (Google Grounding)",
+        "fast_mode": "Blesková odozva (< 5s)",
+        "fast_mode_help": "Vypne pomalé skryté premýšľanie, zhustí staršiu históriu a optimalizuje výstup pre okamžitú reakciu.",
         "auto_studio": "Automaticky otvárať Štúdio pri HTML/SVG",
         "show_studio": "Štúdio artefaktov",
         "hide_studio": "Skryť štúdio",
@@ -580,6 +588,8 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_label": "Assistant persona",
         "model_label": "Language model",
         "web_search": "Web Search (Google Grounding)",
+        "fast_mode": "Fast response (< 5s)",
+        "fast_mode_help": "Disables hidden thinking overhead, trims older payloads, and optimizes for sub-5s replies.",
         "auto_studio": "Auto-open Studio on HTML/SVG",
         "show_studio": "Artifact Studio",
         "hide_studio": "Hide Studio",
@@ -777,6 +787,7 @@ def init_workspace_state() -> None:
             "theme": "dark",
             "locale": "sk",
             "model": DEFAULT_MODEL,
+            "fast_mode": True,
             "auto_studio": True,
             "temperature": 0.55,
             "custom_instructions": "",
@@ -848,6 +859,12 @@ def init_workspace_state() -> None:
 
     if "vesper_key_stats" not in st.session_state:
         st.session_state.vesper_key_stats = {"requests": 0, "fallbacks": 0, "last_model": DEFAULT_MODEL}
+
+    if "vesper_dead_models" not in st.session_state:
+        st.session_state.vesper_dead_models = []
+
+    if "vesper_preferred_working_model" not in st.session_state:
+        st.session_state.vesper_preferred_working_model = None
 
 
 init_workspace_state()
@@ -1445,38 +1462,82 @@ def expand_slash_command(prompt_text: str, active_persona: str) -> Tuple[str, st
     return prompt_text, active_persona
 
 
-def generate_smart_title(first_prompt: str, api_keys: List[str]) -> str:
-    """Vygeneruje krátky názov konverzácie bez zbytočného zdržania."""
-    clean_fallback = re.sub(r"\s+", " ", first_prompt.strip())
+def _cache_resource_if_available(fn: Any) -> Any:
+    """Použije @st.cache_resource ak je dostupný (bezpečné aj pri testoch)."""
+    cache_fn = getattr(st, "cache_resource", None)
+    if callable(cache_fn):
+        try:
+            return cache_fn(show_spinner=False)(fn)
+        except Exception:
+            return fn
+    return fn
+
+
+@_cache_resource_if_available
+def get_cached_genai_client(api_key: str) -> Any:
+    """Opakovane používa HTTP/TLS spojenie klienta Gemini API medzi správami."""
+    if not HAS_GENAI or genai is None:
+        return None
+    return genai.Client(api_key=api_key)
+
+
+def generate_smart_title(first_prompt: str, api_keys: Optional[List[str]] = None) -> str:
+    """Okamžite (0 ms, bez blokujúceho sieťového dopytu) vytvorí stručný názov rozhovoru."""
+    _ = api_keys  # Zachovaná spätná kompatibilita signatúry bez blokovania štartu streamu
+    clean_fallback = re.sub(r"```[\s\S]*?```", " ", first_prompt or "")
+    clean_fallback = re.sub(r"https?://\S+", " ", clean_fallback)
+    clean_fallback = re.sub(r"\s+", " ", clean_fallback.strip())
+
     for cmd_def in SLASH_COMMANDS:
-        if clean_fallback.lower().startswith(cmd_def["cmd"]):
-            clean_fallback = clean_fallback[len(cmd_def["cmd"]):].strip()
-    short_title = (clean_fallback[:40] + "...") if len(clean_fallback) > 40 else clean_fallback
-    if not short_title:
-        short_title = "Nový rozhovor"
+        cmd = cmd_def["cmd"]
+        if clean_fallback.lower() == cmd:
+            clean_fallback = cmd_def["label_sk"]
+            break
+        if clean_fallback.lower().startswith(cmd + " "):
+            clean_fallback = clean_fallback[len(cmd):].strip()
+            break
 
-    if not api_keys or not HAS_GENAI or genai is None:
-        return short_title
+    clean_fallback = clean_fallback.strip(" ?!.,:;\"'„“")
+    if not clean_fallback:
+        return "Nový rozhovor"
 
-    try:
-        client = genai.Client(api_key=api_keys[0])
-        res = client.models.generate_content(
-            model="gemini-3.1-flash-lite",
-            contents=(
-                "Vytvor ultra stručný názov rozhovoru (maximálne 3 až 5 slov, v tom istom jazyku ako vstup, "
-                "bez úvodzoviek a bez bodky na konci) pre túto požiadavku:\n\n"
-                f"{clean_fallback[:260]}"
-            ),
-        )
-        candidate = (res.text or "").strip().strip('"').strip("'").strip("„“")
-        return candidate[:48] if candidate else short_title
-    except Exception:
-        return short_title
+    words = clean_fallback.split()
+    picked: List[str] = []
+    total_len = 0
+    for w in words[:7]:
+        if total_len + len(w) + (1 if picked else 0) > 42 and picked:
+            break
+        picked.append(w)
+        total_len += len(w) + (1 if len(picked) > 1 else 0)
+
+    title = " ".join(picked) if picked else clean_fallback[:40]
+    if len(clean_fallback) > len(title) and len(title) <= 39:
+        title = title.rstrip(".,;:") + "..."
+    return title[0].upper() + title[1:] if title else "Nový rozhovor"
 
 
-def build_api_contents(messages: List[Dict[str, Any]]) -> List[Any]:
-    """Zostaví zoznam types.Content z posledných 16 správ vrátane príloh."""
-    recent = messages[-16:] if len(messages) > 16 else messages
+def _condense_old_message_text(text_val: str, max_chars: int = 1600) -> str:
+    """Skráti rozsiahle bloky kódu v starších správach pre nižšiu latenciu prefillu."""
+    if len(text_val) <= max_chars:
+        return text_val
+
+    def _shrink_block(m: re.Match[str]) -> str:
+        lang = m.group(1) or "code"
+        body = m.group(2)
+        if len(body) <= 750:
+            return m.group(0)
+        return f"```{lang}\n[Predchádzajúci artefakt ({len(body)} znakov) skrátený pre rýchlu odozvu]\n```"
+
+    condensed = re.sub(r"```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```", _shrink_block, text_val)
+    if len(condensed) > max_chars:
+        condensed = condensed[:max_chars] + "\n...[skrátené]"
+    return condensed
+
+
+def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -> List[Any]:
+    """Zostaví zoznam types.Content z posledných správ vrátane príloh (optimalizované pre latenciu)."""
+    window = 8 if fast_mode else 14
+    recent = messages[-window:] if len(messages) > window else messages
     formatted: List[Any] = []
     total = len(recent)
 
@@ -1486,15 +1547,15 @@ def build_api_contents(messages: List[Dict[str, Any]]) -> List[Any]:
             continue
 
         parts: List[Any] = []
-        is_recent_turn = idx >= total - 3
-        if is_recent_turn and msg.get("image_bytes"):
+        is_latest_attachments = idx >= total - 2
+        if is_latest_attachments and msg.get("image_bytes"):
             parts.append(
                 types.Part.from_bytes(
                     data=msg["image_bytes"],
                     mime_type=msg.get("image_mime") or "image/png",
                 )
             )
-        if is_recent_turn and msg.get("pdf_bytes"):
+        if is_latest_attachments and msg.get("pdf_bytes"):
             parts.append(
                 types.Part.from_bytes(
                     data=msg["pdf_bytes"],
@@ -1502,6 +1563,8 @@ def build_api_contents(messages: List[Dict[str, Any]]) -> List[Any]:
                 )
             )
         if text_val:
+            if fast_mode and idx < total - 2:
+                text_val = _condense_old_message_text(text_val, max_chars=1400)
             parts.append(types.Part.from_text(text=text_val))
 
         if parts:
@@ -1519,13 +1582,15 @@ def robust_stream_gemini(
     web_search: bool,
     temperature: float,
     persona: str,
+    fast_mode: bool = True,
+    max_output_tokens: Optional[int] = None,
 ) -> Generator[Tuple[str, Any, str, Optional[str]], None, None]:
     """
-    Odolný streamovací generátor:
-      - Skúša všetky dostupné kľúče pri 429 (Resource Exhausted)
-      - Prepína na záložné modely pri 503 (Preťaženie) alebo 404/403
-      - Vracia n-ticu: (event_type, data, used_model, info_note)
-        event_type in {'chunk', 'error'}
+    Rýchly a odolný streamovací generátor (< 5s optimalizácia):
+      - Opätovne používa cachovaného Gemini klienta (HTTP keep-alive)
+      - Vypína pomalé interné premýšľanie (thinking_budget=0) v štandardných režimoch
+      - Pamätá si nedostupné modely v session_state, aby sa nestrácal čas opakovaným zlyhaním
+      - Skúša dostupné API kľúče pri 429 a prepína záložné modely pri 503/404
     """
     if not HAS_GENAI or genai is None or types is None:
         yield (
@@ -1536,12 +1601,30 @@ def robust_stream_gemini(
         )
         return
 
+    dead_models = set(st.session_state.get("vesper_dead_models", []))
+    preferred_working = st.session_state.get("vesper_preferred_working_model")
+
     fallback_order = [
-        "gemini-4-hydrogen",
         "gemini-3.1-flash-lite",
+        "gemini-4-hydrogen",
+        "gemini-2.5-flash",
         "gemini-4-neon",
     ]
-    models_to_try = [selected_model] + [m for m in fallback_order if m != selected_model]
+
+    candidate_models: List[str] = []
+    if selected_model not in dead_models:
+        candidate_models.append(selected_model)
+    if preferred_working and preferred_working not in candidate_models and preferred_working not in dead_models:
+        candidate_models.append(preferred_working)
+    for m in fallback_order:
+        if m not in candidate_models and m not in dead_models:
+            candidate_models.append(m)
+
+    if not candidate_models:
+        # Ak by boli všetky označené ako nedostupné, resetujeme cache a skúsime odznova
+        st.session_state.vesper_dead_models = []
+        dead_models.clear()
+        candidate_models = [selected_model] + [m for m in fallback_order if m != selected_model]
 
     tools = None
     if web_search:
@@ -1551,22 +1634,33 @@ def robust_stream_gemini(
             tools = [{"google_search": {}}]
 
     thinking_cfg = None
-    if persona == "thinker":
+    if hasattr(types, "ThinkingConfig"):
         try:
-            thinking_cfg = types.ThinkingConfig(thinking_budget=2048)
+            if persona == "thinker":
+                budget = 512 if fast_mode else 1536
+            else:
+                # Vypnutie skrytého premýšľania drasticky znižuje čas do prvého tokenu
+                budget = 0
+            thinking_cfg = types.ThinkingConfig(thinking_budget=budget)
         except Exception:
             thinking_cfg = None
 
+    effective_max_tokens = max_output_tokens
+    if effective_max_tokens is None and fast_mode:
+        effective_max_tokens = 2200 if persona == "architect" else 1536
+
     error_log: List[str] = []
 
-    for model_idx, model_name in enumerate(models_to_try):
+    for model_idx, model_name in enumerate(candidate_models):
         for key_idx, key in enumerate(api_keys):
             try:
-                client = genai.Client(api_key=key)
+                client = get_cached_genai_client(key) or genai.Client(api_key=key)
                 cfg_kwargs: Dict[str, Any] = {
                     "system_instruction": system_instruction,
                     "temperature": temperature,
                 }
+                if effective_max_tokens is not None:
+                    cfg_kwargs["max_output_tokens"] = effective_max_tokens
                 if tools is not None:
                     cfg_kwargs["tools"] = tools
                 if thinking_cfg is not None:
@@ -1578,14 +1672,22 @@ def robust_stream_gemini(
                         contents=api_contents,
                         config=types.GenerateContentConfig(**cfg_kwargs),
                     )
-                except Exception:
-                    # Ak model nepodporuje thinking_config alebo google_search tool, skúsime čistý config
-                    cfg_kwargs.pop("thinking_config", None)
-                    stream = client.models.generate_content_stream(
-                        model=model_name,
-                        contents=api_contents,
-                        config=types.GenerateContentConfig(**cfg_kwargs),
-                    )
+                except Exception as cfg_err:
+                    cfg_err_low = str(cfg_err).lower()
+                    if "thinking_config" in cfg_kwargs and (
+                        "thinking" in cfg_err_low
+                        or "unknown" in cfg_err_low
+                        or "invalid_argument" in cfg_err_low
+                        or "budget" in cfg_err_low
+                    ):
+                        cfg_kwargs.pop("thinking_config", None)
+                        stream = client.models.generate_content_stream(
+                            model=model_name,
+                            contents=api_contents,
+                            config=types.GenerateContentConfig(**cfg_kwargs),
+                        )
+                    else:
+                        raise
 
                 stream_iter = iter(stream)
                 try:
@@ -1598,6 +1700,11 @@ def robust_stream_gemini(
                     error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
                     if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
                         continue
+                    if "404" in err_low or "not_found" in err_low or "not found" in err_low or "is not supported" in err_low:
+                        if model_name not in dead_models:
+                            dead_models.add(model_name)
+                            st.session_state.vesper_dead_models = list(dead_models)
+                        break
                     if "503" in err_low or "unavailable" in err_low or "overloaded" in err_low:
                         if key_idx < len(api_keys) - 1:
                             continue
@@ -1605,11 +1712,12 @@ def robust_stream_gemini(
                     break
 
                 note: Optional[str] = None
-                if model_idx > 0:
-                    note = f"Model `{selected_model}` bol nedostupný — odpoveď dokončil model `{model_name}`."
+                if model_name != selected_model:
+                    note = f"Model `{selected_model}` bol preskočený — odpoveď dodal rýchly model `{model_name}`."
                 elif key_idx > 0:
                     note = f"Primárny API kľúč dosiahol limit — Vesper automaticky prepol na kľúč #{key_idx + 1}."
 
+                st.session_state.vesper_preferred_working_model = model_name
                 st.session_state.vesper_key_stats["requests"] += 1
                 st.session_state.vesper_key_stats["last_model"] = model_name
                 if model_idx > 0 or key_idx > 0:
@@ -1624,8 +1732,13 @@ def robust_stream_gemini(
                 err_str = str(outer_err)
                 err_low = err_str.lower()
                 error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
-                if "429" in err_low or "resource_exhausted" in err_low:
+                if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
                     continue
+                if "404" in err_low or "not_found" in err_low or "not found" in err_low or "is not supported" in err_low:
+                    if model_name not in dead_models:
+                        dead_models.add(model_name)
+                        st.session_state.vesper_dead_models = list(dead_models)
+                    break
                 if "503" in err_low or "unavailable" in err_low:
                     if key_idx < len(api_keys) - 1:
                         continue
@@ -1971,7 +2084,17 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 ),
                 key="sidebar_model_sel",
             )
+            if new_model != prefs.get("model"):
+                st.session_state.vesper_preferred_working_model = None
             prefs["model"] = new_model
+
+            fast_on = st.toggle(
+                t["fast_mode"],
+                value=bool(prefs.get("fast_mode", True)),
+                help=t["fast_mode_help"],
+                key="fast_mode_toggle",
+            )
+            prefs["fast_mode"] = fast_on
 
             web_on = st.toggle(
                 t["web_search"],
@@ -2485,6 +2608,13 @@ def main() -> None:
                     ]
                     thought_txt, answer_txt = split_thought_and_answer(msg_content)
 
+                    latency_val = msg.get("latency_sec")
+                    latency_badge = (
+                        f"<span>·</span><span class='font-mono'>{latency_val:.1f}s</span>"
+                        if isinstance(latency_val, (int, float))
+                        else ""
+                    )
+
                     with st.chat_message("assistant"):
                         st.markdown(
                             f"""
@@ -2492,6 +2622,7 @@ def main() -> None:
                                 <span class="vesper-assistant-brand">{APP_NAME}</span>
                                 <span>·</span>
                                 <span>{p_label}</span>
+                                {latency_badge}
                                 <span>·</span>
                                 <span class="font-mono">{ts_label}</span>
                             </div>
@@ -2645,13 +2776,22 @@ def main() -> None:
                 accumulated = ""
                 sources: List[Dict[str, str]] = []
                 fallback_notice: Optional[str] = None
+                used_model_name = prefs.get("model", DEFAULT_MODEL)
+                is_fast = bool(prefs.get("fast_mode", True))
+                web_enabled = bool(current_thread.get("web_search", False))
+                t_req_start = time.perf_counter()
 
-                api_contents = build_api_contents(messages)
+                api_contents = build_api_contents(messages, fast_mode=is_fast)
                 persona_prompt = PERSONAS.get(target_persona, PERSONAS["general"])["prompt"]
+                speed_hint = ""
+                if is_fast and target_persona != "thinker":
+                    speed_hint = (
+                        "RÝCHLOSŤ A STRUČNOSŤ: Odpovedaj priamo k jadru veci, presne a bez zbytočných úvodných fráz "
+                        "(bežná odpoveď ideálne do 100–220 slov, ak používateľ výslovne nežiada dlhý kód či detailnú analýzu)."
+                    )
                 memory_ctx = build_knowledge_context()
-                full_instruction = (
-                    f"{persona_prompt}\n\n{memory_ctx}" if memory_ctx else persona_prompt
-                )
+                instr_parts = [p for p in (persona_prompt, speed_hint, memory_ctx) if p]
+                full_instruction = "\n\n".join(instr_parts)
                 temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
 
                 stream_gen = robust_stream_gemini(
@@ -2659,22 +2799,25 @@ def main() -> None:
                     selected_model=prefs.get("model", DEFAULT_MODEL),
                     api_contents=api_contents,
                     system_instruction=full_instruction,
-                    web_search=bool(current_thread.get("web_search", False)),
+                    web_search=web_enabled,
                     temperature=temp_val,
                     persona=target_persona,
+                    fast_mode=is_fast,
                 )
 
                 last_paint = 0.0
                 got_chunk = False
+                first_painted = False
 
                 for ev_type, payload, used_model, info_msg in stream_gen:
                     if ev_type == "chunk":
                         got_chunk = True
+                        used_model_name = used_model or used_model_name
                         if info_msg:
                             fallback_notice = info_msg
                         chunk_obj = payload
 
-                        if getattr(chunk_obj, "candidates", None):
+                        if web_enabled and getattr(chunk_obj, "candidates", None):
                             cand0 = chunk_obj.candidates[0]
                             g_meta = getattr(cand0, "grounding_metadata", None)
                             if g_meta and getattr(g_meta, "grounding_chunks", None):
@@ -2691,9 +2834,10 @@ def main() -> None:
                         if chunk_text:
                             accumulated += chunk_text
                             now_t = time.time()
-                            if now_t - last_paint > 0.04 or len(accumulated) < 40:
+                            if not first_painted or (now_t - last_paint >= 0.08):
                                 placeholder.markdown(accumulated + " ▌")
                                 last_paint = now_t
+                                first_painted = True
 
                     elif ev_type == "error":
                         placeholder.empty()
@@ -2705,6 +2849,7 @@ def main() -> None:
                         st.stop()
 
                 if got_chunk and accumulated.strip():
+                    elapsed_sec = round(max(0.1, time.perf_counter() - t_req_start), 2)
                     placeholder.empty()
                     if fallback_notice:
                         st.info(fallback_notice)
@@ -2724,6 +2869,8 @@ def main() -> None:
                         "content": accumulated,
                         "timestamp": time.time(),
                         "persona": target_persona,
+                        "used_model": used_model_name,
+                        "latency_sec": elapsed_sec,
                         "sources": dedup_sources,
                     }
                     messages.append(bot_msg)
