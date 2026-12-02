@@ -549,7 +549,8 @@ I18N: Dict[str, Dict[str, str]] = {
         "lang_label": "Jazyk rozhrania",
         "attach_label": "Priložiť obrázok, PDF alebo kód",
         "chat_placeholder": "Napíšte Vesperovi úlohu, otázku alebo /ui, /svg, /kod, /tabulka...",
-        "welcome_title": "S čím sa dnes posunieme ďalej?",
+        "hero_placeholder": "Spýtaj sa Vespera",
+        "welcome_title": "Čo je dnes na programe?",
         "welcome_desc": "Vesper spája presné konverzačné uvažovanie, živé štúdio pre HTML/SVG a dáta, trvalú pamäť projektov a overené vyhľadávanie na webe.",
         "copy_btn": "Kopírovať",
         "sum_btn": "Zhrnúť",
@@ -598,7 +599,8 @@ I18N: Dict[str, Dict[str, str]] = {
         "lang_label": "Interface language",
         "attach_label": "Attach image, PDF, or code",
         "chat_placeholder": "Ask Vesper anything, or type /ui, /svg, /kod, /tabulka...",
-        "welcome_title": "Where should we focus today?",
+        "hero_placeholder": "Ask Vesper anything",
+        "welcome_title": "What's on the agenda today?",
         "welcome_desc": "Vesper unites structured reasoning, a live HTML/SVG & data studio, persistent project memory, and grounded web search.",
         "copy_btn": "Copy",
         "sum_btn": "Summarize",
@@ -746,40 +748,6 @@ def inspect_secrets_diagnostics() -> Dict[str, Any]:
 # ==============================================================================
 # 6. INICIALIZÁCIA STAVU PRACOVNÉHO PRIESTORU (SESSION STATE)
 # ==============================================================================
-DEFAULT_STARTER_ANSWER_SK = """Vitajte v pracovnom priestore **Vesper**. Nižšie je vektorová schéma architektúry spolu s prehľadom vrstiev — diagram si môžete otvoriť a upraviť v pravom paneli **Štúdio Artefaktov**.
-
-```svg
-<svg viewBox="0 0 740 240" xmlns="http://www.w3.org/2000/svg" style="background:#0B0D10;border-radius:12px;font-family:system-ui,sans-serif">
-  <defs>
-    <marker id="v-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2DD4BF"/>
-    </marker>
-  </defs>
-  <rect x="28" y="66" width="168" height="108" rx="12" fill="#13161C" stroke="#2DD4BF" stroke-opacity="0.5"/>
-  <text x="112" y="112" fill="#F4F4F5" font-size="14" font-weight="600" text-anchor="middle">Vesper Rozhranie</text>
-  <text x="112" y="134" fill="#9CA3AF" font-size="11" text-anchor="middle">Streamlit · Štúdio</text>
-
-  <line x1="196" y1="120" x2="274" y2="120" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#v-arrow)"/>
-
-  <rect x="284" y="66" width="172" height="108" rx="12" fill="#13161C" stroke="rgba(255,255,255,0.16)"/>
-  <text x="370" y="112" fill="#F4F4F5" font-size="14" font-weight="600" text-anchor="middle">Pamäť &amp; Rotácia</text>
-  <text x="370" y="134" fill="#9CA3AF" font-size="11" text-anchor="middle">Multi-Key · Vault</text>
-
-  <line x1="456" y1="120" x2="534" y2="120" stroke="#2DD4BF" stroke-width="1.8" marker-end="url(#v-arrow)"/>
-
-  <rect x="544" y="66" width="168" height="108" rx="12" fill="#13161C" stroke="rgba(255,255,255,0.16)"/>
-  <text x="628" y="112" fill="#F4F4F5" font-size="14" font-weight="600" text-anchor="middle">Gemini Engine</text>
-  <text x="628" y="134" fill="#9CA3AF" font-size="11" text-anchor="middle">Streaming · Web Search</text>
-</svg>
-```
-
-| Modul | Účel | Výhoda |
-| :--- | :--- | :--- |
-| **Štúdio Artefaktov** | Živý náhľad HTML/SVG a editor kódu | Okamžité overenie výsledku bez prepínania okien |
-| **Projektová Pamäť** | Trvalé pravidlá pripájané ku každému dopytu | Konzistentný štýl kódu aj tón odpovedí |
-| **Knižnica Promptov** | 24 pripravených odborných šablón | Rýchly štart pri vývoji, analýzach aj písaní |"""
-
-
 def init_workspace_state() -> None:
     """Inicializuje všetky kľúče v st.session_state pri prvom spustení relácie."""
     if "vesper_prefs" not in st.session_state:
@@ -818,30 +786,14 @@ def init_workspace_state() -> None:
         st.session_state.vesper_threads = {
             "thread_welcome": {
                 "id": "thread_welcome",
-                "title": "Architektúra pracovného priestoru Vesper",
-                "persona": "architect",
-                "folder": "engineering",
-                "pinned": True,
+                "title": "Nový rozhovor",
+                "persona": "general",
+                "folder": "analysis",
+                "pinned": False,
                 "web_search": False,
-                "created_at": now_ts - 1800,
-                "updated_at": now_ts - 600,
-                "messages": [
-                    {
-                        "id": "m_demo_1",
-                        "role": "user",
-                        "content": "Ukáž mi prehľadnú SVG schému fungovania Vespera a tabuľku jeho hlavných modulov.",
-                        "timestamp": now_ts - 1750,
-                        "persona": "architect",
-                    },
-                    {
-                        "id": "m_demo_2",
-                        "role": "assistant",
-                        "content": DEFAULT_STARTER_ANSWER_SK,
-                        "timestamp": now_ts - 1700,
-                        "persona": "architect",
-                        "sources": [],
-                    },
-                ],
+                "created_at": now_ts,
+                "updated_at": now_ts,
+                "messages": [],
             }
         }
 
@@ -849,7 +801,7 @@ def init_workspace_state() -> None:
         st.session_state.vesper_active_thread = "thread_welcome"
 
     if "vesper_show_studio" not in st.session_state:
-        st.session_state.vesper_show_studio = True
+        st.session_state.vesper_show_studio = False
 
     if "vesper_active_artifact_idx" not in st.session_state:
         st.session_state.vesper_active_artifact_idx = 0
@@ -892,6 +844,7 @@ def inject_vesper_theme_css(theme: str) -> None:
         accent_text = "#2DD4BF"
         code_bg = "#0E1116"
         user_bubble_bg = "#171C24"
+        hero_bar_bg = "#23262D"
     else:
         bg_app = "#FAF9F6"
         bg_sidebar = "#F2EFE9"
@@ -907,6 +860,7 @@ def inject_vesper_theme_css(theme: str) -> None:
         accent_text = "#0F766E"
         code_bg = "#F5F3EE"
         user_bubble_bg = "#EFECE5"
+        hero_bar_bg = "#FFFFFF"
 
     css = f"""
     <style>
@@ -927,6 +881,7 @@ def inject_vesper_theme_css(theme: str) -> None:
             --v-accent-text: {accent_text};
             --v-code-bg: {code_bg};
             --v-user-bubble: {user_bubble_bg};
+            --v-hero-bar: {hero_bar_bg};
         }}
 
         /* Koreň aplikácie */
@@ -1156,6 +1111,69 @@ def inject_vesper_theme_css(theme: str) -> None:
 
         .vesper-source-link:hover {{
             border-color: var(--v-border-strong);
+        }}
+
+        /* Čistá úvodná obrazovka v štýle ChatGPT */
+        .vesper-hero-title {{
+            font-family: 'Plus Jakarta Sans', 'Bricolage Grotesque', sans-serif !important;
+            font-size: clamp(1.75rem, 2.8vw, 2.25rem) !important;
+            font-weight: 500 !important;
+            letter-spacing: -0.025em !important;
+            text-align: center !important;
+            color: var(--v-text) !important;
+            margin: 0 0 1.6rem 0 !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) {{
+            background-color: var(--v-hero-bar) !important;
+            border: 1px solid var(--v-border) !important;
+            border-radius: 999px !important;
+            padding: 0.35rem 0.65rem !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.20) !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) div[data-testid="stHorizontalBlock"] {{
+            align-items: center !important;
+            gap: 0.35rem !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) .stTextInput input {{
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-size: 0.98rem !important;
+            padding: 0.45rem 0.35rem !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) div[data-baseweb="select"] > div {{
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            font-size: 0.85rem !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) button[data-testid="stPopoverButton"],
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) .stButton > button:not([kind="primary"]) {{
+            background-color: transparent !important;
+            border: none !important;
+            border-radius: 999px !important;
+            color: var(--v-text-sec) !important;
+            font-size: 1.15rem !important;
+            min-height: 2.3rem !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) .stButton > button[kind="primary"] {{
+            background-color: #2563EB !important;
+            border-color: #2563EB !important;
+            border-radius: 999px !important;
+            min-height: 2.35rem !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) .stButton > button[kind="primary"]:hover {{
+            background-color: #1D4ED8 !important;
+            border-color: #1D4ED8 !important;
         }}
 
         /* Oddelovače */
@@ -2448,7 +2466,7 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
                 key="btn_export_thread_md",
             )
     with c_studio:
-        if active_view == "chat":
+        if active_view == "chat" and (active_thread.get("messages") or artifacts):
             is_open = st.session_state.vesper_show_studio
             studio_lbl = (
                 t["hide_studio"]
@@ -2545,43 +2563,83 @@ def main() -> None:
 
     messages = current_thread.get("messages", [])
 
+    def _submit_hero_prompt() -> None:
+        val = (st.session_state.get("hero_prompt_input") or "").strip()
+        if val:
+            st.session_state["auto_prompt"] = val
+            st.session_state["hero_prompt_input"] = ""
+
+    hero_uploaded_file = None
+
     # 1. Vykreslenie uvítacej obrazovky alebo histórie správ
     with chat_col:
         if not messages:
+            st.markdown("<div style='height: 18vh;'></div>", unsafe_allow_html=True)
             st.markdown(
-                f"""
-                <div style="padding: 1.5rem 0 1.25rem 0;">
-                    <h1 class="vesper-display" style="font-size:2rem; font-weight:700; margin-bottom:0.5rem;">{t['welcome_title']}</h1>
-                    <p style="font-size:0.95rem; color:var(--v-text-sec); max-width:640px;">{t['welcome_desc']}</p>
-                </div>
-                """,
+                f"<h1 class='vesper-hero-title'>{t['welcome_title']}</h1>",
                 unsafe_allow_html=True,
             )
 
-            starter_cards = PROMPT_LIBRARY[:4]
-            sc_cols = st.columns(2)
-            for s_idx, tpl in enumerate(starter_cards):
-                with sc_cols[s_idx % 2]:
-                    s_title = tpl["title_sk" if locale == "sk" else "title_en"]
-                    s_desc = tpl["desc_sk" if locale == "sk" else "desc_en"]
-                    s_prompt = tpl["prompt_sk" if locale == "sk" else "prompt_en"]
-                    st.markdown(
-                        f"""
-                        <div class="vesper-card" style="margin-bottom:8px;">
-                            <div style="font-size:0.9rem; font-weight:700;">{s_title}</div>
-                            <div style="font-size:0.8rem; color:var(--v-text-sec); margin-top:4px;">{s_desc}</div>
-                        </div>
-                        """,
-                        unsafe_allow_html=True,
+            _, hero_center, _ = st.columns([0.7, 3.6, 0.7])
+            with hero_center:
+                with st.container(border=True):
+                    st.markdown("<span class='vesper-pill-hook' style='display:none;'></span>", unsafe_allow_html=True)
+                    c_plus, c_inp, c_mode, c_send = st.columns([0.65, 6.2, 1.75, 0.72])
+                    with c_plus:
+                        if hasattr(st, "popover"):
+                            with st.popover("＋", use_container_width=True):
+                                hero_uploaded_file = st.file_uploader(
+                                    t["attach_label"],
+                                    type=["png", "jpg", "jpeg", "webp", "pdf", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+                                    key="vesper_hero_file_uploader",
+                                )
+                        else:
+                            if st.button("＋", key="hero_attach_fallback", use_container_width=True):
+                                st.session_state["hero_show_attach"] = not st.session_state.get("hero_show_attach", False)
+                    with c_inp:
+                        st.text_input(
+                            t["hero_placeholder"],
+                            placeholder=t["hero_placeholder"],
+                            label_visibility="collapsed",
+                            key="hero_prompt_input",
+                            on_change=_submit_hero_prompt,
+                        )
+                    with c_mode:
+                        p_keys = list(PERSONAS.keys())
+                        cur_p = current_thread.get("persona", "general")
+                        if cur_p not in p_keys:
+                            cur_p = "general"
+                        picked_p = st.selectbox(
+                            t["persona_label"],
+                            options=p_keys,
+                            index=p_keys.index(cur_p),
+                            format_func=lambda k: (
+                                "Auto"
+                                if k == "general"
+                                else PERSONAS[k]["label_sk" if locale == "sk" else "label_en"].split()[0]
+                            ),
+                            label_visibility="collapsed",
+                            key=f"hero_persona_sel_{active_id}",
+                        )
+                        if picked_p != cur_p:
+                            current_thread["persona"] = picked_p
+                            current_thread["folder"] = PERSONAS[picked_p]["folder"]
+                    with c_send:
+                        st.button(
+                            "↑",
+                            type="primary",
+                            key="hero_send_btn",
+                            on_click=_submit_hero_prompt,
+                            use_container_width=True,
+                            help="Odoslať" if locale == "sk" else "Send",
+                        )
+
+                if st.session_state.get("hero_show_attach", False) and not hasattr(st, "popover"):
+                    hero_uploaded_file = st.file_uploader(
+                        t["attach_label"],
+                        type=["png", "jpg", "jpeg", "webp", "pdf", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+                        key="vesper_hero_file_uploader",
                     )
-                    if st.button(
-                        "Použiť šablónu" if locale == "sk" else "Start with template",
-                        use_container_width=True,
-                        key=f"starter_btn_{tpl['id']}",
-                    ):
-                        current_thread["persona"] = tpl["persona"]
-                        st.session_state.auto_prompt = s_prompt
-                        st.rerun()
         else:
             # Výpis správ vo vlákne
             running_art_offset = 0
@@ -2705,9 +2763,10 @@ def main() -> None:
         render_artifact_studio(studio_col, current_thread, locale=locale, theme=theme)
 
     # 3. Spracovanie nového vstupu používateľa
-    chat_val = st.chat_input(t["chat_placeholder"])
+    chat_val = st.chat_input(t["chat_placeholder"]) if messages else None
     auto_val = st.session_state.pop("auto_prompt", None)
     raw_prompt = chat_val or auto_val
+    effective_uploaded_file = hero_uploaded_file or uploaded_file
 
     if raw_prompt:
         available_keys = get_all_gemini_api_keys()
@@ -2718,7 +2777,7 @@ def main() -> None:
 
         expanded_prompt, target_persona = expand_slash_command(
             raw_prompt,
-            current_thread.get("persona", "architect"),
+            current_thread.get("persona", "general"),
         )
         current_thread["persona"] = target_persona
         current_thread["folder"] = PERSONAS.get(target_persona, PERSONAS["general"])["folder"]
@@ -2730,10 +2789,10 @@ def main() -> None:
         attached_name: Optional[str] = None
         final_user_prompt = expanded_prompt
 
-        if uploaded_file is not None:
-            raw_b = uploaded_file.getvalue()
-            attached_name = uploaded_file.name
-            f_type = uploaded_file.type or ""
+        if effective_uploaded_file is not None:
+            raw_b = effective_uploaded_file.getvalue()
+            attached_name = effective_uploaded_file.name
+            f_type = effective_uploaded_file.type or ""
             f_low = attached_name.lower()
 
             if f_type.startswith("image/") or f_low.endswith((".png", ".jpg", ".jpeg", ".webp")):
