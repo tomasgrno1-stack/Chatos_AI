@@ -1,10 +1,4 @@
-streamlit
-google-genai
-pillow
-pypdf
-python-docx
-pandas
-openpyxl
-requests
 streamlit>=1.35.0
 google-genai>=1.0.0
+python-dotenv>=1.0.0
+pandas>=2.0.0
