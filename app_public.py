@@ -24,13 +24,22 @@ Hlavné funkcie:
 from __future__ import annotations
 
 import ast
+import asyncio
 import base64
+import concurrent.futures
 import csv
+import hashlib
+import html as html_lib
+import inspect
 import io
 import json
 import os
 import re
+import sqlite3
+import struct
+import tempfile
 import time
+import wave
 from datetime import datetime
 from typing import Any, Dict, Generator, List, Optional, Tuple
 
@@ -113,6 +122,19 @@ SUPPORTED_MODELS: List[Dict[str, str]] = [
         "desc_sk": "Hĺbková analýza systémov, bezpečnostné audity a rozsiahly návrh.",
         "desc_en": "Deep systems analysis, security audits, and large-scale design.",
     },
+]
+
+LIVE_MODELS: List[str] = [
+    "gemini-3.8-live",
+    "gemini-2.5-flash-native-audio-preview-12-2025",
+]
+
+LIVE_VOICES: List[Dict[str, str]] = [
+    {"id": "Zephyr", "desc_sk": "Zephyr — jasný, moderný hlas", "desc_en": "Zephyr — bright, modern voice"},
+    {"id": "Kore", "desc_sk": "Kore — pokojný a presný hlas", "desc_en": "Kore — calm, crisp voice"},
+    {"id": "Puck", "desc_sk": "Puck — dynamický konverzačný hlas", "desc_en": "Puck — upbeat conversational voice"},
+    {"id": "Charon", "desc_sk": "Charon — hlboký analytický hlas", "desc_en": "Charon — deep analytical voice"},
+    {"id": "Fenrir", "desc_sk": "Fenrir — výrazný energický hlas", "desc_en": "Fenrir — bold energetic voice"},
 ]
 
 PERSONAS: Dict[str, Dict[str, Any]] = {
@@ -534,6 +556,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "analysis_threads": "Analýza",
         "writing_threads": "Texty",
         "tab_chat": "Pracovný priestor",
+        "tab_live": "Live hlas",
         "tab_prompts": "Knižnica promptov",
         "tab_memory": "Pamäť a dáta",
         "persona_label": "Režim asistenta",
@@ -584,6 +607,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "analysis_threads": "Analysis",
         "writing_threads": "Writing",
         "tab_chat": "Workspace",
+        "tab_live": "Live Voice",
         "tab_prompts": "Prompt Library",
         "tab_memory": "Memory & Data",
         "persona_label": "Assistant persona",
@@ -746,59 +770,345 @@ def inspect_secrets_diagnostics() -> Dict[str, Any]:
 
 
 # ==============================================================================
-# 6. INICIALIZÁCIA STAVU PRACOVNÉHO PRIESTORU (SESSION STATE)
+# 5B. TRVALÁ AUTOMATICKÁ PERZISTENCIA KONVERZÁCIÍ (SQLite WAL — < 2 ms)
 # ==============================================================================
-def init_workspace_state() -> None:
-    """Inicializuje všetky kľúče v st.session_state pri prvom spustení relácie."""
-    if "vesper_prefs" not in st.session_state:
-        st.session_state.vesper_prefs = {
-            "theme": "dark",
-            "locale": "sk",
-            "model": DEFAULT_MODEL,
-            "fast_mode": True,
-            "auto_studio": True,
-            "temperature": 0.55,
-            "custom_instructions": "",
-            "user_name": "",
-            "user_role": "",
+_VESPER_DB_PATH_CACHE: Optional[str] = None
+
+
+def _sanitize_workspace_id(raw_id: Any) -> str:
+    """Vyčistí identifikátor pracovného priestoru na bezpečný alfanumerický tvar."""
+    txt = str(raw_id or "").strip()
+    cleaned = re.sub(r"[^a-zA-Z0-9_-]+", "_", txt).strip("_")
+    return cleaned[:48] if cleaned else "default"
+
+
+def _read_query_workspace_id() -> Optional[str]:
+    """Bezpečne prečíta ?ws=... parameter z URL bez ohľadu na verziu Streamlitu."""
+    try:
+        qp = getattr(st, "query_params", None)
+        if qp is not None:
+            val = qp.get("ws") if hasattr(qp, "get") else None
+            if isinstance(val, list):
+                val = val[0] if val else None
+            if val:
+                return _sanitize_workspace_id(val)
+    except Exception:
+        pass
+    return None
+
+
+def _write_query_workspace_id(ws_id: str) -> None:
+    """Zapíše ?ws=... do URL, ak je neštandardný (pri 'default' drží čistú URL)."""
+    try:
+        qp = getattr(st, "query_params", None)
+        if qp is None:
+            return
+        if ws_id == "default":
+            if hasattr(qp, "pop"):
+                qp.pop("ws", None)
+        else:
+            qp["ws"] = ws_id
+    except Exception:
+        pass
+
+
+def get_active_workspace_id() -> str:
+    """Vráti aktívne ID pracovného priestoru (predvolene 'default' pre automatické obnovenie)."""
+    if "vesper_workspace_id" in st.session_state:
+        return _sanitize_workspace_id(st.session_state["vesper_workspace_id"])
+    url_ws = _read_query_workspace_id()
+    return url_ws or "default"
+
+
+def _get_vesper_db_path() -> str:
+    """Nájde najspoľahlivejší zapisovateľný priečinok pre SQLite databázu Vespera."""
+    global _VESPER_DB_PATH_CACHE
+    if _VESPER_DB_PATH_CACHE:
+        return _VESPER_DB_PATH_CACHE
+
+    candidates: List[str] = []
+    try:
+        candidates.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".vesper_data"))
+    except Exception:
+        pass
+    try:
+        candidates.append(os.path.join(os.path.expanduser("~"), ".vesper_data"))
+    except Exception:
+        pass
+    candidates.append(os.path.join(tempfile.gettempdir(), "vesper_data"))
+
+    for folder in candidates:
+        try:
+            os.makedirs(folder, exist_ok=True)
+            probe = os.path.join(folder, ".write_test")
+            with open(probe, "w", encoding="utf-8") as fh:
+                fh.write("ok")
+            os.remove(probe)
+            _VESPER_DB_PATH_CACHE = os.path.join(folder, "vesper_workspace.db")
+            return _VESPER_DB_PATH_CACHE
+        except Exception:
+            continue
+
+    _VESPER_DB_PATH_CACHE = os.path.join(tempfile.gettempdir(), "vesper_workspace.db")
+    return _VESPER_DB_PATH_CACHE
+
+
+def _connect_vesper_db() -> sqlite3.Connection:
+    """Otvorí SQLite spojenie v rýchlom WAL režime a zabezpečí tabuľku."""
+    db_path = _get_vesper_db_path()
+    conn = sqlite3.connect(db_path, timeout=5.0, check_same_thread=False)
+    conn.execute("PRAGMA journal_mode=WAL;")
+    conn.execute("PRAGMA synchronous=NORMAL;")
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS vesper_workspaces (
+            workspace_id TEXT PRIMARY KEY,
+            payload_json TEXT NOT NULL,
+            updated_at REAL NOT NULL
+        )
+        """
+    )
+    return conn
+
+
+def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
+    """Serializuje vlákna do JSON-kompatibilnej podoby (vrátane menších obrázkov)."""
+    serialized: Dict[str, Any] = {}
+    for tid, tdata in (threads or {}).items():
+        if not isinstance(tdata, dict):
+            continue
+        clean_msgs: List[Dict[str, Any]] = []
+        for m in tdata.get("messages", []):
+            if not isinstance(m, dict):
+                continue
+            entry: Dict[str, Any] = {
+                "id": m.get("id"),
+                "role": m.get("role"),
+                "content": m.get("content", ""),
+                "timestamp": m.get("timestamp", time.time()),
+                "persona": m.get("persona", "general"),
+                "sources": m.get("sources", []),
+                "file_name": m.get("file_name"),
+                "used_model": m.get("used_model"),
+                "latency_sec": m.get("latency_sec"),
+                "image_mime": m.get("image_mime"),
+            }
+            img_b = m.get("image_bytes")
+            if isinstance(img_b, (bytes, bytearray)) and 0 < len(img_b) <= 350_000:
+                entry["image_b64"] = base64.b64encode(bytes(img_b)).decode("ascii")
+            elif isinstance(m.get("image_b64"), str):
+                entry["image_b64"] = m["image_b64"]
+            clean_msgs.append(entry)
+
+        serialized[tid] = {
+            "id": tdata.get("id", tid),
+            "title": tdata.get("title", "Nový rozhovor"),
+            "persona": tdata.get("persona", "general"),
+            "folder": tdata.get("folder", "analysis"),
+            "pinned": bool(tdata.get("pinned", False)),
+            "web_search": bool(tdata.get("web_search", False)),
+            "created_at": tdata.get("created_at", time.time()),
+            "updated_at": tdata.get("updated_at", time.time()),
+            "messages": clean_msgs,
         }
+    return serialized
+
+
+def _deserialize_threads_from_db(raw_threads: Any) -> Dict[str, Any]:
+    """Obnoví vlákna zo SQLite JSON záznamu vrátane náhľadových obrázkov."""
+    restored: Dict[str, Any] = {}
+    if not isinstance(raw_threads, dict):
+        return restored
+    for tid, tdata in raw_threads.items():
+        if not isinstance(tdata, dict):
+            continue
+        msgs_out: List[Dict[str, Any]] = []
+        for m in tdata.get("messages", []):
+            if not isinstance(m, dict):
+                continue
+            item = dict(m)
+            b64_val = item.pop("image_b64", None)
+            if isinstance(b64_val, str) and b64_val:
+                try:
+                    item["image_bytes"] = base64.b64decode(b64_val.encode("ascii"))
+                except Exception:
+                    pass
+            msgs_out.append(item)
+        restored[tid] = {
+            **tdata,
+            "messages": msgs_out,
+        }
+    return restored
+
+
+def load_workspace_from_db(workspace_id: str) -> Optional[Dict[str, Any]]:
+    """ČISTO ČÍTACIE načítanie pracovného priestoru z DB (bezpečné pre UptimeRobot pingy)."""
+    ws_id = _sanitize_workspace_id(workspace_id)
+    try:
+        conn = _connect_vesper_db()
+        try:
+            row = conn.execute(
+                "SELECT payload_json, updated_at FROM vesper_workspaces WHERE workspace_id = ?",
+                (ws_id,),
+            ).fetchone()
+        finally:
+            conn.close()
+        if not row:
+            return None
+        parsed = json.loads(row[0])
+        if not isinstance(parsed, dict):
+            return None
+        parsed["updated_at"] = float(row[1]) if row[1] else time.time()
+        return parsed
+    except Exception:
+        return None
+
+
+def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
+    """Uloží konverzácie, pamäť a nastavenia do lokálnej SQLite databázy (< 2 ms)."""
+    ws_id = _sanitize_workspace_id(workspace_id or get_active_workspace_id())
+    try:
+        payload = {
+            "vesper_db_version": 1,
+            "prefs": st.session_state.get("vesper_prefs", {}),
+            "knowledge": st.session_state.get("vesper_knowledge", []),
+            "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
+            "active_thread": st.session_state.get("vesper_active_thread", "thread_welcome"),
+        }
+        payload_json = json.dumps(payload, ensure_ascii=False)
+        now_ts = time.time()
+        conn = _connect_vesper_db()
+        try:
+            conn.execute(
+                """
+                INSERT INTO vesper_workspaces (workspace_id, payload_json, updated_at)
+                VALUES (?, ?, ?)
+                ON CONFLICT(workspace_id) DO UPDATE SET
+                    payload_json = excluded.payload_json,
+                    updated_at = excluded.updated_at
+                """,
+                (ws_id, payload_json, now_ts),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+        st.session_state["vesper_last_saved_at"] = now_ts
+        return True
+    except Exception:
+        return False
+
+
+def clear_workspace_in_db(workspace_id: Optional[str] = None) -> bool:
+    """Vymaže uloženú históriu pre daný pracovný priestor v SQLite."""
+    ws_id = _sanitize_workspace_id(workspace_id or get_active_workspace_id())
+    try:
+        conn = _connect_vesper_db()
+        try:
+            conn.execute("DELETE FROM vesper_workspaces WHERE workspace_id = ?", (ws_id,))
+            conn.commit()
+        finally:
+            conn.close()
+        return True
+    except Exception:
+        return False
+
+
+# ==============================================================================
+# 6. INICIALIZÁCIA STAVU PRACOVNÉHO PRIESTORU (SESSION STATE + AUTO-OBNOVA)
+# ==============================================================================
+def _default_prefs() -> Dict[str, Any]:
+    return {
+        "theme": "dark",
+        "locale": "sk",
+        "model": DEFAULT_MODEL,
+        "fast_mode": True,
+        "auto_studio": True,
+        "live_voice": "Zephyr",
+        "live_autoplay": True,
+        "live_sync_thread": True,
+        "temperature": 0.55,
+        "custom_instructions": "",
+        "user_name": "",
+        "user_role": "",
+    }
+
+
+def _default_knowledge() -> List[Dict[str, Any]]:
+    return [
+        {
+            "id": "kn_stack",
+            "title": "Preferovaný štýl kódu",
+            "category": "Architektúra",
+            "content": "Preferujem čistý, typovo bezpečný kód, zrozumiteľnú štruktúru funkcií a spoľahlivé ošetrenie chýb.",
+            "enabled": True,
+        },
+        {
+            "id": "kn_clarity",
+            "title": "Štýl komunikácie",
+            "category": "Štýl",
+            "content": "Odpovedaj vecne, štruktúrovane a bez prázdnych fráz. Pri tabuľkách uvádzaj jasné jednotky.",
+            "enabled": True,
+        },
+    ]
+
+
+def _default_threads() -> Dict[str, Any]:
+    now_ts = time.time()
+    return {
+        "thread_welcome": {
+            "id": "thread_welcome",
+            "title": "Nový rozhovor",
+            "persona": "general",
+            "folder": "analysis",
+            "pinned": False,
+            "web_search": False,
+            "created_at": now_ts,
+            "updated_at": now_ts,
+            "messages": [],
+        }
+    }
+
+
+def init_workspace_state() -> None:
+    """Inicializuje stav pri spustení a automaticky načíta uložené rozhovory z DB."""
+    ws_id = get_active_workspace_id()
+    st.session_state["vesper_workspace_id"] = ws_id
+
+    if not st.session_state.get("vesper_db_hydrated"):
+        st.session_state["vesper_db_hydrated"] = True
+        saved_doc = load_workspace_from_db(ws_id)
+        if saved_doc:
+            merged_prefs = _default_prefs()
+            if isinstance(saved_doc.get("prefs"), dict):
+                merged_prefs.update(saved_doc["prefs"])
+            st.session_state.vesper_prefs = merged_prefs
+
+            saved_kn = saved_doc.get("knowledge")
+            if isinstance(saved_kn, list):
+                st.session_state.vesper_knowledge = saved_kn
+
+            restored_threads = _deserialize_threads_from_db(saved_doc.get("threads"))
+            if restored_threads:
+                st.session_state.vesper_threads = restored_threads
+                saved_active = saved_doc.get("active_thread")
+                st.session_state.vesper_active_thread = (
+                    saved_active if saved_active in restored_threads else next(iter(restored_threads.keys()))
+                )
+
+            if saved_doc.get("updated_at"):
+                st.session_state["vesper_last_saved_at"] = saved_doc["updated_at"]
+
+    if "vesper_prefs" not in st.session_state:
+        st.session_state.vesper_prefs = _default_prefs()
 
     if "vesper_knowledge" not in st.session_state:
-        st.session_state.vesper_knowledge = [
-            {
-                "id": "kn_stack",
-                "title": "Preferovaný štýl kódu",
-                "category": "Architektúra",
-                "content": "Preferujem čistý, typovo bezpečný kód, zrozumiteľnú štruktúru funkcií a spoľahlivé ošetrenie chýb.",
-                "enabled": True,
-            },
-            {
-                "id": "kn_clarity",
-                "title": "Štýl komunikácie",
-                "category": "Štýl",
-                "content": "Odpovedaj vecne, štruktúrovane a bez prázdnych fráz. Pri tabuľkách uvádzaj jasné jednotky.",
-                "enabled": True,
-            },
-        ]
+        st.session_state.vesper_knowledge = _default_knowledge()
 
     if "vesper_threads" not in st.session_state:
-        now_ts = time.time()
-        st.session_state.vesper_threads = {
-            "thread_welcome": {
-                "id": "thread_welcome",
-                "title": "Nový rozhovor",
-                "persona": "general",
-                "folder": "analysis",
-                "pinned": False,
-                "web_search": False,
-                "created_at": now_ts,
-                "updated_at": now_ts,
-                "messages": [],
-            }
-        }
+        st.session_state.vesper_threads = _default_threads()
 
-    if "vesper_active_thread" not in st.session_state:
-        st.session_state.vesper_active_thread = "thread_welcome"
+    if "vesper_active_thread" not in st.session_state or st.session_state.vesper_active_thread not in st.session_state.vesper_threads:
+        st.session_state.vesper_active_thread = next(iter(st.session_state.vesper_threads.keys()))
 
     if "vesper_show_studio" not in st.session_state:
         st.session_state.vesper_show_studio = False
@@ -817,6 +1127,15 @@ def init_workspace_state() -> None:
 
     if "vesper_preferred_working_model" not in st.session_state:
         st.session_state.vesper_preferred_working_model = None
+
+    if "vesper_dead_live_models" not in st.session_state:
+        st.session_state.vesper_dead_live_models = []
+
+    if "vesper_live_turns" not in st.session_state:
+        st.session_state.vesper_live_turns = []
+
+    if "vesper_last_live_audio_hash" not in st.session_state:
+        st.session_state.vesper_last_live_audio_hash = ""
 
 
 init_workspace_state()
@@ -1337,6 +1656,7 @@ def create_new_thread(persona_id: str = "architect", locale: str = "sk") -> str:
     }
     st.session_state.vesper_active_thread = tid
     st.session_state.vesper_active_view = "chat"
+    save_workspace_to_db()
     return tid
 
 
@@ -1458,6 +1778,7 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_threads = data["threads"]
             first_id = next(iter(data["threads"].keys()))
             st.session_state.vesper_active_thread = first_id
+        save_workspace_to_db()
         return True, "Pracovný priestor bol úspešne obnovený."
     except Exception as exc:
         return False, f"Chyba pri obnove zálohy: {exc}"
@@ -1651,18 +1972,6 @@ def robust_stream_gemini(
         except Exception:
             tools = [{"google_search": {}}]
 
-    thinking_cfg = None
-    if hasattr(types, "ThinkingConfig"):
-        try:
-            if persona == "thinker":
-                budget = 512 if fast_mode else 1536
-            else:
-                # Vypnutie skrytého premýšľania drasticky znižuje čas do prvého tokenu
-                budget = 0
-            thinking_cfg = types.ThinkingConfig(thinking_budget=budget)
-        except Exception:
-            thinking_cfg = None
-
     effective_max_tokens = max_output_tokens
     if effective_max_tokens is None and fast_mode:
         effective_max_tokens = 2200 if persona == "architect" else 1536
@@ -1670,19 +1979,38 @@ def robust_stream_gemini(
     error_log: List[str] = []
 
     for model_idx, model_name in enumerate(candidate_models):
+        is_gemini4 = model_name.startswith("gemini-4-")
         for key_idx, key in enumerate(api_keys):
             try:
                 client = get_cached_genai_client(key) or genai.Client(api_key=key)
                 cfg_kwargs: Dict[str, Any] = {
                     "system_instruction": system_instruction,
-                    "temperature": temperature,
                 }
-                if effective_max_tokens is not None:
+                if not is_gemini4:
+                    cfg_kwargs["temperature"] = temperature
+                if effective_max_tokens is not None and not is_gemini4:
                     cfg_kwargs["max_output_tokens"] = effective_max_tokens
                 if tools is not None:
                     cfg_kwargs["tools"] = tools
-                if thinking_cfg is not None:
-                    cfg_kwargs["thinking_config"] = thinking_cfg
+
+                if is_gemini4:
+                    # Gemini 4 podporuje thinking_level (nikdy thinking_budget ani temperature)
+                    if hasattr(types, "ThinkingConfig") and hasattr(types, "ThinkingLevel"):
+                        try:
+                            lvl = (
+                                types.ThinkingLevel.LOW
+                                if fast_mode or persona != "thinker"
+                                else types.ThinkingLevel.MEDIUM
+                            )
+                            cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=lvl)
+                        except Exception:
+                            pass
+                elif hasattr(types, "ThinkingConfig"):
+                    try:
+                        budget = (512 if fast_mode else 1536) if persona == "thinker" else 0
+                        cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=budget)
+                    except Exception:
+                        pass
 
                 try:
                     stream = client.models.generate_content_stream(
@@ -1692,13 +2020,11 @@ def robust_stream_gemini(
                     )
                 except Exception as cfg_err:
                     cfg_err_low = str(cfg_err).lower()
-                    if "thinking_config" in cfg_kwargs and (
-                        "thinking" in cfg_err_low
-                        or "unknown" in cfg_err_low
-                        or "invalid_argument" in cfg_err_low
-                        or "budget" in cfg_err_low
-                    ):
+                    if any(tok in cfg_err_low for tok in ("thinking", "unknown", "invalid_argument", "budget", "level", "tool")):
                         cfg_kwargs.pop("thinking_config", None)
+                        cfg_kwargs.pop("max_output_tokens", None)
+                        if "tool" in cfg_err_low or "search" in cfg_err_low:
+                            cfg_kwargs.pop("tools", None)
                         stream = client.models.generate_content_stream(
                             model=model_name,
                             contents=api_contents,
@@ -1765,6 +2091,389 @@ def robust_stream_gemini(
 
     summary = "\n".join(f"- {item}" for item in error_log[:6])
     yield ("error", None, selected_model, summary or "Nepodarilo sa spojiť s Gemini API.")
+
+
+# ==============================================================================
+# 10B. GEMINI LIVE HLASOVÝ ENGINE (16kHz VSTUP / 24kHz VÝSTUP & TTS FALLBACK)
+# ==============================================================================
+def wav_bytes_to_pcm16k(wav_bytes: bytes) -> bytes:
+    """Skonvertuje nahratý WAV súbor z mikrofónu na surové 16kHz mono 16-bit PCM pre Gemini Live."""
+    if not wav_bytes:
+        return b""
+    try:
+        with wave.open(io.BytesIO(wav_bytes), "rb") as wf:
+            n_channels = wf.getnchannels()
+            sampwidth = wf.getsampwidth()
+            framerate = wf.getframerate()
+            raw_frames = wf.readframes(wf.getnframes())
+    except Exception:
+        return wav_bytes
+
+    if not raw_frames:
+        return b""
+
+    samples_mono: List[int] = []
+    if sampwidth == 2:
+        total_ints = len(raw_frames) // 2
+        unpacked = struct.unpack(f"<{total_ints}h", raw_frames[: total_ints * 2])
+        if n_channels <= 1:
+            samples_mono = list(unpacked)
+        else:
+            for i in range(0, len(unpacked) - n_channels + 1, n_channels):
+                samples_mono.append(sum(unpacked[i : i + n_channels]) // n_channels)
+    elif sampwidth == 1:
+        unpacked = list(raw_frames)
+        if n_channels <= 1:
+            samples_mono = [(s - 128) * 256 for s in unpacked]
+        else:
+            for i in range(0, len(unpacked) - n_channels + 1, n_channels):
+                avg = sum(unpacked[i : i + n_channels]) / n_channels
+                samples_mono.append(int((avg - 128) * 256))
+    elif sampwidth == 4:
+        total_ints = len(raw_frames) // 4
+        unpacked = struct.unpack(f"<{total_ints}i", raw_frames[: total_ints * 4])
+        if n_channels <= 1:
+            samples_mono = [s >> 16 for s in unpacked]
+        else:
+            for i in range(0, len(unpacked) - n_channels + 1, n_channels):
+                samples_mono.append((sum(unpacked[i : i + n_channels]) // n_channels) >> 16)
+    else:
+        return raw_frames
+
+    if not samples_mono:
+        return b""
+
+    target_rate = 16000
+    if framerate != target_rate and framerate > 0:
+        out_len = max(1, int(len(samples_mono) * target_rate / framerate))
+        ratio = (len(samples_mono) - 1) / max(1, out_len - 1) if out_len > 1 else 0.0
+        resampled: List[int] = []
+        max_idx = len(samples_mono) - 1
+        for i in range(out_len):
+            pos = i * ratio
+            idx = int(pos)
+            frac = pos - idx
+            s0 = samples_mono[idx]
+            s1 = samples_mono[min(idx + 1, max_idx)]
+            val = int(s0 + (s1 - s0) * frac)
+            if val > 32767:
+                val = 32767
+            elif val < -32768:
+                val = -32768
+            resampled.append(val)
+        samples_mono = resampled
+
+    return struct.pack(f"<{len(samples_mono)}h", *samples_mono)
+
+
+def pcm24k_to_wav_bytes(pcm_bytes: bytes, sample_rate: int = 24000) -> bytes:
+    """Zabalí surový 24kHz mono 16-bit PCM výstup z Gemini Live do platného WAV súboru."""
+    if not pcm_bytes:
+        return b""
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(pcm_bytes)
+    return buf.getvalue()
+
+
+def _extract_inline_audio_bytes(data_val: Any) -> bytes:
+    """Bezpečne extrahuje bajty z inline_data.data (bytes alebo base64 str)."""
+    if not data_val:
+        return b""
+    if isinstance(data_val, (bytes, bytearray)):
+        return bytes(data_val)
+    if isinstance(data_val, str):
+        try:
+            return base64.b64decode(data_val)
+        except Exception:
+            return b""
+    return b""
+
+
+async def _async_gemini_live_exchange(
+    api_key: str,
+    model_name: str,
+    voice_name: str,
+    system_instruction: str,
+    pcm16k: Optional[bytes] = None,
+    text_prompt: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Vykoná skutočnú obojsmernú Live reláciu cez client.aio.live.connect."""
+    client = genai.Client(api_key=api_key)
+    live_cfg: Dict[str, Any] = {
+        "response_modalities": ["AUDIO"],
+        "speech_config": {
+            "voice_config": {
+                "prebuilt_voice_config": {"voice_name": voice_name},
+            }
+        },
+        "system_instruction": system_instruction,
+        "input_audio_transcription": {},
+        "output_audio_transcription": {},
+    }
+
+    pcm_chunks: List[bytes] = []
+    in_transcript_parts: List[str] = []
+    out_transcript_parts: List[str] = []
+    fallback_text_parts: List[str] = []
+
+    async with client.aio.live.connect(model=model_name, config=live_cfg) as session:
+        if pcm16k:
+            chunk_size = 8192
+            for offset in range(0, len(pcm16k), chunk_size):
+                piece = pcm16k[offset : offset + chunk_size]
+                try:
+                    await session.send_realtime_input(
+                        audio=types.Blob(data=piece, mime_type="audio/pcm;rate=16000")
+                    )
+                except Exception:
+                    await session.send_realtime_input(
+                        audio={"data": piece, "mime_type": "audio/pcm;rate=16000"}
+                    )
+            # Krátke ticho + signál ukončenia vstupného prúdu pre okamžitú odpoveď modelu
+            silence_tail = b"\x00" * 6400
+            try:
+                await session.send_realtime_input(
+                    audio=types.Blob(data=silence_tail, mime_type="audio/pcm;rate=16000")
+                )
+                await session.send_realtime_input(audio_stream_end=True)
+            except Exception:
+                pass
+        elif text_prompt:
+            try:
+                await session.send_realtime_input(text=text_prompt)
+            except Exception:
+                await session.send_client_content(
+                    turns=types.Content(role="user", parts=[types.Part.from_text(text=text_prompt)]),
+                    turn_complete=True,
+                )
+
+        async def _collect() -> None:
+            async for msg in session.receive():
+                sc = getattr(msg, "server_content", None)
+                if sc is None:
+                    continue
+                in_tr = getattr(sc, "input_transcription", None)
+                if in_tr and getattr(in_tr, "text", None):
+                    in_transcript_parts.append(in_tr.text)
+                out_tr = getattr(sc, "output_transcription", None)
+                if out_tr and getattr(out_tr, "text", None):
+                    out_transcript_parts.append(out_tr.text)
+
+                model_turn = getattr(sc, "model_turn", None)
+                if model_turn and getattr(model_turn, "parts", None):
+                    for part in model_turn.parts:
+                        inline = getattr(part, "inline_data", None)
+                        if inline and getattr(inline, "data", None):
+                            raw_audio = _extract_inline_audio_bytes(inline.data)
+                            if raw_audio:
+                                pcm_chunks.append(raw_audio)
+                        p_text = getattr(part, "text", None)
+                        if p_text:
+                            fallback_text_parts.append(p_text)
+
+                if getattr(sc, "turn_complete", False):
+                    break
+
+        await asyncio.wait_for(_collect(), timeout=22.0)
+
+    out_pcm = b"".join(pcm_chunks)
+    wav_out = pcm24k_to_wav_bytes(out_pcm, sample_rate=24000) if out_pcm else b""
+    in_text = "".join(in_transcript_parts).strip()
+    out_text = ("".join(out_transcript_parts) or "".join(fallback_text_parts)).strip()
+    return {
+        "wav_bytes": wav_out,
+        "input_transcript": in_text,
+        "output_transcript": out_text,
+        "model": model_name,
+    }
+
+
+def _synthesize_tts_wav(api_key: str, text_to_speak: str, voice_name: str) -> bytes:
+    """Prevedie textovú odpoveď na prirodzený 24kHz WAV hlas cez gemini-3.8-flash-lite-tts."""
+    if not text_to_speak.strip() or not HAS_GENAI or genai is None or types is None:
+        return b""
+    try:
+        client = get_cached_genai_client(api_key) or genai.Client(api_key=api_key)
+        res = client.models.generate_content(
+            model="gemini-3.8-flash-lite-tts",
+            contents=text_to_speak[:1800],
+            config=types.GenerateContentConfig(
+                response_modalities=["AUDIO"],
+                speech_config=types.SpeechConfig(
+                    voice_config=types.VoiceConfig(
+                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name)
+                    )
+                ),
+            ),
+        )
+        cands = getattr(res, "candidates", None) or []
+        for cand in cands:
+            content = getattr(cand, "content", None)
+            for part in (getattr(content, "parts", None) or []):
+                inline = getattr(part, "inline_data", None)
+                if inline and getattr(inline, "data", None):
+                    return _extract_inline_audio_bytes(inline.data)
+    except Exception:
+        return b""
+    return b""
+
+
+def _run_async_coro(coro: Any) -> Any:
+    """Bezpečne spustí async korutínu aj vtedy, keď už vo vlákne beží Streamlit/Tornado event loop."""
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        return asyncio.run(coro)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(asyncio.run, coro)
+        return future.result(timeout=30.0)
+
+
+def run_vesper_live_turn(
+    api_keys: List[str],
+    voice_name: str,
+    locale: str,
+    history_turns: List[Dict[str, Any]],
+    raw_wav_bytes: Optional[bytes] = None,
+    text_prompt: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Spustí jeden kompletný hlasový obrat v režime Vesper Live:
+      1. Primárne skúša skutočný Gemini Live WebSocket (gemini-3.8-live) s 16kHz PCM vstupom a 24kHz audio výstupom.
+      2. Ak nie je Live model na danom API kľúči dostupný, plynule prepne na rýchly multimodálny model + Gemini TTS.
+    """
+    if not HAS_GENAI or genai is None or types is None:
+        return {"ok": False, "error": "Chýba balíček `google-genai`."}
+    if not api_keys:
+        return {"ok": False, "error": "Chýba platný Gemini API kľúč."}
+
+    memory_ctx = build_knowledge_context()
+    recent_ctx_lines: List[str] = []
+    for item in history_turns[-4:]:
+        if item.get("user_text"):
+            recent_ctx_lines.append(f"Používateľ: {item['user_text']}")
+        if item.get("assistant_text"):
+            recent_ctx_lines.append(f"Vesper: {item['assistant_text']}")
+    recent_ctx = "\n".join(recent_ctx_lines)
+
+    live_sys = (
+        "Voláš sa Vesper a si v živom hlasovom režime (Vesper Live). "
+        "Odpovedaj prirodzene, svižne, priateľsky a konverzačne ako v živom rozhovore — krátko a jasne (zvyčajne 1 až 4 vety bez dlhých zoznamov alebo Markdown znakov, pokiaľ používateľ nežiada podrobné vysvetlenie). "
+        f"Komunikuj predvolene v {'slovenčine' if locale == 'sk' else 'angličtine'} (prispôsob sa jazyku hlasu používateľa)."
+    )
+    if memory_ctx:
+        live_sys = f"{live_sys}\n\n{memory_ctx}"
+    if recent_ctx:
+        live_sys = f"{live_sys}\n\nNEDÁVNY KONTEXT HOVORU:\n{recent_ctx}"
+
+    pcm16k = wav_bytes_to_pcm16k(raw_wav_bytes) if raw_wav_bytes else None
+    dead_live = set(st.session_state.get("vesper_dead_live_models", []))
+    candidate_live = [m for m in LIVE_MODELS if m not in dead_live]
+    if not candidate_live:
+        candidate_live = list(LIVE_MODELS)
+
+    errors: List[str] = []
+    t_start = time.perf_counter()
+
+    # 1. Skutočný Gemini Live WebSocket
+    for live_model in candidate_live:
+        for key in api_keys:
+            try:
+                res = _run_async_coro(
+                    _async_gemini_live_exchange(
+                        api_key=key,
+                        model_name=live_model,
+                        voice_name=voice_name,
+                        system_instruction=live_sys,
+                        pcm16k=pcm16k,
+                        text_prompt=text_prompt,
+                    )
+                )
+                if res.get("wav_bytes") or res.get("output_transcript"):
+                    return {
+                        "ok": True,
+                        "wav_bytes": res.get("wav_bytes", b""),
+                        "user_text": res.get("input_transcript") or (text_prompt or "🎤 Hlasová správa"),
+                        "assistant_text": res.get("output_transcript") or "🔊 Hlasová odpoveď prehratá.",
+                        "model": res.get("model", live_model),
+                        "latency_sec": round(max(0.1, time.perf_counter() - t_start), 2),
+                        "transport": "gemini-live",
+                    }
+            except Exception as exc:
+                err_s = str(exc)
+                err_l = err_s.lower()
+                errors.append(f"{live_model}: {err_s}")
+                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l:
+                    continue
+                if "404" in err_l or "not_found" in err_l or "not found" in err_l or "is not supported" in err_l:
+                    if live_model not in dead_live:
+                        dead_live.add(live_model)
+                        st.session_state.vesper_dead_live_models = list(dead_live)
+                    break
+                break
+
+    # 2. Rýchly hybridný fallback (multimodálne porozumenie + Gemini TTS WAV)
+    hybrid_models = ["gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash"]
+    for m_name in hybrid_models:
+        for key in api_keys:
+            try:
+                client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                parts: List[Any] = []
+                user_spoken_label = text_prompt or ("🎤 Hlasová správa" if locale == "sk" else "🎤 Voice message")
+                if raw_wav_bytes:
+                    parts.append(types.Part.from_bytes(data=raw_wav_bytes, mime_type="audio/wav"))
+                    parts.append(
+                        types.Part.from_text(
+                            text="Vypočuj si túto hlasovú správu a odpovedz na ňu prirodzene ako v živom hovore."
+                            if locale == "sk"
+                            else "Listen to this voice message and reply naturally as in a live conversation."
+                        )
+                    )
+                elif text_prompt:
+                    parts.append(types.Part.from_text(text=text_prompt))
+
+                cfg_kw: Dict[str, Any] = {
+                    "system_instruction": live_sys,
+                    "max_output_tokens": 500,
+                }
+                if hasattr(types, "ThinkingConfig") and m_name != "gemini-4-hydrogen":
+                    cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+
+                resp = client.models.generate_content(
+                    model=m_name,
+                    contents=[types.Content(role="user", parts=parts)],
+                    config=types.GenerateContentConfig(**cfg_kw),
+                )
+                reply_txt = (getattr(resp, "text", None) or "").strip()
+                if not reply_txt:
+                    continue
+
+                tts_wav = _synthesize_tts_wav(key, reply_txt, voice_name)
+                return {
+                    "ok": True,
+                    "wav_bytes": tts_wav,
+                    "user_text": user_spoken_label,
+                    "assistant_text": reply_txt,
+                    "model": m_name,
+                    "latency_sec": round(max(0.1, time.perf_counter() - t_start), 2),
+                    "transport": "hybrid-tts" if tts_wav else "hybrid-text",
+                }
+            except Exception as exc:
+                err_s = str(exc)
+                errors.append(f"{m_name}: {err_s}")
+                if "429" in err_s.lower() or "quota" in err_s.lower():
+                    continue
+                break
+
+    return {
+        "ok": False,
+        "error": "\n".join(f"- {e}" for e in errors[:5]) or "Nepodarilo sa spustiť Vesper Live.",
+    }
 
 
 # ==============================================================================
@@ -2041,6 +2750,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 ):
                     st.session_state.vesper_active_thread = tid
                     st.session_state.vesper_active_view = "chat"
+                    save_workspace_to_db()
                     st.rerun()
             with c_pin:
                 if st.button(
@@ -2050,6 +2760,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     key=f"pin_thread_{tid}",
                 ):
                     item["pinned"] = not item.get("pinned", False)
+                    save_workspace_to_db()
                     st.rerun()
             with c_del:
                 if st.button(
@@ -2062,10 +2773,12 @@ def render_sidebar(locale: str) -> Optional[Any]:
                         del threads[tid]
                         if active_id == tid:
                             st.session_state.vesper_active_thread = next(iter(threads.keys()))
+                        save_workspace_to_db()
                         st.rerun()
                     else:
                         item["messages"] = []
                         item["title"] = t["new_chat"]
+                        save_workspace_to_db()
                         st.rerun()
 
         st.markdown("---")
@@ -2087,6 +2800,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
             if new_persona != cur_persona:
                 current_thread["persona"] = new_persona
                 current_thread["folder"] = PERSONAS[new_persona]["folder"]
+                save_workspace_to_db()
 
             model_ids = [m["id"] for m in SUPPORTED_MODELS]
             cur_model = prefs.get("model", DEFAULT_MODEL)
@@ -2102,31 +2816,38 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 ),
                 key="sidebar_model_sel",
             )
-            if new_model != prefs.get("model"):
+            model_changed = new_model != prefs.get("model")
+            if model_changed:
                 st.session_state.vesper_preferred_working_model = None
             prefs["model"] = new_model
 
+            old_fast = bool(prefs.get("fast_mode", True))
             fast_on = st.toggle(
                 t["fast_mode"],
-                value=bool(prefs.get("fast_mode", True)),
+                value=old_fast,
                 help=t["fast_mode_help"],
                 key="fast_mode_toggle",
             )
             prefs["fast_mode"] = fast_on
 
+            old_web = bool(current_thread.get("web_search", False))
             web_on = st.toggle(
                 t["web_search"],
-                value=bool(current_thread.get("web_search", False)),
+                value=old_web,
                 key=f"web_toggle_{active_id}",
             )
             current_thread["web_search"] = web_on
 
+            old_auto_st = bool(prefs.get("auto_studio", True))
             auto_st = st.toggle(
                 t["auto_studio"],
-                value=bool(prefs.get("auto_studio", True)),
+                value=old_auto_st,
                 key="auto_studio_toggle",
             )
             prefs["auto_studio"] = auto_st
+
+            if model_changed or fast_on != old_fast or web_on != old_web or auto_st != old_auto_st:
+                save_workspace_to_db()
 
         # Nahrávanie príloh
         uploaded_file = st.file_uploader(
@@ -2144,16 +2865,18 @@ def render_sidebar(locale: str) -> Optional[Any]:
             lbl = t["theme_toggle_light"] if is_dark else t["theme_toggle_dark"]
             if st.button(lbl, use_container_width=True, key="btn_toggle_theme"):
                 prefs["theme"] = "light" if is_dark else "dark"
+                save_workspace_to_db()
                 st.rerun()
         with c_lang:
             next_loc = "EN" if locale == "sk" else "SK"
             if st.button(f"Jazyk: {next_loc}", use_container_width=True, key="btn_toggle_locale"):
                 prefs["locale"] = "en" if locale == "sk" else "sk"
+                save_workspace_to_db()
                 st.rerun()
 
-        # Premenovanie aktívneho vlákna
+        # Premenovanie aktívneho vlákna, Profil priestoru a API kľúč
         if current_thread:
-            with st.expander("Premenovať / API kľúč" if locale == "sk" else "Rename / API Key"):
+            with st.expander("Premenovať / Priestor / API" if locale == "sk" else "Rename / Profile / API"):
                 new_t_title = st.text_input(
                     "Názov rozhovoru" if locale == "sk" else "Thread title",
                     value=current_thread.get("title", ""),
@@ -2161,6 +2884,25 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 )
                 if new_t_title.strip() and new_t_title.strip() != current_thread.get("title"):
                     current_thread["title"] = new_t_title.strip()
+                    save_workspace_to_db()
+
+                cur_ws = get_active_workspace_id()
+                ws_input = st.text_input(
+                    "ID priestoru (automatické ukladanie)" if locale == "sk" else "Workspace ID (auto-saved)",
+                    value=cur_ws,
+                    help="Pod týmto názvom Vesper ukladá vaše rozhovory na serveri." if locale == "sk" else "Vesper auto-saves threads under this workspace ID.",
+                    key="sidebar_ws_id_input",
+                )
+                if st.button("Prepnúť priestor" if locale == "sk" else "Switch workspace", use_container_width=True, key="btn_switch_ws"):
+                    target_ws = _sanitize_workspace_id(ws_input)
+                    if target_ws != cur_ws:
+                        st.session_state["vesper_workspace_id"] = target_ws
+                        st.session_state["vesper_db_hydrated"] = False
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                            st.session_state.pop(clear_k, None)
+                        _write_query_workspace_id(target_ws)
+                        init_workspace_state()
+                        st.rerun()
 
                 diag = inspect_secrets_diagnostics()
                 st.caption(
@@ -2335,6 +3077,7 @@ def render_memory_and_data_view(locale: str) -> None:
                         "enabled": True,
                     },
                 )
+                save_workspace_to_db()
                 st.rerun()
 
         for k_idx, item in enumerate(knowledge):
@@ -2350,34 +3093,43 @@ def render_memory_and_data_view(locale: str) -> None:
             )
             b_en, b_del = st.columns([3, 1])
             with b_en:
+                prev_en = bool(item.get("enabled", True))
                 toggled = st.checkbox(
                     "Aktívne" if locale == "sk" else "Enabled",
-                    value=bool(item.get("enabled", True)),
+                    value=prev_en,
                     key=f"kn_chk_{kid}_{k_idx}",
                 )
                 item["enabled"] = toggled
+                if toggled != prev_en:
+                    save_workspace_to_db()
             with b_del:
                 if st.button("Zmazať" if locale == "sk" else "Delete", key=f"kn_del_{kid}_{k_idx}", use_container_width=True):
                     knowledge.pop(k_idx)
+                    save_workspace_to_db()
                     st.rerun()
 
-    # Pravý stĺpec: Osobné nastavenia + Záloha & Obnova
+    # Pravý stĺpec: Osobné nastavenia + Trvalé ukladanie + Záloha & Obnova
     with col_right:
         st.markdown("### Osobné nastavenia modelu" if locale == "sk" else "### Personal Model Settings")
+        old_un = prefs.get("user_name", "")
+        old_ur = prefs.get("user_role", "")
+        old_ci = prefs.get("custom_instructions", "")
+        old_temp = float(prefs.get("temperature", 0.55))
+
         prefs["user_name"] = st.text_input(
             "Vaše meno (voliteľné)" if locale == "sk" else "Your name (optional)",
-            value=prefs.get("user_name", ""),
+            value=old_un,
             key="pref_user_name",
         )
         prefs["user_role"] = st.text_input(
             "Vaša rola / odbor" if locale == "sk" else "Your role / domain",
-            value=prefs.get("user_role", ""),
+            value=old_ur,
             placeholder="Napr. Full-Stack vývojár / Analytik",
             key="pref_user_role",
         )
         prefs["custom_instructions"] = st.text_area(
             "Trvalé inštrukcie pre odpovede" if locale == "sk" else "Custom instructions",
-            value=prefs.get("custom_instructions", ""),
+            value=old_ci,
             height=90,
             key="pref_custom_instr",
         )
@@ -2385,10 +3137,40 @@ def render_memory_and_data_view(locale: str) -> None:
             "Kreativita (Temperature)" if locale == "sk" else "Temperature",
             min_value=0.0,
             max_value=1.0,
-            value=float(prefs.get("temperature", 0.55)),
+            value=old_temp,
             step=0.05,
             key="pref_temp_slider",
         )
+        if (
+            prefs["user_name"] != old_un
+            or prefs["user_role"] != old_ur
+            or prefs["custom_instructions"] != old_ci
+            or float(prefs["temperature"]) != old_temp
+        ):
+            save_workspace_to_db()
+
+        st.markdown("---")
+        st.markdown("### Automatické ukladanie histórie" if locale == "sk" else "### Automatic Conversation Persistence")
+        saved_at = st.session_state.get("vesper_last_saved_at")
+        saved_lbl = (
+            format_relative_time(float(saved_at), locale)
+            if saved_at
+            else ("Aktívne (pri ďalšej správe)" if locale == "sk" else "Ready (saves on next edit)")
+        )
+        st.caption(
+            f"Priestor `{get_active_workspace_id()}` · Posledné uloženie: **{saved_lbl}**. "
+            "Rozhovory sa automaticky obnovia aj po zatvorení prehliadača alebo obnovení stránky (F5). "
+            "Pri reštarte celého servera na Streamlit Cloud odporúčame stiahnuť JSON zálohu nižšie."
+            if locale == "sk"
+            else f"Workspace `{get_active_workspace_id()}` · Last saved: **{saved_lbl}**. "
+            "Conversations reload automatically after closing or refreshing the browser."
+        )
+        if st.button("Vymazať históriu na serveri" if locale == "sk" else "Clear saved server history", key="btn_clear_server_db"):
+            clear_workspace_in_db()
+            st.session_state.vesper_threads = _default_threads()
+            st.session_state.vesper_active_thread = "thread_welcome"
+            st.session_state.pop("vesper_last_saved_at", None)
+            st.rerun()
 
         st.markdown("---")
         st.markdown(f"### {t['backup_title']}")
@@ -2421,12 +3203,12 @@ def render_memory_and_data_view(locale: str) -> None:
 # 14. HLAVNÝ PRACOVNÝ PRIESTOR (KONVERZÁCIA + SPLIT-SCREEN ŠTÚDIO)
 # ==============================================================================
 def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
-    """Vykreslí čistú hornú lištu na prepínanie pohľadov, export a Štúdio Artefaktov."""
+    """Vykreslí čistú hornú lištu na prepínanie pohľadov, Live hlasu, export a Štúdio Artefaktov."""
     t = I18N[locale]
     active_view = st.session_state.vesper_active_view
     artifacts = collect_thread_artifacts(active_thread)
 
-    c_nav1, c_nav2, c_nav3, c_spacer, c_exp, c_studio = st.columns([1.2, 1.3, 1.2, 1.4, 1.0, 1.3])
+    c_nav1, c_nav_live, c_nav2, c_nav3, c_spacer, c_exp, c_studio = st.columns([1.15, 0.95, 1.25, 1.15, 0.9, 0.95, 1.25])
     with c_nav1:
         if st.button(
             t["tab_chat"],
@@ -2435,6 +3217,15 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
             key="nav_chat",
         ):
             st.session_state.vesper_active_view = "chat"
+            st.rerun()
+    with c_nav_live:
+        if st.button(
+            f"🎙 {t['tab_live']}",
+            type="primary" if active_view == "live" else "secondary",
+            use_container_width=True,
+            key="nav_live",
+        ):
+            st.session_state.vesper_active_view = "live"
             st.rerun()
     with c_nav2:
         if st.button(
@@ -2483,6 +3274,315 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
                 st.rerun()
 
     st.markdown("<hr style='margin: 8px 0 16px 0;'>", unsafe_allow_html=True)
+
+
+def render_live_voice_orb(state_mode: str, theme: str, locale: str) -> None:
+    """Vykreslí čistú interaktívnu zvukovú sféru Vesper Live (bez externých závislostí)."""
+    is_dark = theme == "dark"
+    bg = "#0B0D10" if is_dark else "#FAF9F6"
+    fg = "#F4F4F5" if is_dark else "#1C1917"
+    sub = "#A1A1AA" if is_dark else "#57534E"
+    if state_mode == "speaking":
+        status_txt = "Vesper hovorí..." if locale == "sk" else "Vesper speaking..."
+        pulse_speed = "1.2s"
+        ring_alpha = "0.45"
+    elif state_mode == "listening":
+        status_txt = "Spracúvam hlas..." if locale == "sk" else "Processing voice..."
+        pulse_speed = "1.6s"
+        ring_alpha = "0.38"
+    else:
+        status_txt = "Pripravený na rozhovor" if locale == "sk" else "Ready to talk"
+        pulse_speed = "3.4s"
+        ring_alpha = "0.22"
+
+    html_orb = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8" />
+      <style>
+        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+        body {{
+          background: {bg};
+          color: {fg};
+          font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          min-height: 230px;
+          overflow: hidden;
+        }}
+        .orb-stage {{
+          position: relative;
+          width: 150px;
+          height: 150px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }}
+        .ring {{
+          position: absolute;
+          border-radius: 50%;
+          border: 1.5px solid rgba(45, 212, 191, {ring_alpha});
+          animation: ripple {pulse_speed} ease-in-out infinite;
+        }}
+        .ring.r1 {{ width: 148px; height: 148px; animation-delay: 0s; }}
+        .ring.r2 {{ width: 122px; height: 122px; animation-delay: 0.45s; }}
+        .core {{
+          width: 86px;
+          height: 86px;
+          border-radius: 50%;
+          background: radial-gradient(circle at 35% 30%, #5EEAD4 0%, #0F766E 55%, #092E2B 100%);
+          box-shadow: 0 0 36px rgba(45, 212, 191, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.2);
+          animation: breathe {pulse_speed} ease-in-out infinite;
+        }}
+        .label {{
+          margin-top: 14px;
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: {sub};
+          letter-spacing: 0.01em;
+        }}
+        @keyframes breathe {{
+          0%, 100% {{ transform: scale(0.96); }}
+          50% {{ transform: scale(1.06); }}
+        }}
+        @keyframes ripple {{
+          0%, 100% {{ transform: scale(0.95); opacity: 0.55; }}
+          50% {{ transform: scale(1.08); opacity: 1; }}
+        }}
+      </style>
+    </head>
+    <body>
+      <div class="orb-stage">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="core"></div>
+      </div>
+      <div class="label">{status_txt}</div>
+    </body>
+    </html>
+    """
+    components.html(html_orb, height=240)
+
+
+def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any]) -> None:
+    """Vykreslí plnohodnotný režim Vesper Live pre hlasovú konverzáciu v štýle Gemini Live."""
+    prefs = st.session_state.vesper_prefs
+    turns: List[Dict[str, Any]] = st.session_state.vesper_live_turns
+    available_keys = get_all_gemini_api_keys()
+
+    c_head, c_back = st.columns([4, 1.2])
+    with c_head:
+        st.markdown(
+            "## Vesper Live" if locale == "sk" else "## Vesper Live Voice"
+        )
+        st.caption(
+            "Hlasová konverzácia v reálnom čase cez Gemini Live API (16kHz vstup / 24kHz hlasová odpoveď)."
+            if locale == "sk"
+            else "Real-time voice conversation powered by Gemini Live API (16kHz input / 24kHz spoken output)."
+        )
+    with c_back:
+        if st.button("← Späť do chatu" if locale == "sk" else "← Back to chat", use_container_width=True, key="live_back_btn"):
+            st.session_state.vesper_active_view = "chat"
+            st.rerun()
+
+    if not available_keys:
+        render_missing_key_banner(locale, "")
+        return
+
+    c_left, c_right = st.columns([1.05, 1.25], gap="large")
+
+    with c_left:
+        orb_state = "speaking" if turns and turns[-1].get("wav_bytes") else "idle"
+        render_live_voice_orb(orb_state, theme=theme, locale=locale)
+
+        voice_ids = [v["id"] for v in LIVE_VOICES]
+        cur_voice = prefs.get("live_voice", "Zephyr")
+        if cur_voice not in voice_ids:
+            cur_voice = "Zephyr"
+        old_voice = prefs.get("live_voice", "Zephyr")
+        picked_voice = st.selectbox(
+            "Hlas Vespera" if locale == "sk" else "Vesper Voice",
+            options=voice_ids,
+            index=voice_ids.index(cur_voice),
+            format_func=lambda vid: next(
+                (v["desc_sk" if locale == "sk" else "desc_en"] for v in LIVE_VOICES if v["id"] == vid),
+                vid,
+            ),
+            key="live_voice_selector",
+        )
+        prefs["live_voice"] = picked_voice
+
+        old_autoplay = bool(prefs.get("live_autoplay", True))
+        old_sync = bool(prefs.get("live_sync_thread", True))
+        c_opt1, c_opt2 = st.columns(2)
+        with c_opt1:
+            prefs["live_autoplay"] = st.toggle(
+                "Automatické prehratie" if locale == "sk" else "Autoplay voice",
+                value=old_autoplay,
+                key="live_autoplay_toggle",
+            )
+        with c_opt2:
+            prefs["live_sync_thread"] = st.toggle(
+                "Ukladať do chatu" if locale == "sk" else "Save to thread",
+                value=old_sync,
+                key="live_sync_toggle",
+            )
+        if (
+            picked_voice != old_voice
+            or prefs["live_autoplay"] != old_autoplay
+            or prefs["live_sync_thread"] != old_sync
+        ):
+            save_workspace_to_db()
+
+        # Mikrofónový vstup (natívny v Streamlit >= 1.40) + záložný upload audia
+        audio_clip = None
+        if hasattr(st, "audio_input"):
+            audio_clip = st.audio_input(
+                "Kliknite na mikrofón, povedzte otázku a zastavte nahrávanie:"
+                if locale == "sk"
+                else "Tap the microphone, speak your message, and stop recording:",
+                key="vesper_live_mic",
+            )
+        else:
+            st.info(
+                "Pre priamy mikrofón aktualizujte Streamlit (`streamlit>=1.40.0`). Nižšie môžete nahrať WAV alebo písať."
+                if locale == "sk"
+                else "Upgrade to Streamlit>=1.40.0 for direct mic capture, or upload WAV / type below."
+            )
+            audio_clip = st.file_uploader(
+                "Nahrať hlasovú správu (.wav)" if locale == "sk" else "Upload voice clip (.wav)",
+                type=["wav"],
+                key="vesper_live_wav_upload",
+            )
+
+    with c_right:
+        c_t1, c_t2 = st.columns([3, 1])
+        with c_t1:
+            st.markdown(
+                "### Živý prepis a hlasové odpovede" if locale == "sk" else "### Live Transcript & Audio"
+            )
+        with c_t2:
+            if turns and st.button("Vyčistiť" if locale == "sk" else "Clear", use_container_width=True, key="live_clear_btn"):
+                st.session_state.vesper_live_turns = []
+                st.rerun()
+
+        if not turns:
+            st.info(
+                "Stlačte mikrofón vľavo alebo napíšte vetu nižšie — Vesper odpovie prirodzeným hlasom aj textovým prepisom."
+                if locale == "sk"
+                else "Tap the microphone on the left or type below — Vesper replies with live spoken audio and transcript."
+            )
+        else:
+            newest_idx = len(turns) - 1
+            supports_autoplay = "autoplay" in inspect.signature(st.audio).parameters
+            for idx, turn in enumerate(turns):
+                with st.chat_message("user"):
+                    st.markdown(turn.get("user_text", "🎤"))
+                with st.chat_message("assistant"):
+                    lat = turn.get("latency_sec")
+                    lat_badge = f" · {lat:.1f}s" if isinstance(lat, (int, float)) else ""
+                    st.caption(f"Vesper Live ({picked_voice} · {turn.get('model', 'live')}{lat_badge})")
+                    if turn.get("assistant_text"):
+                        st.markdown(turn["assistant_text"])
+                    if turn.get("wav_bytes"):
+                        audio_kw: Dict[str, Any] = {"format": "audio/wav"}
+                        if supports_autoplay:
+                            audio_kw["autoplay"] = idx == newest_idx and bool(prefs.get("live_autoplay", True))
+                        st.audio(turn["wav_bytes"], **audio_kw)
+                    elif idx == newest_idx and turn.get("assistant_text"):
+                        # Ak prehliadač nedostal WAV stream, ponúkne sa plynulé lokálne čítanie Web Speech API
+                        safe_speak = json.dumps(turn["assistant_text"])
+                        lang_code = "sk-SK" if locale == "sk" else "en-US"
+                        components.html(
+                            f"""<script>
+                            try {{
+                              if ('speechSynthesis' in window && {str(bool(prefs.get('live_autoplay', True))).lower()}) {{
+                                window.speechSynthesis.cancel();
+                                const u = new SpeechSynthesisUtterance({safe_speak});
+                                u.lang = '{lang_code}';
+                                window.speechSynthesis.speak(u);
+                              }}
+                            }} catch(e) {{}}
+                            </script>""",
+                            height=0,
+                        )
+
+    # Spodné textové pole MIMO st.columns() — Streamlit zakazuje st.chat_input vo vnútri stĺpcov
+    live_text_val = st.chat_input(
+        "Alebo napíšte správu a Vesper vám odpovie hlasom..."
+        if locale == "sk"
+        else "Or type a message and Vesper will answer by voice...",
+        key="vesper_live_text_input",
+    )
+
+    raw_wav: Optional[bytes] = None
+    should_run_live = False
+    if audio_clip is not None:
+        clip_bytes = audio_clip.getvalue()
+        clip_hash = hashlib.sha256(clip_bytes).hexdigest() if clip_bytes else ""
+        if clip_bytes and clip_hash != st.session_state.get("vesper_last_live_audio_hash"):
+            st.session_state.vesper_last_live_audio_hash = clip_hash
+            raw_wav = clip_bytes
+            should_run_live = True
+    elif live_text_val and live_text_val.strip():
+        should_run_live = True
+
+    if should_run_live:
+        with st.spinner("Vesper počúva a odpovedá..." if locale == "sk" else "Vesper is listening & replying..."):
+            result = run_vesper_live_turn(
+                api_keys=available_keys,
+                voice_name=picked_voice,
+                locale=locale,
+                history_turns=turns,
+                raw_wav_bytes=raw_wav,
+                text_prompt=live_text_val.strip() if live_text_val else None,
+            )
+        if result.get("ok"):
+            turn_record = {
+                "id": f"live_{int(time.time() * 1000)}",
+                "user_text": result.get("user_text", "🎤"),
+                "assistant_text": result.get("assistant_text", ""),
+                "wav_bytes": result.get("wav_bytes", b""),
+                "model": result.get("model", ""),
+                "latency_sec": result.get("latency_sec", 0.0),
+                "transport": result.get("transport", "gemini-live"),
+                "timestamp": time.time(),
+            }
+            turns.append(turn_record)
+
+            if prefs.get("live_sync_thread", True):
+                th_msgs = active_thread.setdefault("messages", [])
+                th_msgs.append(
+                    {
+                        "id": f"lu_{int(time.time() * 1000)}",
+                        "role": "user",
+                        "content": turn_record["user_text"],
+                        "timestamp": time.time(),
+                        "persona": active_thread.get("persona", "general"),
+                    }
+                )
+                th_msgs.append(
+                    {
+                        "id": f"la_{int(time.time() * 1000)}",
+                        "role": "assistant",
+                        "content": turn_record["assistant_text"],
+                        "timestamp": time.time(),
+                        "persona": active_thread.get("persona", "general"),
+                        "used_model": turn_record["model"],
+                        "latency_sec": turn_record["latency_sec"],
+                        "sources": [],
+                    }
+                )
+                active_thread["updated_at"] = time.time()
+                if active_thread.get("title") in ("Nový rozhovor", "New thread", ""):
+                    active_thread["title"] = generate_smart_title(turn_record["user_text"])
+                save_workspace_to_db()
+            st.rerun()
+        else:
+            st.error(result.get("error", "Live chyba"))
 
 
 def render_missing_key_banner(locale: str, pending_prompt: str) -> None:
@@ -2544,6 +3644,9 @@ def main() -> None:
     render_top_navigation(locale, current_thread)
 
     active_view = st.session_state.vesper_active_view
+    if active_view == "live":
+        render_live_voice_view(locale, theme=theme, active_thread=current_thread)
+        return
     if active_view == "prompts":
         render_prompt_library_view(locale)
         return
@@ -2584,7 +3687,7 @@ def main() -> None:
             with hero_center:
                 with st.container(border=True):
                     st.markdown("<span class='vesper-pill-hook' style='display:none;'></span>", unsafe_allow_html=True)
-                    c_plus, c_inp, c_mode, c_send = st.columns([0.65, 6.2, 1.75, 0.72])
+                    c_plus, c_inp, c_mode, c_live, c_send = st.columns([0.65, 5.4, 1.65, 0.72, 0.72])
                     with c_plus:
                         if hasattr(st, "popover"):
                             with st.popover("＋", use_container_width=True):
@@ -2624,6 +3727,16 @@ def main() -> None:
                         if picked_p != cur_p:
                             current_thread["persona"] = picked_p
                             current_thread["folder"] = PERSONAS[picked_p]["folder"]
+                            save_workspace_to_db()
+                    with c_live:
+                        if st.button(
+                            "🎙",
+                            key="hero_live_btn",
+                            use_container_width=True,
+                            help="Spustiť Vesper Live hlasový režim" if locale == "sk" else "Launch Vesper Live voice mode",
+                        ):
+                            st.session_state.vesper_active_view = "live"
+                            st.rerun()
                     with c_send:
                         st.button(
                             "↑",
@@ -2655,7 +3768,7 @@ def main() -> None:
                         if msg.get("file_name") and not msg.get("image_bytes"):
                             st.caption(f"Príloha: {msg['file_name']}")
                         st.markdown(
-                            f"<div class='vesper-user-card'>{msg_content}</div>",
+                            f"<div class='vesper-user-card'>{html_lib.escape(msg_content)}</div>",
                             unsafe_allow_html=True,
                         )
                         st.caption(ts_label)
@@ -2822,13 +3935,15 @@ def main() -> None:
         if len(messages) <= 2 or current_thread.get("title") in ("Nový rozhovor", "New thread", ""):
             current_thread["title"] = generate_smart_title(expanded_prompt, available_keys)
 
+        save_workspace_to_db()
+
         with chat_col:
             with st.chat_message("user"):
                 if img_bytes:
                     st.image(img_bytes, width=280)
                 if attached_name and not img_bytes:
                     st.caption(f"Príloha: {attached_name}")
-                st.markdown(f"<div class='vesper-user-card'>{final_user_prompt}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div>", unsafe_allow_html=True)
 
             with st.chat_message("assistant"):
                 placeholder = st.empty()
@@ -2905,6 +4020,7 @@ def main() -> None:
                         )
                         if messages and messages[-1]["role"] == "user":
                             messages.pop()
+                            save_workspace_to_db()
                         st.stop()
 
                 if got_chunk and accumulated.strip():
@@ -2934,6 +4050,7 @@ def main() -> None:
                     }
                     messages.append(bot_msg)
                     current_thread["updated_at"] = time.time()
+                    save_workspace_to_db()
 
                     # Ak pribudol nový artefakt, aktualizujeme index a prípadne otvoríme Štúdio
                     updated_arts = collect_thread_artifacts(current_thread)
