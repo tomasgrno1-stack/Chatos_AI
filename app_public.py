@@ -544,8 +544,39 @@ PROMPT_LIBRARY: List[Dict[str, str]] = [
 
 
 # ==============================================================================
-# 4. DVOJJAZYČNÝ SLOVNÍK ROZHRANIA (SLOVENČINA / ENGLISH)
+# 4. VIACJAZYČNÝ SLOVNÍK ROZHRANIA & AUTOMATICKÁ DETEKCIA JAZYKA
 # ==============================================================================
+LANGUAGE_NAMES: Dict[str, str] = {
+    "sk": "Slovak (Slovenčina)",
+    "en": "English",
+    "cs": "Czech (Čeština)",
+    "de": "German (Deutsch)",
+    "es": "Spanish (Español)",
+    "fr": "French (Français)",
+    "pl": "Polish (Polski)",
+    "hu": "Hungarian (Magyar)",
+    "it": "Italian (Italiano)",
+    "pt": "Portuguese (Português)",
+    "nl": "Dutch (Nederlands)",
+    "uk": "Ukrainian (Українська)",
+    "ru": "Russian (Русский)",
+    "ja": "Japanese (日本語)",
+    "ko": "Korean (한국어)",
+    "zh": "Chinese (中文)",
+    "ar": "Arabic (العربية)",
+    "tr": "Turkish (Türkçe)",
+    "ro": "Romanian (Română)",
+    "hr": "Croatian (Hrvatski)",
+}
+
+SPEECH_LANG_TAGS: Dict[str, str] = {
+    "sk": "sk-SK", "en": "en-US", "cs": "cs-CZ", "de": "de-DE",
+    "es": "es-ES", "fr": "fr-FR", "pl": "pl-PL", "hu": "hu-HU",
+    "it": "it-IT", "pt": "pt-PT", "nl": "nl-NL", "uk": "uk-UA",
+    "ru": "ru-RU", "ja": "ja-JP", "ko": "ko-KR", "zh": "zh-CN",
+    "ar": "ar-SA", "tr": "tr-TR", "ro": "ro-RO", "hr": "hr-HR",
+}
+
 I18N: Dict[str, Dict[str, str]] = {
     "sk": {
         "new_chat": "Nový rozhovor",
@@ -556,25 +587,20 @@ I18N: Dict[str, Dict[str, str]] = {
         "analysis_threads": "Analýza",
         "writing_threads": "Texty",
         "tab_chat": "Pracovný priestor",
-        "tab_live": "Live hlas",
         "tab_prompts": "Knižnica promptov",
         "tab_memory": "Pamäť a dáta",
         "persona_label": "Režim asistenta",
         "model_label": "Jazykový model",
         "web_search": "Web vyhľadávanie (Google Grounding)",
         "fast_mode": "Blesková odozva (< 5s)",
-        "fast_mode_help": "Vypne pomalé skryté premýšľanie, zhustí staršiu históriu a optimalizuje výstup pre okamžitú reakciu.",
+        "fast_mode_help": "Vypne pomalé skryté premýšľanie a optimalizuje výstup pre okamžitú reakciu.",
         "auto_studio": "Automaticky otvárať Štúdio pri HTML/SVG",
         "show_studio": "Štúdio artefaktov",
         "hide_studio": "Skryť štúdio",
-        "theme_toggle_dark": "Tmavý režim (Obsidian)",
-        "theme_toggle_light": "Svetlý režim (Alabaster)",
-        "lang_label": "Jazyk rozhrania",
         "attach_label": "Priložiť obrázok, PDF alebo kód",
         "chat_placeholder": "Napíšte Vesperovi úlohu, otázku alebo /ui, /svg, /kod, /tabulka...",
         "hero_placeholder": "Spýtaj sa Vespera",
         "welcome_title": "Čo je dnes na programe?",
-        "welcome_desc": "Vesper spája presné konverzačné uvažovanie, živé štúdio pre HTML/SVG a dáta, trvalú pamäť projektov a overené vyhľadávanie na webe.",
         "copy_btn": "Kopírovať",
         "sum_btn": "Zhrnúť",
         "simp_btn": "Zjednodušiť",
@@ -597,6 +623,86 @@ I18N: Dict[str, Dict[str, str]] = {
         "stats_messages": "Správy",
         "stats_artifacts": "Artefakty",
         "stats_memory": "Aktívne pravidlá",
+        "live_btn_label": "Live",
+        "live_btn_help": "Spustiť Vesper Live hlasový režim",
+        "send_help": "Odoslať",
+        "pin_help": "Pripnúť / Odopnúť",
+        "delete_help": "Odstrániť",
+        "expander_tools": "Premenovať / Priestor / API",
+        "thread_title_label": "Názov rozhovoru",
+        "workspace_id_label": "ID priestoru (automatické ukladanie)",
+        "workspace_id_help": "Pod týmto názvom Vesper ukladá vaše rozhovory na serveri.",
+        "switch_workspace_btn": "Prepnúť priestor",
+        "active_keys_label": "Aktívne kľúče",
+        "no_key_word": "žiadny",
+        "manual_key_label": "Vlastný Gemini API kľúč (voliteľné):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Príloha",
+        "sum_prompt": "Zhrň svoju predchádzajúcu odpoveď do 3 najdôležitejších bodov.",
+        "simp_prompt": "Vysvetli predchádzajúcu odpoveď ešte jednoduchšie na praktickom príklade.",
+        "quiz_prompt": "Priprav 3 kontrolné otázky k téme, ktorú si práve vysvetlil.",
+        "api_err_prefix": "Nepodarilo sa získať odpoveď od Gemini API:",
+        "prompts_subtitle": "Vyberte si šablónu, prípadne upravte premenné v `[...]` a spustite ju jedným kliknutím.",
+        "prompts_search_ph": "Napr. SQL, SVG, cash-flow, audit...",
+        "prompts_all_cat": "Všetky",
+        "prompts_empty": "Žiadna šablóna nezodpovedá hľadaniu.",
+        "prompts_customize": "Upraviť a spustiť",
+        "prompts_run": "Spustiť v novom rozhovore",
+        "rule_title_lbl": "Názov pravidla",
+        "rule_cat_lbl": "Kategória",
+        "rule_body_lbl": "Obsah pravidla",
+        "add_rule_btn": "Pridať do pamäte",
+        "enabled_lbl": "Aktívne",
+        "delete_lbl": "Zmazať",
+        "personal_settings_title": "Osobné nastavenia modelu",
+        "user_name_lbl": "Vaše meno (voliteľné)",
+        "user_role_lbl": "Vaša rola / odbor",
+        "custom_instr_lbl": "Trvalé inštrukcie pre odpovede",
+        "temp_lbl": "Kreativita (Temperature)",
+        "persistence_title": "Automatické ukladanie histórie",
+        "persistence_ready": "Aktívne (pri ďalšej správe)",
+        "persistence_desc": "Priestor `{ws}` · Posledné uloženie: **{saved}**. Rozhovory sa automaticky obnovia aj po zatvorení prehliadača.",
+        "clear_history_btn": "Vymazať históriu na serveri",
+        "backup_dl_btn": "Stiahnuť kompletnú zálohu (.json)",
+        "backup_restore_lbl": "Obnoviť zo zálohy (.json)",
+        "backup_apply_btn": "Aplikovať zálohu",
+        "studio_artifacts_word": "artefaktov",
+        "studio_empty_info": "V tomto rozhovore zatiaľ nie je žiadny blok kódu, HTML, SVG ani CSV dát.",
+        "studio_version_lbl": "Verzia artefaktu",
+        "studio_lines_word": "riadkov",
+        "studio_chars_word": "znakov",
+        "studio_rows_lbl": "Počet riadkov",
+        "studio_cols_lbl": "Stĺpce",
+        "studio_json_err": "JSON obsahuje syntaktickú chybu — skontrolujte ho v editore.",
+        "revert_btn": "Obnoviť",
+        "live_title": "Vesper Live",
+        "live_subtitle": "Hlasová konverzácia v reálnom čase cez Gemini Live API.",
+        "live_back_btn": "← Späť do chatu",
+        "live_voice_lbl": "Hlas Vespera",
+        "live_autoplay_lbl": "Automatické prehratie",
+        "live_sync_lbl": "Ukladať do chatu",
+        "live_mic_lbl": "Kliknite na mikrofón, povedzte otázku a zastavte nahrávanie:",
+        "live_transcript_title": "Živý prepis a hlasové odpovede",
+        "live_clear_btn": "Vyčistiť",
+        "live_empty_info": "Stlačte mikrofón vľavo alebo napíšte vetu nižšie — Vesper odpovie hlasom aj textom.",
+        "live_input_ph": "Alebo napíšte správu a Vesper vám odpovie hlasom...",
+        "live_spinner": "Vesper počúva a odpovedá...",
+        "live_orb_speaking": "Vesper hovorí...",
+        "live_orb_listening": "Spracúvam hlas...",
+        "live_orb_ready": "Pripravený na rozhovor",
+        "quick_key_lbl": "Zadajte svoj Gemini API kľúč pre túto reláciu:",
+        "activate_btn": "Aktivovať",
+        "invalid_key_warn": "Najprv vložte platný API kľúč.",
+        "time_just_now": "Práve teraz",
+        "time_min_ago": "pred {n} min",
+        "time_hr_ago": "pred {n} h",
+        "time_day_ago": "pred {n} d",
+        "persona_general": "Univerzálny partner",
+        "persona_architect": "Softvérový architekt",
+        "persona_analyst": "Dátový analytik",
+        "persona_thinker": "Hĺbkový mysliteľ",
+        "persona_writer": "Redaktor & Stratég",
+        "persona_tutor": "Osobný mentor",
     },
     "en": {
         "new_chat": "New thread",
@@ -607,25 +713,20 @@ I18N: Dict[str, Dict[str, str]] = {
         "analysis_threads": "Analysis",
         "writing_threads": "Writing",
         "tab_chat": "Workspace",
-        "tab_live": "Live Voice",
         "tab_prompts": "Prompt Library",
         "tab_memory": "Memory & Data",
         "persona_label": "Assistant persona",
         "model_label": "Language model",
         "web_search": "Web Search (Google Grounding)",
         "fast_mode": "Fast response (< 5s)",
-        "fast_mode_help": "Disables hidden thinking overhead, trims older payloads, and optimizes for sub-5s replies.",
+        "fast_mode_help": "Disables hidden thinking overhead and optimizes output for sub-5s replies.",
         "auto_studio": "Auto-open Studio on HTML/SVG",
         "show_studio": "Artifact Studio",
         "hide_studio": "Hide Studio",
-        "theme_toggle_dark": "Dark mode (Obsidian)",
-        "theme_toggle_light": "Light mode (Alabaster)",
-        "lang_label": "Interface language",
         "attach_label": "Attach image, PDF, or code",
         "chat_placeholder": "Ask Vesper anything, or type /ui, /svg, /kod, /tabulka...",
         "hero_placeholder": "Ask Vesper anything",
         "welcome_title": "What's on the agenda today?",
-        "welcome_desc": "Vesper unites structured reasoning, a live HTML/SVG & data studio, persistent project memory, and grounded web search.",
         "copy_btn": "Copy",
         "sum_btn": "Summarize",
         "simp_btn": "Simplify",
@@ -640,16 +741,1414 @@ I18N: Dict[str, Dict[str, str]] = {
         "studio_data": "Data Table",
         "download_code": "Download File",
         "no_key_title": "Connect Gemini API Key",
-        "no_key_desc": "Vesper automatically checks Streamlit Secrets and environment variables, but no active key was detected yet.",
+        "no_key_desc": "Vesper checks Streamlit Secrets and environment variables, but no active key was found yet.",
         "memory_title": "Persistent Project Memory (Knowledge Vault)",
-        "memory_desc": "Enabled rules and facts are automatically injected into the system context of every conversation.",
+        "memory_desc": "Enabled rules and facts are automatically injected into the context of every conversation.",
         "backup_title": "Workspace Backup & Restore",
         "stats_threads": "Threads",
         "stats_messages": "Messages",
         "stats_artifacts": "Artifacts",
         "stats_memory": "Active rules",
+        "live_btn_label": "Live",
+        "live_btn_help": "Launch Vesper Live voice mode",
+        "send_help": "Send",
+        "pin_help": "Pin / Unpin",
+        "delete_help": "Delete",
+        "expander_tools": "Rename / Profile / API",
+        "thread_title_label": "Thread title",
+        "workspace_id_label": "Workspace ID (auto-saved)",
+        "workspace_id_help": "Vesper automatically saves your threads under this ID.",
+        "switch_workspace_btn": "Switch workspace",
+        "active_keys_label": "Active keys",
+        "no_key_word": "none",
+        "manual_key_label": "Custom Gemini API key (optional):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Attachment",
+        "sum_prompt": "Summarize your previous response in 3 key bullet points.",
+        "simp_prompt": "Explain your previous answer more simply using a concrete example.",
+        "quiz_prompt": "Create 3 quick comprehension questions based on what you just explained.",
+        "api_err_prefix": "Failed to get a response from Gemini API:",
+        "prompts_subtitle": "Pick a template, adjust bracketed `[...]` placeholders, and launch with one click.",
+        "prompts_search_ph": "e.g. SQL, SVG, cash-flow, audit...",
+        "prompts_all_cat": "All",
+        "prompts_empty": "No matching templates found.",
+        "prompts_customize": "Customize & Run",
+        "prompts_run": "Run in new thread",
+        "rule_title_lbl": "Rule title",
+        "rule_cat_lbl": "Category",
+        "rule_body_lbl": "Rule content",
+        "add_rule_btn": "Add rule",
+        "enabled_lbl": "Enabled",
+        "delete_lbl": "Delete",
+        "personal_settings_title": "Personal Model Settings",
+        "user_name_lbl": "Your name (optional)",
+        "user_role_lbl": "Your role / domain",
+        "custom_instr_lbl": "Custom instructions",
+        "temp_lbl": "Creativity (Temperature)",
+        "persistence_title": "Automatic Conversation Persistence",
+        "persistence_ready": "Ready (saves on next edit)",
+        "persistence_desc": "Workspace `{ws}` · Last saved: **{saved}**. Threads restore automatically when reopening the browser.",
+        "clear_history_btn": "Clear saved server history",
+        "backup_dl_btn": "Download full backup (.json)",
+        "backup_restore_lbl": "Restore from backup (.json)",
+        "backup_apply_btn": "Apply backup",
+        "studio_artifacts_word": "artifacts",
+        "studio_empty_info": "No HTML, SVG, CSV, or code artifacts detected in this thread yet.",
+        "studio_version_lbl": "Artifact version",
+        "studio_lines_word": "lines",
+        "studio_chars_word": "chars",
+        "studio_rows_lbl": "Rows",
+        "studio_cols_lbl": "Columns",
+        "studio_json_err": "JSON syntax error — check it in the editor.",
+        "revert_btn": "Revert",
+        "live_title": "Vesper Live Voice",
+        "live_subtitle": "Real-time voice conversation powered by Gemini Live API.",
+        "live_back_btn": "← Back to chat",
+        "live_voice_lbl": "Vesper Voice",
+        "live_autoplay_lbl": "Autoplay voice",
+        "live_sync_lbl": "Save to thread",
+        "live_mic_lbl": "Tap the microphone, speak your message, and stop recording:",
+        "live_transcript_title": "Live Transcript & Audio",
+        "live_clear_btn": "Clear",
+        "live_empty_info": "Tap the microphone on the left or type below — Vesper replies by voice and text.",
+        "live_input_ph": "Or type a message and Vesper will answer by voice...",
+        "live_spinner": "Vesper is listening & replying...",
+        "live_orb_speaking": "Vesper speaking...",
+        "live_orb_listening": "Processing voice...",
+        "live_orb_ready": "Ready to talk",
+        "quick_key_lbl": "Enter your Gemini API key for this session:",
+        "activate_btn": "Activate",
+        "invalid_key_warn": "Please enter a valid API key first.",
+        "time_just_now": "Just now",
+        "time_min_ago": "{n}m ago",
+        "time_hr_ago": "{n}h ago",
+        "time_day_ago": "{n}d ago",
+        "persona_general": "General Partner",
+        "persona_architect": "Software Architect",
+        "persona_analyst": "Data Analyst",
+        "persona_thinker": "Deep Thinker",
+        "persona_writer": "Editorial Writer",
+        "persona_tutor": "Technical Mentor",
+    },
+    "cs": {
+        "new_chat": "Nový rozhovor",
+        "search_placeholder": "Hledat v rozhovorech...",
+        "all_threads": "Všechny",
+        "pinned_threads": "Připnuté",
+        "engineering_threads": "Vývoj",
+        "analysis_threads": "Analýza",
+        "writing_threads": "Texty",
+        "tab_chat": "Pracovní prostor",
+        "tab_prompts": "Knihovna promptů",
+        "tab_memory": "Paměť a data",
+        "persona_label": "Režim asistenta",
+        "model_label": "Jazykový model",
+        "web_search": "Webové vyhledávání (Google Grounding)",
+        "fast_mode": "Blesková odezva (< 5s)",
+        "fast_mode_help": "Vypne pomalé skryté přemýšlení a zrychlí odpovědi.",
+        "auto_studio": "Automaticky otevírat Studio u HTML/SVG",
+        "show_studio": "Studio artefaktů",
+        "hide_studio": "Skrýt studio",
+        "attach_label": "Přiložit obrázek, PDF nebo kód",
+        "chat_placeholder": "Napište Vesperovi úkol, dotaz nebo /ui, /svg, /kod, /tabulka...",
+        "hero_placeholder": "Zeptej se Vespera",
+        "welcome_title": "Co je dnes na programu?",
+        "copy_btn": "Kopírovat",
+        "sum_btn": "Shrnout",
+        "simp_btn": "Zjednodušit",
+        "quiz_btn": "Minikvíz",
+        "open_studio_btn": "Otevřít ve studiu",
+        "export_md": "Export .md",
+        "sources_title": "Ověřené webové zdroje",
+        "thinking_label": "Postup uvažování Vespera",
+        "studio_title": "Studio Artefaktů",
+        "studio_preview": "Živý náhled",
+        "studio_editor": "Zdrojový editor",
+        "studio_data": "Tabulkový náhled",
+        "download_code": "Stáhnout soubor",
+        "no_key_title": "Aktivace Gemini API klíče",
+        "no_key_desc": "Vesper automaticky kontroluje Streamlit Secrets a proměnné prostředí, ale zatím nenašel platný klíč.",
+        "memory_title": "Trvalá projektová paměť (Knowledge Vault)",
+        "memory_desc": "Všechna zapnutá pravidla se automaticky připojují do kontextu každého rozhovoru.",
+        "backup_title": "Záloha a obnova pracovního prostoru",
+        "stats_threads": "Rozhovory",
+        "stats_messages": "Zprávy",
+        "stats_artifacts": "Artefakty",
+        "stats_memory": "Aktivní pravidla",
+        "live_btn_label": "Live",
+        "live_btn_help": "Spustit Vesper Live hlasový režim",
+        "send_help": "Odeslat",
+        "pin_help": "Připnout / Odepnout",
+        "delete_help": "Smazat",
+        "expander_tools": "Přejmenovat / Prostor / API",
+        "thread_title_label": "Název rozhovoru",
+        "workspace_id_label": "ID prostoru (automatické ukládání)",
+        "workspace_id_help": "Pod tímto názvem Vesper ukládá vaše rozhovory.",
+        "switch_workspace_btn": "Přepnout prostor",
+        "active_keys_label": "Aktivní klíče",
+        "no_key_word": "žádný",
+        "manual_key_label": "Vlastní Gemini API klíč (volitelné):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Příloha",
+        "sum_prompt": "Shrň svou předchozí odpověď do 3 nejdůležitějších bodů.",
+        "simp_prompt": "Vysvětli předchozí odpověď ještě jednodušeji na praktickém příkladu.",
+        "quiz_prompt": "Připrav 3 kontrolní otázky k tématu, které jsi právě vysvětlil.",
+        "api_err_prefix": "Nepodařilo se získat odpověď z Gemini API:",
+        "prompts_subtitle": "Vyberte šablonu, upravte proměnné v `[...]` a spusťte jedním kliknutím.",
+        "prompts_search_ph": "Např. SQL, SVG, cash-flow, audit...",
+        "prompts_all_cat": "Všechny",
+        "prompts_empty": "Žádná šablona neodpovídá hledání.",
+        "prompts_customize": "Upravit a spustit",
+        "prompts_run": "Spustit v novém rozhovoru",
+        "rule_title_lbl": "Název pravidla",
+        "rule_cat_lbl": "Kategorie",
+        "rule_body_lbl": "Obsah pravidla",
+        "add_rule_btn": "Přidat do paměti",
+        "enabled_lbl": "Aktivní",
+        "delete_lbl": "Smazat",
+        "personal_settings_title": "Osobní nastavení modelu",
+        "user_name_lbl": "Vaše jméno (volitelné)",
+        "user_role_lbl": "Vaše role / obor",
+        "custom_instr_lbl": "Trvalé instrukce pro odpovědi",
+        "temp_lbl": "Kreativita (Temperature)",
+        "persistence_title": "Automatické ukládání historie",
+        "persistence_ready": "Aktivní (při další zprávě)",
+        "persistence_desc": "Prostor `{ws}` · Poslední uložení: **{saved}**. Rozhovory se obnoví i po zavření prohlížeče.",
+        "clear_history_btn": "Vymazat historii na serveru",
+        "backup_dl_btn": "Stáhnout kompletní zálohu (.json)",
+        "backup_restore_lbl": "Obnovit ze zálohy (.json)",
+        "backup_apply_btn": "Aplikovat zálohu",
+        "studio_artifacts_word": "artefaktů",
+        "studio_empty_info": "V tomto rozhovoru zatím není žádný blok kódu, HTML, SVG ani CSV dat.",
+        "studio_version_lbl": "Verze artefaktu",
+        "studio_lines_word": "řádků",
+        "studio_chars_word": "znaků",
+        "studio_rows_lbl": "Počet řádků",
+        "studio_cols_lbl": "Sloupce",
+        "studio_json_err": "JSON obsahuje syntaktickou chybu — zkontrolujte jej v editoru.",
+        "revert_btn": "Obnovit",
+        "live_title": "Vesper Live",
+        "live_subtitle": "Hlasová konverzace v reálném čase přes Gemini Live API.",
+        "live_back_btn": "← Zpět do chatu",
+        "live_voice_lbl": "Hlas Vespera",
+        "live_autoplay_lbl": "Automatické přehrání",
+        "live_sync_lbl": "Ukládat do chatu",
+        "live_mic_lbl": "Klikněte na mikrofon, řekněte dotaz a zastavte nahrávání:",
+        "live_transcript_title": "Živý přepis a hlasové odpovědi",
+        "live_clear_btn": "Vyčistit",
+        "live_empty_info": "Stiskněte mikrofon vlevo nebo napište zprávu níže — Vesper odpoví hlasem i textem.",
+        "live_input_ph": "Nebo napište zprávu a Vesper vám odpoví hlasem...",
+        "live_spinner": "Vesper poslouchá a odpovídá...",
+        "live_orb_speaking": "Vesper mluví...",
+        "live_orb_listening": "Zpracovávám hlas...",
+        "live_orb_ready": "Připraven k rozhovoru",
+        "quick_key_lbl": "Zadejte svůj Gemini API klíč pro tuto relaci:",
+        "activate_btn": "Aktivovat",
+        "invalid_key_warn": "Nejprve vložte platný API klíč.",
+        "time_just_now": "Právě teď",
+        "time_min_ago": "před {n} min",
+        "time_hr_ago": "před {n} h",
+        "time_day_ago": "před {n} d",
+        "persona_general": "Univerzální partner",
+        "persona_architect": "Softwarový architekt",
+        "persona_analyst": "Datový analytik",
+        "persona_thinker": "Hloubkový myslitel",
+        "persona_writer": "Redaktor & Stratég",
+        "persona_tutor": "Osobní mentor",
+    },
+    "de": {
+        "new_chat": "Neuer Chat",
+        "search_placeholder": "Chats durchsuchen...",
+        "all_threads": "Alle",
+        "pinned_threads": "Angepinnt",
+        "engineering_threads": "Entwicklung",
+        "analysis_threads": "Analyse",
+        "writing_threads": "Texte",
+        "tab_chat": "Arbeitsbereich",
+        "tab_prompts": "Prompt-Bibliothek",
+        "tab_memory": "Speicher & Daten",
+        "persona_label": "Assistenten-Modus",
+        "model_label": "Sprachmodell",
+        "web_search": "Websuche (Google Grounding)",
+        "fast_mode": "Schnelle Antwort (< 5s)",
+        "fast_mode_help": "Deaktiviert langsame Denkschritte für sofortige Antworten.",
+        "auto_studio": "Studio bei HTML/SVG automatisch öffnen",
+        "show_studio": "Artefakt-Studio",
+        "hide_studio": "Studio ausblenden",
+        "attach_label": "Bild, PDF oder Code anhängen",
+        "chat_placeholder": "Schreibe Vesper eine Aufgabe oder /ui, /svg, /kod...",
+        "hero_placeholder": "Frag Vesper etwas",
+        "welcome_title": "Was steht heute auf dem Plan?",
+        "copy_btn": "Kopieren",
+        "sum_btn": "Zusammenfassen",
+        "simp_btn": "Vereinfachen",
+        "quiz_btn": "Mini-Quiz",
+        "open_studio_btn": "Im Studio öffnen",
+        "export_md": "Export .md",
+        "sources_title": "Geprüfte Webquellen",
+        "thinking_label": "Denkprozess von Vesper",
+        "studio_title": "Artefakt-Studio",
+        "studio_preview": "Live-Vorschau",
+        "studio_editor": "Quellcode-Editor",
+        "studio_data": "Tabellenansicht",
+        "download_code": "Datei herunterladen",
+        "no_key_title": "Gemini API-Schlüssel verbinden",
+        "no_key_desc": "Vesper prüft Streamlit Secrets und Umgebungsvariablen, hat aber noch keinen Schlüssel gefunden.",
+        "memory_title": "Dauerhafter Projektspeicher (Knowledge Vault)",
+        "memory_desc": "Aktivierte Regeln werden automatisch in den Kontext jedes Chats eingefügt.",
+        "backup_title": "Sicherung & Wiederherstellung",
+        "stats_threads": "Chats",
+        "stats_messages": "Nachrichten",
+        "stats_artifacts": "Artefakte",
+        "stats_memory": "Aktive Regeln",
+        "live_btn_label": "Live",
+        "live_btn_help": "Vesper Live-Sprachmodus starten",
+        "send_help": "Senden",
+        "pin_help": "Anpinnen / Lösen",
+        "delete_help": "Löschen",
+        "expander_tools": "Umbenennen / Bereich / API",
+        "thread_title_label": "Chat-Titel",
+        "workspace_id_label": "Bereichs-ID (Auto-Speicherung)",
+        "workspace_id_help": "Unter dieser ID speichert Vesper Ihre Chats automatisch.",
+        "switch_workspace_btn": "Bereich wechseln",
+        "active_keys_label": "Aktive Schlüssel",
+        "no_key_word": "keine",
+        "manual_key_label": "Eigener Gemini API-Schlüssel (optional):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Anhang",
+        "sum_prompt": "Fasse deine vorherige Antwort in 3 wichtigen Punkten zusammen.",
+        "simp_prompt": "Erkläre deine vorherige Antwort noch einfacher anhand eines Beispiels.",
+        "quiz_prompt": "Erstelle 3 kurze Verständnisfragen zu dem gerade erklärten Thema.",
+        "api_err_prefix": "Antwort von der Gemini API fehlgeschlagen:",
+        "prompts_subtitle": "Vorlage wählen, Platzhalter `[...]` anpassen und mit einem Klick starten.",
+        "prompts_search_ph": "z. B. SQL, SVG, Cashflow, Audit...",
+        "prompts_all_cat": "Alle",
+        "prompts_empty": "Keine passenden Vorlagen gefunden.",
+        "prompts_customize": "Anpassen & Starten",
+        "prompts_run": "In neuem Chat starten",
+        "rule_title_lbl": "Regeltitel",
+        "rule_cat_lbl": "Kategorie",
+        "rule_body_lbl": "Regelinhalt",
+        "add_rule_btn": "Regel hinzufügen",
+        "enabled_lbl": "Aktiv",
+        "delete_lbl": "Löschen",
+        "personal_settings_title": "Persönliche Modelleinstellungen",
+        "user_name_lbl": "Ihr Name (optional)",
+        "user_role_lbl": "Ihre Rolle / Fachgebiet",
+        "custom_instr_lbl": "Dauerhafte Anweisungen",
+        "temp_lbl": "Kreativität (Temperature)",
+        "persistence_title": "Automatische Verlaufsspeicherung",
+        "persistence_ready": "Bereit (speichert automatisch)",
+        "persistence_desc": "Bereich `{ws}` · Zuletzt gespeichert: **{saved}**. Chats werden nach Neustart wiederhergestellt.",
+        "clear_history_btn": "Gespeicherten Verlauf löschen",
+        "backup_dl_btn": "Vollständiges Backup laden (.json)",
+        "backup_restore_lbl": "Aus Backup wiederherstellen (.json)",
+        "backup_apply_btn": "Backup anwenden",
+        "studio_artifacts_word": "Artefakte",
+        "studio_empty_info": "Noch kein Code-, HTML-, SVG- oder CSV-Artefakt vorhanden.",
+        "studio_version_lbl": "Artefakt-Version",
+        "studio_lines_word": "Zeilen",
+        "studio_chars_word": "Zeichen",
+        "studio_rows_lbl": "Zeilen",
+        "studio_cols_lbl": "Spalten",
+        "studio_json_err": "JSON-Syntaxfehler — bitte im Editor prüfen.",
+        "revert_btn": "Zurücksetzen",
+        "live_title": "Vesper Live Sprache",
+        "live_subtitle": "Echtzeit-Sprachgespräch über die Gemini Live API.",
+        "live_back_btn": "← Zurück zum Chat",
+        "live_voice_lbl": "Vesper-Stimme",
+        "live_autoplay_lbl": "Automatisch abspielen",
+        "live_sync_lbl": "Im Chat speichern",
+        "live_mic_lbl": "Mikrofon tippen, sprechen und Aufnahme beenden:",
+        "live_transcript_title": "Live-Transkript & Audio",
+        "live_clear_btn": "Leeren",
+        "live_empty_info": "Mikrofon links tippen oder unten schreiben — Vesper antwortet per Sprache und Text.",
+        "live_input_ph": "Oder Nachricht schreiben — Vesper antwortet per Stimme...",
+        "live_spinner": "Vesper hört zu und antwortet...",
+        "live_orb_speaking": "Vesper spricht...",
+        "live_orb_listening": "Verarbeite Sprache...",
+        "live_orb_ready": "Bereit zum Sprechen",
+        "quick_key_lbl": "Gemini API-Schlüssel für diese Sitzung eingeben:",
+        "activate_btn": "Aktivieren",
+        "invalid_key_warn": "Bitte zuerst einen gültigen API-Schlüssel eingeben.",
+        "time_just_now": "Gerade eben",
+        "time_min_ago": "vor {n} Min.",
+        "time_hr_ago": "vor {n} Std.",
+        "time_day_ago": "vor {n} T.",
+        "persona_general": "Allround-Partner",
+        "persona_architect": "Software-Architekt",
+        "persona_analyst": "Datenanalyst",
+        "persona_thinker": "Tiefendenker",
+        "persona_writer": "Redakteur & Stratege",
+        "persona_tutor": "Persönlicher Mentor",
+    },
+    "es": {
+        "new_chat": "Nuevo chat",
+        "search_placeholder": "Buscar en los chats...",
+        "all_threads": "Todos",
+        "pinned_threads": "Fijados",
+        "engineering_threads": "Desarrollo",
+        "analysis_threads": "Análisis",
+        "writing_threads": "Textos",
+        "tab_chat": "Espacio de trabajo",
+        "tab_prompts": "Biblioteca de prompts",
+        "tab_memory": "Memoria y datos",
+        "persona_label": "Modo asistente",
+        "model_label": "Modelo de lenguaje",
+        "web_search": "Búsqueda web (Google Grounding)",
+        "fast_mode": "Respuesta rápida (< 5s)",
+        "fast_mode_help": "Desactiva el razonamiento oculto lento para responder al instante.",
+        "auto_studio": "Abrir Estudio automáticamente con HTML/SVG",
+        "show_studio": "Estudio de artefactos",
+        "hide_studio": "Ocultar estudio",
+        "attach_label": "Adjuntar imagen, PDF o código",
+        "chat_placeholder": "Escribe a Vesper una tarea o /ui, /svg, /kod...",
+        "hero_placeholder": "Pregunta a Vesper",
+        "welcome_title": "¿Qué hay en la agenda hoy?",
+        "copy_btn": "Copiar",
+        "sum_btn": "Resumir",
+        "simp_btn": "Simplificar",
+        "quiz_btn": "Minicuestionario",
+        "open_studio_btn": "Abrir en Estudio",
+        "export_md": "Exportar .md",
+        "sources_title": "Fuentes web verificadas",
+        "thinking_label": "Proceso de razonamiento",
+        "studio_title": "Estudio de Artefactos",
+        "studio_preview": "Vista previa",
+        "studio_editor": "Editor de código",
+        "studio_data": "Tabla de datos",
+        "download_code": "Descargar archivo",
+        "no_key_title": "Conectar clave API de Gemini",
+        "no_key_desc": "Vesper revisa Streamlit Secrets y variables de entorno, pero no encontró clave activa.",
+        "memory_title": "Memoria Persistente del Proyecto",
+        "memory_desc": "Las reglas activas se inyectan automáticamente en el contexto de cada chat.",
+        "backup_title": "Copia de seguridad y restauración",
+        "stats_threads": "Chats",
+        "stats_messages": "Mensajes",
+        "stats_artifacts": "Artefactos",
+        "stats_memory": "Reglas activas",
+        "live_btn_label": "Live",
+        "live_btn_help": "Iniciar modo de voz Vesper Live",
+        "send_help": "Enviar",
+        "pin_help": "Fijar / Soltar",
+        "delete_help": "Eliminar",
+        "expander_tools": "Renombrar / Espacio / API",
+        "thread_title_label": "Título del chat",
+        "workspace_id_label": "ID del espacio (autoguardado)",
+        "workspace_id_help": "Vesper guarda automáticamente tus chats bajo este ID.",
+        "switch_workspace_btn": "Cambiar espacio",
+        "active_keys_label": "Claves activas",
+        "no_key_word": "ninguna",
+        "manual_key_label": "Clave API propia (opcional):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Adjunto",
+        "sum_prompt": "Resume tu respuesta anterior en 3 puntos clave.",
+        "simp_prompt": "Explica tu respuesta anterior de forma más sencilla con un ejemplo.",
+        "quiz_prompt": "Prepara 3 preguntas rápidas sobre lo que acabas de explicar.",
+        "api_err_prefix": "Error al obtener respuesta de Gemini API:",
+        "prompts_subtitle": "Elige una plantilla, ajusta `[...]` y ejecútala con un clic.",
+        "prompts_search_ph": "Ej. SQL, SVG, auditoría...",
+        "prompts_all_cat": "Todos",
+        "prompts_empty": "No se encontraron plantillas.",
+        "prompts_customize": "Editar y ejecutar",
+        "prompts_run": "Ejecutar en nuevo chat",
+        "rule_title_lbl": "Título de la regla",
+        "rule_cat_lbl": "Categoría",
+        "rule_body_lbl": "Contenido de la regla",
+        "add_rule_btn": "Añadir a memoria",
+        "enabled_lbl": "Activa",
+        "delete_lbl": "Eliminar",
+        "personal_settings_title": "Configuración personal del modelo",
+        "user_name_lbl": "Tu nombre (opcional)",
+        "user_role_lbl": "Tu rol / área",
+        "custom_instr_lbl": "Instrucciones permanentes",
+        "temp_lbl": "Creatividad (Temperature)",
+        "persistence_title": "Guardado automático del historial",
+        "persistence_ready": "Listo (se guarda automáticamente)",
+        "persistence_desc": "Espacio `{ws}` · Último guardado: **{saved}**. Los chats se restauran al reabrir el navegador.",
+        "clear_history_btn": "Borrar historial del servidor",
+        "backup_dl_btn": "Descargar copia (.json)",
+        "backup_restore_lbl": "Restaurar desde copia (.json)",
+        "backup_apply_btn": "Aplicar copia",
+        "studio_artifacts_word": "artefactos",
+        "studio_empty_info": "Aún no hay bloques de código, HTML, SVG o CSV aquí.",
+        "studio_version_lbl": "Versión del artefacto",
+        "studio_lines_word": "líneas",
+        "studio_chars_word": "caracteres",
+        "studio_rows_lbl": "Filas",
+        "studio_cols_lbl": "Columnas",
+        "studio_json_err": "Error de sintaxis JSON — revísalo en el editor.",
+        "revert_btn": "Restaurar",
+        "live_title": "Vesper Live Voz",
+        "live_subtitle": "Conversación de voz en tiempo real con Gemini Live API.",
+        "live_back_btn": "← Volver al chat",
+        "live_voice_lbl": "Voz de Vesper",
+        "live_autoplay_lbl": "Reproducción automática",
+        "live_sync_lbl": "Guardar en el chat",
+        "live_mic_lbl": "Pulsa el micrófono, habla y detén la grabación:",
+        "live_transcript_title": "Transcripción y audio en vivo",
+        "live_clear_btn": "Limpiar",
+        "live_empty_info": "Pulsa el micrófono o escribe abajo — Vesper responderá por voz y texto.",
+        "live_input_ph": "O escribe un mensaje y Vesper responderá por voz...",
+        "live_spinner": "Vesper está escuchando...",
+        "live_orb_speaking": "Vesper está hablando...",
+        "live_orb_listening": "Procesando voz...",
+        "live_orb_ready": "Listo para hablar",
+        "quick_key_lbl": "Introduce tu clave API de Gemini:",
+        "activate_btn": "Activar",
+        "invalid_key_warn": "Introduce primero una clave API válida.",
+        "time_just_now": "Ahora mismo",
+        "time_min_ago": "hace {n} min",
+        "time_hr_ago": "hace {n} h",
+        "time_day_ago": "hace {n} d",
+        "persona_general": "Socio Universal",
+        "persona_architect": "Arquitecto de Software",
+        "persona_analyst": "Analista de Datos",
+        "persona_thinker": "Pensador Profundo",
+        "persona_writer": "Editor y Estratega",
+        "persona_tutor": "Mentor Técnico",
+    },
+    "fr": {
+        "new_chat": "Nouvelle discussion",
+        "search_placeholder": "Rechercher...",
+        "all_threads": "Toutes",
+        "pinned_threads": "Épinglées",
+        "engineering_threads": "Développement",
+        "analysis_threads": "Analyse",
+        "writing_threads": "Rédaction",
+        "tab_chat": "Espace de travail",
+        "tab_prompts": "Bibliothèque",
+        "tab_memory": "Mémoire & Données",
+        "persona_label": "Mode assistant",
+        "model_label": "Modèle IA",
+        "web_search": "Recherche Web (Google Grounding)",
+        "fast_mode": "Réponse rapide (< 5s)",
+        "fast_mode_help": "Désactive la réflexion cachée pour des réponses instantanées.",
+        "auto_studio": "Ouvrir le Studio pour HTML/SVG",
+        "show_studio": "Studio d'artefacts",
+        "hide_studio": "Masquer le studio",
+        "attach_label": "Joindre image, PDF ou code",
+        "chat_placeholder": "Demandez à Vesper ou tapez /ui, /svg, /kod...",
+        "hero_placeholder": "Demandez à Vesper",
+        "welcome_title": "Qu'y a-t-il au programme aujourd'hui ?",
+        "copy_btn": "Copier",
+        "sum_btn": "Résumer",
+        "simp_btn": "Simplifier",
+        "quiz_btn": "Mini-quiz",
+        "open_studio_btn": "Ouvrir dans Studio",
+        "export_md": "Exporter .md",
+        "sources_title": "Sources web vérifiées",
+        "thinking_label": "Raisonnement de Vesper",
+        "studio_title": "Studio d'Artefacts",
+        "studio_preview": "Aperçu en direct",
+        "studio_editor": "Éditeur source",
+        "studio_data": "Tableau de données",
+        "download_code": "Télécharger",
+        "no_key_title": "Connecter une clé API Gemini",
+        "no_key_desc": "Aucune clé API active détectée dans les secrets ou l'environnement.",
+        "memory_title": "Mémoire Projet Persistante",
+        "memory_desc": "Les règles activées sont injectées dans chaque conversation.",
+        "backup_title": "Sauvegarde et restauration",
+        "stats_threads": "Discussions",
+        "stats_messages": "Messages",
+        "stats_artifacts": "Artefacts",
+        "stats_memory": "Règles actives",
+        "live_btn_label": "Live",
+        "live_btn_help": "Lancer le mode vocal Vesper Live",
+        "send_help": "Envoyer",
+        "pin_help": "Épingler / Détacher",
+        "delete_help": "Supprimer",
+        "expander_tools": "Renommer / Espace / API",
+        "thread_title_label": "Titre",
+        "workspace_id_label": "ID de l'espace (auto)",
+        "workspace_id_help": "Vos discussions sont enregistrées sous cet ID.",
+        "switch_workspace_btn": "Changer d'espace",
+        "active_keys_label": "Clés actives",
+        "no_key_word": "aucune",
+        "manual_key_label": "Clé API Gemini (optionnel):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Pièce jointe",
+        "sum_prompt": "Résume ta réponse précédente en 3 points clés.",
+        "simp_prompt": "Explique ta réponse précédente plus simplement avec un exemple.",
+        "quiz_prompt": "Prépare 3 questions rapides sur ce que tu viens d'expliquer.",
+        "api_err_prefix": "Erreur de l'API Gemini :",
+        "prompts_subtitle": "Choisissez un modèle, adaptez `[...]` et lancez en un clic.",
+        "prompts_search_ph": "Ex. SQL, SVG, audit...",
+        "prompts_all_cat": "Toutes",
+        "prompts_empty": "Aucun modèle trouvé.",
+        "prompts_customize": "Modifier et lancer",
+        "prompts_run": "Lancer dans un nouveau chat",
+        "rule_title_lbl": "Titre de la règle",
+        "rule_cat_lbl": "Catégorie",
+        "rule_body_lbl": "Contenu",
+        "add_rule_btn": "Ajouter",
+        "enabled_lbl": "Active",
+        "delete_lbl": "Supprimer",
+        "personal_settings_title": "Paramètres personnels",
+        "user_name_lbl": "Votre nom (optionnel)",
+        "user_role_lbl": "Votre rôle",
+        "custom_instr_lbl": "Instructions permanentes",
+        "temp_lbl": "Créativité (Temperature)",
+        "persistence_title": "Sauvegarde automatique",
+        "persistence_ready": "Prêt (sauvegarde auto)",
+        "persistence_desc": "Espace `{ws}` · Dernière sauvegarde : **{saved}**.",
+        "clear_history_btn": "Effacer l'historique serveur",
+        "backup_dl_btn": "Télécharger sauvegarde (.json)",
+        "backup_restore_lbl": "Restaurer (.json)",
+        "backup_apply_btn": "Appliquer",
+        "studio_artifacts_word": "artefacts",
+        "studio_empty_info": "Aucun code, HTML, SVG ou CSV ici pour l'instant.",
+        "studio_version_lbl": "Version",
+        "studio_lines_word": "lignes",
+        "studio_chars_word": "caractères",
+        "studio_rows_lbl": "Lignes",
+        "studio_cols_lbl": "Colonnes",
+        "studio_json_err": "Erreur JSON — vérifiez dans l'éditeur.",
+        "revert_btn": "Rétablir",
+        "live_title": "Vesper Live Voix",
+        "live_subtitle": "Conversation vocale en temps réel via Gemini Live API.",
+        "live_back_btn": "← Retour au chat",
+        "live_voice_lbl": "Voix de Vesper",
+        "live_autoplay_lbl": "Lecture auto",
+        "live_sync_lbl": "Enregistrer au chat",
+        "live_mic_lbl": "Appuyez sur le micro, parlez puis arrêtez :",
+        "live_transcript_title": "Transcription & Audio",
+        "live_clear_btn": "Effacer",
+        "live_empty_info": "Utilisez le micro ou écrivez ci-dessous — Vesper répond à la voix.",
+        "live_input_ph": "Ou écrivez un message pour une réponse vocale...",
+        "live_spinner": "Vesper écoute et répond...",
+        "live_orb_speaking": "Vesper parle...",
+        "live_orb_listening": "Traitement vocal...",
+        "live_orb_ready": "Prêt à parler",
+        "quick_key_lbl": "Entrez votre clé API Gemini :",
+        "activate_btn": "Activer",
+        "invalid_key_warn": "Veuillez saisir une clé valide.",
+        "time_just_now": "À l'instant",
+        "time_min_ago": "il y a {n} min",
+        "time_hr_ago": "il y a {n} h",
+        "time_day_ago": "il y a {n} j",
+        "persona_general": "Partenaire Général",
+        "persona_architect": "Architecte Logiciel",
+        "persona_analyst": "Analyste Données",
+        "persona_thinker": "Penseur Analytique",
+        "persona_writer": "Rédacteur & Stratège",
+        "persona_tutor": "Mentor Technique",
+    },
+    "pl": {
+        "new_chat": "Nowy czat",
+        "search_placeholder": "Szukaj w rozmowach...",
+        "all_threads": "Wszystkie",
+        "pinned_threads": "Przypięte",
+        "engineering_threads": "Programowanie",
+        "analysis_threads": "Analiza",
+        "writing_threads": "Teksty",
+        "tab_chat": "Przestrzeń robocza",
+        "tab_prompts": "Biblioteka promptów",
+        "tab_memory": "Pamięć i dane",
+        "persona_label": "Tryb asystenta",
+        "model_label": "Model językowy",
+        "web_search": "Wyszukiwanie w sieci (Google)",
+        "fast_mode": "Błyskawiczna odpowiedź (< 5s)",
+        "fast_mode_help": "Wyłącza powolne ukryte myślenie dla szybkich odpowiedzi.",
+        "auto_studio": "Otwieraj Studio dla HTML/SVG",
+        "show_studio": "Studio artefaktów",
+        "hide_studio": "Ukryj studio",
+        "attach_label": "Załącz obraz, PDF lub kod",
+        "chat_placeholder": "Napisz pytanie do Vespera lub /ui, /svg, /kod...",
+        "hero_placeholder": "Zapytaj Vespera",
+        "welcome_title": "Co jest dziś w planie?",
+        "copy_btn": "Kopiuj",
+        "sum_btn": "Podsumuj",
+        "simp_btn": "Uprość",
+        "quiz_btn": "Mini-quiz",
+        "open_studio_btn": "Otwórz w Studiu",
+        "export_md": "Eksport .md",
+        "sources_title": "Zweryfikowane źródła",
+        "thinking_label": "Proces myślenia Vespera",
+        "studio_title": "Studio Artefaktów",
+        "studio_preview": "Podgląd na żywo",
+        "studio_editor": "Edytor kodu",
+        "studio_data": "Tabela danych",
+        "download_code": "Pobierz plik",
+        "no_key_title": "Aktywuj klucz Gemini API",
+        "no_key_desc": "Nie wykryto aktywnego klucza w Streamlit Secrets ani zmiennych.",
+        "memory_title": "Trwała pamięć projektu",
+        "memory_desc": "Włączone reguły są automatycznie dodawane do każdej rozmowy.",
+        "backup_title": "Kopia zapasowa",
+        "stats_threads": "Rozmowy",
+        "stats_messages": "Wiadomości",
+        "stats_artifacts": "Artefakty",
+        "stats_memory": "Aktywne reguły",
+        "live_btn_label": "Live",
+        "live_btn_help": "Uruchom tryb głosowy Vesper Live",
+        "send_help": "Wyślij",
+        "pin_help": "Przypnij / Odepnij",
+        "delete_help": "Usuń",
+        "expander_tools": "Zmień nazwę / Przestrzeń / API",
+        "thread_title_label": "Nazwa rozmowy",
+        "workspace_id_label": "ID przestrzeni (autozapis)",
+        "workspace_id_help": "Pod tą nazwą Vesper zapisuje Twoje rozmowy.",
+        "switch_workspace_btn": "Przełącz przestrzeń",
+        "active_keys_label": "Aktywne klucze",
+        "no_key_word": "brak",
+        "manual_key_label": "Własny klucz Gemini API (opcjonalnie):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Załącznik",
+        "sum_prompt": "Podsumuj poprzednią odpowiedź w 3 najważniejszych punktach.",
+        "simp_prompt": "Wyjaśnij poprzednią odpowiedź jeszcze prościej na przykładzie.",
+        "quiz_prompt": "Przygotuj 3 pytania sprawdzające do tego tematu.",
+        "api_err_prefix": "Błąd odpowiedzi Gemini API:",
+        "prompts_subtitle": "Wybierz szablon, dostosuj `[...]` i uruchom jednym kliknięciem.",
+        "prompts_search_ph": "Np. SQL, SVG, audyt...",
+        "prompts_all_cat": "Wszystkie",
+        "prompts_empty": "Brak pasujących szablonów.",
+        "prompts_customize": "Edytuj i uruchom",
+        "prompts_run": "Uruchom w nowym czacie",
+        "rule_title_lbl": "Nazwa reguły",
+        "rule_cat_lbl": "Kategoria",
+        "rule_body_lbl": "Treść reguły",
+        "add_rule_btn": "Dodaj do pamięci",
+        "enabled_lbl": "Aktywna",
+        "delete_lbl": "Usuń",
+        "personal_settings_title": "Ustawienia osobiste modelu",
+        "user_name_lbl": "Twoje imię (opcjonalnie)",
+        "user_role_lbl": "Twoja rola / branża",
+        "custom_instr_lbl": "Stałe instrukcje",
+        "temp_lbl": "Kreatywność (Temperature)",
+        "persistence_title": "Automatyczny zapis historii",
+        "persistence_ready": "Gotowe (zapis automatyczny)",
+        "persistence_desc": "Przestrzeń `{ws}` · Ostatni zapis: **{saved}**.",
+        "clear_history_btn": "Wyczyść historię na serwerze",
+        "backup_dl_btn": "Pobierz kopię (.json)",
+        "backup_restore_lbl": "Przywróć z kopii (.json)",
+        "backup_apply_btn": "Zastosuj kopię",
+        "studio_artifacts_word": "artefaktów",
+        "studio_empty_info": "Brak bloków kodu, HTML, SVG lub CSV w tej rozmowie.",
+        "studio_version_lbl": "Wersja artefaktu",
+        "studio_lines_word": "linii",
+        "studio_chars_word": "znaków",
+        "studio_rows_lbl": "Wiersze",
+        "studio_cols_lbl": "Kolumny",
+        "studio_json_err": "Błąd składni JSON — sprawdź w edytorze.",
+        "revert_btn": "Przywróć",
+        "live_title": "Vesper Live Głos",
+        "live_subtitle": "Rozmowa głosowa na żywo przez Gemini Live API.",
+        "live_back_btn": "← Wróć do czatu",
+        "live_voice_lbl": "Głos Vespera",
+        "live_autoplay_lbl": "Autoodtwarzanie",
+        "live_sync_lbl": "Zapisuj w czacie",
+        "live_mic_lbl": "Kliknij mikrofon, mów i zatrzymaj nagrywanie:",
+        "live_transcript_title": "Transkrypcja na żywo i audio",
+        "live_clear_btn": "Wyczyść",
+        "live_empty_info": "Naciśnij mikrofon lub napisz poniżej — Vesper odpowie głosem.",
+        "live_input_ph": "Lub napisz wiadomość, a Vesper odpowie głosem...",
+        "live_spinner": "Vesper słucha i odpowiada...",
+        "live_orb_speaking": "Vesper mówi...",
+        "live_orb_listening": "Przetwarzam głos...",
+        "live_orb_ready": "Gotowy do rozmowy",
+        "quick_key_lbl": "Wpisz swój klucz Gemini API:",
+        "activate_btn": "Aktywuj",
+        "invalid_key_warn": "Najpierw wpisz prawidłowy klucz.",
+        "time_just_now": "Przed chwilą",
+        "time_min_ago": "{n} min temu",
+        "time_hr_ago": "{n} godz. temu",
+        "time_day_ago": "{n} dn. temu",
+        "persona_general": "Partner Ogólny",
+        "persona_architect": "Architekt Oprogramowania",
+        "persona_analyst": "Analityk Danych",
+        "persona_thinker": "Analityk Myślowy",
+        "persona_writer": "Redaktor i Strateg",
+        "persona_tutor": "Mentor Techniczny",
+    },
+    "hu": {
+        "new_chat": "Új beszélgetés",
+        "search_placeholder": "Keresés a beszélgetésekben...",
+        "all_threads": "Összes",
+        "pinned_threads": "Kitűzött",
+        "engineering_threads": "Fejlesztés",
+        "analysis_threads": "Elemzés",
+        "writing_threads": "Szövegek",
+        "tab_chat": "Munkaterület",
+        "tab_prompts": "Prompt könyvtár",
+        "tab_memory": "Memória és adatok",
+        "persona_label": "Asszisztens mód",
+        "model_label": "Nyelvi modell",
+        "web_search": "Webes keresés (Google)",
+        "fast_mode": "Villámgyors válasz (< 5s)",
+        "fast_mode_help": "Optimalizált mód az azonnali válaszadáshoz.",
+        "auto_studio": "Stúdió automatikus megnyitása HTML/SVG-nél",
+        "show_studio": "Stúdió",
+        "hide_studio": "Stúdió elrejtése",
+        "attach_label": "Kép, PDF vagy kód csatolása",
+        "chat_placeholder": "Írj feladatot Vespernek vagy /ui, /svg, /kod...",
+        "hero_placeholder": "Kérdezd Vespert",
+        "welcome_title": "Mi van ma napirenden?",
+        "copy_btn": "Másolás",
+        "sum_btn": "Összegzés",
+        "simp_btn": "Egyszerűsítés",
+        "quiz_btn": "Minikvíz",
+        "open_studio_btn": "Megnyitás Stúdióban",
+        "export_md": "Export .md",
+        "sources_title": "Ellenőrzött források",
+        "thinking_label": "Vesper gondolatmenete",
+        "studio_title": "Artefakt Stúdió",
+        "studio_preview": "Élő előnézet",
+        "studio_editor": "Forrásszerkesztő",
+        "studio_data": "Táblázat",
+        "download_code": "Fájl letöltése",
+        "no_key_title": "Gemini API kulcs csatlakoztatása",
+        "no_key_desc": "Nem található aktív API kulcs a Secrets vagy környezeti változók között.",
+        "memory_title": "Állandó projektmemória",
+        "memory_desc": "Az aktív szabályok minden beszélgetéshez csatolódnak.",
+        "backup_title": "Biztonsági mentés",
+        "stats_threads": "Beszélgetések",
+        "stats_messages": "Üzenetek",
+        "stats_artifacts": "Artefaktok",
+        "stats_memory": "Aktív szabályok",
+        "live_btn_label": "Live",
+        "live_btn_help": "Vesper Live hangmód indítása",
+        "send_help": "Küldés",
+        "pin_help": "Kitűzés / Levétel",
+        "delete_help": "Törlés",
+        "expander_tools": "Átnevezés / Munkatér / API",
+        "thread_title_label": "Beszélgetés címe",
+        "workspace_id_label": "Munkatér ID (automatikus mentés)",
+        "workspace_id_help": "Vesper ezen a néven menti a beszélgetéseket.",
+        "switch_workspace_btn": "Váltás",
+        "active_keys_label": "Aktív kulcsok",
+        "no_key_word": "nincs",
+        "manual_key_label": "Saját Gemini API kulcs:",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Melléklet",
+        "sum_prompt": "Foglald össze az előző választ 3 fő pontban.",
+        "simp_prompt": "Magyarázd el egyszerűbben egy gyakorlati példával.",
+        "quiz_prompt": "Készíts 3 rövid ellenőrző kérdést a témából.",
+        "api_err_prefix": "Gemini API hiba:",
+        "prompts_subtitle": "Válassz sablont, módosítsd `[...]` részeket és indítsd egy kattintással.",
+        "prompts_search_ph": "Pl. SQL, SVG, audit...",
+        "prompts_all_cat": "Összes",
+        "prompts_empty": "Nincs találat.",
+        "prompts_customize": "Szerkesztés és indítás",
+        "prompts_run": "Indítás új beszélgetésben",
+        "rule_title_lbl": "Szabály neve",
+        "rule_cat_lbl": "Kategória",
+        "rule_body_lbl": "Szabály tartalma",
+        "add_rule_btn": "Hozzáadás",
+        "enabled_lbl": "Aktív",
+        "delete_lbl": "Törlés",
+        "personal_settings_title": "Személyes modellbeállítások",
+        "user_name_lbl": "Neved (opcionális)",
+        "user_role_lbl": "Szerepkör / terület",
+        "custom_instr_lbl": "Állandó utasítások",
+        "temp_lbl": "Kreativitás (Temperature)",
+        "persistence_title": "Automatikus mentés",
+        "persistence_ready": "Aktív",
+        "persistence_desc": "Munkatér `{ws}` · Utolsó mentés: **{saved}**.",
+        "clear_history_btn": "Szerver előzmények törlése",
+        "backup_dl_btn": "Mentés letöltése (.json)",
+        "backup_restore_lbl": "Visszaállítás (.json)",
+        "backup_apply_btn": "Alkalmaz",
+        "studio_artifacts_word": "artefakt",
+        "studio_empty_info": "Még nincs kód, HTML, SVG vagy CSV blokk.",
+        "studio_version_lbl": "Verzió",
+        "studio_lines_word": "sor",
+        "studio_chars_word": "karakter",
+        "studio_rows_lbl": "Sorok",
+        "studio_cols_lbl": "Oszlopok",
+        "studio_json_err": "JSON szintaxishiba.",
+        "revert_btn": "Visszaállítás",
+        "live_title": "Vesper Live Hang",
+        "live_subtitle": "Valós idejű hangbeszélgetés a Gemini Live API segítségével.",
+        "live_back_btn": "← Vissza a chathez",
+        "live_voice_lbl": "Vesper hangja",
+        "live_autoplay_lbl": "Automatikus lejátszás",
+        "live_sync_lbl": "Mentés a chatbe",
+        "live_mic_lbl": "Nyomd meg a mikrofont és beszélj:",
+        "live_transcript_title": "Élő átirat és hang",
+        "live_clear_btn": "Törlés",
+        "live_empty_info": "Használd a mikrofont vagy írj alább — Vesper hanggal válaszol.",
+        "live_input_ph": "Vagy írj üzenetet hangválaszhoz...",
+        "live_spinner": "Vesper figyel és válaszol...",
+        "live_orb_speaking": "Vesper beszél...",
+        "live_orb_listening": "Feldolgozás...",
+        "live_orb_ready": "Készen áll",
+        "quick_key_lbl": "Add meg a Gemini API kulcsot:",
+        "activate_btn": "Aktiválás",
+        "invalid_key_warn": "Adj meg érvényes kulcsot.",
+        "time_just_now": "Épp most",
+        "time_min_ago": "{n} perce",
+        "time_hr_ago": "{n} órája",
+        "time_day_ago": "{n} napja",
+        "persona_general": "Általános Partner",
+        "persona_architect": "Szoftverarchitekt",
+        "persona_analyst": "Adatelemző",
+        "persona_thinker": "Mélygondolkodó",
+        "persona_writer": "Szerkesztő",
+        "persona_tutor": "Mentor",
+    },
+    "it": {
+        "new_chat": "Nuova chat",
+        "search_placeholder": "Cerca nelle chat...",
+        "all_threads": "Tutte",
+        "pinned_threads": "Fissate",
+        "engineering_threads": "Sviluppo",
+        "analysis_threads": "Analisi",
+        "writing_threads": "Testi",
+        "tab_chat": "Spazio di lavoro",
+        "tab_prompts": "Libreria prompt",
+        "tab_memory": "Memoria e dati",
+        "persona_label": "Modalità assistente",
+        "model_label": "Modello linguistico",
+        "web_search": "Ricerca Web (Google)",
+        "fast_mode": "Risposta rapida (< 5s)",
+        "fast_mode_help": "Ottimizza la risposta per latenza inferiore a 5 secondi.",
+        "auto_studio": "Apri Studio con HTML/SVG",
+        "show_studio": "Studio artefatti",
+        "hide_studio": "Nascondi Studio",
+        "attach_label": "Allega immagine, PDF o codice",
+        "chat_placeholder": "Chiedi a Vesper o usa /ui, /svg, /kod...",
+        "hero_placeholder": "Chiedi a Vesper",
+        "welcome_title": "Cosa c'è in programma oggi?",
+        "copy_btn": "Copia",
+        "sum_btn": "Riassumi",
+        "simp_btn": "Semplifica",
+        "quiz_btn": "Mini-quiz",
+        "open_studio_btn": "Apri nello Studio",
+        "export_md": "Esporta .md",
+        "sources_title": "Fonti web verificate",
+        "thinking_label": "Ragionamento di Vesper",
+        "studio_title": "Studio Artefatti",
+        "studio_preview": "Anteprima live",
+        "studio_editor": "Editor codice",
+        "studio_data": "Tabella dati",
+        "download_code": "Scarica file",
+        "no_key_title": "Connetti chiave API Gemini",
+        "no_key_desc": "Nessuna chiave API attiva rilevata.",
+        "memory_title": "Memoria Persistente",
+        "memory_desc": "Le regole attive vengono incluse in ogni chat.",
+        "backup_title": "Backup e ripristino",
+        "stats_threads": "Chat",
+        "stats_messages": "Messaggi",
+        "stats_artifacts": "Artefatti",
+        "stats_memory": "Regole attive",
+        "live_btn_label": "Live",
+        "live_btn_help": "Avvia modalità vocale Vesper Live",
+        "send_help": "Invia",
+        "pin_help": "Fissa / Rimuovi",
+        "delete_help": "Elimina",
+        "expander_tools": "Rinomina / Spazio / API",
+        "thread_title_label": "Titolo chat",
+        "workspace_id_label": "ID spazio (salvataggio auto)",
+        "workspace_id_help": "Vesper salva automaticamente le chat con questo ID.",
+        "switch_workspace_btn": "Cambia spazio",
+        "active_keys_label": "Chiavi attive",
+        "no_key_word": "nessuna",
+        "manual_key_label": "Chiave API Gemini (opzionale):",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Allegato",
+        "sum_prompt": "Riassumi la risposta precedente in 3 punti chiave.",
+        "simp_prompt": "Spiega la risposta precedente in modo più semplice con un esempio.",
+        "quiz_prompt": "Prepara 3 domande rapide su quanto hai appena spiegato.",
+        "api_err_prefix": "Errore API Gemini:",
+        "prompts_subtitle": "Scegli un modello e avvia con un clic.",
+        "prompts_search_ph": "Es. SQL, SVG, audit...",
+        "prompts_all_cat": "Tutte",
+        "prompts_empty": "Nessun modello trovato.",
+        "prompts_customize": "Modifica e avvia",
+        "prompts_run": "Avvia in nuova chat",
+        "rule_title_lbl": "Titolo regola",
+        "rule_cat_lbl": "Categoria",
+        "rule_body_lbl": "Contenuto",
+        "add_rule_btn": "Aggiungi",
+        "enabled_lbl": "Attiva",
+        "delete_lbl": "Elimina",
+        "personal_settings_title": "Impostazioni personali",
+        "user_name_lbl": "Nome (opzionale)",
+        "user_role_lbl": "Ruolo / settore",
+        "custom_instr_lbl": "Istruzioni permanenti",
+        "temp_lbl": "Creatività (Temperature)",
+        "persistence_title": "Salvataggio automatico",
+        "persistence_ready": "Pronto",
+        "persistence_desc": "Spazio `{ws}` · Ultimo salvataggio: **{saved}**.",
+        "clear_history_btn": "Cancella cronologia server",
+        "backup_dl_btn": "Scarica backup (.json)",
+        "backup_restore_lbl": "Ripristina (.json)",
+        "backup_apply_btn": "Applica",
+        "studio_artifacts_word": "artefatti",
+        "studio_empty_info": "Nessun codice, HTML, SVG o CSV trovato.",
+        "studio_version_lbl": "Versione",
+        "studio_lines_word": "righe",
+        "studio_chars_word": "caratteri",
+        "studio_rows_lbl": "Righe",
+        "studio_cols_lbl": "Colonne",
+        "studio_json_err": "Errore JSON.",
+        "revert_btn": "Ripristina",
+        "live_title": "Vesper Live Voce",
+        "live_subtitle": "Conversazione vocale in tempo reale con Gemini Live API.",
+        "live_back_btn": "← Torna alla chat",
+        "live_voice_lbl": "Voce di Vesper",
+        "live_autoplay_lbl": "Riproduzione auto",
+        "live_sync_lbl": "Salva nella chat",
+        "live_mic_lbl": "Tocca il microfono e parla:",
+        "live_transcript_title": "Trascrizione e audio",
+        "live_clear_btn": "Pulisci",
+        "live_empty_info": "Usa il microfono o scrivi qui sotto.",
+        "live_input_ph": "Oppure scrivi per una risposta vocale...",
+        "live_spinner": "Vesper sta ascoltando...",
+        "live_orb_speaking": "Vesper parla...",
+        "live_orb_listening": "Elaborazione...",
+        "live_orb_ready": "Pronto",
+        "quick_key_lbl": "Inserisci chiave API Gemini:",
+        "activate_btn": "Attiva",
+        "invalid_key_warn": "Inserisci una chiave valida.",
+        "time_just_now": "Proprio ora",
+        "time_min_ago": "{n} min fa",
+        "time_hr_ago": "{n} h fa",
+        "time_day_ago": "{n} g fa",
+        "persona_general": "Partner Generale",
+        "persona_architect": "Architetto Software",
+        "persona_analyst": "Analista Dati",
+        "persona_thinker": "Pensatore Profondo",
+        "persona_writer": "Redattore & Stratega",
+        "persona_tutor": "Mentore Tecnico",
+    },
+    "uk": {
+        "new_chat": "Новий чат",
+        "search_placeholder": "Пошук у чатах...",
+        "all_threads": "Усі",
+        "pinned_threads": "Закріплені",
+        "engineering_threads": "Розробка",
+        "analysis_threads": "Аналіз",
+        "writing_threads": "Тексти",
+        "tab_chat": "Робочий простір",
+        "tab_prompts": "Бібліотека промптів",
+        "tab_memory": "Пам'ять і дані",
+        "persona_label": "Режим асистента",
+        "model_label": "Мовна модель",
+        "web_search": "Пошук в Інтернеті (Google)",
+        "fast_mode": "Швидка відповідь (< 5с)",
+        "fast_mode_help": "Оптимізує модель для миттєвих відповідей.",
+        "auto_studio": "Автоматично відкривати Студію для HTML/SVG",
+        "show_studio": "Студія артефактів",
+        "hide_studio": "Сховати студію",
+        "attach_label": "Додати зображення, PDF або код",
+        "chat_placeholder": "Напишіть Vesper завдання або /ui, /svg, /kod...",
+        "hero_placeholder": "Запитайте Vesper",
+        "welcome_title": "Що сьогодні на порядку денному?",
+        "copy_btn": "Копіювати",
+        "sum_btn": "Підсумувати",
+        "simp_btn": "Спростити",
+        "quiz_btn": "Міні-вікторина",
+        "open_studio_btn": "Відкрити в Студії",
+        "export_md": "Експорт .md",
+        "sources_title": "Перевірені джерела",
+        "thinking_label": "Хід думок Vesper",
+        "studio_title": "Студія Артефактів",
+        "studio_preview": "Живий перегляд",
+        "studio_editor": "Редактор коду",
+        "studio_data": "Таблиця даних",
+        "download_code": "Завантажити файл",
+        "no_key_title": "Підключити ключ Gemini API",
+        "no_key_desc": "Активний ключ API не знайдено.",
+        "memory_title": "Постійна пам'ять проєкту",
+        "memory_desc": "Активні правила додаються до контексту кожного чату.",
+        "backup_title": "Резервна копія",
+        "stats_threads": "Чати",
+        "stats_messages": "Повідомлення",
+        "stats_artifacts": "Артефакти",
+        "stats_memory": "Активні правила",
+        "live_btn_label": "Live",
+        "live_btn_help": "Запустити голосовий режим Vesper Live",
+        "send_help": "Надіслати",
+        "pin_help": "Закріпити / Відкріпити",
+        "delete_help": "Видалити",
+        "expander_tools": "Перейменувати / Простір / API",
+        "thread_title_label": "Назва чату",
+        "workspace_id_label": "ID простору (автозбереження)",
+        "workspace_id_help": "Під цим ID автоматично зберігаються ваші чати.",
+        "switch_workspace_btn": "Перемкнути",
+        "active_keys_label": "Активні ключі",
+        "no_key_word": "немає",
+        "manual_key_label": "Власний ключ Gemini API:",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Вкладення",
+        "sum_prompt": "Підсумуй попередню відповідь у 3 головних пунктах.",
+        "simp_prompt": "Поясни попередню відповідь простіше на прикладі.",
+        "quiz_prompt": "Створи 3 контрольні запитання до цієї теми.",
+        "api_err_prefix": "Помилка Gemini API:",
+        "prompts_subtitle": "Оберіть шаблон і запустіть в один клік.",
+        "prompts_search_ph": "Напр. SQL, SVG, аудит...",
+        "prompts_all_cat": "Усі",
+        "prompts_empty": "Шаблонів не знайдено.",
+        "prompts_customize": "Змінити і запустити",
+        "prompts_run": "Запустити в новому чаті",
+        "rule_title_lbl": "Назва правила",
+        "rule_cat_lbl": "Категорія",
+        "rule_body_lbl": "Зміст",
+        "add_rule_btn": "Додати",
+        "enabled_lbl": "Активне",
+        "delete_lbl": "Видалити",
+        "personal_settings_title": "Особисті налаштування",
+        "user_name_lbl": "Ваше ім'я (необов'язково)",
+        "user_role_lbl": "Ваша роль",
+        "custom_instr_lbl": "Постійні інструкції",
+        "temp_lbl": "Креативність (Temperature)",
+        "persistence_title": "Автоматичне збереження",
+        "persistence_ready": "Активне",
+        "persistence_desc": "Простір `{ws}` · Збережено: **{saved}**.",
+        "clear_history_btn": "Очистити історію на сервері",
+        "backup_dl_btn": "Завантажити копію (.json)",
+        "backup_restore_lbl": "Відновити (.json)",
+        "backup_apply_btn": "Застосувати",
+        "studio_artifacts_word": "артефактів",
+        "studio_empty_info": "Поки немає коду, HTML, SVG або CSV.",
+        "studio_version_lbl": "Версія",
+        "studio_lines_word": "рядків",
+        "studio_chars_word": "символів",
+        "studio_rows_lbl": "Рядки",
+        "studio_cols_lbl": "Стовпці",
+        "studio_json_err": "Помилка синтаксису JSON.",
+        "revert_btn": "Відновити",
+        "live_title": "Vesper Live Голос",
+        "live_subtitle": "Голосовий діалог у реальному часі через Gemini Live API.",
+        "live_back_btn": "← Назад до чату",
+        "live_voice_lbl": "Голос Vesper",
+        "live_autoplay_lbl": "Автовідтворення",
+        "live_sync_lbl": "Зберігати в чат",
+        "live_mic_lbl": "Натисніть мікрофон та говоріть:",
+        "live_transcript_title": "Живий запис і аудіо",
+        "live_clear_btn": "Очистити",
+        "live_empty_info": "Натисніть мікрофон або напишіть нижче.",
+        "live_input_ph": "Або напишіть повідомлення для голосової відповіді...",
+        "live_spinner": "Vesper слухає та відповідає...",
+        "live_orb_speaking": "Vesper говорить...",
+        "live_orb_listening": "Обробка голосу...",
+        "live_orb_ready": "Готовий до розмови",
+        "quick_key_lbl": "Введіть ключ Gemini API:",
+        "activate_btn": "Активувати",
+        "invalid_key_warn": "Спочатку введіть дійсний ключ.",
+        "time_just_now": "Щойно",
+        "time_min_ago": "{n} хв тому",
+        "time_hr_ago": "{n} год тому",
+        "time_day_ago": "{n} дн тому",
+        "persona_general": "Універсальний партнер",
+        "persona_architect": "Архітектор ПЗ",
+        "persona_analyst": "Аналітик даних",
+        "persona_thinker": "Глибокий мислитель",
+        "persona_writer": "Редактор і стратег",
+        "persona_tutor": "Технічний ментор",
+    },
+    "ru": {
+        "new_chat": "Новый чат",
+        "search_placeholder": "Поиск в чатах...",
+        "all_threads": "Все",
+        "pinned_threads": "Закреплённые",
+        "engineering_threads": "Разработка",
+        "analysis_threads": "Анализ",
+        "writing_threads": "Тексты",
+        "tab_chat": "Рабочее пространство",
+        "tab_prompts": "Библиотека промптов",
+        "tab_memory": "Память и данные",
+        "persona_label": "Режим ассистента",
+        "model_label": "Языковая модель",
+        "web_search": "Поиск в сети (Google)",
+        "fast_mode": "Быстрый ответ (< 5с)",
+        "fast_mode_help": "Оптимизирует модель для мгновенного отклика.",
+        "auto_studio": "Автооткрытие Студии для HTML/SVG",
+        "show_studio": "Студия артефактов",
+        "hide_studio": "Скрыть студию",
+        "attach_label": "Прикрепить фото, PDF или код",
+        "chat_placeholder": "Напишите Vesper задачу или /ui, /svg, /kod...",
+        "hero_placeholder": "Спросите Vesper",
+        "welcome_title": "Что сегодня в планах?",
+        "copy_btn": "Копировать",
+        "sum_btn": "Кратко",
+        "simp_btn": "Упростить",
+        "quiz_btn": "Мини-тест",
+        "open_studio_btn": "Открыть в Студии",
+        "export_md": "Экспорт .md",
+        "sources_title": "Проверенные источники",
+        "thinking_label": "Ход рассуждений Vesper",
+        "studio_title": "Студия Артефактов",
+        "studio_preview": "Предпросмотр",
+        "studio_editor": "Редактор кода",
+        "studio_data": "Таблица данных",
+        "download_code": "Скачать файл",
+        "no_key_title": "Подключить ключ Gemini API",
+        "no_key_desc": "Активный ключ API не найден.",
+        "memory_title": "Постоянная память проекта",
+        "memory_desc": "Активные правила добавляются в контекст каждого чата.",
+        "backup_title": "Резервная копия",
+        "stats_threads": "Чаты",
+        "stats_messages": "Сообщения",
+        "stats_artifacts": "Артефакты",
+        "stats_memory": "Активные правила",
+        "live_btn_label": "Live",
+        "live_btn_help": "Запустить голосовой режим Vesper Live",
+        "send_help": "Отправить",
+        "pin_help": "Закрепить / Открепить",
+        "delete_help": "Удалить",
+        "expander_tools": "Переименовать / Пространство / API",
+        "thread_title_label": "Название чата",
+        "workspace_id_label": "ID пространства (автосохранение)",
+        "workspace_id_help": "Под этим ID автоматически сохраняются чаты.",
+        "switch_workspace_btn": "Переключить",
+        "active_keys_label": "Активные ключи",
+        "no_key_word": "нет",
+        "manual_key_label": "Свой ключ Gemini API:",
+        "subtitle_ws": "Workspace · Studio",
+        "attachment_lbl": "Вложение",
+        "sum_prompt": "Кратко обобщи предыдущий ответ в 3 главных пунктах.",
+        "simp_prompt": "Объясни предыдущий ответ проще на конкретном примере.",
+        "quiz_prompt": "Составь 3 проверочных вопроса по этой теме.",
+        "api_err_prefix": "Ошибка Gemini API:",
+        "prompts_subtitle": "Выберите шаблон и запустите в один клик.",
+        "prompts_search_ph": "Напр. SQL, SVG, аудит...",
+        "prompts_all_cat": "Все",
+        "prompts_empty": "Шаблоны не найдены.",
+        "prompts_customize": "Изменить и запустить",
+        "prompts_run": "Запустить в новом чате",
+        "rule_title_lbl": "Название правила",
+        "rule_cat_lbl": "Категория",
+        "rule_body_lbl": "Содержание",
+        "add_rule_btn": "Добавить",
+        "enabled_lbl": "Активно",
+        "delete_lbl": "Удалить",
+        "personal_settings_title": "Личные настройки",
+        "user_name_lbl": "Ваше имя (необязательно)",
+        "user_role_lbl": "Ваша роль",
+        "custom_instr_lbl": "Постоянные инструкции",
+        "temp_lbl": "Креативность (Temperature)",
+        "persistence_title": "Автоматическое сохранение",
+        "persistence_ready": "Активно",
+        "persistence_desc": "Пространство `{ws}` · Сохранено: **{saved}**.",
+        "clear_history_btn": "Очистить историю на сервере",
+        "backup_dl_btn": "Скачать копию (.json)",
+        "backup_restore_lbl": "Восстановить (.json)",
+        "backup_apply_btn": "Применить",
+        "studio_artifacts_word": "артефактов",
+        "studio_empty_info": "Пока нет блоков кода, HTML, SVG или CSV.",
+        "studio_version_lbl": "Версия",
+        "studio_lines_word": "строк",
+        "studio_chars_word": "символов",
+        "studio_rows_lbl": "Строки",
+        "studio_cols_lbl": "Столбцы",
+        "studio_json_err": "Ошибка синтаксиса JSON.",
+        "revert_btn": "Восстановить",
+        "live_title": "Vesper Live Голос",
+        "live_subtitle": "Голосовой диалог в реальном времени через Gemini Live API.",
+        "live_back_btn": "← Назад в чат",
+        "live_voice_lbl": "Голос Vesper",
+        "live_autoplay_lbl": "Автовоспроизведение",
+        "live_sync_lbl": "Сохранять в чат",
+        "live_mic_lbl": "Нажмите на микрофон и говорите:",
+        "live_transcript_title": "Живая транскрипция и аудио",
+        "live_clear_btn": "Очистить",
+        "live_empty_info": "Нажмите микрофон или напишите ниже.",
+        "live_input_ph": "Или напишите сообщение для голосового ответа...",
+        "live_spinner": "Vesper слушает и отвечает...",
+        "live_orb_speaking": "Vesper говорит...",
+        "live_orb_listening": "Обработка голоса...",
+        "live_orb_ready": "Готов к разговору",
+        "quick_key_lbl": "Введите ключ Gemini API:",
+        "activate_btn": "Активировать",
+        "invalid_key_warn": "Сначала введите корректный ключ.",
+        "time_just_now": "Только что",
+        "time_min_ago": "{n} мин назад",
+        "time_hr_ago": "{n} ч назад",
+        "time_day_ago": "{n} дн назад",
+        "persona_general": "Универсальный партнёр",
+        "persona_architect": "Архитектор ПО",
+        "persona_analyst": "Аналитик данных",
+        "persona_thinker": "Глубокий мыслитель",
+        "persona_writer": "Редактор и стратег",
+        "persona_tutor": "Технический ментор",
     },
 }
+
+
+def get_i18n(locale: str) -> Dict[str, str]:
+    """Vráti kompletný slovník rozhrania pre daný jazyk (vrátane dynamických prekladov)."""
+    dyn = st.session_state.get("vesper_dynamic_i18n", {})
+    base = dict(I18N.get("en", {}))
+    if locale in I18N:
+        base.update(I18N[locale])
+    elif isinstance(dyn, dict) and isinstance(dyn.get(locale), dict):
+        base.update(dyn[locale])
+    return base
+
+
+def get_persona_label(persona_key: str, locale: str) -> str:
+    """Vráti lokalizovaný názov režimu asistenta."""
+    t = get_i18n(locale)
+    k = f"persona_{persona_key}"
+    if k in t:
+        return t[k]
+    p = PERSONAS.get(persona_key, PERSONAS["general"])
+    return p["label_sk" if locale == "sk" else "label_en"]
+
+
+def get_language_name(code: str) -> str:
+    """Vráti čitateľný názov jazyka pre systémovú inštrukciu Gemini."""
+    return LANGUAGE_NAMES.get(code, code.upper())
+
+
+def detect_language_from_text(text: str, fallback_locale: str = "sk") -> str:
+    """Rýchla (<0.2 ms) detekcia jazyka správy používateľa pre automatické prepnutie celého UI."""
+    cleaned = re.sub(r"```[\s\S]*?```", " ", text or "")
+    cleaned = re.sub(r"^\s*/(?:ui|svg|kod|tabulka|zhrnutie|kviz)\b", " ", cleaned, flags=re.I)
+    cleaned = re.sub(r"https?://\S+", " ", cleaned).strip()
+    if not cleaned:
+        return fallback_locale
+
+    # 1. Nepolatinové písma (okamžitá presná detekcia)
+    if re.search(r"[\u3040-\u30ff]", cleaned):
+        return "ja"
+    if re.search(r"[\uac00-\ud7af]", cleaned):
+        return "ko"
+    if re.search(r"[\u4e00-\u9fff]", cleaned):
+        return "zh"
+    if re.search(r"[\u0600-\u06ff]", cleaned):
+        return "ar"
+    if re.search(r"[іїєґІЇЄҐ]", cleaned):
+        return "uk"
+    if re.search(r"[а-яА-ЯёЁ]", cleaned):
+        return "ru"
+
+    low = cleaned.lower()
+    words = re.findall(r"[a-záčďéěíĺľňóôöőŕřšťúůüűýžłćśźżńñ¿¡àèêîûçãõ]+", low)
+    if not words:
+        return fallback_locale
+
+    scores: Dict[str, int] = {
+        "sk": 0, "cs": 0, "en": 0, "de": 0, "es": 0,
+        "fr": 0, "pl": 0, "hu": 0, "it": 0,
+    }
+
+    # Jednoznačné znaky
+    if any(c in low for c in "ôäĺľŕ"):
+        scores["sk"] += 5
+    if any(c in low for c in "ěěřů"):
+        scores["cs"] += 6
+    if any(c in low for c in "ß"):
+        scores["de"] += 6
+    if any(c in low for c in "üö") and not any(c in low for c in "őű"):
+        scores["de"] += 2
+    if any(c in low for c in "őű"):
+        scores["hu"] += 7
+    if any(c in low for c in "łćśźżńąę"):
+        scores["pl"] += 6
+    if any(c in low for c in "ñ¿¡"):
+        scores["es"] += 6
+    if any(c in low for c in "çœàèêîû"):
+        scores["fr"] += 3
+
+    lex: Dict[str, set[str]] = {
+        "sk": {
+            "ako", "prečo", "preco", "čo", "co", "kde", "kedy", "niečo", "nieco",
+            "prosím", "prosim", "ďakujem", "dakujem", "ahoj", "čau", "cau", "som",
+            "sme", "ste", "sú", "su", "môžeš", "mozes", "sprav", "vytvor", "napíš",
+            "napis", "povedz", "vysvetli", "lebo", "alebo", "keď", "ked", "ešte",
+            "este", "tiež", "tiez", "tento", "toto", "takže", "takze", "veľmi",
+            "velmi", "dobrý", "dobry", "slovensky", "rozhovor", "pre", "akože",
+            "chcem", "aby", "odpovedal", "zmenil", "jazyk", "funguje", "pomôž", "pomoz",
+        },
+        "cs": {
+            "proč", "proc", "jak", "udělej", "udelej", "napiš", "děkuji", "dekuji",
+            "ahoj", "česky", "můžeš", "protože", "když", "ještě", "taky", "nebo",
+            "jsou", "jsem", "řekni", "vysvětli", "tento", "dobrý", "velmi", "prosím",
+        },
+        "en": {
+            "the", "and", "is", "are", "was", "were", "what", "how", "why", "when",
+            "where", "who", "which", "this", "that", "with", "from", "for", "you",
+            "your", "can", "could", "would", "should", "please", "create", "build",
+            "make", "write", "explain", "hello", "hi", "hey", "thanks", "thank",
+            "help", "show", "tell", "about", "into", "have", "has", "do", "does",
+            "don't", "english", "translate", "answer", "code", "please", "need",
+        },
+        "de": {
+            "ich", "du", "sie", "wir", "ihr", "und", "oder", "aber", "nicht", "ist",
+            "sind", "war", "wie", "was", "warum", "wann", "wo", "bitte", "danke",
+            "hallo", "guten", "kannst", "erstelle", "schreibe", "erkläre", "mit",
+            "für", "von", "auf", "ein", "eine", "der", "die", "das", "deutsch",
+        },
+        "es": {
+            "hola", "gracias", "favor", "qué", "que", "cómo", "como", "cuándo",
+            "dónde", "eres", "está", "están", "para", "con", "una", "uno", "los",
+            "las", "del", "puedes", "crea", "escribe", "explica", "español", "por",
+        },
+        "fr": {
+            "bonjour", "salut", "merci", "pourquoi", "comment", "quand", "où",
+            "est", "sont", "avec", "pour", "dans", "les", "des", "une", "peux",
+            "écris", "explique", "français", "quoi", "très", "bonjour", "fait",
+        },
+        "pl": {
+            "cześć", "dziękuję", "proszę", "jak", "dlaczego", "gdzie", "jest",
+            "są", "nie", "tak", "możesz", "napisz", "stwórz", "wyjaśnij",
+            "polsku", "oraz", "bardzo", "czy", "to", "dla",
+        },
+        "hu": {
+            "szia", "köszönöm", "kérem", "hogyan", "miért", "mikor", "hol",
+            "vagy", "van", "vannak", "nem", "igen", "tudsz", "írj", "magyarázd",
+            "magyarul", "hogy", "ez", "az", "egy", "és", "vagyok",
+        },
+        "it": {
+            "ciao", "grazie", "come", "cosa", "perché", "quando", "dove",
+            "sono", "sei", "con", "per", "della", "degli", "puoi", "scrivi",
+            "spiega", "crea", "italiano", "buongiorno", "molto",
+        },
+    }
+
+    for w in words:
+        for lang, vocab in lex.items():
+            if w in vocab:
+                scores[lang] += 3
+
+    # Diakritika špecifická pre slovenčinu/češtinu ak nerozhodli vyššie znaky
+    if any(c in low for c in "áéíóúýčďňšťž"):
+        scores["sk"] += 1
+        scores["cs"] += 1
+
+    best_lang, best_score = max(scores.items(), key=lambda kv: kv[1])
+    if best_score < 2:
+        return fallback_locale
+    return best_lang
+
+
+def ensure_dynamic_locale_pack(lang_code: str, api_keys: List[str]) -> None:
+    """Ak používateľ napíše v jazyku mimo statických slovníkov, raz preloží UI a uloží do cache."""
+    if lang_code in I18N or not api_keys or not HAS_GENAI or genai is None or types is None:
+        return
+    dyn = st.session_state.setdefault("vesper_dynamic_i18n", {})
+    if isinstance(dyn.get(lang_code), dict) and len(dyn[lang_code]) > 20:
+        return
+
+    src_pack = I18N["en"]
+    lang_name = get_language_name(lang_code)
+    prompt = (
+        f"Translate all values of this JSON object into {lang_name} (keep all JSON keys identical, "
+        f"keep placeholders like {{ws}}, {{saved}}, {{n}}, `[...]`, `.md`, `.json`, `Vesper`, `Live` intact). "
+        f"Return ONLY valid JSON:\n{json.dumps(src_pack, ensure_ascii=False)}"
+    )
+    for key in api_keys[:2]:
+        try:
+            client = get_cached_genai_client(key) or genai.Client(api_key=key)
+            cfg_kw: Dict[str, Any] = {"response_mime_type": "application/json"}
+            if hasattr(types, "ThinkingConfig"):
+                cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+            resp = client.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(**cfg_kw),
+            )
+            raw_txt = (getattr(resp, "text", None) or "").strip()
+            parsed = json.loads(raw_txt)
+            if isinstance(parsed, dict) and len(parsed) >= 20:
+                dyn[lang_code] = {str(k): str(v) for k, v in parsed.items()}
+                return
+        except Exception:
+            continue
+
 
 
 # ==============================================================================
@@ -974,6 +2473,7 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "knowledge": st.session_state.get("vesper_knowledge", []),
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
             "active_thread": st.session_state.get("vesper_active_thread", "thread_welcome"),
+            "dynamic_i18n": st.session_state.get("vesper_dynamic_i18n", {}),
         }
         payload_json = json.dumps(payload, ensure_ascii=False)
         now_ts = time.time()
@@ -1097,6 +2597,8 @@ def init_workspace_state() -> None:
 
             if saved_doc.get("updated_at"):
                 st.session_state["vesper_last_saved_at"] = saved_doc["updated_at"]
+            if isinstance(saved_doc.get("dynamic_i18n"), dict):
+                st.session_state["vesper_dynamic_i18n"] = saved_doc["dynamic_i18n"]
 
     if "vesper_prefs" not in st.session_state:
         st.session_state.vesper_prefs = _default_prefs()
@@ -1257,6 +2759,44 @@ def inject_vesper_theme_css(theme: str) -> None:
             font-size: 0.84rem !important;
             transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease !important;
             box-shadow: none !important;
+        }}
+
+        /* Čisté neorezané ikony v riadkoch bočného panela (★ / ✕) */
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] {{
+            gap: 0.28rem !important;
+            align-items: center !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] .stButton > button {{
+            padding: 0.34rem 0.25rem !important;
+            min-width: 0 !important;
+            min-height: 2.25rem !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:first-child .stButton > button {{
+            padding: 0.34rem 0.6rem !important;
+            justify-content: flex-start !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] .stButton > button p {{
+            margin: 0 !important;
+            line-height: 1.15 !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) .stButton > button,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(3) .stButton > button {{
+            font-size: 0.96rem !important;
+            padding: 0.3rem 0.08rem !important;
+        }}
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) .stButton > button div,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(3) .stButton > button div,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) .stButton > button p,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(3) .stButton > button p {{
+            overflow: visible !important;
+            text-overflow: clip !important;
+            width: auto !important;
         }}
 
         .stButton > button:hover {{
@@ -1477,8 +3017,21 @@ def inject_vesper_theme_css(theme: str) -> None:
             border: none !important;
             border-radius: 999px !important;
             color: var(--v-text-sec) !important;
-            font-size: 1.15rem !important;
+            font-size: 0.92rem !important;
+            font-weight: 500 !important;
             min-height: 2.3rem !important;
+            padding: 0.25rem 0.5rem !important;
+            white-space: nowrap !important;
+            min-width: 0 !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) button[data-testid="stPopoverButton"] {{
+            font-size: 1.2rem !important;
+            padding: 0.2rem 0.45rem !important;
+        }}
+
+        div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) button[data-testid="stPopoverButton"] svg {{
+            display: none !important;
         }}
 
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) .stButton > button[kind="primary"] {{
@@ -1488,6 +3041,8 @@ def inject_vesper_theme_css(theme: str) -> None:
             min-height: 2.35rem !important;
             font-size: 1rem !important;
             font-weight: 700 !important;
+            padding: 0.25rem 0.5rem !important;
+            min-width: 0 !important;
         }}
 
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.vesper-pill-hook) .stButton > button[kind="primary"]:hover {{
@@ -1642,7 +3197,7 @@ def create_new_thread(persona_id: str = "architect", locale: str = "sk") -> str:
     """Vytvorí novú prázdnu konverzáciu a vráti jej ID."""
     tid = f"thread_{int(time.time() * 1000)}"
     p_info = PERSONAS.get(persona_id, PERSONAS["general"])
-    default_title = "Nový rozhovor" if locale == "sk" else "New thread"
+    default_title = get_i18n(locale)["new_chat"]
     st.session_state.vesper_threads[tid] = {
         "id": tid,
         "title": default_title,
@@ -1661,18 +3216,19 @@ def create_new_thread(persona_id: str = "architect", locale: str = "sk") -> str:
 
 
 def format_relative_time(ts: float, locale: str = "sk") -> str:
-    """Naformátuje relatívny čas bez prebytočných mikrotextov."""
+    """Naformátuje relatívny čas v aktuálnom jazyku rozhrania."""
+    t = get_i18n(locale)
     diff = max(0, int(time.time() - ts))
     if diff < 60:
-        return "Práve teraz" if locale == "sk" else "Just now"
+        return t["time_just_now"]
     mins = diff // 60
     if mins < 60:
-        return f"pred {mins} min" if locale == "sk" else f"{mins}m ago"
+        return t["time_min_ago"].format(n=mins)
     hrs = mins // 60
     if hrs < 24:
-        return f"pred {hrs} h" if locale == "sk" else f"{hrs}h ago"
+        return t["time_hr_ago"].format(n=hrs)
     days = hrs // 24
-    return f"pred {days} d" if locale == "sk" else f"{days}d ago"
+    return t["time_day_ago"].format(n=days)
 
 
 def build_knowledge_context() -> str:
@@ -1795,8 +3351,9 @@ def expand_slash_command(prompt_text: str, active_persona: str) -> Tuple[str, st
         cmd = cmd_def["cmd"]
         if stripped.lower() == cmd or stripped.lower().startswith(cmd + " "):
             rest = stripped[len(cmd):].strip()
-            prefix = cmd_def["prefix_sk"] if locale == "sk" else cmd_def["prefix_en"]
-            expanded = prefix + (rest if rest else "modernú ukážku")
+            detected = detect_language_from_text(rest, fallback_locale=locale) if rest else locale
+            prefix = cmd_def["prefix_sk"] if detected == "sk" else cmd_def["prefix_en"]
+            expanded = prefix + (rest if rest else "modern example")
             return expanded, cmd_def["persona"]
     return prompt_text, active_persona
 
@@ -2361,10 +3918,11 @@ def run_vesper_live_turn(
             recent_ctx_lines.append(f"Vesper: {item['assistant_text']}")
     recent_ctx = "\n".join(recent_ctx_lines)
 
+    target_lang_name = get_language_name(locale)
     live_sys = (
         "Voláš sa Vesper a si v živom hlasovom režime (Vesper Live). "
         "Odpovedaj prirodzene, svižne, priateľsky a konverzačne ako v živom rozhovore — krátko a jasne (zvyčajne 1 až 4 vety bez dlhých zoznamov alebo Markdown znakov, pokiaľ používateľ nežiada podrobné vysvetlenie). "
-        f"Komunikuj predvolene v {'slovenčine' if locale == 'sk' else 'angličtine'} (prispôsob sa jazyku hlasu používateľa)."
+        f"POVINNÝ JAZYK: Odpovedaj VÝHRADNE v jazyku používateľa (aktuálne zistený jazyk: {target_lang_name}, kód: {locale}). Ak používateľ hovorí alebo píše v inom jazyku, okamžite prejdi do jeho jazyka."
     )
     if memory_ctx:
         live_sys = f"{live_sys}\n\n{memory_ctx}"
@@ -2505,7 +4063,7 @@ def build_sandbox_html(kind: str, code_str: str, theme: str) -> str:
 
 def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale: str, theme: str) -> None:
     """Vykreslí pravý rozdelený panel Štúdia Artefaktov so živým editorom a exportom."""
-    t = I18N[locale]
+    t = get_i18n(locale)
     artifacts = collect_thread_artifacts(thread)
 
     with column_container:
@@ -2514,7 +4072,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
             <div class="vesper-card" style="margin-bottom: 12px;">
                 <div style="display:flex; align-items:center; justify-content:space-between;">
                     <span class="vesper-display" style="font-size:1rem; font-weight:700;">{t['studio_title']}</span>
-                    <span class="font-mono" style="font-size:0.75rem; color:var(--v-text-sec);">{len(artifacts)} artefaktov</span>
+                    <span class="font-mono" style="font-size:0.75rem; color:var(--v-text-sec);">{len(artifacts)} {t['studio_artifacts_word']}</span>
                 </div>
             </div>
             """,
@@ -2522,12 +4080,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
         )
 
         if not artifacts:
-            st.info(
-                "V tomto rozhovore zatiaľ nie je žiadny blok kódu, HTML, SVG ani CSV dát. "
-                "Skúste napísať napríklad `/ui kalkulačka hypotéky` alebo `/svg schéma dát`."
-                if locale == "sk"
-                else "No HTML, SVG, CSV, or code artifacts detected yet. Try `/ui loan calculator`."
-            )
+            st.info(t["studio_empty_info"])
             return
 
         # Prepínač verzií artefaktov
@@ -2539,7 +4092,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
         if len(artifacts) > 1:
             options = [f"{i + 1}. {a['title']} ({a['language']})" for i, a in enumerate(artifacts)]
             chosen_label = st.selectbox(
-                "Verzia artefaktu" if locale == "sk" else "Artifact version",
+                t["studio_version_lbl"],
                 options=options,
                 index=current_idx,
                 key="studio_artifact_selector",
@@ -2559,7 +4112,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
         current_code = st.session_state[editor_state_key]
         lines_cnt = len(current_code.splitlines())
 
-        st.caption(f"{art['language'].upper()} · {lines_cnt} riadkov · {len(current_code)} znakov")
+        st.caption(f"{art['language'].upper()} · {lines_cnt} {t['studio_lines_word']} · {len(current_code)} {t['studio_chars_word']}")
 
         # Podľa typu artefaktu zostavíme vhodné záložky
         if kind in ("html", "svg"):
@@ -2584,7 +4137,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                 if rows and HAS_PANDAS and pd is not None:
                     df = pd.DataFrame(rows)
                     st.dataframe(df, use_container_width=True, height=400)
-                    st.caption(f"Počet riadkov: {len(df)} · Stĺpce: {len(df.columns)}")
+                    st.caption(f"{t['studio_rows_lbl']}: {len(df)} · {t['studio_cols_lbl']}: {len(df.columns)}")
                 elif rows:
                     st.table(rows)
                 else:
@@ -2606,7 +4159,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                 if parsed_json is not None:
                     st.json(parsed_json)
                 else:
-                    st.warning("JSON obsahuje syntaktickú chybu — skontrolujte ho v editore.")
+                    st.warning(t["studio_json_err"])
                     st.code(current_code, language="json")
             with tab_editor:
                 updated_code = st.text_area(
@@ -2646,7 +4199,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
             )
         with col_reset:
             if st.session_state[editor_state_key] != art["code"]:
-                if st.button("Obnoviť" if locale == "sk" else "Revert", use_container_width=True, key=f"rev_{art_key}"):
+                if st.button(t["revert_btn"], use_container_width=True, key=f"rev_{art_key}"):
                     st.session_state[editor_state_key] = art["code"]
                     st.rerun()
 
@@ -2656,7 +4209,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
 # ==============================================================================
 def render_sidebar(locale: str) -> Optional[Any]:
     """Vykreslí bočný panel a vráti prípadne priložený súbor."""
-    t = I18N[locale]
+    t = get_i18n(locale)
     prefs = st.session_state.vesper_prefs
     threads = st.session_state.vesper_threads
     active_id = st.session_state.vesper_active_thread
@@ -2673,7 +4226,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 </svg>
                 <div>
                     <div class="vesper-display" style="font-size:1.25rem; font-weight:700; line-height:1.1;">{APP_NAME}</div>
-                    <div style="font-size:0.72rem; color:var(--v-text-sec);">Workspace · Studio</div>
+                    <div style="font-size:0.72rem; color:var(--v-text-sec);">{t['subtitle_ws']}</div>
                 </div>
             </div>
             """,
@@ -2732,15 +4285,18 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     continue
             filtered_threads.append(item)
 
-        # Zobrazenie vlákien
+        # Zobrazenie vlákien s čistými neorezanými ikonami
+        default_titles = {"Nový rozhovor", "New thread", t["new_chat"]}
         for item in filtered_threads[:18]:
             tid = item["id"]
             is_active = tid == active_id
             pin_prefix = "★ " if item.get("pinned") else ""
             raw_title = item.get("title", t["new_chat"])
-            short_lbl = f"{pin_prefix}{raw_title[:28]}{'...' if len(raw_title) > 28 else ''}"
+            if not item.get("messages") and raw_title in default_titles:
+                raw_title = t["new_chat"]
+            short_lbl = f"{pin_prefix}{raw_title[:24]}{'...' if len(raw_title) > 24 else ''}"
 
-            c_sel, c_pin, c_del = st.columns([5.2, 1.1, 1.1])
+            c_sel, c_pin, c_del = st.columns([4.3, 1.35, 1.35], gap="small")
             with c_sel:
                 if st.button(
                     short_lbl,
@@ -2755,7 +4311,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
             with c_pin:
                 if st.button(
                     "★" if item.get("pinned") else "☆",
-                    help="Pripnúť / Odopnúť" if locale == "sk" else "Pin / Unpin",
+                    help=t["pin_help"],
                     use_container_width=True,
                     key=f"pin_thread_{tid}",
                 ):
@@ -2764,8 +4320,8 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     st.rerun()
             with c_del:
                 if st.button(
-                    "×",
-                    help="Odstrániť" if locale == "sk" else "Delete",
+                    "✕",
+                    help=t["delete_help"],
                     use_container_width=True,
                     key=f"del_thread_{tid}",
                 ):
@@ -2794,7 +4350,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 t["persona_label"],
                 options=persona_keys,
                 index=persona_keys.index(cur_persona),
-                format_func=lambda k: PERSONAS[k]["label_sk" if locale == "sk" else "label_en"],
+                format_func=lambda k: get_persona_label(k, locale),
                 key=f"persona_sel_{active_id}",
             )
             if new_persona != cur_persona:
@@ -2856,29 +4412,11 @@ def render_sidebar(locale: str) -> Optional[Any]:
             key="vesper_file_uploader",
         )
 
-        st.markdown("---")
-
-        # Vzhľad a jazyk
-        c_theme, c_lang = st.columns([1.4, 1.0])
-        with c_theme:
-            is_dark = prefs.get("theme", "dark") == "dark"
-            lbl = t["theme_toggle_light"] if is_dark else t["theme_toggle_dark"]
-            if st.button(lbl, use_container_width=True, key="btn_toggle_theme"):
-                prefs["theme"] = "light" if is_dark else "dark"
-                save_workspace_to_db()
-                st.rerun()
-        with c_lang:
-            next_loc = "EN" if locale == "sk" else "SK"
-            if st.button(f"Jazyk: {next_loc}", use_container_width=True, key="btn_toggle_locale"):
-                prefs["locale"] = "en" if locale == "sk" else "sk"
-                save_workspace_to_db()
-                st.rerun()
-
         # Premenovanie aktívneho vlákna, Profil priestoru a API kľúč
         if current_thread:
-            with st.expander("Premenovať / Priestor / API" if locale == "sk" else "Rename / Profile / API"):
+            with st.expander(t["expander_tools"]):
                 new_t_title = st.text_input(
-                    "Názov rozhovoru" if locale == "sk" else "Thread title",
+                    t["thread_title_label"],
                     value=current_thread.get("title", ""),
                     key=f"rename_inp_{active_id}",
                 )
@@ -2888,12 +4426,12 @@ def render_sidebar(locale: str) -> Optional[Any]:
 
                 cur_ws = get_active_workspace_id()
                 ws_input = st.text_input(
-                    "ID priestoru (automatické ukladanie)" if locale == "sk" else "Workspace ID (auto-saved)",
+                    t["workspace_id_label"],
                     value=cur_ws,
-                    help="Pod týmto názvom Vesper ukladá vaše rozhovory na serveri." if locale == "sk" else "Vesper auto-saves threads under this workspace ID.",
+                    help=t["workspace_id_help"],
                     key="sidebar_ws_id_input",
                 )
-                if st.button("Prepnúť priestor" if locale == "sk" else "Switch workspace", use_container_width=True, key="btn_switch_ws"):
+                if st.button(t["switch_workspace_btn"], use_container_width=True, key="btn_switch_ws"):
                     target_ws = _sanitize_workspace_id(ws_input)
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
@@ -2906,10 +4444,10 @@ def render_sidebar(locale: str) -> Optional[Any]:
 
                 diag = inspect_secrets_diagnostics()
                 st.caption(
-                    f"Aktívne kľúče: {diag['total_keys']} ({', '.join(diag['masked_keys']) or 'žiadny'})"
+                    f"{t['active_keys_label']}: {diag['total_keys']} ({', '.join(diag['masked_keys']) or t['no_key_word']})"
                 )
                 manual_k = st.text_input(
-                    "Vlastný Gemini API kľúč (voliteľné):",
+                    t["manual_key_label"],
                     type="password",
                     placeholder="AIzaSy...",
                     key="sidebar_manual_api_key",
@@ -2925,26 +4463,23 @@ def render_sidebar(locale: str) -> Optional[Any]:
 # ==============================================================================
 def render_prompt_library_view(locale: str) -> None:
     """Vykreslí vyhľadávateľnú galériu 24 odborných šablón promptov."""
-    t = I18N[locale]
+    t = get_i18n(locale)
     st.markdown(f"## {t['tab_prompts']}")
-    st.caption(
-        "Vyberte si šablónu, prípadne upravte premenné v hranatých zátvorkách `[...]` a spustite ju jedným kliknutím."
-        if locale == "sk"
-        else "Pick a template, customize bracketed placeholders `[...]`, and launch with one click."
-    )
+    st.caption(t["prompts_subtitle"])
 
     c_search, c_cat = st.columns([2, 1])
     with c_search:
         q = st.text_input(
-            "Hľadať v šablónach" if locale == "sk" else "Filter templates",
-            placeholder="Napr. SQL, SVG, cash-flow, audit...",
+            t["prompts_search_ph"],
+            placeholder=t["prompts_search_ph"],
             label_visibility="collapsed",
             key="pl_search",
         )
     with c_cat:
-        categories = ["Všetky"] + sorted(list({p["category"] for p in PROMPT_LIBRARY}))
+        all_lbl = t["prompts_all_cat"]
+        categories = [all_lbl] + sorted(list({p["category"] for p in PROMPT_LIBRARY}))
         cat = st.selectbox(
-            "Kategória",
+            t["rule_cat_lbl"],
             options=categories,
             label_visibility="collapsed",
             key="pl_cat",
@@ -2954,7 +4489,7 @@ def render_prompt_library_view(locale: str) -> None:
     filtered = [
         p
         for p in PROMPT_LIBRARY
-        if (cat == "Všetky" or p["category"] == cat)
+        if (cat == all_lbl or p["category"] == cat)
         and (
             not q_low
             or q_low in p["title_sk"].lower()
@@ -2965,15 +4500,16 @@ def render_prompt_library_view(locale: str) -> None:
     ]
 
     if not filtered:
-        st.info("Žiadna šablóna nezodpovedá hľadaniu." if locale == "sk" else "No matching templates.")
+        st.info(t["prompts_empty"])
         return
 
     cols = st.columns(2)
+    lang_key = "sk" if locale == "sk" else "en"
     for idx, item in enumerate(filtered):
-        title = item["title_sk" if locale == "sk" else "title_en"]
-        desc = item["desc_sk" if locale == "sk" else "desc_en"]
-        body = item["prompt_sk" if locale == "sk" else "prompt_en"]
-        p_label = PERSONAS[item["persona"]]["label_sk" if locale == "sk" else "label_en"]
+        title = item[f"title_{lang_key}"]
+        desc = item[f"desc_{lang_key}"]
+        body = item[f"prompt_{lang_key}"]
+        p_label = get_persona_label(item["persona"], locale)
 
         with cols[idx % 2]:
             st.markdown(
@@ -2986,16 +4522,16 @@ def render_prompt_library_view(locale: str) -> None:
                 """,
                 unsafe_allow_html=True,
             )
-            with st.expander("Upraviť a spustiť" if locale == "sk" else "Customize & Run"):
+            with st.expander(t["prompts_customize"]):
                 edited = st.text_area(
-                    "Text šablóny",
+                    "Template",
                     value=body,
                     height=110,
                     key=f"tpl_edit_{item['id']}",
                     label_visibility="collapsed",
                 )
                 if st.button(
-                    "Spustiť v novom rozhovore" if locale == "sk" else "Run in new thread",
+                    t["prompts_run"],
                     type="primary",
                     use_container_width=True,
                     key=f"tpl_run_{item['id']}",
@@ -3008,7 +4544,7 @@ def render_prompt_library_view(locale: str) -> None:
 
 def render_memory_and_data_view(locale: str) -> None:
     """Vykreslí správu Projektovej Pamäte, profilu, štatistík a JSON zálohovania."""
-    t = I18N[locale]
+    t = get_i18n(locale)
     prefs = st.session_state.vesper_prefs
     threads = st.session_state.vesper_threads
     knowledge = st.session_state.vesper_knowledge
@@ -3049,21 +4585,21 @@ def render_memory_and_data_view(locale: str) -> None:
             c_t, c_c = st.columns([2, 1])
             with c_t:
                 rule_title = st.text_input(
-                    "Názov pravidla" if locale == "sk" else "Rule title",
-                    placeholder="Napr. Databázová konvencia",
+                    t["rule_title_lbl"],
+                    placeholder="...",
                 )
             with c_c:
                 rule_cat = st.selectbox(
-                    "Kategória",
+                    t["rule_cat_lbl"],
                     options=["Architektúra", "Štýl", "Kontext", "Fakty"],
                 )
             rule_body = st.text_area(
-                "Obsah pravidla" if locale == "sk" else "Rule content",
-                placeholder="Všetky SQL tabuľky používajú snake_case a UUID primárne kľúče...",
+                t["rule_body_lbl"],
+                placeholder="...",
                 height=80,
             )
             submitted = st.form_submit_button(
-                "Pridať do pamäte" if locale == "sk" else "Add rule",
+                t["add_rule_btn"],
                 type="primary",
             )
             if submitted and rule_title.strip() and rule_body.strip():
@@ -3095,7 +4631,7 @@ def render_memory_and_data_view(locale: str) -> None:
             with b_en:
                 prev_en = bool(item.get("enabled", True))
                 toggled = st.checkbox(
-                    "Aktívne" if locale == "sk" else "Enabled",
+                    t["enabled_lbl"],
                     value=prev_en,
                     key=f"kn_chk_{kid}_{k_idx}",
                 )
@@ -3103,38 +4639,38 @@ def render_memory_and_data_view(locale: str) -> None:
                 if toggled != prev_en:
                     save_workspace_to_db()
             with b_del:
-                if st.button("Zmazať" if locale == "sk" else "Delete", key=f"kn_del_{kid}_{k_idx}", use_container_width=True):
+                if st.button(t["delete_lbl"], key=f"kn_del_{kid}_{k_idx}", use_container_width=True):
                     knowledge.pop(k_idx)
                     save_workspace_to_db()
                     st.rerun()
 
     # Pravý stĺpec: Osobné nastavenia + Trvalé ukladanie + Záloha & Obnova
     with col_right:
-        st.markdown("### Osobné nastavenia modelu" if locale == "sk" else "### Personal Model Settings")
+        st.markdown(f"### {t['personal_settings_title']}")
         old_un = prefs.get("user_name", "")
         old_ur = prefs.get("user_role", "")
         old_ci = prefs.get("custom_instructions", "")
         old_temp = float(prefs.get("temperature", 0.55))
 
         prefs["user_name"] = st.text_input(
-            "Vaše meno (voliteľné)" if locale == "sk" else "Your name (optional)",
+            t["user_name_lbl"],
             value=old_un,
             key="pref_user_name",
         )
         prefs["user_role"] = st.text_input(
-            "Vaša rola / odbor" if locale == "sk" else "Your role / domain",
+            t["user_role_lbl"],
             value=old_ur,
-            placeholder="Napr. Full-Stack vývojár / Analytik",
+            placeholder="Full-Stack / Analyst...",
             key="pref_user_role",
         )
         prefs["custom_instructions"] = st.text_area(
-            "Trvalé inštrukcie pre odpovede" if locale == "sk" else "Custom instructions",
+            t["custom_instr_lbl"],
             value=old_ci,
             height=90,
             key="pref_custom_instr",
         )
         prefs["temperature"] = st.slider(
-            "Kreativita (Temperature)" if locale == "sk" else "Temperature",
+            t["temp_lbl"],
             min_value=0.0,
             max_value=1.0,
             value=old_temp,
@@ -3150,22 +4686,11 @@ def render_memory_and_data_view(locale: str) -> None:
             save_workspace_to_db()
 
         st.markdown("---")
-        st.markdown("### Automatické ukladanie histórie" if locale == "sk" else "### Automatic Conversation Persistence")
+        st.markdown(f"### {t['persistence_title']}")
         saved_at = st.session_state.get("vesper_last_saved_at")
-        saved_lbl = (
-            format_relative_time(float(saved_at), locale)
-            if saved_at
-            else ("Aktívne (pri ďalšej správe)" if locale == "sk" else "Ready (saves on next edit)")
-        )
-        st.caption(
-            f"Priestor `{get_active_workspace_id()}` · Posledné uloženie: **{saved_lbl}**. "
-            "Rozhovory sa automaticky obnovia aj po zatvorení prehliadača alebo obnovení stránky (F5). "
-            "Pri reštarte celého servera na Streamlit Cloud odporúčame stiahnuť JSON zálohu nižšie."
-            if locale == "sk"
-            else f"Workspace `{get_active_workspace_id()}` · Last saved: **{saved_lbl}**. "
-            "Conversations reload automatically after closing or refreshing the browser."
-        )
-        if st.button("Vymazať históriu na serveri" if locale == "sk" else "Clear saved server history", key="btn_clear_server_db"):
+        saved_lbl = format_relative_time(float(saved_at), locale) if saved_at else t["persistence_ready"]
+        st.caption(t["persistence_desc"].format(ws=get_active_workspace_id(), saved=saved_lbl))
+        if st.button(t["clear_history_btn"], key="btn_clear_server_db"):
             clear_workspace_in_db()
             st.session_state.vesper_threads = _default_threads()
             st.session_state.vesper_active_thread = "thread_welcome"
@@ -3176,7 +4701,7 @@ def render_memory_and_data_view(locale: str) -> None:
         st.markdown(f"### {t['backup_title']}")
         backup_str = build_workspace_backup_json()
         st.download_button(
-            label="Stiahnuť kompletnú zálohu (.json)" if locale == "sk" else "Download full backup (.json)",
+            label=t["backup_dl_btn"],
             data=backup_str,
             file_name=f"vesper_backup_{datetime.now().strftime('%Y%m%d_%H%M')}.json",
             mime="application/json",
@@ -3184,13 +4709,13 @@ def render_memory_and_data_view(locale: str) -> None:
         )
 
         uploaded_backup = st.file_uploader(
-            "Obnoviť zo zálohy (.json)" if locale == "sk" else "Restore from backup (.json)",
+            t["backup_restore_lbl"],
             type=["json"],
             key="backup_restore_uploader",
         )
         if uploaded_backup is not None:
             raw_txt = uploaded_backup.getvalue().decode("utf-8", errors="ignore")
-            if st.button("Aplikovať zálohu" if locale == "sk" else "Apply backup", type="primary", use_container_width=True):
+            if st.button(t["backup_apply_btn"], type="primary", use_container_width=True):
                 ok, msg = restore_workspace_from_json(raw_txt)
                 if ok:
                     st.success(msg)
@@ -3203,12 +4728,12 @@ def render_memory_and_data_view(locale: str) -> None:
 # 14. HLAVNÝ PRACOVNÝ PRIESTOR (KONVERZÁCIA + SPLIT-SCREEN ŠTÚDIO)
 # ==============================================================================
 def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
-    """Vykreslí čistú hornú lištu na prepínanie pohľadov, Live hlasu, export a Štúdio Artefaktov."""
-    t = I18N[locale]
+    """Vykreslí čistú hornú lištu na prepínanie pohľadov, export a Štúdio Artefaktov."""
+    t = get_i18n(locale)
     active_view = st.session_state.vesper_active_view
     artifacts = collect_thread_artifacts(active_thread)
 
-    c_nav1, c_nav_live, c_nav2, c_nav3, c_spacer, c_exp, c_studio = st.columns([1.15, 0.95, 1.25, 1.15, 0.9, 0.95, 1.25])
+    c_nav1, c_nav2, c_nav3, c_spacer, c_exp, c_studio = st.columns([1.25, 1.35, 1.25, 1.55, 0.95, 1.25])
     with c_nav1:
         if st.button(
             t["tab_chat"],
@@ -3217,15 +4742,6 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
             key="nav_chat",
         ):
             st.session_state.vesper_active_view = "chat"
-            st.rerun()
-    with c_nav_live:
-        if st.button(
-            f"🎙 {t['tab_live']}",
-            type="primary" if active_view == "live" else "secondary",
-            use_container_width=True,
-            key="nav_live",
-        ):
-            st.session_state.vesper_active_view = "live"
             st.rerun()
     with c_nav2:
         if st.button(
@@ -3278,20 +4794,21 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
 
 def render_live_voice_orb(state_mode: str, theme: str, locale: str) -> None:
     """Vykreslí čistú interaktívnu zvukovú sféru Vesper Live (bez externých závislostí)."""
+    t = get_i18n(locale)
     is_dark = theme == "dark"
     bg = "#0B0D10" if is_dark else "#FAF9F6"
     fg = "#F4F4F5" if is_dark else "#1C1917"
     sub = "#A1A1AA" if is_dark else "#57534E"
     if state_mode == "speaking":
-        status_txt = "Vesper hovorí..." if locale == "sk" else "Vesper speaking..."
+        status_txt = t["live_orb_speaking"]
         pulse_speed = "1.2s"
         ring_alpha = "0.45"
     elif state_mode == "listening":
-        status_txt = "Spracúvam hlas..." if locale == "sk" else "Processing voice..."
+        status_txt = t["live_orb_listening"]
         pulse_speed = "1.6s"
         ring_alpha = "0.38"
     else:
-        status_txt = "Pripravený na rozhovor" if locale == "sk" else "Ready to talk"
+        status_txt = t["live_orb_ready"]
         pulse_speed = "3.4s"
         ring_alpha = "0.22"
 
@@ -3369,22 +4886,17 @@ def render_live_voice_orb(state_mode: str, theme: str, locale: str) -> None:
 
 def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any]) -> None:
     """Vykreslí plnohodnotný režim Vesper Live pre hlasovú konverzáciu v štýle Gemini Live."""
+    t = get_i18n(locale)
     prefs = st.session_state.vesper_prefs
     turns: List[Dict[str, Any]] = st.session_state.vesper_live_turns
     available_keys = get_all_gemini_api_keys()
 
     c_head, c_back = st.columns([4, 1.2])
     with c_head:
-        st.markdown(
-            "## Vesper Live" if locale == "sk" else "## Vesper Live Voice"
-        )
-        st.caption(
-            "Hlasová konverzácia v reálnom čase cez Gemini Live API (16kHz vstup / 24kHz hlasová odpoveď)."
-            if locale == "sk"
-            else "Real-time voice conversation powered by Gemini Live API (16kHz input / 24kHz spoken output)."
-        )
+        st.markdown(f"## {t['live_title']}")
+        st.caption(t["live_subtitle"])
     with c_back:
-        if st.button("← Späť do chatu" if locale == "sk" else "← Back to chat", use_container_width=True, key="live_back_btn"):
+        if st.button(t["live_back_btn"], use_container_width=True, key="live_back_btn"):
             st.session_state.vesper_active_view = "chat"
             st.rerun()
 
@@ -3404,7 +4916,7 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
             cur_voice = "Zephyr"
         old_voice = prefs.get("live_voice", "Zephyr")
         picked_voice = st.selectbox(
-            "Hlas Vespera" if locale == "sk" else "Vesper Voice",
+            t["live_voice_lbl"],
             options=voice_ids,
             index=voice_ids.index(cur_voice),
             format_func=lambda vid: next(
@@ -3420,13 +4932,13 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         c_opt1, c_opt2 = st.columns(2)
         with c_opt1:
             prefs["live_autoplay"] = st.toggle(
-                "Automatické prehratie" if locale == "sk" else "Autoplay voice",
+                t["live_autoplay_lbl"],
                 value=old_autoplay,
                 key="live_autoplay_toggle",
             )
         with c_opt2:
             prefs["live_sync_thread"] = st.toggle(
-                "Ukladať do chatu" if locale == "sk" else "Save to thread",
+                t["live_sync_lbl"],
                 value=old_sync,
                 key="live_sync_toggle",
             )
@@ -3441,19 +4953,13 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         audio_clip = None
         if hasattr(st, "audio_input"):
             audio_clip = st.audio_input(
-                "Kliknite na mikrofón, povedzte otázku a zastavte nahrávanie:"
-                if locale == "sk"
-                else "Tap the microphone, speak your message, and stop recording:",
+                t["live_mic_lbl"],
                 key="vesper_live_mic",
             )
         else:
-            st.info(
-                "Pre priamy mikrofón aktualizujte Streamlit (`streamlit>=1.40.0`). Nižšie môžete nahrať WAV alebo písať."
-                if locale == "sk"
-                else "Upgrade to Streamlit>=1.40.0 for direct mic capture, or upload WAV / type below."
-            )
+            st.info(t["live_empty_info"])
             audio_clip = st.file_uploader(
-                "Nahrať hlasovú správu (.wav)" if locale == "sk" else "Upload voice clip (.wav)",
+                t["attach_label"],
                 type=["wav"],
                 key="vesper_live_wav_upload",
             )
@@ -3461,20 +4967,14 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
     with c_right:
         c_t1, c_t2 = st.columns([3, 1])
         with c_t1:
-            st.markdown(
-                "### Živý prepis a hlasové odpovede" if locale == "sk" else "### Live Transcript & Audio"
-            )
+            st.markdown(f"### {t['live_transcript_title']}")
         with c_t2:
-            if turns and st.button("Vyčistiť" if locale == "sk" else "Clear", use_container_width=True, key="live_clear_btn"):
+            if turns and st.button(t["live_clear_btn"], use_container_width=True, key="live_clear_btn"):
                 st.session_state.vesper_live_turns = []
                 st.rerun()
 
         if not turns:
-            st.info(
-                "Stlačte mikrofón vľavo alebo napíšte vetu nižšie — Vesper odpovie prirodzeným hlasom aj textovým prepisom."
-                if locale == "sk"
-                else "Tap the microphone on the left or type below — Vesper replies with live spoken audio and transcript."
-            )
+            st.info(t["live_empty_info"])
         else:
             newest_idx = len(turns) - 1
             supports_autoplay = "autoplay" in inspect.signature(st.audio).parameters
@@ -3493,9 +4993,8 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
                             audio_kw["autoplay"] = idx == newest_idx and bool(prefs.get("live_autoplay", True))
                         st.audio(turn["wav_bytes"], **audio_kw)
                     elif idx == newest_idx and turn.get("assistant_text"):
-                        # Ak prehliadač nedostal WAV stream, ponúkne sa plynulé lokálne čítanie Web Speech API
                         safe_speak = json.dumps(turn["assistant_text"])
-                        lang_code = "sk-SK" if locale == "sk" else "en-US"
+                        lang_code = SPEECH_LANG_TAGS.get(locale, "en-US")
                         components.html(
                             f"""<script>
                             try {{
@@ -3512,9 +5011,7 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
 
     # Spodné textové pole MIMO st.columns() — Streamlit zakazuje st.chat_input vo vnútri stĺpcov
     live_text_val = st.chat_input(
-        "Alebo napíšte správu a Vesper vám odpovie hlasom..."
-        if locale == "sk"
-        else "Or type a message and Vesper will answer by voice...",
+        t["live_input_ph"],
         key="vesper_live_text_input",
     )
 
@@ -3531,16 +5028,33 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         should_run_live = True
 
     if should_run_live:
-        with st.spinner("Vesper počúva a odpovedá..." if locale == "sk" else "Vesper is listening & replying..."):
+        active_locale = locale
+        if live_text_val and live_text_val.strip():
+            detected = detect_language_from_text(live_text_val, fallback_locale=locale)
+            if detected != locale:
+                active_locale = detected
+                prefs["locale"] = detected
+                ensure_dynamic_locale_pack(detected, available_keys)
+                t = get_i18n(detected)
+
+        with st.spinner(t["live_spinner"]):
             result = run_vesper_live_turn(
                 api_keys=available_keys,
                 voice_name=picked_voice,
-                locale=locale,
+                locale=active_locale,
                 history_turns=turns,
                 raw_wav_bytes=raw_wav,
                 text_prompt=live_text_val.strip() if live_text_val else None,
             )
         if result.get("ok"):
+            spoken_src = (result.get("user_text") or result.get("assistant_text") or "").strip()
+            if spoken_src and not live_text_val:
+                detected_voice_lang = detect_language_from_text(spoken_src, fallback_locale=active_locale)
+                if detected_voice_lang != active_locale:
+                    active_locale = detected_voice_lang
+                    prefs["locale"] = detected_voice_lang
+                    ensure_dynamic_locale_pack(detected_voice_lang, available_keys)
+
             turn_record = {
                 "id": f"live_{int(time.time() * 1000)}",
                 "user_text": result.get("user_text", "🎤"),
@@ -3579,15 +5093,15 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
                 active_thread["updated_at"] = time.time()
                 if active_thread.get("title") in ("Nový rozhovor", "New thread", ""):
                     active_thread["title"] = generate_smart_title(turn_record["user_text"])
-                save_workspace_to_db()
+            save_workspace_to_db()
             st.rerun()
         else:
-            st.error(result.get("error", "Live chyba"))
+            st.error(result.get("error", "Live error"))
 
 
 def render_missing_key_banner(locale: str, pending_prompt: str) -> None:
     """Zobrazí čistý návod na vloženie Gemini API kľúča pri prvom použití bez kľúča."""
-    t = I18N[locale]
+    t = get_i18n(locale)
     diag = inspect_secrets_diagnostics()
 
     st.markdown(
@@ -3598,7 +5112,7 @@ def render_missing_key_banner(locale: str, pending_prompt: str) -> None:
             <div style="background:var(--v-code-bg); border:1px solid var(--v-border); border-radius:10px; padding:10px 14px; font-family:'JetBrains Mono',monospace; font-size:0.82rem;">
                 <div style="color:var(--v-text-muted); font-size:0.74rem; margin-bottom:4px;">Streamlit Cloud -> Settings -> Secrets:</div>
                 <span style="color:var(--v-accent-text);">GEMINI_API_KEY = "AIzaSy..."</span>
-                <div style="color:var(--v-text-muted); font-size:0.72rem; margin-top:6px;">Detegované sekcie v st.secrets: {diag['secret_sections'] or 'žiadne'}</div>
+                <div style="color:var(--v-text-muted); font-size:0.72rem; margin-top:6px;">Secrets: {diag['secret_sections'] or '-'}</div>
             </div>
         </div>
         """,
@@ -3608,28 +5122,30 @@ def render_missing_key_banner(locale: str, pending_prompt: str) -> None:
     c_in, c_go = st.columns([3.5, 1])
     with c_in:
         quick_key = st.text_input(
-            "Zadajte svoj Gemini API kľúč pre túto reláciu:",
+            t["quick_key_lbl"],
             type="password",
             placeholder="AIzaSy...",
             key="inline_quick_api_key",
         )
     with c_go:
         st.markdown("<div style='height:26px;'></div>", unsafe_allow_html=True)
-        if st.button("Aktivovať" if locale == "sk" else "Activate", type="primary", use_container_width=True, key="btn_activate_inline"):
+        if st.button(t["activate_btn"], type="primary", use_container_width=True, key="btn_activate_inline"):
             if quick_key.strip():
                 st.session_state["session_api_key"] = quick_key.strip()
                 st.session_state["auto_prompt"] = pending_prompt
                 st.rerun()
             else:
-                st.warning("Najprv vložte platný API kľúč.")
+                st.warning(t["invalid_key_warn"])
 
 
 def main() -> None:
     """Hlavná vstupná funkcia aplikácie Vesper."""
     prefs = st.session_state.vesper_prefs
     locale = prefs.get("locale", "sk")
-    theme = prefs.get("theme", "dark")
-    t = I18N[locale]
+    if prefs.get("theme") != "dark":
+        prefs["theme"] = "dark"
+    theme = "dark"
+    t = get_i18n(locale)
 
     inject_vesper_theme_css(theme)
     uploaded_file = render_sidebar(locale)
@@ -3683,11 +5199,11 @@ def main() -> None:
                 unsafe_allow_html=True,
             )
 
-            _, hero_center, _ = st.columns([0.7, 3.6, 0.7])
+            _, hero_center, _ = st.columns([0.55, 3.9, 0.55])
             with hero_center:
                 with st.container(border=True):
                     st.markdown("<span class='vesper-pill-hook' style='display:none;'></span>", unsafe_allow_html=True)
-                    c_plus, c_inp, c_mode, c_live, c_send = st.columns([0.65, 5.4, 1.65, 0.72, 0.72])
+                    c_plus, c_inp, c_mode, c_live, c_send = st.columns([1.05, 4.35, 1.55, 1.35, 0.78])
                     with c_plus:
                         if hasattr(st, "popover"):
                             with st.popover("＋", use_container_width=True):
@@ -3719,7 +5235,7 @@ def main() -> None:
                             format_func=lambda k: (
                                 "Auto"
                                 if k == "general"
-                                else PERSONAS[k]["label_sk" if locale == "sk" else "label_en"].split()[0]
+                                else get_persona_label(k, locale).split()[0]
                             ),
                             label_visibility="collapsed",
                             key=f"hero_persona_sel_{active_id}",
@@ -3730,10 +5246,10 @@ def main() -> None:
                             save_workspace_to_db()
                     with c_live:
                         if st.button(
-                            "🎙",
+                            f"🎙 {t['live_btn_label']}",
                             key="hero_live_btn",
                             use_container_width=True,
-                            help="Spustiť Vesper Live hlasový režim" if locale == "sk" else "Launch Vesper Live voice mode",
+                            help=t["live_btn_help"],
                         ):
                             st.session_state.vesper_active_view = "live"
                             st.rerun()
@@ -3744,7 +5260,7 @@ def main() -> None:
                             key="hero_send_btn",
                             on_click=_submit_hero_prompt,
                             use_container_width=True,
-                            help="Odoslať" if locale == "sk" else "Send",
+                            help=t["send_help"],
                         )
 
                 if st.session_state.get("hero_show_attach", False) and not hasattr(st, "popover"):
@@ -3766,7 +5282,7 @@ def main() -> None:
                         if msg.get("image_bytes"):
                             st.image(msg["image_bytes"], width=280)
                         if msg.get("file_name") and not msg.get("image_bytes"):
-                            st.caption(f"Príloha: {msg['file_name']}")
+                            st.caption(f"{t['attachment_lbl']}: {msg['file_name']}")
                         st.markdown(
                             f"<div class='vesper-user-card'>{html_lib.escape(msg_content)}</div>",
                             unsafe_allow_html=True,
@@ -3774,9 +5290,7 @@ def main() -> None:
                         st.caption(ts_label)
                 else:
                     p_key = msg.get("persona", "general")
-                    p_label = PERSONAS.get(p_key, PERSONAS["general"])[
-                        "label_sk" if locale == "sk" else "label_en"
-                    ]
+                    p_label = get_persona_label(p_key, locale)
                     thought_txt, answer_txt = split_thought_and_answer(msg_content)
 
                     latency_val = msg.get("latency_sec")
@@ -3811,7 +5325,7 @@ def main() -> None:
                         sources = msg.get("sources") or []
                         if sources:
                             links_html = "".join(
-                                f"<a class='vesper-source-link' href='{s.get('url', '#')}' target='_blank' rel='noopener noreferrer'>[{i + 1}] {s.get('title', 'Zdroj')[:34]}</a>"
+                                f"<a class='vesper-source-link' href='{s.get('url', '#')}' target='_blank' rel='noopener noreferrer'>[{i + 1}] {s.get('title', 'Web')[:34]}</a>"
                                 for i, s in enumerate(sources)
                             )
                             st.markdown(
@@ -3845,37 +5359,37 @@ def main() -> None:
                                     st.session_state[k_show] = not st.session_state.get(k_show, False)
                             with a2:
                                 if st.button(t["sum_btn"], use_container_width=True, key=f"sum_{m_idx}"):
-                                    st.session_state.auto_prompt = (
-                                        "Zhrň svoju predchádzajúcu odpoveď do 3 najdôležitejších bodov."
-                                        if locale == "sk"
-                                        else "Summarize your previous response in 3 key bullet points."
-                                    )
+                                    st.session_state.auto_prompt = t["sum_prompt"]
                                     st.rerun()
                             with a3:
                                 if st.button(t["simp_btn"], use_container_width=True, key=f"sim_{m_idx}"):
-                                    st.session_state.auto_prompt = (
-                                        "Vysvetli predchádzajúcu odpoveď ešte jednoduchšie na praktickom príklade."
-                                        if locale == "sk"
-                                        else "Explain your previous answer more simply using a concrete example."
-                                    )
+                                    st.session_state.auto_prompt = t["simp_prompt"]
                                     st.rerun()
                             with a4:
                                 if st.button(t["quiz_btn"], use_container_width=True, key=f"qz_{m_idx}"):
-                                    st.session_state.auto_prompt = (
-                                        "Priprav 3 kontrolné otázky k téme, ktorú si práve vysvetlil."
-                                        if locale == "sk"
-                                        else "Create 3 quick comprehension questions based on what you just explained."
-                                    )
+                                    st.session_state.auto_prompt = t["quiz_prompt"]
                                     st.rerun()
 
                             if st.session_state.get(f"show_raw_{m_idx}", False):
                                 st.code(answer_txt or msg_content, language="markdown")
 
+            # Diskrétne tlačidlo Live aj pri existujúcom chate (vedľa mikrofónu/vstupu)
+            _, c_chat_live = st.columns([5.2, 1.15])
+            with c_chat_live:
+                if st.button(
+                    f"🎙 {t['live_btn_label']}",
+                    key="chat_live_btn",
+                    use_container_width=True,
+                    help=t["live_btn_help"],
+                ):
+                    st.session_state.vesper_active_view = "live"
+                    st.rerun()
+
     # 2. Vykreslenie pravého panela Štúdia Artefaktov
     if split_active and studio_col is not None:
         render_artifact_studio(studio_col, current_thread, locale=locale, theme=theme)
 
-    # 3. Spracovanie nového vstupu používateľa
+    # 3. Spracovanie nového vstupu používateľa + automatické prepnutie jazyka
     chat_val = st.chat_input(t["chat_placeholder"]) if messages else None
     auto_val = st.session_state.pop("auto_prompt", None)
     raw_prompt = chat_val or auto_val
@@ -3887,6 +5401,15 @@ def main() -> None:
             with chat_col:
                 render_missing_key_banner(locale, raw_prompt)
             st.stop()
+
+        detected_locale = detect_language_from_text(raw_prompt, fallback_locale=locale)
+        if detected_locale != locale:
+            locale = detected_locale
+            prefs["locale"] = detected_locale
+            ensure_dynamic_locale_pack(detected_locale, available_keys)
+            t = get_i18n(detected_locale)
+            if not messages and current_thread.get("title") in ("Nový rozhovor", "New thread", ""):
+                current_thread["title"] = t["new_chat"]
 
         expanded_prompt, target_persona = expand_slash_command(
             raw_prompt,
@@ -3915,7 +5438,7 @@ def main() -> None:
                 pdf_bytes = raw_b
             else:
                 decoded = raw_b.decode("utf-8", errors="ignore")[:25000]
-                final_user_prompt = f"{expanded_prompt}\n\n[Priložený súbor: {attached_name}]\n```\n{decoded}\n```"
+                final_user_prompt = f"{expanded_prompt}\n\n[{t['attachment_lbl']}: {attached_name}]\n```\n{decoded}\n```"
 
         user_msg = {
             "id": f"u_{int(time.time() * 1000)}",
@@ -3932,7 +5455,7 @@ def main() -> None:
         current_thread["updated_at"] = time.time()
 
         # Automatický názov nového vlákna
-        if len(messages) <= 2 or current_thread.get("title") in ("Nový rozhovor", "New thread", ""):
+        if len(messages) <= 2 or current_thread.get("title") in ("Nový rozhovor", "New thread", t["new_chat"], ""):
             current_thread["title"] = generate_smart_title(expanded_prompt, available_keys)
 
         save_workspace_to_db()
@@ -3942,7 +5465,7 @@ def main() -> None:
                 if img_bytes:
                     st.image(img_bytes, width=280)
                 if attached_name and not img_bytes:
-                    st.caption(f"Príloha: {attached_name}")
+                    st.caption(f"{t['attachment_lbl']}: {attached_name}")
                 st.markdown(f"<div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div>", unsafe_allow_html=True)
 
             with st.chat_message("assistant"):
@@ -3957,14 +5480,19 @@ def main() -> None:
 
                 api_contents = build_api_contents(messages, fast_mode=is_fast)
                 persona_prompt = PERSONAS.get(target_persona, PERSONAS["general"])["prompt"]
+                lang_directive = (
+                    f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
+                    f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale}), "
+                    f"matching the exact language of the user's latest message, even if system notes or earlier messages used another language."
+                )
                 speed_hint = ""
                 if is_fast and target_persona != "thinker":
                     speed_hint = (
-                        "RÝCHLOSŤ A STRUČNOSŤ: Odpovedaj priamo k jadru veci, presne a bez zbytočných úvodných fráz "
-                        "(bežná odpoveď ideálne do 100–220 slov, ak používateľ výslovne nežiada dlhý kód či detailnú analýzu)."
+                        "SPEED & CONCISENESS: Answer directly to the core point without filler intros "
+                        "(ideally 100-220 words for normal questions unless full code or deep analysis is requested)."
                     )
                 memory_ctx = build_knowledge_context()
-                instr_parts = [p for p in (persona_prompt, speed_hint, memory_ctx) if p]
+                instr_parts = [p for p in (persona_prompt, lang_directive, speed_hint, memory_ctx) if p]
                 full_instruction = "\n\n".join(instr_parts)
                 temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
 
@@ -3999,7 +5527,7 @@ def main() -> None:
                                     if getattr(g_chunk, "web", None) and g_chunk.web.uri:
                                         sources.append(
                                             {
-                                                "title": g_chunk.web.title or "Web Zdroj",
+                                                "title": g_chunk.web.title or "Web",
                                                 "url": g_chunk.web.uri,
                                             }
                                         )
@@ -4015,9 +5543,7 @@ def main() -> None:
 
                     elif ev_type == "error":
                         placeholder.empty()
-                        st.error(
-                            f"**Nepodarilo sa získať odpoveď od Gemini API:**\n\n{info_msg}"
-                        )
+                        st.error(f"**{t['api_err_prefix']}**\n\n{info_msg}")
                         if messages and messages[-1]["role"] == "user":
                             messages.pop()
                             save_workspace_to_db()
@@ -4029,7 +5555,6 @@ def main() -> None:
                     if fallback_notice:
                         st.info(fallback_notice)
 
-                    # Odstránime duplicitné URL zo zdrojov
                     dedup_sources: List[Dict[str, str]] = []
                     seen_urls = set()
                     for s_item in sources:
@@ -4052,7 +5577,6 @@ def main() -> None:
                     current_thread["updated_at"] = time.time()
                     save_workspace_to_db()
 
-                    # Ak pribudol nový artefakt, aktualizujeme index a prípadne otvoríme Štúdio
                     updated_arts = collect_thread_artifacts(current_thread)
                     if updated_arts:
                         st.session_state.vesper_active_artifact_idx = len(updated_arts) - 1
