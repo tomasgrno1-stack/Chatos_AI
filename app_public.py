@@ -3760,25 +3760,33 @@ def _to_ascii_latin(text: str) -> str:
     return stripped.encode("latin-1", errors="replace").decode("latin-1")
 
 
+def _sanitize_xml_text(text: str) -> str:
+    """Odstráni neplatné riadiace znaky XML z textu pre DOCX/XLSX."""
+    return re.sub(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", "", str(text or ""))
+
+
 def export_thread_docx(thread: Dict[str, Any]) -> bytes:
     """Exportuje konverzáciu do Word dokumentu (.docx) s plnou podporou UTF-8 diakritiky."""
-    title = str(thread.get("title", "Vesper"))
+    title = _sanitize_xml_text(thread.get("title", "Vesper")) or "Vesper"
     created_str = datetime.fromtimestamp(thread.get("created_at", time.time())).strftime("%Y-%m-%d %H:%M")
 
     if HAS_DOCX and _py_docx is not None:
-        doc = _py_docx.Document()
-        doc.add_heading(title, level=1)
-        doc.add_paragraph(f"Vesper | {created_str}")
-        for msg in thread.get("messages", []):
-            speaker = "User" if msg.get("role") == "user" else "Vesper"
-            doc.add_heading(speaker, level=2)
-            body = _strip_markdown_for_doc(msg.get("content", ""))
-            for para in body.split("\n\n"):
-                if para.strip():
-                    doc.add_paragraph(para.strip())
-        out = io.BytesIO()
-        doc.save(out)
-        return out.getvalue()
+        try:
+            doc = _py_docx.Document()
+            doc.add_heading(title, level=1)
+            doc.add_paragraph(f"Vesper | {created_str}")
+            for msg in thread.get("messages", []):
+                speaker = "User" if msg.get("role") == "user" else "Vesper"
+                doc.add_heading(speaker, level=2)
+                body = _sanitize_xml_text(_strip_markdown_for_doc(msg.get("content", "")))
+                for para in body.split("\n\n"):
+                    if para.strip():
+                        doc.add_paragraph(para.strip())
+            out = io.BytesIO()
+            doc.save(out)
+            return out.getvalue()
+        except Exception:
+            pass
 
     # Čistý OpenXML .docx záložný generátor (funguje bez externých knižníc)
     para_xml_parts: List[str] = [
@@ -3790,7 +3798,7 @@ def export_thread_docx(thread: Dict[str, Any]) -> bytes:
         para_xml_parts.append(
             f'<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>{xml_escape(speaker)}</w:t></w:r></w:p>'
         )
-        body = _strip_markdown_for_doc(msg.get("content", ""))
+        body = _sanitize_xml_text(_strip_markdown_for_doc(msg.get("content", "")))
         for line in body.splitlines():
             para_xml_parts.append(
                 f'<w:p><w:r><w:t xml:space="preserve">{xml_escape(line)}</w:t></w:r></w:p>'
@@ -3823,54 +3831,87 @@ def export_thread_docx(thread: Dict[str, Any]) -> bytes:
     return buf.getvalue()
 
 
+def _pdf_wrap_long_tokens(text: str, max_token_len: int = 72) -> str:
+    """Rozdelí extrémne dlhé slová/URL bez medzier, aby fpdf2 multi_cell nikdy nespadol."""
+    out_lines: List[str] = []
+    for raw_ln in str(text or "").splitlines():
+        words: List[str] = []
+        for token in raw_ln.split(" "):
+            if len(token) > max_token_len:
+                words.extend(token[i : i + max_token_len] for i in range(0, len(token), max_token_len))
+            else:
+                words.append(token)
+        out_lines.append(" ".join(words))
+    return "\n".join(out_lines) if out_lines else " "
+
+
+def _pdf_safe_multicell(pdf: Any, line_h: float, text: str) -> None:
+    """Bezpečne zapíše blok textu na ľavý okraj so správnym resetom X pozície pre fpdf2 aj fpdf."""
+    l_margin = float(getattr(pdf, "l_margin", 10.0))
+    r_margin = float(getattr(pdf, "r_margin", 10.0))
+    page_w = float(getattr(pdf, "w", 210.0))
+    avail_w = max(40.0, float(getattr(pdf, "epw", page_w - l_margin - r_margin)))
+    safe_txt = _pdf_wrap_long_tokens(text) or " "
+    pdf.set_x(l_margin)
+    try:
+        pdf.multi_cell(avail_w, line_h, safe_txt, new_x="LMARGIN", new_y="NEXT")
+    except TypeError:
+        pdf.multi_cell(avail_w, line_h, safe_txt)
+        pdf.set_x(l_margin)
+
+
 def export_thread_pdf(thread: Dict[str, Any]) -> bytes:
     """Exportuje konverzáciu do PDF dokumentu (.pdf)."""
-    title = str(thread.get("title", "Vesper"))
+    title = str(thread.get("title", "Vesper")) or "Vesper"
     created_str = datetime.fromtimestamp(thread.get("created_at", time.time())).strftime("%Y-%m-%d %H:%M")
 
     if HAS_FPDF and _FPDF_CLS is not None:
-        pdf = _FPDF_CLS()
-        pdf.set_auto_page_break(auto=True, margin=15)
-        pdf.add_page()
+        try:
+            pdf = _FPDF_CLS()
+            pdf.set_margins(15, 15, 15)
+            pdf.set_auto_page_break(auto=True, margin=15)
+            pdf.add_page()
 
-        unicode_font = None
-        for font_cand in (
-            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-        ):
-            if os.path.exists(font_cand):
-                unicode_font = font_cand
-                break
+            unicode_font = None
+            for font_cand in (
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+                "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+            ):
+                if os.path.exists(font_cand):
+                    unicode_font = font_cand
+                    break
 
-        if unicode_font:
-            pdf.add_font("VesperSans", "", unicode_font)
-            pdf.set_font("VesperSans", size=16)
-            pdf.multi_cell(0, 9, title)
-            pdf.set_font("VesperSans", size=9)
-            pdf.multi_cell(0, 6, f"Vesper · {created_str}")
-            pdf.ln(3)
-            for msg in thread.get("messages", []):
-                speaker = "User" if msg.get("role") == "user" else "Vesper"
-                pdf.set_font("VesperSans", size=11)
-                pdf.multi_cell(0, 7, f"[{speaker}]")
-                pdf.set_font("VesperSans", size=10)
-                pdf.multi_cell(0, 5.8, _strip_markdown_for_doc(msg.get("content", "")))
+            if unicode_font:
+                pdf.add_font("VesperSans", "", unicode_font)
+                pdf.set_font("VesperSans", size=16)
+                _pdf_safe_multicell(pdf, 9, title)
+                pdf.set_font("VesperSans", size=9)
+                _pdf_safe_multicell(pdf, 6, f"Vesper | {created_str}")
                 pdf.ln(3)
-        else:
-            pdf.set_font("Helvetica", "B", 16)
-            pdf.multi_cell(0, 9, _to_ascii_latin(title))
-            pdf.set_font("Helvetica", "", 9)
-            pdf.multi_cell(0, 6, f"Vesper | {created_str}")
-            pdf.ln(3)
-            for msg in thread.get("messages", []):
-                speaker = "User" if msg.get("role") == "user" else "Vesper"
-                pdf.set_font("Helvetica", "B", 11)
-                pdf.multi_cell(0, 7, speaker)
-                pdf.set_font("Helvetica", "", 10)
-                pdf.multi_cell(0, 5.8, _to_ascii_latin(_strip_markdown_for_doc(msg.get("content", ""))))
+                for msg in thread.get("messages", []):
+                    speaker = "User" if msg.get("role") == "user" else "Vesper"
+                    pdf.set_font("VesperSans", size=11)
+                    _pdf_safe_multicell(pdf, 7, f"[{speaker}]")
+                    pdf.set_font("VesperSans", size=10)
+                    _pdf_safe_multicell(pdf, 5.8, _strip_markdown_for_doc(msg.get("content", "")))
+                    pdf.ln(3)
+            else:
+                pdf.set_font("Helvetica", "B", 16)
+                _pdf_safe_multicell(pdf, 9, _to_ascii_latin(title))
+                pdf.set_font("Helvetica", "", 9)
+                _pdf_safe_multicell(pdf, 6, f"Vesper | {created_str}")
                 pdf.ln(3)
-        return bytes(pdf.output())
+                for msg in thread.get("messages", []):
+                    speaker = "User" if msg.get("role") == "user" else "Vesper"
+                    pdf.set_font("Helvetica", "B", 11)
+                    _pdf_safe_multicell(pdf, 7, speaker)
+                    pdf.set_font("Helvetica", "", 10)
+                    _pdf_safe_multicell(pdf, 5.8, _to_ascii_latin(_strip_markdown_for_doc(msg.get("content", ""))))
+                    pdf.ln(3)
+            return bytes(pdf.output())
+        except Exception:
+            pass
 
     # Čistý vstavaný PDF 1.4 záložný generátor
     lines: List[str] = [_to_ascii_latin(title), _to_ascii_latin(f"Vesper | {created_str}"), ""]
@@ -3973,17 +4014,20 @@ def _xlsx_col_letter(idx_1based: int) -> str:
 def export_tables_xlsx(sheets: List[Tuple[str, List[List[str]]]]) -> bytes:
     """Vytvorí platný Excel zošit (.xlsx) z poskytnutých hárkov."""
     if HAS_OPENPYXL and _openpyxl is not None:
-        wb = _openpyxl.Workbook()
-        first = True
-        for name, rows in sheets:
-            ws = wb.active if first else wb.create_sheet()
-            first = False
-            ws.title = re.sub(r"[\[\]:*?/\\]", "_", name)[:31] or "Data"
-            for r in rows:
-                ws.append([str(c) for c in r])
-        out = io.BytesIO()
-        wb.save(out)
-        return out.getvalue()
+        try:
+            wb = _openpyxl.Workbook()
+            first = True
+            for name, rows in sheets:
+                ws = wb.active if first else wb.create_sheet()
+                first = False
+                ws.title = re.sub(r"[\[\]:*?/\\]", "_", name)[:31] or "Data"
+                for r in rows:
+                    ws.append([_sanitize_xml_text(c) for c in r])
+            out = io.BytesIO()
+            wb.save(out)
+            return out.getvalue()
+        except Exception:
+            pass
 
     # Čistý vstavaný OpenXML .xlsx generátor (zero-dependency fallback)
     sheet_entries = sheets[:10] or [("Data", [["Empty"]])]
@@ -4012,7 +4056,7 @@ def export_tables_xlsx(sheets: List[Tuple[str, List[List[str]]]]) -> bytes:
                 cell_xmls: List[str] = []
                 for c_i, val in enumerate(row, start=1):
                     ref = f"{_xlsx_col_letter(c_i)}{r_i}"
-                    txt = str(val)
+                    txt = _sanitize_xml_text(val)
                     cell_xmls.append(
                         f'<c r="{ref}" t="inlineStr"><is><t xml:space="preserve">{xml_escape(txt)}</t></is></c>'
                     )
