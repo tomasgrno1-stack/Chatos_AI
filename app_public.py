@@ -39,9 +39,12 @@ import sqlite3
 import struct
 import tempfile
 import time
+import unicodedata
 import wave
+import zipfile
 from datetime import datetime
 from typing import Any, Dict, Generator, List, Optional, Tuple
+from xml.sax.saxutils import escape as xml_escape
 
 try:
     from dotenv import load_dotenv
@@ -67,6 +70,27 @@ except ImportError:
     genai = None  # type: ignore
     types = None  # type: ignore
     HAS_GENAI = False
+
+try:
+    from fpdf import FPDF as _FPDF_CLS
+    HAS_FPDF = True
+except ImportError:
+    _FPDF_CLS = None  # type: ignore
+    HAS_FPDF = False
+
+try:
+    import docx as _py_docx
+    HAS_DOCX = True
+except ImportError:
+    _py_docx = None  # type: ignore
+    HAS_DOCX = False
+
+try:
+    import openpyxl as _openpyxl
+    HAS_OPENPYXL = True
+except ImportError:
+    _openpyxl = None  # type: ignore
+    HAS_OPENPYXL = False
 
 
 # ==============================================================================
@@ -127,6 +151,12 @@ SUPPORTED_MODELS: List[Dict[str, str]] = [
 LIVE_MODELS: List[str] = [
     "gemini-3.8-live",
     "gemini-2.5-flash-native-audio-preview-12-2025",
+]
+
+IMAGE_MODELS: List[str] = [
+    "gemini-3.8-flash-image",
+    "gemini-2.5-flash-image",
+    "gemini-3.1-flash-image-preview",
 ]
 
 LIVE_VOICES: List[Dict[str, str]] = [
@@ -703,6 +733,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Hĺbkový mysliteľ",
         "persona_writer": "Redaktor & Stratég",
         "persona_tutor": "Osobný mentor",
+        "img_mode_toggle": "Generovať / upraviť obrázok",
+        "img_gen_spinner": "Vesper vytvára obrázok...",
+        "img_done_caption": "Vygenerovaný obrázok",
+        "img_dl_btn": "Stiahnuť PNG",
+        "img_err_prefix": "Nepodarilo sa vygenerovať obrázok:",
+        "dictate_btn": "Diktovať",
+        "dictate_lbl": "Nahrať hlasovú správu (prepíše sa a odošle):",
+        "dictate_spinner": "Prepisujem reč...",
+        "dictate_empty": "Nepodarilo sa zachytiť reč, skúste znova.",
+        "custom_folders_title": "Vlastné priečinky projektov",
+        "folder_name_lbl": "Názov priečinka",
+        "folder_instr_lbl": "Inštrukcia pre tento priečinok (voliteľné)",
+        "folder_add_btn": "Vytvoriť priečinok",
+        "rule_scope_lbl": "Priečinok (rozsah pamäte)",
+        "scope_all_folders": "Všetky priečinky (globálne)",
+        "thread_folder_lbl": "Priečinok rozhovoru",
+        "export_menu": "Exportovať",
+        "export_pdf": "Stiahnuť PDF (.pdf)",
+        "export_docx": "Stiahnuť Word (.docx)",
+        "export_xlsx": "Stiahnuť Excel (.xlsx)",
+        "audit_btn": "Skontrolovať chyby",
+        "audit_prompt": "Kriticky skontroluj svoju predchádzajúcu odpoveď. Nájdi prípadné faktické chyby, logické medzery, chýbajúce okrajové prípady alebo chyby v kóde/výpočtoch a uveď presné opravy.",
+        "edit_btn": "Upraviť",
+        "edit_excerpt_lbl": "Konkrétne slová / pasáž (voliteľné)",
+        "edit_excerpt_ph": "Nechajte prázdne pre celú odpoveď alebo vložte časť textu...",
+        "edit_shorten_btn": "Skrátiť",
+        "edit_formal_btn": "Formálnejší tón",
+        "edit_friendly_btn": "Priateľskejší tón",
+        "edit_expand_btn": "Pridať príklady",
+        "edit_trans_lbl": "Preložiť do jazyka",
+        "edit_trans_btn": "Preložiť",
+        "share_link_lbl": "Odkaz na tento rozhovor",
+        "share_link_help": "Pridajte tieto parametre za URL aplikácie pre priame otvorenie tohto rozhovoru.",
     },
     "en": {
         "new_chat": "New thread",
@@ -829,6 +892,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Deep Thinker",
         "persona_writer": "Editorial Writer",
         "persona_tutor": "Technical Mentor",
+        "img_mode_toggle": "Generate / edit image",
+        "img_gen_spinner": "Vesper is creating the image...",
+        "img_done_caption": "Generated image",
+        "img_dl_btn": "Download PNG",
+        "img_err_prefix": "Could not generate image:",
+        "dictate_btn": "Dictate",
+        "dictate_lbl": "Record voice message (transcribes & sends):",
+        "dictate_spinner": "Transcribing speech...",
+        "dictate_empty": "No speech detected, please try again.",
+        "custom_folders_title": "Custom Project Folders",
+        "folder_name_lbl": "Folder name",
+        "folder_instr_lbl": "Folder-specific instruction (optional)",
+        "folder_add_btn": "Create folder",
+        "rule_scope_lbl": "Folder scope",
+        "scope_all_folders": "All folders (global)",
+        "thread_folder_lbl": "Thread folder",
+        "export_menu": "Export",
+        "export_pdf": "Download PDF (.pdf)",
+        "export_docx": "Download Word (.docx)",
+        "export_xlsx": "Download Excel (.xlsx)",
+        "audit_btn": "Check errors",
+        "audit_prompt": "Critically audit your previous response. Identify any factual mistakes, logical gaps, missing edge cases, or code/math errors and provide exact fixes.",
+        "edit_btn": "Edit",
+        "edit_excerpt_lbl": "Specific words / excerpt (optional)",
+        "edit_excerpt_ph": "Leave empty for entire answer or paste a snippet...",
+        "edit_shorten_btn": "Shorten",
+        "edit_formal_btn": "More formal",
+        "edit_friendly_btn": "Friendlier tone",
+        "edit_expand_btn": "Add examples",
+        "edit_trans_lbl": "Translate to language",
+        "edit_trans_btn": "Translate",
+        "share_link_lbl": "Shareable thread link",
+        "share_link_help": "Append these query params to the app URL to open this exact thread anywhere.",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -955,6 +1051,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Hloubkový myslitel",
         "persona_writer": "Redaktor & Stratég",
         "persona_tutor": "Osobní mentor",
+        "img_mode_toggle": "Generovat / upravit obrázek",
+        "img_gen_spinner": "Vesper vytváří obrázek...",
+        "img_done_caption": "Vygenerovaný obrázek",
+        "img_dl_btn": "Stáhnout PNG",
+        "img_err_prefix": "Nepodařilo se vygenerovat obrázek:",
+        "dictate_btn": "Diktovat",
+        "dictate_lbl": "Nahrát hlasovou zprávu (přepíše se a odešle):",
+        "dictate_spinner": "Přepisuji řeč...",
+        "dictate_empty": "Nepodařilo se zachytit řeč, zkuste to znovu.",
+        "custom_folders_title": "Vlastní složky projektů",
+        "folder_name_lbl": "Název složky",
+        "folder_instr_lbl": "Instrukce pro tuto složku (volitelné)",
+        "folder_add_btn": "Vytvořit složku",
+        "rule_scope_lbl": "Složka (rozsah paměti)",
+        "scope_all_folders": "Všechny složky (globální)",
+        "thread_folder_lbl": "Složka konverzace",
+        "export_menu": "Exportovat",
+        "export_pdf": "Stáhnout PDF (.pdf)",
+        "export_docx": "Stáhnout Word (.docx)",
+        "export_xlsx": "Stáhnout Excel (.xlsx)",
+        "audit_btn": "Zkontrolovat chyby",
+        "audit_prompt": "Kriticky zkontroluj svou předchozí odpověď. Najdi případné faktické chyby, logické mezery, chybějící okrajové případy nebo chyby v kódu/výpočtech a uveď přesné opravy.",
+        "edit_btn": "Upravit",
+        "edit_excerpt_lbl": "Konkrétní slova / pasáž (volitelné)",
+        "edit_excerpt_ph": "Ponechte prázdné pro celou odpověď nebo vložte část textu...",
+        "edit_shorten_btn": "Zkrátit",
+        "edit_formal_btn": "Formálnější tón",
+        "edit_friendly_btn": "Přátelštější tón",
+        "edit_expand_btn": "Přidat příklady",
+        "edit_trans_lbl": "Přeložit do jazyka",
+        "edit_trans_btn": "Přeložit",
+        "share_link_lbl": "Odkaz na tuto konverzaci",
+        "share_link_help": "Přidejte tyto parametry za URL aplikace pro přímé otevření vlákna.",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -1081,6 +1210,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Tiefendenker",
         "persona_writer": "Redakteur & Stratege",
         "persona_tutor": "Persönlicher Mentor",
+        "img_mode_toggle": "Bild erstellen / bearbeiten",
+        "img_gen_spinner": "Vesper erstellt das Bild...",
+        "img_done_caption": "Erstelltes Bild",
+        "img_dl_btn": "PNG herunterladen",
+        "img_err_prefix": "Bild konnte nicht erstellt werden:",
+        "dictate_btn": "Diktieren",
+        "dictate_lbl": "Sprachnachricht aufnehmen (transkribiert & sendet):",
+        "dictate_spinner": "Sprache wird transkribiert...",
+        "dictate_empty": "Keine Sprache erkannt, bitte erneut versuchen.",
+        "custom_folders_title": "Eigene Projektordner",
+        "folder_name_lbl": "Ordnername",
+        "folder_instr_lbl": "Ordnerspezifische Anweisung (optional)",
+        "folder_add_btn": "Ordner erstellen",
+        "rule_scope_lbl": "Ordnerbereich",
+        "scope_all_folders": "Alle Ordner (global)",
+        "thread_folder_lbl": "Chat-Ordner",
+        "export_menu": "Exportieren",
+        "export_pdf": "PDF herunterladen (.pdf)",
+        "export_docx": "Word herunterladen (.docx)",
+        "export_xlsx": "Excel herunterladen (.xlsx)",
+        "audit_btn": "Fehler prüfen",
+        "audit_prompt": "Prüfe deine vorherige Antwort kritisch. Finde sachliche Fehler, Logiklücken, fehlende Randfälle oder Code-/Rechenfehler und liefere exakte Korrekturen.",
+        "edit_btn": "Bearbeiten",
+        "edit_excerpt_lbl": "Bestimmte Wörter / Textstelle (optional)",
+        "edit_excerpt_ph": "Leer lassen für die gesamte Antwort oder Ausschnitt einfügen...",
+        "edit_shorten_btn": "Kürzen",
+        "edit_formal_btn": "Formeller",
+        "edit_friendly_btn": "Freundlicher",
+        "edit_expand_btn": "Beispiele hinzufügen",
+        "edit_trans_lbl": "Übersetzen in",
+        "edit_trans_btn": "Übersetzen",
+        "share_link_lbl": "Direktlink zu diesem Chat",
+        "share_link_help": "Füge diese Parameter an die App-URL an, um genau diesen Chat zu öffnen.",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -1207,6 +1369,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Pensador Profundo",
         "persona_writer": "Editor y Estratega",
         "persona_tutor": "Mentor Técnico",
+        "img_mode_toggle": "Generar / editar imagen",
+        "img_gen_spinner": "Vesper está creando la imagen...",
+        "img_done_caption": "Imagen generada",
+        "img_dl_btn": "Descargar PNG",
+        "img_err_prefix": "No se pudo generar la imagen:",
+        "dictate_btn": "Dictar",
+        "dictate_lbl": "Grabar nota de voz (transcribe y envía):",
+        "dictate_spinner": "Transcribiendo voz...",
+        "dictate_empty": "No se detectó voz, inténtalo de nuevo.",
+        "custom_folders_title": "Carpetas de proyecto",
+        "folder_name_lbl": "Nombre de la carpeta",
+        "folder_instr_lbl": "Instrucción para esta carpeta (opcional)",
+        "folder_add_btn": "Crear carpeta",
+        "rule_scope_lbl": "Ámbito de carpeta",
+        "scope_all_folders": "Todas las carpetas (global)",
+        "thread_folder_lbl": "Carpeta del chat",
+        "export_menu": "Exportar",
+        "export_pdf": "Descargar PDF (.pdf)",
+        "export_docx": "Descargar Word (.docx)",
+        "export_xlsx": "Descargar Excel (.xlsx)",
+        "audit_btn": "Revisar errores",
+        "audit_prompt": "Audita críticamente tu respuesta anterior. Detecta errores factuales, lagunas lógicas, casos límite o fallos de código y muestra las correcciones exactas.",
+        "edit_btn": "Editar",
+        "edit_excerpt_lbl": "Palabras o fragmento específico (opcional)",
+        "edit_excerpt_ph": "Deja vacío para toda la respuesta o pega un fragmento...",
+        "edit_shorten_btn": "Acortar",
+        "edit_formal_btn": "Tono formal",
+        "edit_friendly_btn": "Tono cercano",
+        "edit_expand_btn": "Añadir ejemplos",
+        "edit_trans_lbl": "Traducir a",
+        "edit_trans_btn": "Traducir",
+        "share_link_lbl": "Enlace directo al chat",
+        "share_link_help": "Añade estos parámetros a la URL para abrir este chat directamente.",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -1333,6 +1528,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Penseur Analytique",
         "persona_writer": "Rédacteur & Stratège",
         "persona_tutor": "Mentor Technique",
+        "img_mode_toggle": "Générer / modifier image",
+        "img_gen_spinner": "Vesper crée l'image...",
+        "img_done_caption": "Image générée",
+        "img_dl_btn": "Télécharger PNG",
+        "img_err_prefix": "Impossible de générer l'image :",
+        "dictate_btn": "Dicter",
+        "dictate_lbl": "Enregistrer un message vocal (transcrit et envoie) :",
+        "dictate_spinner": "Transcription vocale...",
+        "dictate_empty": "Aucune voix détectée, réessayez.",
+        "custom_folders_title": "Dossiers de projet",
+        "folder_name_lbl": "Nom du dossier",
+        "folder_instr_lbl": "Instruction pour ce dossier (optionnel)",
+        "folder_add_btn": "Créer le dossier",
+        "rule_scope_lbl": "Portée du dossier",
+        "scope_all_folders": "Tous les dossiers (global)",
+        "thread_folder_lbl": "Dossier du chat",
+        "export_menu": "Exporter",
+        "export_pdf": "Télécharger PDF (.pdf)",
+        "export_docx": "Télécharger Word (.docx)",
+        "export_xlsx": "Télécharger Excel (.xlsx)",
+        "audit_btn": "Vérifier erreurs",
+        "audit_prompt": "Vérifie de manière critique ta réponse précédente. Identifie toute erreur factuelle, faille logique, cas limite ou bug et donne les corrections exactes.",
+        "edit_btn": "Modifier",
+        "edit_excerpt_lbl": "Mots ou passage précis (optionnel)",
+        "edit_excerpt_ph": "Laissez vide pour toute la réponse ou collez un extrait...",
+        "edit_shorten_btn": "Raccourcir",
+        "edit_formal_btn": "Ton formel",
+        "edit_friendly_btn": "Ton plus simple",
+        "edit_expand_btn": "Ajouter exemples",
+        "edit_trans_lbl": "Traduire en",
+        "edit_trans_btn": "Traduire",
+        "share_link_lbl": "Lien direct vers ce chat",
+        "share_link_help": "Ajoutez ces paramètres à l'URL pour ouvrir directement cette discussion.",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -1459,6 +1687,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Analityk Myślowy",
         "persona_writer": "Redaktor i Strateg",
         "persona_tutor": "Mentor Techniczny",
+        "img_mode_toggle": "Generuj / edytuj obraz",
+        "img_gen_spinner": "Vesper tworzy obraz...",
+        "img_done_caption": "Wygenerowany obraz",
+        "img_dl_btn": "Pobierz PNG",
+        "img_err_prefix": "Nie udało się utworzyć obrazu:",
+        "dictate_btn": "Dyktuj",
+        "dictate_lbl": "Nagraj wiadomość głosową (transkrypcja i wysyłka):",
+        "dictate_spinner": "Transkrypcja mowy...",
+        "dictate_empty": "Nie wykryto mowy, spróbuj ponownie.",
+        "custom_folders_title": "Własne foldery projektów",
+        "folder_name_lbl": "Nazwa folderu",
+        "folder_instr_lbl": "Instrukcja dla folderu (opcjonalnie)",
+        "folder_add_btn": "Utwórz folder",
+        "rule_scope_lbl": "Zakres folderu",
+        "scope_all_folders": "Wszystkie foldery (globalnie)",
+        "thread_folder_lbl": "Folder wątku",
+        "export_menu": "Eksportuj",
+        "export_pdf": "Pobierz PDF (.pdf)",
+        "export_docx": "Pobierz Word (.docx)",
+        "export_xlsx": "Pobierz Excel (.xlsx)",
+        "audit_btn": "Sprawdź błędy",
+        "audit_prompt": "Krytycznie sprawdź swoją poprzednią odpowiedź. Wskaż błędy rzeczowe, luki logiczne, brakujące przypadki brzegowe lub błędy w kodzie i podaj poprawki.",
+        "edit_btn": "Edytuj",
+        "edit_excerpt_lbl": "Wybrane słowa / fragment (opcjonalnie)",
+        "edit_excerpt_ph": "Zostaw puste dla całej odpowiedzi lub wklej fragment...",
+        "edit_shorten_btn": "Skróć",
+        "edit_formal_btn": "Bardziej formalny",
+        "edit_friendly_btn": "Przyjaźniejszy ton",
+        "edit_expand_btn": "Dodaj przykłady",
+        "edit_trans_lbl": "Przetłumacz na",
+        "edit_trans_btn": "Przetłumacz",
+        "share_link_lbl": "Link do tego wątku",
+        "share_link_help": "Dodaj te parametry do adresu URL aplikacji, aby otworzyć dokładnie ten wątek.",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -1585,6 +1846,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Mélygondolkodó",
         "persona_writer": "Szerkesztő",
         "persona_tutor": "Mentor",
+        "img_mode_toggle": "Kép létrehozása / szerkesztése",
+        "img_gen_spinner": "A Vesper elkészíti a képet...",
+        "img_done_caption": "Létrehozott kép",
+        "img_dl_btn": "PNG letöltése",
+        "img_err_prefix": "Nem sikerült elkészíteni a képet:",
+        "dictate_btn": "Diktálás",
+        "dictate_lbl": "Hangüzenet rögzítése (átírás és küldés):",
+        "dictate_spinner": "Beszéd átírása...",
+        "dictate_empty": "Nem észlelhető beszéd, próbáld újra.",
+        "custom_folders_title": "Egyéni projektmappák",
+        "folder_name_lbl": "Mappa neve",
+        "folder_instr_lbl": "Utasítás ehhez a mappához (opcionális)",
+        "folder_add_btn": "Mappa létrehozása",
+        "rule_scope_lbl": "Mappa hatóköre",
+        "scope_all_folders": "Minden mappa (globális)",
+        "thread_folder_lbl": "Beszélgetés mappája",
+        "export_menu": "Exportálás",
+        "export_pdf": "PDF letöltése (.pdf)",
+        "export_docx": "Word letöltése (.docx)",
+        "export_xlsx": "Excel letöltése (.xlsx)",
+        "audit_btn": "Hibák ellenőrzése",
+        "audit_prompt": "Kritikusan ellenőrizd az előző válaszodat. Keresd meg a tárgyi hibákat, logikai hiányosságokat vagy kód-/számítási hibákat, és add meg a javításokat.",
+        "edit_btn": "Szerkesztés",
+        "edit_excerpt_lbl": "Konkrét szavak / részlet (opcionális)",
+        "edit_excerpt_ph": "Hagyd üresen a teljes válaszhoz vagy illessz be egy részt...",
+        "edit_shorten_btn": "Rövidítés",
+        "edit_formal_btn": "Hivatalosabb",
+        "edit_friendly_btn": "Barátságosabb",
+        "edit_expand_btn": "Példák hozzáadása",
+        "edit_trans_lbl": "Fordítás erre:",
+        "edit_trans_btn": "Fordítás",
+        "share_link_lbl": "Közvetlen hivatkozás",
+        "share_link_help": "Illeszd ezeket a paramétereket az alkalmazás URL-je végére.",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -1711,6 +2005,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Pensatore Profondo",
         "persona_writer": "Redattore & Stratega",
         "persona_tutor": "Mentore Tecnico",
+        "img_mode_toggle": "Genera / modifica immagine",
+        "img_gen_spinner": "Vesper sta creando l'immagine...",
+        "img_done_caption": "Immagine generata",
+        "img_dl_btn": "Scarica PNG",
+        "img_err_prefix": "Impossibile generare l'immagine:",
+        "dictate_btn": "Detta",
+        "dictate_lbl": "Registra nota vocale (trascrive e invia):",
+        "dictate_spinner": "Trascrizione in corso...",
+        "dictate_empty": "Nessuna voce rilevata, riprova.",
+        "custom_folders_title": "Cartelle di progetto",
+        "folder_name_lbl": "Nome cartella",
+        "folder_instr_lbl": "Istruzione per questa cartella (opzionale)",
+        "folder_add_btn": "Crea cartella",
+        "rule_scope_lbl": "Ambito cartella",
+        "scope_all_folders": "Tutte le cartelle (globale)",
+        "thread_folder_lbl": "Cartella della chat",
+        "export_menu": "Esporta",
+        "export_pdf": "Scarica PDF (.pdf)",
+        "export_docx": "Scarica Word (.docx)",
+        "export_xlsx": "Scarica Excel (.xlsx)",
+        "audit_btn": "Controlla errori",
+        "audit_prompt": "Verifica criticamente la tua risposta precedente. Individua errori fattuali, lacune logiche, casi limite o bug e fornisci le correzioni esatte.",
+        "edit_btn": "Modifica",
+        "edit_excerpt_lbl": "Parole o brano specifico (opzionale)",
+        "edit_excerpt_ph": "Lascia vuoto per tutta la risposta o incolla un estratto...",
+        "edit_shorten_btn": "Accorcia",
+        "edit_formal_btn": "Tono formale",
+        "edit_friendly_btn": "Tono cordiale",
+        "edit_expand_btn": "Aggiungi esempi",
+        "edit_trans_lbl": "Traduci in",
+        "edit_trans_btn": "Traduci",
+        "share_link_lbl": "Link diretto alla chat",
+        "share_link_help": "Aggiungi questi parametri all'URL dell'app per aprire questa chat.",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -1837,6 +2164,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Глибокий мислитель",
         "persona_writer": "Редактор і стратег",
         "persona_tutor": "Технічний ментор",
+        "img_mode_toggle": "Створити / змінити зображення",
+        "img_gen_spinner": "Vesper створює зображення...",
+        "img_done_caption": "Згенероване зображення",
+        "img_dl_btn": "Завантажити PNG",
+        "img_err_prefix": "Не вдалося створити зображення:",
+        "dictate_btn": "Диктувати",
+        "dictate_lbl": "Записати голосове повідомлення (розшифрує і надішле):",
+        "dictate_spinner": "Розпізнавання мовлення...",
+        "dictate_empty": "Мовлення не виявлено, спробуйте ще раз.",
+        "custom_folders_title": "Власні папки проєктів",
+        "folder_name_lbl": "Назва папки",
+        "folder_instr_lbl": "Інструкція для папки (необов'язково)",
+        "folder_add_btn": "Створити папку",
+        "rule_scope_lbl": "Область папки",
+        "scope_all_folders": "Усі папки (глобально)",
+        "thread_folder_lbl": "Папка розмови",
+        "export_menu": "Експорт",
+        "export_pdf": "Завантажити PDF (.pdf)",
+        "export_docx": "Завантажити Word (.docx)",
+        "export_xlsx": "Завантажити Excel (.xlsx)",
+        "audit_btn": "Перевірити помилки",
+        "audit_prompt": "Критично перевір свою попередню відповідь. Знайди можливі фактичні помилки, логічні прогалини або помилки в коді та надай виправлення.",
+        "edit_btn": "Змінити",
+        "edit_excerpt_lbl": "Конкретні слова / фрагмент (необов'язково)",
+        "edit_excerpt_ph": "Залиште порожнім для всієї відповіді або вставте уривок...",
+        "edit_shorten_btn": "Скоротити",
+        "edit_formal_btn": "Офіційний тон",
+        "edit_friendly_btn": "Простіший тон",
+        "edit_expand_btn": "Додати приклади",
+        "edit_trans_lbl": "Перекласти на",
+        "edit_trans_btn": "Перекласти",
+        "share_link_lbl": "Посилання на розмову",
+        "share_link_help": "Додайте ці параметри до адреси додатка, щоб відкрити цей чат.",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -1963,6 +2323,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "persona_thinker": "Глубокий мыслитель",
         "persona_writer": "Редактор и стратег",
         "persona_tutor": "Технический ментор",
+        "img_mode_toggle": "Создать / изменить изображение",
+        "img_gen_spinner": "Vesper создаёт изображение...",
+        "img_done_caption": "Сгенерированное изображение",
+        "img_dl_btn": "Скачать PNG",
+        "img_err_prefix": "Не удалось создать изображение:",
+        "dictate_btn": "Диктовать",
+        "dictate_lbl": "Записать голосовое сообщение (расшифрует и отправит):",
+        "dictate_spinner": "Распознаю речь...",
+        "dictate_empty": "Речь не распознана, попробуйте ещё раз.",
+        "custom_folders_title": "Свои папки проектов",
+        "folder_name_lbl": "Название папки",
+        "folder_instr_lbl": "Инструкция для папки (необязательно)",
+        "folder_add_btn": "Создать папку",
+        "rule_scope_lbl": "Папка (область памяти)",
+        "scope_all_folders": "Все папки (глобально)",
+        "thread_folder_lbl": "Папка диалога",
+        "export_menu": "Экспорт",
+        "export_pdf": "Скачать PDF (.pdf)",
+        "export_docx": "Скачать Word (.docx)",
+        "export_xlsx": "Скачать Excel (.xlsx)",
+        "audit_btn": "Проверить ошибки",
+        "audit_prompt": "Критически проверь свой предыдущий ответ. Найди фактические ошибки, логические пробелы, неучтённые крайние случаи или ошибки в коде и укажи исправления.",
+        "edit_btn": "Изменить",
+        "edit_excerpt_lbl": "Отдельные слова / фрагмент (необязательно)",
+        "edit_excerpt_ph": "Оставьте пустым для всего ответа или вставьте фрагмент...",
+        "edit_shorten_btn": "Сократить",
+        "edit_formal_btn": "Официальный тон",
+        "edit_friendly_btn": "Проще и теплее",
+        "edit_expand_btn": "Добавить примеры",
+        "edit_trans_lbl": "Перевести на",
+        "edit_trans_btn": "Перевести",
+        "share_link_lbl": "Ссылка на диалог",
+        "share_link_help": "Добавьте эти параметры к URL приложения для прямого открытия чата.",
     },
 }
 
@@ -2296,8 +2689,24 @@ def _read_query_workspace_id() -> Optional[str]:
     return None
 
 
-def _write_query_workspace_id(ws_id: str) -> None:
-    """Zapíše ?ws=... do URL, ak je neštandardný (pri 'default' drží čistú URL)."""
+def _read_query_chat_id() -> Optional[str]:
+    """Bezpečne prečíta ?chat=... parameter z URL pre priame otvorenie vlákna."""
+    try:
+        qp = getattr(st, "query_params", None)
+        if qp is not None:
+            val = qp.get("chat") if hasattr(qp, "get") else None
+            if isinstance(val, list):
+                val = val[0] if val else None
+            if val:
+                cleaned = re.sub(r"[^a-zA-Z0-9_-]+", "", str(val).strip())
+                return cleaned[:64] if cleaned else None
+    except Exception:
+        pass
+    return None
+
+
+def _write_query_params(ws_id: str, chat_id: Optional[str] = None) -> None:
+    """Zapíše ?ws=... a voliteľne ?chat=... do URL pre okamžité zdieľanie odkazu."""
     try:
         qp = getattr(st, "query_params", None)
         if qp is None:
@@ -2307,8 +2716,15 @@ def _write_query_workspace_id(ws_id: str) -> None:
                 qp.pop("ws", None)
         else:
             qp["ws"] = ws_id
+        if chat_id:
+            qp["chat"] = str(chat_id)
     except Exception:
         pass
+
+
+def _write_query_workspace_id(ws_id: str) -> None:
+    """Spätne kompatibilný obal pre zápis ?ws=... do URL."""
+    _write_query_params(ws_id, st.session_state.get("vesper_active_thread"))
 
 
 def get_active_workspace_id() -> str:
@@ -2393,7 +2809,7 @@ def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
                 "image_mime": m.get("image_mime"),
             }
             img_b = m.get("image_bytes")
-            if isinstance(img_b, (bytes, bytearray)) and 0 < len(img_b) <= 350_000:
+            if isinstance(img_b, (bytes, bytearray)) and 0 < len(img_b) <= 1_800_000:
                 entry["image_b64"] = base64.b64encode(bytes(img_b)).decode("ascii")
             elif isinstance(m.get("image_b64"), str):
                 entry["image_b64"] = m["image_b64"]
@@ -2471,6 +2887,7 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "vesper_db_version": 1,
             "prefs": st.session_state.get("vesper_prefs", {}),
             "knowledge": st.session_state.get("vesper_knowledge", []),
+            "custom_folders": st.session_state.get("vesper_custom_folders", {}),
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
             "active_thread": st.session_state.get("vesper_active_thread", "thread_welcome"),
             "dynamic_i18n": st.session_state.get("vesper_dynamic_i18n", {}),
@@ -2599,6 +3016,8 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_last_saved_at"] = saved_doc["updated_at"]
             if isinstance(saved_doc.get("dynamic_i18n"), dict):
                 st.session_state["vesper_dynamic_i18n"] = saved_doc["dynamic_i18n"]
+            if isinstance(saved_doc.get("custom_folders"), dict):
+                st.session_state["vesper_custom_folders"] = saved_doc["custom_folders"]
 
     if "vesper_prefs" not in st.session_state:
         st.session_state.vesper_prefs = _default_prefs()
@@ -2606,10 +3025,16 @@ def init_workspace_state() -> None:
     if "vesper_knowledge" not in st.session_state:
         st.session_state.vesper_knowledge = _default_knowledge()
 
+    if "vesper_custom_folders" not in st.session_state or not isinstance(st.session_state.vesper_custom_folders, dict):
+        st.session_state.vesper_custom_folders = {}
+
     if "vesper_threads" not in st.session_state:
         st.session_state.vesper_threads = _default_threads()
 
-    if "vesper_active_thread" not in st.session_state or st.session_state.vesper_active_thread not in st.session_state.vesper_threads:
+    url_chat_id = _read_query_chat_id()
+    if url_chat_id and url_chat_id in st.session_state.vesper_threads:
+        st.session_state.vesper_active_thread = url_chat_id
+    elif "vesper_active_thread" not in st.session_state or st.session_state.vesper_active_thread not in st.session_state.vesper_threads:
         st.session_state.vesper_active_thread = next(iter(st.session_state.vesper_threads.keys()))
 
     if "vesper_show_studio" not in st.session_state:
@@ -2626,6 +3051,9 @@ def init_workspace_state() -> None:
 
     if "vesper_dead_models" not in st.session_state:
         st.session_state.vesper_dead_models = []
+
+    if "vesper_dead_image_models" not in st.session_state:
+        st.session_state.vesper_dead_image_models = []
 
     if "vesper_preferred_working_model" not in st.session_state:
         st.session_state.vesper_preferred_working_model = None
@@ -3211,6 +3639,7 @@ def create_new_thread(persona_id: str = "architect", locale: str = "sk") -> str:
     }
     st.session_state.vesper_active_thread = tid
     st.session_state.vesper_active_view = "chat"
+    _write_query_params(get_active_workspace_id(), tid)
     save_workspace_to_db()
     return tid
 
@@ -3231,8 +3660,24 @@ def format_relative_time(ts: float, locale: str = "sk") -> str:
     return t["time_day_ago"].format(n=days)
 
 
-def build_knowledge_context() -> str:
-    """Zostaví kontextový blok zo všetkých zapnutých pravidiel pamäte a profilu."""
+def get_all_folder_options(locale: str) -> Dict[str, str]:
+    """Vráti vstavané aj vlastné pracovné priečinky s preloženými názvami."""
+    t = get_i18n(locale)
+    folders: Dict[str, str] = {
+        "engineering": t["engineering_threads"],
+        "analysis": t["analysis_threads"],
+        "writing": t["writing_threads"],
+    }
+    custom = st.session_state.get("vesper_custom_folders", {})
+    if isinstance(custom, dict):
+        for fid, fmeta in custom.items():
+            if isinstance(fmeta, dict) and fmeta.get("name"):
+                folders[fid] = str(fmeta["name"])
+    return folders
+
+
+def build_knowledge_context(folder_id: Optional[str] = None) -> str:
+    """Zostaví kontextový blok zo zapnutých pravidiel pamäte (globálnych aj pre daný priečinok)."""
     prefs = st.session_state.vesper_prefs
     blocks: List[str] = []
 
@@ -3244,9 +3689,21 @@ def build_knowledge_context() -> str:
             profile_bits.append(f"Rola/zameranie: {prefs['user_role']}")
         blocks.append("PROFIL POUŽÍVATEĽA:\n" + "\n".join(profile_bits))
 
-    active_rules = [
-        k for k in st.session_state.vesper_knowledge if k.get("enabled", True)
-    ]
+    custom_folders = st.session_state.get("vesper_custom_folders", {})
+    if folder_id and isinstance(custom_folders, dict) and isinstance(custom_folders.get(folder_id), dict):
+        f_meta = custom_folders[folder_id]
+        f_instr = (f_meta.get("instruction") or "").strip()
+        if f_instr:
+            blocks.append(f"KONTEXT PRIEČINKA ({f_meta.get('name', folder_id)}):\n{f_instr}")
+
+    active_rules: List[Dict[str, Any]] = []
+    for k in st.session_state.vesper_knowledge:
+        if not k.get("enabled", True):
+            continue
+        scope = k.get("folder", "all") or "all"
+        if scope == "all" or (folder_id and scope == folder_id):
+            active_rules.append(k)
+
     if active_rules:
         lines = [
             f"- [{r.get('category', 'Kontext')}] {r['title']}: {r['content']}"
@@ -3287,8 +3744,491 @@ def export_thread_markdown(thread: Dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
+def _strip_markdown_for_doc(text: str) -> str:
+    """Odstráni základné Markdown značky pre čistý text v PDF/Word."""
+    s = re.sub(r"```[a-zA-Z0-9_+-]*\n?", "", text or "")
+    s = s.replace("```", "")
+    s = re.sub(r"\*\*(.*?)\*\*", r"\1", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
+    return s.strip()
+
+
+def _to_ascii_latin(text: str) -> str:
+    """Prevedie text na čisté ASCII pre vstavané PDF fonty, ak chýba Unicode TTF font."""
+    norm = unicodedata.normalize("NFKD", text or "")
+    stripped = "".join(ch for ch in norm if not unicodedata.combining(ch))
+    return stripped.encode("latin-1", errors="replace").decode("latin-1")
+
+
+def export_thread_docx(thread: Dict[str, Any]) -> bytes:
+    """Exportuje konverzáciu do Word dokumentu (.docx) s plnou podporou UTF-8 diakritiky."""
+    title = str(thread.get("title", "Vesper"))
+    created_str = datetime.fromtimestamp(thread.get("created_at", time.time())).strftime("%Y-%m-%d %H:%M")
+
+    if HAS_DOCX and _py_docx is not None:
+        doc = _py_docx.Document()
+        doc.add_heading(title, level=1)
+        doc.add_paragraph(f"Vesper | {created_str}")
+        for msg in thread.get("messages", []):
+            speaker = "User" if msg.get("role") == "user" else "Vesper"
+            doc.add_heading(speaker, level=2)
+            body = _strip_markdown_for_doc(msg.get("content", ""))
+            for para in body.split("\n\n"):
+                if para.strip():
+                    doc.add_paragraph(para.strip())
+        out = io.BytesIO()
+        doc.save(out)
+        return out.getvalue()
+
+    # Čistý OpenXML .docx záložný generátor (funguje bez externých knižníc)
+    para_xml_parts: List[str] = [
+        f'<w:p><w:pPr><w:pStyle w:val="Title"/></w:pPr><w:r><w:t>{xml_escape(title)}</w:t></w:r></w:p>',
+        f'<w:p><w:r><w:t>Vesper · {xml_escape(created_str)}</w:t></w:r></w:p>',
+    ]
+    for msg in thread.get("messages", []):
+        speaker = "User" if msg.get("role") == "user" else "Vesper"
+        para_xml_parts.append(
+            f'<w:p><w:r><w:rPr><w:b/></w:rPr><w:t>{xml_escape(speaker)}</w:t></w:r></w:p>'
+        )
+        body = _strip_markdown_for_doc(msg.get("content", ""))
+        for line in body.splitlines():
+            para_xml_parts.append(
+                f'<w:p><w:r><w:t xml:space="preserve">{xml_escape(line)}</w:t></w:r></w:p>'
+            )
+
+    doc_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        f"<w:body>{''.join(para_xml_parts)}<w:sectPr/></w:body></w:document>"
+    )
+    content_types = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+        "</Types>"
+    )
+    rels_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+        "</Relationships>"
+    )
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("[Content_Types].xml", content_types.encode("utf-8"))
+        zf.writestr("_rels/.rels", rels_xml.encode("utf-8"))
+        zf.writestr("word/document.xml", doc_xml.encode("utf-8"))
+    return buf.getvalue()
+
+
+def export_thread_pdf(thread: Dict[str, Any]) -> bytes:
+    """Exportuje konverzáciu do PDF dokumentu (.pdf)."""
+    title = str(thread.get("title", "Vesper"))
+    created_str = datetime.fromtimestamp(thread.get("created_at", time.time())).strftime("%Y-%m-%d %H:%M")
+
+    if HAS_FPDF and _FPDF_CLS is not None:
+        pdf = _FPDF_CLS()
+        pdf.set_auto_page_break(auto=True, margin=15)
+        pdf.add_page()
+
+        unicode_font = None
+        for font_cand in (
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+        ):
+            if os.path.exists(font_cand):
+                unicode_font = font_cand
+                break
+
+        if unicode_font:
+            pdf.add_font("VesperSans", "", unicode_font)
+            pdf.set_font("VesperSans", size=16)
+            pdf.multi_cell(0, 9, title)
+            pdf.set_font("VesperSans", size=9)
+            pdf.multi_cell(0, 6, f"Vesper · {created_str}")
+            pdf.ln(3)
+            for msg in thread.get("messages", []):
+                speaker = "User" if msg.get("role") == "user" else "Vesper"
+                pdf.set_font("VesperSans", size=11)
+                pdf.multi_cell(0, 7, f"[{speaker}]")
+                pdf.set_font("VesperSans", size=10)
+                pdf.multi_cell(0, 5.8, _strip_markdown_for_doc(msg.get("content", "")))
+                pdf.ln(3)
+        else:
+            pdf.set_font("Helvetica", "B", 16)
+            pdf.multi_cell(0, 9, _to_ascii_latin(title))
+            pdf.set_font("Helvetica", "", 9)
+            pdf.multi_cell(0, 6, f"Vesper | {created_str}")
+            pdf.ln(3)
+            for msg in thread.get("messages", []):
+                speaker = "User" if msg.get("role") == "user" else "Vesper"
+                pdf.set_font("Helvetica", "B", 11)
+                pdf.multi_cell(0, 7, speaker)
+                pdf.set_font("Helvetica", "", 10)
+                pdf.multi_cell(0, 5.8, _to_ascii_latin(_strip_markdown_for_doc(msg.get("content", ""))))
+                pdf.ln(3)
+        return bytes(pdf.output())
+
+    # Čistý vstavaný PDF 1.4 záložný generátor
+    lines: List[str] = [_to_ascii_latin(title), _to_ascii_latin(f"Vesper | {created_str}"), ""]
+    for msg in thread.get("messages", []):
+        speaker = "User:" if msg.get("role") == "user" else "Vesper:"
+        lines.append(speaker)
+        raw_txt = _to_ascii_latin(_strip_markdown_for_doc(msg.get("content", "")))
+        for raw_line in raw_txt.splitlines():
+            for chunk_i in range(0, max(1, len(raw_line)), 88):
+                lines.append(raw_line[chunk_i : chunk_i + 88])
+        lines.append("")
+
+    stream_lines = ["BT", "/F1 10 Tf", "48 760 Td", "13 TL"]
+    for ln in lines[:52]:
+        esc = ln.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
+        stream_lines.append(f"({esc}) Tj T*")
+    stream_lines.append("ET")
+    stream_bytes = "\n".join(stream_lines).encode("latin-1", errors="replace")
+
+    objs = [
+        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
+        b"4 0 obj\n<< /Length " + str(len(stream_bytes)).encode("ascii") + b" >>\nstream\n" + stream_bytes + b"\nendstream\nendobj\n",
+        b"5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+    ]
+    pdf_out = bytearray(b"%PDF-1.4\n")
+    offsets: List[int] = [0]
+    for ob in objs:
+        offsets.append(len(pdf_out))
+        pdf_out.extend(ob)
+    xref_pos = len(pdf_out)
+    pdf_out.extend(f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode("ascii"))
+    for off in offsets[1:]:
+        pdf_out.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+    pdf_out.extend(
+        f"trailer\n<< /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n".encode("ascii")
+    )
+    return bytes(pdf_out)
+
+
+def _extract_tables_from_thread(thread: Dict[str, Any]) -> List[Tuple[str, List[List[str]]]]:
+    """Extrahuje CSV bloky alebo Markdown tabuľky z konverzácie, prípadne vytvorí prehľad správ."""
+    sheets: List[Tuple[str, List[List[str]]]] = []
+    arts = collect_thread_artifacts(thread)
+    t_idx = 1
+    for art in arts:
+        if art.get("kind") == "csv":
+            headers, rows = parse_csv_to_rows(art.get("code", ""))
+            if headers and rows:
+                table_rows = [headers] + [[str(r.get(h, "")) for h in headers] for r in rows]
+                sheets.append((f"Table_{t_idx}", table_rows))
+                t_idx += 1
+
+    # Ak nie sú CSV artefakty, extrahuj prípadné Markdown pipe tabuľky
+    if not sheets:
+        for msg in thread.get("messages", []):
+            lines = (msg.get("content") or "").splitlines()
+            buf_rows: List[List[str]] = []
+            for ln in lines:
+                s = ln.strip()
+                if s.startswith("|") and s.endswith("|") and s.count("|") >= 2:
+                    cells = [c.strip() for c in s.strip("|").split("|")]
+                    if all(re.match(r"^:?-{2,}:?$", c) for c in cells):
+                        continue
+                    buf_rows.append(cells)
+                else:
+                    if len(buf_rows) >= 2:
+                        sheets.append((f"Table_{t_idx}", buf_rows))
+                        t_idx += 1
+                    buf_rows = []
+            if len(buf_rows) >= 2:
+                sheets.append((f"Table_{t_idx}", buf_rows))
+                t_idx += 1
+
+    if not sheets:
+        conv_rows: List[List[str]] = [["Time", "Role", "Persona", "Content"]]
+        for msg in thread.get("messages", []):
+            ts_str = datetime.fromtimestamp(msg.get("timestamp", time.time())).strftime("%Y-%m-%d %H:%M")
+            conv_rows.append([
+                ts_str,
+                str(msg.get("role", "")),
+                str(msg.get("persona", "general")),
+                _strip_markdown_for_doc(msg.get("content", ""))[:32000],
+            ])
+        sheets.append(("Conversation", conv_rows))
+    return sheets
+
+
+def _xlsx_col_letter(idx_1based: int) -> str:
+    """Prevedie 1-indexovaný stĺpec na názov stĺpca Excelu (A, B, ..., AA)."""
+    res = ""
+    n = idx_1based
+    while n > 0:
+        n, rem = divmod(n - 1, 26)
+        res = chr(65 + rem) + res
+    return res or "A"
+
+
+def export_tables_xlsx(sheets: List[Tuple[str, List[List[str]]]]) -> bytes:
+    """Vytvorí platný Excel zošit (.xlsx) z poskytnutých hárkov."""
+    if HAS_OPENPYXL and _openpyxl is not None:
+        wb = _openpyxl.Workbook()
+        first = True
+        for name, rows in sheets:
+            ws = wb.active if first else wb.create_sheet()
+            first = False
+            ws.title = re.sub(r"[\[\]:*?/\\]", "_", name)[:31] or "Data"
+            for r in rows:
+                ws.append([str(c) for c in r])
+        out = io.BytesIO()
+        wb.save(out)
+        return out.getvalue()
+
+    # Čistý vstavaný OpenXML .xlsx generátor (zero-dependency fallback)
+    sheet_entries = sheets[:10] or [("Data", [["Empty"]])]
+    sheet_defs_xml: List[str] = []
+    wb_rels_xml: List[str] = []
+    ct_overrides: List[str] = [
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+    ]
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for s_i, (s_name, rows) in enumerate(sheet_entries, start=1):
+            clean_name = re.sub(r"[\[\]:*?/\\]", "_", s_name)[:31] or f"Sheet{s_i}"
+            sheet_defs_xml.append(
+                f'<sheet name="{xml_escape(clean_name)}" sheetId="{s_i}" r:id="rId{s_i}"/>'
+            )
+            wb_rels_xml.append(
+                f'<Relationship Id="rId{s_i}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{s_i}.xml"/>'
+            )
+            ct_overrides.append(
+                f'<Override PartName="/xl/worksheets/sheet{s_i}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+            )
+
+            row_xmls: List[str] = []
+            for r_i, row in enumerate(rows, start=1):
+                cell_xmls: List[str] = []
+                for c_i, val in enumerate(row, start=1):
+                    ref = f"{_xlsx_col_letter(c_i)}{r_i}"
+                    txt = str(val)
+                    cell_xmls.append(
+                        f'<c r="{ref}" t="inlineStr"><is><t xml:space="preserve">{xml_escape(txt)}</t></is></c>'
+                    )
+                row_xmls.append(f'<row r="{r_i}">{"".join(cell_xmls)}</row>')
+
+            ws_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                f"<sheetData>{''.join(row_xmls)}</sheetData></worksheet>"
+            )
+            zf.writestr(f"xl/worksheets/sheet{s_i}.xml", ws_xml.encode("utf-8"))
+
+        wb_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            f"<sheets>{''.join(sheet_defs_xml)}</sheets></workbook>"
+        )
+        root_rels = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/workbook" Target="xl/workbook.xml"/>'
+            "</Relationships>"
+        )
+        wb_rels = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            f"{''.join(wb_rels_xml)}</Relationships>"
+        )
+        ct_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            f"{''.join(ct_overrides)}</Types>"
+        )
+        zf.writestr("[Content_Types].xml", ct_xml.encode("utf-8"))
+        zf.writestr("_rels/.rels", root_rels.encode("utf-8"))
+        zf.writestr("xl/workbook.xml", wb_xml.encode("utf-8"))
+        zf.writestr("xl/_rels/workbook.xml.rels", wb_rels.encode("utf-8"))
+    return buf.getvalue()
+
+
+def export_thread_xlsx(thread: Dict[str, Any]) -> bytes:
+    """Exportuje tabuľky (alebo prehľad správ) z konverzácie do .xlsx."""
+    return export_tables_xlsx(_extract_tables_from_thread(thread))
+
+
+def export_single_csv_xlsx(csv_code: str) -> bytes:
+    """Exportuje jeden CSV artefakt zo Štúdia do súboru Excel (.xlsx)."""
+    headers, rows = parse_csv_to_rows(csv_code)
+    if headers and rows:
+        table_rows = [headers] + [[str(r.get(h, "")) for h in headers] for r in rows]
+        return export_tables_xlsx([("Data", table_rows)])
+    return export_tables_xlsx([("Raw", [[line] for line in (csv_code or "").splitlines() or [""]])])
+
+
+def should_handle_as_image_request(prompt_text: str, force_flag: bool = False) -> bool:
+    """Zistí, či používateľ žiada vygenerovať alebo upraviť rastrový obrázok priamo v chate."""
+    if force_flag:
+        return True
+    low = (prompt_text or "").strip().lower()
+    if not low:
+        return False
+    if re.match(r"^/(?:obrazok|image|img|nakresli|plagat)\b", low):
+        return True
+    # Vylúčime požiadavky na kód / SVG / HTML rozhrania
+    if any(tok in low for tok in ("svg", "html", "css", "mermaid", "python", "react", "javascript", "kód", "code")):
+        return False
+    patterns = (
+        r"\b(vytvor|vygeneruj|nakresli|namaľuj|namaluj|sprav|urob)\b.{0,30}\b(obrázok|obrazok|plagát|plagat|logo|ilustráciu|ilustraciu|fotku|grafiku|avatara|ikonu)\b",
+        r"\b(uprav|zmeň|zmen|retušuj|pridaj na|odstráň z)\b.{0,28}\b(obrázok|obrazok|fotku|foto|obrázku|obrazku)\b",
+        r"\b(generate|create|draw|paint|design|make)\b.{0,28}\b(an image|a picture|a poster|a logo|an illustration|a photo|artwork)\b",
+        r"\b(edit|modify|retouch)\b.{0,24}\b(this image|the image|this photo|the photo)\b",
+        r"\b(erstelle|generiere|zeichne)\b.{0,24}\b(bild|plakat|poster|logo|illustration)\b",
+    )
+    return any(re.search(pat, low) for pat in patterns)
+
+
+def generate_or_edit_vesper_image(
+    api_keys: List[str],
+    prompt: str,
+    source_image_bytes: Optional[bytes] = None,
+    source_image_mime: Optional[str] = None,
+    locale: str = "sk",
+) -> Dict[str, Any]:
+    """Vygeneruje nový obrázok alebo upraví priložený obrázok pomocou Gemini Image modelov."""
+    if not HAS_GENAI or genai is None or types is None:
+        return {"ok": False, "error": "Chýba knižnica `google-genai`."}
+    if not api_keys:
+        return {"ok": False, "error": "Chýba platný API kľúč Gemini."}
+
+    clean_prompt = re.sub(r"^/(?:obrazok|image|img|nakresli|plagat)\s*", "", prompt.strip(), flags=re.I).strip() or prompt.strip()
+    dead_img = set(st.session_state.get("vesper_dead_image_models", []))
+    candidates = [m for m in IMAGE_MODELS if m not in dead_img] or list(IMAGE_MODELS)
+
+    errors: List[str] = []
+    t_start = time.perf_counter()
+
+    for m_name in candidates:
+        for key in api_keys:
+            try:
+                client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                parts: List[Any] = []
+                if source_image_bytes:
+                    parts.append(
+                        types.Part.from_bytes(
+                            data=source_image_bytes,
+                            mime_type=source_image_mime or "image/png",
+                        )
+                    )
+                parts.append(types.Part.from_text(text=clean_prompt))
+
+                cfg = None
+                try:
+                    cfg = types.GenerateContentConfig(response_modalities=["TEXT", "IMAGE"])
+                except Exception:
+                    cfg = None
+
+                resp = client.models.generate_content(
+                    model=m_name,
+                    contents=[types.Content(role="user", parts=parts)],
+                    config=cfg,
+                )
+
+                img_out: Optional[bytes] = None
+                img_mime_out = "image/png"
+                txt_parts: List[str] = []
+
+                for cand in (getattr(resp, "candidates", None) or []):
+                    content = getattr(cand, "content", None)
+                    for part in (getattr(content, "parts", None) or []):
+                        inline = getattr(part, "inline_data", None)
+                        if inline and getattr(inline, "data", None):
+                            mime_p = getattr(inline, "mime_type", None) or "image/png"
+                            if mime_p.startswith("image/"):
+                                raw_data = inline.data
+                                if isinstance(raw_data, (bytes, bytearray)):
+                                    img_out = bytes(raw_data)
+                                elif isinstance(raw_data, str):
+                                    img_out = base64.b64decode(raw_data)
+                                img_mime_out = mime_p
+                        p_txt = getattr(part, "text", None)
+                        if p_txt:
+                            txt_parts.append(p_txt)
+
+                if img_out:
+                    return {
+                        "ok": True,
+                        "image_bytes": img_out,
+                        "image_mime": img_mime_out,
+                        "caption": "\n".join(txt_parts).strip() or get_i18n(locale)["img_done_caption"],
+                        "model": m_name,
+                        "latency_sec": round(max(0.1, time.perf_counter() - t_start), 2),
+                    }
+            except Exception as exc:
+                err_s = str(exc)
+                err_l = err_s.lower()
+                errors.append(f"{m_name}: {err_s}")
+                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l:
+                    continue
+                if "404" in err_l or "not_found" in err_l or "not found" in err_l or "not supported" in err_l:
+                    if m_name not in dead_img:
+                        dead_img.add(m_name)
+                        st.session_state.vesper_dead_image_models = list(dead_img)
+                    break
+                if "503" in err_l or "unavailable" in err_l:
+                    continue
+                break
+
+    return {"ok": False, "error": "\n".join(errors[:4]) or "Image generation error."}
+
+
+def transcribe_voice_dictation(api_keys: List[str], audio_bytes: bytes) -> str:
+    """Presne prepíše hlasovú nahrávku do čistého textu v jazyku hovoriaceho."""
+    if not audio_bytes or not HAS_GENAI or genai is None or types is None or not api_keys:
+        return ""
+    transcribe_models = ["gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash"]
+    prompt_txt = (
+        "Transcribe this speech audio accurately word-for-word in the exact language spoken. "
+        "Return ONLY the raw transcription without quotes, labels, or extra commentary. "
+        "If the audio contains no intelligible speech, return an empty string."
+    )
+    for m_name in transcribe_models:
+        for key in api_keys[:3]:
+            try:
+                client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                cfg_kw: Dict[str, Any] = {"max_output_tokens": 500}
+                if hasattr(types, "ThinkingConfig") and m_name != "gemini-4-hydrogen":
+                    cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+                resp = client.models.generate_content(
+                    model=m_name,
+                    contents=[
+                        types.Content(
+                            role="user",
+                            parts=[
+                                types.Part.from_bytes(data=audio_bytes, mime_type="audio/wav"),
+                                types.Part.from_text(text=prompt_txt),
+                            ],
+                        )
+                    ],
+                    config=types.GenerateContentConfig(**cfg_kw),
+                )
+                txt = (getattr(resp, "text", None) or "").strip()
+                if txt:
+                    return txt
+            except Exception as exc:
+                err_l = str(exc).lower()
+                if "429" in err_l or "quota" in err_l or "503" in err_l:
+                    continue
+                break
+    return ""
+
+
 def build_workspace_backup_json() -> str:
-    """Exportuje vlákna, pamäť aj nastavenia (bez citlivých príloh binárnych súborov)."""
+    """Exportuje vlákna, pamäť, vlastné priečinky aj nastavenia."""
     serializable_threads: Dict[str, Any] = {}
     for tid, tdata in st.session_state.vesper_threads.items():
         clean_msgs = []
@@ -3314,6 +4254,7 @@ def build_workspace_backup_json() -> str:
         "exported_at": datetime.now().isoformat(),
         "prefs": st.session_state.vesper_prefs,
         "knowledge": st.session_state.vesper_knowledge,
+        "custom_folders": st.session_state.get("vesper_custom_folders", {}),
         "threads": serializable_threads,
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
@@ -3330,6 +4271,8 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_prefs.update(data["prefs"])
         if isinstance(data.get("knowledge"), list):
             st.session_state.vesper_knowledge = data["knowledge"]
+        if isinstance(data.get("custom_folders"), dict):
+            st.session_state.vesper_custom_folders = data["custom_folders"]
         if isinstance(data.get("threads"), dict) and data["threads"]:
             st.session_state.vesper_threads = data["threads"]
             first_id = next(iter(data["threads"].keys()))
@@ -4185,8 +5128,20 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                 )
                 st.session_state[editor_state_key] = updated_code
 
-        # Akčná lišta pod štúdiom (Obnoviť / Stiahnuť)
-        col_dl, col_reset = st.columns([2, 1])
+        # Akčná lišta pod štúdiom (Stiahnuť + XLSX pre CSV + Obnoviť)
+        if kind == "csv":
+            col_dl, col_xlsx, col_reset = st.columns([1.45, 1.35, 1])
+            with col_xlsx:
+                st.download_button(
+                    label="Excel (.xlsx)",
+                    data=export_single_csv_xlsx(st.session_state[editor_state_key]),
+                    file_name=f"vesper_table_{current_idx + 1}.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True,
+                    key=f"dl_xlsx_{art_key}",
+                )
+        else:
+            col_dl, col_reset = st.columns([2, 1])
         ext = file_extension_for_lang(art["language"])
         with col_dl:
             st.download_button(
@@ -4252,14 +5207,12 @@ def render_sidebar(locale: str) -> Optional[Any]:
         folder_options = {
             "all": t["all_threads"],
             "pinned": t["pinned_threads"],
-            "engineering": t["engineering_threads"],
-            "analysis": t["analysis_threads"],
-            "writing": t["writing_threads"],
+            **get_all_folder_options(locale),
         }
         chosen_folder = st.selectbox(
             "Filter",
             options=list(folder_options.keys()),
-            format_func=lambda k: folder_options[k],
+            format_func=lambda k: folder_options.get(k, k),
             label_visibility="collapsed",
             key="sidebar_folder_filter",
         )
@@ -4306,6 +5259,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 ):
                     st.session_state.vesper_active_thread = tid
                     st.session_state.vesper_active_view = "chat"
+                    _write_query_params(get_active_workspace_id(), tid)
                     save_workspace_to_db()
                     st.rerun()
             with c_pin:
@@ -4355,7 +5309,8 @@ def render_sidebar(locale: str) -> Optional[Any]:
             )
             if new_persona != cur_persona:
                 current_thread["persona"] = new_persona
-                current_thread["folder"] = PERSONAS[new_persona]["folder"]
+                if current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
+                    current_thread["folder"] = PERSONAS[new_persona]["folder"]
                 save_workspace_to_db()
 
             model_ids = [m["id"] for m in SUPPORTED_MODELS]
@@ -4412,7 +5367,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
             key="vesper_file_uploader",
         )
 
-        # Premenovanie aktívneho vlákna, Profil priestoru a API kľúč
+        # Premenovanie aktívneho vlákna, Priečinok, Odkaz, Priestor a API kľúč
         if current_thread:
             with st.expander(t["expander_tools"]):
                 new_t_title = st.text_input(
@@ -4424,7 +5379,28 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     current_thread["title"] = new_t_title.strip()
                     save_workspace_to_db()
 
+                all_f = get_all_folder_options(locale)
+                f_keys = list(all_f.keys())
+                cur_f = current_thread.get("folder", "analysis")
+                if cur_f not in f_keys:
+                    cur_f = f_keys[0]
+                picked_f = st.selectbox(
+                    t["thread_folder_lbl"],
+                    options=f_keys,
+                    index=f_keys.index(cur_f),
+                    format_func=lambda fid: all_f.get(fid, fid),
+                    key=f"thread_folder_sel_{active_id}",
+                )
+                if picked_f != current_thread.get("folder"):
+                    current_thread["folder"] = picked_f
+                    save_workspace_to_db()
+
                 cur_ws = get_active_workspace_id()
+                share_suffix = f"?ws={cur_ws}&chat={active_id}" if cur_ws != "default" else f"?chat={active_id}"
+                st.caption(t["share_link_lbl"])
+                st.code(share_suffix, language="text")
+                st.caption(t["share_link_help"])
+
                 ws_input = st.text_input(
                     t["workspace_id_label"],
                     value=cur_ws,
@@ -4436,9 +5412,9 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
                             st.session_state.pop(clear_k, None)
-                        _write_query_workspace_id(target_ws)
+                        _write_query_params(target_ws, None)
                         init_workspace_state()
                         st.rerun()
 
@@ -4576,8 +5552,38 @@ def render_memory_and_data_view(locale: str) -> None:
     st.markdown("<div style='height:18px;'></div>", unsafe_allow_html=True)
     col_left, col_right = st.columns([1.25, 1.0])
 
-    # Ľavý stĺpec: Projektová Pamäť
+    # Ľavý stĺpec: Vlastné priečinky + Projektová Pamäť
     with col_left:
+        all_f_map = get_all_folder_options(locale)
+        scope_map = {"all": t["scope_all_folders"], **all_f_map}
+
+        st.markdown(f"### {t['custom_folders_title']}")
+        custom_folders = st.session_state.setdefault("vesper_custom_folders", {})
+        with st.form("form_add_custom_folder", clear_on_submit=True):
+            cf_name = st.text_input(t["folder_name_lbl"], placeholder="...")
+            cf_instr = st.text_area(t["folder_instr_lbl"], placeholder="...", height=64)
+            cf_submit = st.form_submit_button(t["folder_add_btn"])
+            if cf_submit and cf_name.strip():
+                fid = f"fld_{int(time.time() * 1000)}"
+                custom_folders[fid] = {
+                    "name": cf_name.strip(),
+                    "instruction": cf_instr.strip(),
+                }
+                save_workspace_to_db()
+                st.rerun()
+
+        if custom_folders:
+            for cf_id, cf_meta in list(custom_folders.items()):
+                c_fn, c_fd = st.columns([3.2, 1])
+                with c_fn:
+                    st.caption(f"📁 **{cf_meta.get('name', cf_id)}** — {cf_meta.get('instruction', '')[:90]}")
+                with c_fd:
+                    if st.button(t["delete_lbl"], key=f"del_cf_{cf_id}", use_container_width=True):
+                        custom_folders.pop(cf_id, None)
+                        save_workspace_to_db()
+                        st.rerun()
+
+        st.markdown("---")
         st.markdown(f"### {t['memory_title']}")
         st.caption(t["memory_desc"])
 
@@ -4593,6 +5599,11 @@ def render_memory_and_data_view(locale: str) -> None:
                     t["rule_cat_lbl"],
                     options=["Architektúra", "Štýl", "Kontext", "Fakty"],
                 )
+            rule_scope = st.selectbox(
+                t["rule_scope_lbl"],
+                options=list(scope_map.keys()),
+                format_func=lambda k: scope_map.get(k, k),
+            )
             rule_body = st.text_area(
                 t["rule_body_lbl"],
                 placeholder="...",
@@ -4609,6 +5620,7 @@ def render_memory_and_data_view(locale: str) -> None:
                         "id": f"kn_{int(time.time() * 1000)}",
                         "title": rule_title.strip(),
                         "category": rule_cat,
+                        "folder": rule_scope,
                         "content": rule_body.strip(),
                         "enabled": True,
                     },
@@ -4618,10 +5630,11 @@ def render_memory_and_data_view(locale: str) -> None:
 
         for k_idx, item in enumerate(knowledge):
             kid = item["id"]
+            scope_lbl = scope_map.get(item.get("folder", "all"), t["scope_all_folders"])
             st.markdown(
                 f"""
                 <div class="vesper-card" style="margin-bottom:8px;">
-                    <div style="font-size:0.88rem; font-weight:700;">{item['title']} <span class="font-mono" style="font-size:0.75rem; color:var(--v-accent-text);">· {item['category']}</span></div>
+                    <div style="font-size:0.88rem; font-weight:700;">{item['title']} <span class="font-mono" style="font-size:0.75rem; color:var(--v-accent-text);">· {item['category']} · {scope_lbl}</span></div>
                     <div style="font-size:0.82rem; color:var(--v-text-sec); margin-top:4px;">{item['content']}</div>
                 </div>
                 """,
@@ -4763,15 +5776,49 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
             st.rerun()
     with c_exp:
         if active_thread.get("messages"):
-            md_export = export_thread_markdown(active_thread)
-            st.download_button(
-                label=t["export_md"],
-                data=md_export,
-                file_name="vesper_konverzacia.md",
-                mime="text/markdown",
-                use_container_width=True,
-                key="btn_export_thread_md",
-            )
+            if hasattr(st, "popover"):
+                with st.popover(t["export_menu"], use_container_width=True):
+                    st.download_button(
+                        label=t["export_md"],
+                        data=export_thread_markdown(active_thread),
+                        file_name="vesper_konverzacia.md",
+                        mime="text/markdown",
+                        use_container_width=True,
+                        key="btn_export_thread_md",
+                    )
+                    st.download_button(
+                        label=t["export_pdf"],
+                        data=export_thread_pdf(active_thread),
+                        file_name="vesper_konverzacia.pdf",
+                        mime="application/pdf",
+                        use_container_width=True,
+                        key="btn_export_thread_pdf",
+                    )
+                    st.download_button(
+                        label=t["export_docx"],
+                        data=export_thread_docx(active_thread),
+                        file_name="vesper_konverzacia.docx",
+                        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                        use_container_width=True,
+                        key="btn_export_thread_docx",
+                    )
+                    st.download_button(
+                        label=t["export_xlsx"],
+                        data=export_thread_xlsx(active_thread),
+                        file_name="vesper_data.xlsx",
+                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                        use_container_width=True,
+                        key="btn_export_thread_xlsx",
+                    )
+            else:
+                st.download_button(
+                    label=t["export_md"],
+                    data=export_thread_markdown(active_thread),
+                    file_name="vesper_konverzacia.md",
+                    mime="text/markdown",
+                    use_container_width=True,
+                    key="btn_export_thread_md",
+                )
     with c_studio:
         if active_view == "chat" and (active_thread.get("messages") or artifacts):
             is_open = st.session_state.vesper_show_studio
@@ -5189,6 +6236,7 @@ def main() -> None:
             st.session_state["hero_prompt_input"] = ""
 
     hero_uploaded_file = None
+    dictated_audio_clip = None
 
     # 1. Vykreslenie uvítacej obrazovky alebo histórie správ
     with chat_col:
@@ -5212,6 +6260,16 @@ def main() -> None:
                                     type=["png", "jpg", "jpeg", "webp", "pdf", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
                                     key="vesper_hero_file_uploader",
                                 )
+                                st.checkbox(
+                                    t["img_mode_toggle"],
+                                    value=bool(st.session_state.get("vesper_force_image_mode", False)),
+                                    key="vesper_force_image_mode",
+                                )
+                                if hasattr(st, "audio_input"):
+                                    dictated_audio_clip = st.audio_input(
+                                        t["dictate_lbl"],
+                                        key="vesper_hero_dictate_mic",
+                                    )
                         else:
                             if st.button("＋", key="hero_attach_fallback", use_container_width=True):
                                 st.session_state["hero_show_attach"] = not st.session_state.get("hero_show_attach", False)
@@ -5242,7 +6300,8 @@ def main() -> None:
                         )
                         if picked_p != cur_p:
                             current_thread["persona"] = picked_p
-                            current_thread["folder"] = PERSONAS[picked_p]["folder"]
+                            if current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
+                                current_thread["folder"] = PERSONAS[picked_p]["folder"]
                             save_workspace_to_db()
                     with c_live:
                         if st.button(
@@ -5319,6 +6378,16 @@ def main() -> None:
                             with st.expander(t["thinking_label"], expanded=False):
                                 st.markdown(f"```text\n{thought_txt}\n```")
 
+                        if msg.get("image_bytes"):
+                            st.image(msg["image_bytes"], width=460)
+                            st.download_button(
+                                label=t["img_dl_btn"],
+                                data=msg["image_bytes"],
+                                file_name=f"vesper_image_{m_idx + 1}.png",
+                                mime=msg.get("image_mime") or "image/png",
+                                key=f"dl_gen_img_{m_idx}",
+                            )
+
                         st.markdown(answer_txt or msg_content)
 
                         # Citované webové zdroje
@@ -5350,9 +6419,9 @@ def main() -> None:
                                         st.rerun()
                             running_art_offset += len(msg_arts)
 
-                        # Rýchle následné akcie
+                        # Rýchle následné akcie + Skontrolovať chyby + Rýchla úprava textu
                         if msg_content.strip():
-                            a1, a2, a3, a4 = st.columns(4)
+                            a1, a2, a3, a4, a5, a6 = st.columns([0.9, 0.9, 0.95, 0.9, 1.2, 0.95])
                             with a1:
                                 if st.button(t["copy_btn"], use_container_width=True, key=f"cp_{m_idx}"):
                                     k_show = f"show_raw_{m_idx}"
@@ -5369,12 +6438,76 @@ def main() -> None:
                                 if st.button(t["quiz_btn"], use_container_width=True, key=f"qz_{m_idx}"):
                                     st.session_state.auto_prompt = t["quiz_prompt"]
                                     st.rerun()
+                            with a5:
+                                if st.button(t["audit_btn"], use_container_width=True, key=f"audit_{m_idx}"):
+                                    st.session_state.auto_prompt = t["audit_prompt"]
+                                    st.session_state["audit_next_turn"] = True
+                                    st.rerun()
+                            with a6:
+                                if hasattr(st, "popover"):
+                                    with st.popover(t["edit_btn"], use_container_width=True):
+                                        excerpt = st.text_input(
+                                            t["edit_excerpt_lbl"],
+                                            placeholder=t["edit_excerpt_ph"],
+                                            key=f"edit_exc_{m_idx}",
+                                        )
+                                        scope_note = (
+                                            f"Apply ONLY to this specific excerpt from your previous response:\n\"{excerpt.strip()}\"\n"
+                                            if excerpt.strip()
+                                            else "Apply to your previous response above.\n"
+                                        )
+                                        eb1, eb2 = st.columns(2)
+                                        with eb1:
+                                            if st.button(t["edit_shorten_btn"], use_container_width=True, key=f"ed_sh_{m_idx}"):
+                                                st.session_state.auto_prompt = f"{scope_note}Make it noticeably shorter and tighter while preserving key meaning."
+                                                st.session_state["force_reply_locale"] = locale
+                                                st.rerun()
+                                            if st.button(t["edit_friendly_btn"], use_container_width=True, key=f"ed_fr_{m_idx}"):
+                                                st.session_state.auto_prompt = f"{scope_note}Rewrite in a clearer, warmer, friendlier tone."
+                                                st.session_state["force_reply_locale"] = locale
+                                                st.rerun()
+                                        with eb2:
+                                            if st.button(t["edit_formal_btn"], use_container_width=True, key=f"ed_fm_{m_idx}"):
+                                                st.session_state.auto_prompt = f"{scope_note}Rewrite in a polished, formal professional tone."
+                                                st.session_state["force_reply_locale"] = locale
+                                                st.rerun()
+                                            if st.button(t["edit_expand_btn"], use_container_width=True, key=f"ed_ex_{m_idx}"):
+                                                st.session_state.auto_prompt = f"{scope_note}Expand with concrete practical examples."
+                                                st.session_state["force_reply_locale"] = locale
+                                                st.rerun()
+                                        lang_codes = list(LANGUAGE_NAMES.keys())
+                                        tr_idx = lang_codes.index("en") if locale == "sk" and "en" in lang_codes else 0
+                                        target_tr = st.selectbox(
+                                            t["edit_trans_lbl"],
+                                            options=lang_codes,
+                                            index=tr_idx,
+                                            format_func=lambda c: LANGUAGE_NAMES.get(c, c),
+                                            key=f"ed_tr_sel_{m_idx}",
+                                        )
+                                        if st.button(t["edit_trans_btn"], type="primary", use_container_width=True, key=f"ed_tr_go_{m_idx}"):
+                                            target_name = get_language_name(target_tr)
+                                            st.session_state.auto_prompt = f"{scope_note}Translate accurately into {target_name}."
+                                            st.session_state["force_reply_locale"] = target_tr
+                                            st.rerun()
 
                             if st.session_state.get(f"show_raw_{m_idx}", False):
                                 st.code(answer_txt or msg_content, language="markdown")
 
-            # Diskrétne tlačidlo Live aj pri existujúcom chate (vedľa mikrofónu/vstupu)
-            _, c_chat_live = st.columns([5.2, 1.15])
+            # Lišta rýchlych nástrojov tesne nad písacím poľom: Diktovanie + Live + Režim obrázka
+            _, c_chat_img, c_chat_dict, c_chat_live = st.columns([3.05, 1.35, 1.05, 1.05])
+            with c_chat_img:
+                st.checkbox(
+                    t["img_mode_toggle"],
+                    value=bool(st.session_state.get("vesper_force_image_mode", False)),
+                    key="vesper_force_image_mode",
+                )
+            with c_chat_dict:
+                if hasattr(st, "popover") and hasattr(st, "audio_input"):
+                    with st.popover(f"🎙 {t['dictate_btn']}", use_container_width=True):
+                        dictated_audio_clip = st.audio_input(
+                            t["dictate_lbl"],
+                            key="vesper_chat_dictate_mic",
+                        )
             with c_chat_live:
                 if st.button(
                     f"🎙 {t['live_btn_label']}",
@@ -5389,9 +6522,29 @@ def main() -> None:
     if split_active and studio_col is not None:
         render_artifact_studio(studio_col, current_thread, locale=locale, theme=theme)
 
+    # 2B. Spracovanie diktovania hlasom (prepis -> auto_prompt)
+    if dictated_audio_clip is not None:
+        dict_bytes = dictated_audio_clip.getvalue()
+        dict_hash = hashlib.sha256(dict_bytes).hexdigest() if dict_bytes else ""
+        if dict_bytes and dict_hash != st.session_state.get("vesper_last_dictate_hash"):
+            st.session_state.vesper_last_dictate_hash = dict_hash
+            avail = get_all_gemini_api_keys()
+            if avail:
+                with chat_col:
+                    with st.spinner(t["dictate_spinner"]):
+                        spoken_txt = transcribe_voice_dictation(avail, dict_bytes)
+                if spoken_txt.strip():
+                    st.session_state["auto_prompt"] = spoken_txt.strip()
+                    st.rerun()
+                else:
+                    with chat_col:
+                        st.warning(t["dictate_empty"])
+
     # 3. Spracovanie nového vstupu používateľa + automatické prepnutie jazyka
     chat_val = st.chat_input(t["chat_placeholder"]) if messages else None
     auto_val = st.session_state.pop("auto_prompt", None)
+    forced_locale = st.session_state.pop("force_reply_locale", None)
+    is_audit_turn = bool(st.session_state.pop("audit_next_turn", False))
     raw_prompt = chat_val or auto_val
     effective_uploaded_file = hero_uploaded_file or uploaded_file
 
@@ -5402,7 +6555,7 @@ def main() -> None:
                 render_missing_key_banner(locale, raw_prompt)
             st.stop()
 
-        detected_locale = detect_language_from_text(raw_prompt, fallback_locale=locale)
+        detected_locale = forced_locale or detect_language_from_text(raw_prompt, fallback_locale=locale)
         if detected_locale != locale:
             locale = detected_locale
             prefs["locale"] = detected_locale
@@ -5411,12 +6564,14 @@ def main() -> None:
             if not messages and current_thread.get("title") in ("Nový rozhovor", "New thread", ""):
                 current_thread["title"] = t["new_chat"]
 
+        old_persona = current_thread.get("persona", "general")
         expanded_prompt, target_persona = expand_slash_command(
             raw_prompt,
-            current_thread.get("persona", "general"),
+            old_persona,
         )
         current_thread["persona"] = target_persona
-        current_thread["folder"] = PERSONAS.get(target_persona, PERSONAS["general"])["folder"]
+        if target_persona != old_persona and current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
+            current_thread["folder"] = PERSONAS.get(target_persona, PERSONAS["general"])["folder"]
 
         # Spracovanie priloženého súboru
         img_bytes: Optional[bytes] = None
@@ -5458,7 +6613,11 @@ def main() -> None:
         if len(messages) <= 2 or current_thread.get("title") in ("Nový rozhovor", "New thread", t["new_chat"], ""):
             current_thread["title"] = generate_smart_title(expanded_prompt, available_keys)
 
+        _write_query_params(get_active_workspace_id(), active_id)
         save_workspace_to_db()
+
+        force_img = bool(st.session_state.pop("vesper_force_image_mode", False))
+        is_image_req = should_handle_as_image_request(raw_prompt, force_flag=force_img)
 
         with chat_col:
             with st.chat_message("user"):
@@ -5468,13 +6627,58 @@ def main() -> None:
                     st.caption(f"{t['attachment_lbl']}: {attached_name}")
                 st.markdown(f"<div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div>", unsafe_allow_html=True)
 
+            # Vetva A: Generovanie / úprava obrázka priamo v chate
+            if is_image_req:
+                ref_img_bytes = img_bytes
+                ref_img_mime = img_mime
+                if ref_img_bytes is None:
+                    for prev_m in reversed(messages[:-1]):
+                        if prev_m.get("image_bytes"):
+                            ref_img_bytes = prev_m["image_bytes"]
+                            ref_img_mime = prev_m.get("image_mime")
+                            break
+
+                with st.chat_message("assistant"):
+                    with st.spinner(t["img_gen_spinner"]):
+                        img_res = generate_or_edit_vesper_image(
+                            api_keys=available_keys,
+                            prompt=raw_prompt,
+                            source_image_bytes=ref_img_bytes,
+                            source_image_mime=ref_img_mime,
+                            locale=locale,
+                        )
+                    if img_res.get("ok"):
+                        bot_msg = {
+                            "id": f"a_{int(time.time() * 1000)}",
+                            "role": "assistant",
+                            "content": img_res.get("caption", t["img_done_caption"]),
+                            "timestamp": time.time(),
+                            "persona": target_persona,
+                            "used_model": img_res.get("model", "gemini-image"),
+                            "latency_sec": img_res.get("latency_sec", 0.0),
+                            "sources": [],
+                            "image_bytes": img_res.get("image_bytes"),
+                            "image_mime": img_res.get("image_mime", "image/png"),
+                        }
+                        messages.append(bot_msg)
+                        current_thread["updated_at"] = time.time()
+                        save_workspace_to_db()
+                        st.rerun()
+                    else:
+                        st.error(f"**{t['img_err_prefix']}**\n\n{img_res.get('error', '')}")
+                        if messages and messages[-1]["role"] == "user":
+                            messages.pop()
+                            save_workspace_to_db()
+                        st.stop()
+
+            # Vetva B: Blesková textová/kódová/audit odpoveď
             with st.chat_message("assistant"):
                 placeholder = st.empty()
                 accumulated = ""
                 sources: List[Dict[str, str]] = []
                 fallback_notice: Optional[str] = None
-                used_model_name = prefs.get("model", DEFAULT_MODEL)
-                is_fast = bool(prefs.get("fast_mode", True))
+                used_model_name = "gemini-4-neon" if is_audit_turn else prefs.get("model", DEFAULT_MODEL)
+                is_fast = False if is_audit_turn else bool(prefs.get("fast_mode", True))
                 web_enabled = bool(current_thread.get("web_search", False))
                 t_req_start = time.perf_counter()
 
@@ -5483,7 +6687,7 @@ def main() -> None:
                 lang_directive = (
                     f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
                     f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale}), "
-                    f"matching the exact language of the user's latest message, even if system notes or earlier messages used another language."
+                    f"matching the exact language of the user's request, even if system notes or earlier messages used another language."
                 )
                 speed_hint = ""
                 if is_fast and target_persona != "thinker":
@@ -5491,19 +6695,19 @@ def main() -> None:
                         "SPEED & CONCISENESS: Answer directly to the core point without filler intros "
                         "(ideally 100-220 words for normal questions unless full code or deep analysis is requested)."
                     )
-                memory_ctx = build_knowledge_context()
+                memory_ctx = build_knowledge_context(folder_id=current_thread.get("folder"))
                 instr_parts = [p for p in (persona_prompt, lang_directive, speed_hint, memory_ctx) if p]
                 full_instruction = "\n\n".join(instr_parts)
                 temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
 
                 stream_gen = robust_stream_gemini(
                     api_keys=available_keys,
-                    selected_model=prefs.get("model", DEFAULT_MODEL),
+                    selected_model=used_model_name,
                     api_contents=api_contents,
                     system_instruction=full_instruction,
                     web_search=web_enabled,
                     temperature=temp_val,
-                    persona=target_persona,
+                    persona="thinker" if is_audit_turn else target_persona,
                     fast_mode=is_fast,
                 )
 
