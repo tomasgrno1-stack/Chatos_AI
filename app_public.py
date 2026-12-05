@@ -8371,24 +8371,16 @@ def main() -> None:
 
                             # Rýchle následné akcie pod dokončenou odpoveďou (2 čisté riadky)
                             if msg_content.strip():
-                                a1, a2, a3, a4, a5 = st.columns([0.9, 0.9, 0.95, 0.9, 1.25])
+                                a1, a2, a3 = st.columns([1.0, 1.05, 1.35])
                                 with a1:
                                     if st.button(t["copy_btn"], use_container_width=True, key=f"cp_{m_idx}"):
                                         k_show = f"show_raw_{m_idx}"
                                         st.session_state[k_show] = not st.session_state.get(k_show, False)
                                 with a2:
-                                    if st.button(t["sum_btn"], use_container_width=True, key=f"sum_{m_idx}"):
-                                        st.session_state.auto_prompt = t["sum_prompt"]
-                                        st.rerun()
-                                with a3:
                                     if st.button(t["simp_btn"], use_container_width=True, key=f"sim_{m_idx}"):
                                         st.session_state.auto_prompt = t["simp_prompt"]
                                         st.rerun()
-                                with a4:
-                                    if st.button(t["quiz_btn"], use_container_width=True, key=f"qz_{m_idx}"):
-                                        st.session_state.auto_prompt = t["quiz_prompt"]
-                                        st.rerun()
-                                with a5:
+                                with a3:
                                     if st.button(t["audit_btn"], use_container_width=True, key=f"audit_{m_idx}"):
                                         st.session_state.auto_prompt = t["audit_prompt"]
                                         st.session_state["audit_next_turn"] = True
