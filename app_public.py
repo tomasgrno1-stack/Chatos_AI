@@ -166,6 +166,13 @@ IMAGE_MODELS: List[str] = [
     "gemini-3.1-flash-image-preview",
 ]
 
+TTS_MODELS: List[str] = [
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.8-flash-tts",
+    "gemini-2.5-flash-preview-tts",
+    "gemini-2.5-pro-preview-tts",
+]
+
 LIVE_VOICES: List[Dict[str, str]] = [
     {"id": "Zephyr", "desc_sk": "Zephyr — jasný, moderný hlas", "desc_en": "Zephyr — bright, modern voice"},
     {"id": "Kore", "desc_sk": "Kore — pokojný a presný hlas", "desc_en": "Kore — calm, crisp voice"},
@@ -3814,6 +3821,9 @@ def init_workspace_state() -> None:
     if "vesper_dead_live_models" not in st.session_state:
         st.session_state.vesper_dead_live_models = []
 
+    if "vesper_dead_tts_models" not in st.session_state:
+        st.session_state.vesper_dead_tts_models = []
+
     if "vesper_live_turns" not in st.session_state:
         st.session_state.vesper_live_turns = []
 
@@ -5771,33 +5781,118 @@ async def _async_gemini_live_exchange(
     }
 
 
-def _synthesize_tts_wav(api_key: str, text_to_speak: str, voice_name: str) -> bytes:
-    """Prevedie textovú odpoveď na prirodzený 24kHz WAV hlas cez gemini-3.8-flash-lite-tts."""
-    if not text_to_speak.strip() or not HAS_GENAI or genai is None or types is None:
-        return b""
+def _get_tts_genai_client(api_key: str) -> Any:
+    """Vytvorí Gemini klienta s v1beta API (vyžadované pre speechConfig a TTS modely)."""
+    if not HAS_GENAI or genai is None:
+        return None
+    if types is not None and hasattr(types, "HttpOptions"):
+        try:
+            return genai.Client(api_key=api_key, http_options=types.HttpOptions(api_version="v1beta"))
+        except Exception:
+            pass
     try:
-        client = get_cached_genai_client(api_key) or genai.Client(api_key=api_key)
-        res = client.models.generate_content(
-            model="gemini-3.8-flash-lite-tts",
-            contents=text_to_speak[:1800],
-            config=types.GenerateContentConfig(
-                response_modalities=["AUDIO"],
-                speech_config=types.SpeechConfig(
-                    voice_config=types.VoiceConfig(
-                        prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name)
-                    )
-                ),
-            ),
-        )
-        cands = getattr(res, "candidates", None) or []
-        for cand in cands:
-            content = getattr(cand, "content", None)
-            for part in (getattr(content, "parts", None) or []):
-                inline = getattr(part, "inline_data", None)
-                if inline and getattr(inline, "data", None):
-                    return _extract_inline_audio_bytes(inline.data)
+        return genai.Client(api_key=api_key, http_options={"api_version": "v1beta"})
     except Exception:
+        pass
+    try:
+        return get_cached_genai_client(api_key) or genai.Client(api_key=api_key)
+    except Exception:
+        return None
+
+
+def _clean_text_for_tts(raw_text: str) -> str:
+    """Pripraví čistý plynulý text na hlasové prečítanie bez Markdown značiek a surového kódu."""
+    txt = str(raw_text or "").strip()
+    if not txt:
+        return ""
+    # Nahraď veľké bloky kódu stručnou pauzou, aby TTS nehalucinoval na syntaxi
+    without_code = re.sub(r"```[\s\S]*?```", " ", txt)
+    if not without_code.strip():
+        without_code = _strip_markdown_for_doc(txt)
+    cleaned = re.sub(r"\[([^\]]+)\]\((https?://[^\)]+)\)", r"\1", without_code)
+    cleaned = re.sub(r"https?://\S+", "", cleaned)
+    cleaned = _strip_markdown_for_doc(cleaned)
+    cleaned = re.sub(r"^[#>*|\-\s]+", "", cleaned, flags=re.MULTILINE)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned[:1800]
+
+
+def _synthesize_tts_single(
+    api_key: str,
+    spoken_text: str,
+    voice_name: str,
+    model_name: str,
+) -> Tuple[bytes, str]:
+    """Jedno volanie Gemini TTS modelu; vráti (wav_bytes, error_str)."""
+    if not spoken_text.strip() or not HAS_GENAI or genai is None or types is None:
+        return b"", "Missing text or google-genai SDK"
+    clients: List[Any] = []
+    try:
+        c_beta = _get_tts_genai_client(api_key)
+        if c_beta is not None:
+            clients.append(c_beta)
+    except Exception as exc:
+        return b"", f"{model_name}: {str(exc)[:180]}"
+    try:
+        c_def = get_cached_genai_client(api_key)
+        if c_def is not None and c_def is not c_beta:
+            clients.append(c_def)
+    except Exception:
+        pass
+    if not clients:
+        return b"", f"{model_name}: Failed to initialize Gemini client"
+
+    last_err = ""
+    for client in clients:
+        try:
+            res = client.models.generate_content(
+                model=model_name,
+                contents=spoken_text[:1800],
+                config=types.GenerateContentConfig(
+                    response_modalities=["AUDIO"],
+                    speech_config=types.SpeechConfig(
+                        voice_config=types.VoiceConfig(
+                            prebuilt_voice_config=types.PrebuiltVoiceConfig(voice_name=voice_name)
+                        )
+                    ),
+                ),
+            )
+            cands = getattr(res, "candidates", None) or []
+            for cand in cands:
+                content = getattr(cand, "content", None)
+                for part in (getattr(content, "parts", None) or []):
+                    inline = getattr(part, "inline_data", None)
+                    if inline and getattr(inline, "data", None):
+                        raw_audio = _extract_inline_audio_bytes(inline.data)
+                        if raw_audio:
+                            if not raw_audio.startswith(b"RIFF"):
+                                return pcm24k_to_wav_bytes(raw_audio, sample_rate=24000), ""
+                            return raw_audio, ""
+            last_err = f"{model_name}: empty audio payload"
+        except Exception as exc:
+            last_err = f"{model_name}: {str(exc)[:180]}"
+            err_low = last_err.lower()
+            # Ak model neexistuje alebo prekročil kvótu, netreba opakovať s druhým klientom
+            if any(tok in err_low for tok in ("404", "not_found", "not found", "429", "quota", "resource_exhausted", "permission")):
+                break
+    return b"", last_err
+
+
+def _synthesize_tts_wav(api_key: str, text_to_speak: str, voice_name: str) -> bytes:
+    """Prevedie textovú odpoveď na prirodzený 24kHz WAV hlas s automatickým fallbackom TTS modelov."""
+    spoken = _clean_text_for_tts(text_to_speak)
+    if not spoken or not HAS_GENAI or genai is None or types is None:
         return b""
+    dead_tts = set(st.session_state.get("vesper_dead_tts_models", []))
+    candidates = [m for m in TTS_MODELS if m not in dead_tts] or list(TTS_MODELS)
+    for m_name in candidates:
+        wav_b, err_s = _synthesize_tts_single(api_key, spoken, voice_name, m_name)
+        if wav_b:
+            return wav_b
+        err_l = err_s.lower()
+        if "404" in err_l or "not_found" in err_l or "not found" in err_l or "is not supported" in err_l:
+            dead_tts.add(m_name)
+            st.session_state.vesper_dead_tts_models = list(dead_tts)
     return b""
 
 
@@ -6300,16 +6395,62 @@ def build_csv_chart_html(
 
 
 def synthesize_reply_tts_across_keys(api_keys: List[str], raw_text: str, voice_name: str = "Zephyr") -> bytes:
-    """Na vyžiadanie používateľa prevedie hotovú odpoveď na WAV audio (nikdy nespúšťa automaticky)."""
-    clean_spoken = _strip_markdown_for_doc(raw_text).strip()
-    if not clean_spoken or not api_keys:
+    """Na vyžiadanie používateľa prevedie hotovú odpoveď na WAV audio cez TTS modely alebo Live fallback."""
+    st.session_state["vesper_last_tts_error"] = ""
+    clean_spoken = _clean_text_for_tts(raw_text)
+    if not clean_spoken or not api_keys or not HAS_GENAI or genai is None or types is None:
+        st.session_state["vesper_last_tts_error"] = "Empty text or missing API key."
         return b""
-    for key in api_keys[:5]:
-        audio_bytes = _synthesize_tts_wav(key, clean_spoken[:1800], voice_name)
-        if audio_bytes:
-            if not audio_bytes.startswith(b"RIFF"):
-                return pcm24k_to_wav_bytes(audio_bytes, sample_rate=24000)
-            return audio_bytes
+
+    dead_tts = set(st.session_state.get("vesper_dead_tts_models", []))
+    candidate_tts = [m for m in TTS_MODELS if m not in dead_tts] or list(TTS_MODELS)
+    errs: List[str] = []
+
+    # 1. Dedikované Gemini TTS modely (s v1beta a rotáciou kľúčov)
+    for m_name in candidate_tts:
+        for key in api_keys:
+            audio_bytes, err_s = _synthesize_tts_single(key, clean_spoken, voice_name, m_name)
+            if audio_bytes:
+                return audio_bytes if audio_bytes.startswith(b"RIFF") else pcm24k_to_wav_bytes(audio_bytes, sample_rate=24000)
+            if err_s:
+                errs.append(err_s)
+                err_l = err_s.lower()
+                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l:
+                    continue
+                if "404" in err_l or "not_found" in err_l or "not found" in err_l or "is not supported" in err_l:
+                    dead_tts.add(m_name)
+                    st.session_state.vesper_dead_tts_models = list(dead_tts)
+                    break
+                break
+
+    # 2. Záložný pokus cez Gemini Live Audio, ak TTS modely nemajú na kľúči kvótu/prístup
+    dead_live = set(st.session_state.get("vesper_dead_live_models", []))
+    candidate_live = [m for m in LIVE_MODELS if m not in dead_live] or list(LIVE_MODELS)
+    for live_m in candidate_live:
+        for key in api_keys[:3]:
+            try:
+                res = _run_async_coro(
+                    _async_gemini_live_exchange(
+                        api_key=key,
+                        model_name=live_m,
+                        voice_name=voice_name,
+                        system_instruction="You are a verbatim text-to-speech narrator. Read the user's text aloud accurately in its original language without adding commentary.",
+                        pcm16k=None,
+                        text_prompt=clean_spoken[:1400],
+                    )
+                )
+                wav_live = res.get("wav_bytes") or b""
+                if wav_live:
+                    return wav_live if wav_live.startswith(b"RIFF") else pcm24k_to_wav_bytes(wav_live, sample_rate=24000)
+            except Exception as exc:
+                errs.append(f"{live_m}: {str(exc)[:140]}")
+                err_l = str(exc).lower()
+                if "429" in err_l or "quota" in err_l:
+                    continue
+                break
+
+    if errs:
+        st.session_state["vesper_last_tts_error"] = errs[-1]
     return b""
 
 
@@ -8505,6 +8646,9 @@ def main() -> None:
                                                 st.session_state.vesper_tts_cache[tts_cache_key] = wav_data
                                             else:
                                                 st.warning(t["tts_err"])
+                                                last_tts_err = st.session_state.get("vesper_last_tts_error", "")
+                                                if last_tts_err:
+                                                    st.caption(last_tts_err)
 
                                 if st.session_state.get(f"show_raw_{m_idx}", False):
                                     st.code(answer_txt or msg_content, language="markdown")
