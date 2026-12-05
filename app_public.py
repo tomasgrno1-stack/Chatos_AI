@@ -27,22 +27,28 @@ import ast
 import asyncio
 import base64
 import concurrent.futures
+import contextlib
 import csv
 import hashlib
 import html as html_lib
 import inspect
 import io
+import ipaddress
 import json
 import os
 import re
+import socket
 import sqlite3
 import struct
 import tempfile
 import time
 import unicodedata
+import urllib.parse
+import urllib.request
 import wave
 import zipfile
 from datetime import datetime
+from html.parser import HTMLParser
 from typing import Any, Dict, Generator, List, Optional, Tuple
 from xml.sax.saxutils import escape as xml_escape
 
@@ -572,6 +578,63 @@ PROMPT_LIBRARY: List[Dict[str, str]] = [
     },
 ]
 
+BUILTIN_WORKFLOWS: List[Dict[str, Any]] = [
+    {
+        "id": "wf_doc_audit",
+        "persona": "analyst",
+        "title_sk": "Analýza → Riziká → Akčný plán",
+        "title_en": "Analysis → Risks → Action Plan",
+        "desc_sk": "V troch krokoch rozoberie podklady, odhalí slabé miesta a vytvorí konkrétny plán krokov.",
+        "desc_en": "Breaks down inputs, identifies hidden risks, and produces a concrete action plan.",
+        "steps_sk": [
+            "Podrobne analyzuj nasledujúce zadanie/podklady a vytiahni 5–7 kľúčových faktov a cieľov.",
+            "Na základe predchádzajúcej analýzy nájdi hlavné riziká, chýbajúce predpoklady a úzke miesta.",
+            "Zostav konkrétny časový akčný plán (Krok, Priorita, Zodpovednosť, Výstup) v prehľadnej tabuľke.",
+        ],
+        "steps_en": [
+            "Analyze the input thoroughly and extract 5–7 core facts and goals.",
+            "Based on your previous analysis, identify major risks, missing assumptions, and bottlenecks.",
+            "Create an actionable roadmap table (Step, Priority, Owner, Deliverable).",
+        ],
+    },
+    {
+        "id": "wf_launch",
+        "persona": "writer",
+        "title_sk": "Produktový koncept → Landing Page → E-mail",
+        "title_en": "Concept → Landing Copy → Launch Email",
+        "desc_sk": "Navrhne hodnotovú ponuku, napíše texty na web a pripraví oznamovací e-mail klientom.",
+        "desc_en": "Defines value proposition, drafts landing page copy, and writes a launch email.",
+        "steps_sk": [
+            "Definuj cieľovú skupinu, hlavný problém a jasnú hodnotovú ponuku (Value Proposition) pre tento projekt.",
+            "Na základe predchádzajúcej ponuky napíš štruktúru a texty modernej landing page (Hero, Výhody, FAQ, CTA).",
+            "Vytvor pútavý a stručný spúšťací e-mail pre existujúcich zákazníkov s jasným CTA.",
+        ],
+        "steps_en": [
+            "Define the target audience, core problem, and clear value proposition for this project.",
+            "Draft landing page sections and copy (Hero, Benefits, FAQ, CTA) based on the positioning above.",
+            "Write a concise, engaging launch announcement email with a clear call to action.",
+        ],
+    },
+    {
+        "id": "wf_code_hardening",
+        "persona": "architect",
+        "title_sk": "Návrh kódu → Bezpečnostný audit → Testy",
+        "title_en": "Code Design → Security Review → Unit Tests",
+        "desc_sk": "Vytvorí implementáciu, kriticky ju skontroluje na chyby a dopíše automatické testy.",
+        "desc_en": "Generates implementation, audits edge cases/security, and writes unit tests.",
+        "steps_sk": [
+            "Navrhni a napíš čistý, modulárny produkčný kód pre zadanú požiadavku.",
+            "Kriticky skontroluj kód z predchádzajúceho kroku: nájdi okrajové prípady, chyby výkonu alebo bezpečnostné riziká a oprav kód.",
+            "Napíš kompletné jednotkové testy (`pytest` / `unittest`) pokrývajúce normálne aj hraničné scenáre.",
+        ],
+        "steps_en": [
+            "Design and write clean, modular production code for the requested task.",
+            "Audit the code from the previous step for bugs, edge cases, and security issues, then provide the hardened version.",
+            "Write thorough unit tests covering normal and edge-case scenarios.",
+        ],
+    },
+]
+
 
 # ==============================================================================
 # 4. VIACJAZYČNÝ SLOVNÍK ROZHRANIA & AUTOMATICKÁ DETEKCIA JAZYKA
@@ -766,6 +829,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Preložiť",
         "share_link_lbl": "Odkaz na tento rozhovor",
         "share_link_help": "Pridajte tieto parametre za URL aplikácie pre priame otvorenie tohto rozhovoru.",
+        "studio_chart_tab": "Graf",
+        "studio_run_tab": "Spustiť Python",
+        "studio_run_btn": "▶ Spustiť kód",
+        "studio_run_ok": "Výstup vykonávania",
+        "studio_run_empty": "(Skript dobehol bez výstupu do konzoly)",
+        "chart_type_lbl": "Typ grafu",
+        "chart_x_lbl": "Os X (kategória)",
+        "chart_y_lbl": "Os Y (hodnota)",
+        "chart_no_num": "CSV tabuľka neobsahuje číselný stĺpec na vykreslenie grafu.",
+        "mermaid_dl_svg": "Stiahnuť diagram (.svg)",
+        "url_loaded_lbl": "Načítané odkazy",
+        "tts_read_btn": "🔊 Prečítať",
+        "tts_spinner": "Pripravujem hlasovú nahrávku...",
+        "tts_err": "Nepodarilo sa vytvoriť hlasovú nahrávku.",
+        "user_edit_btn": "✏️ Upraviť",
+        "user_resend_btn": "Odoslať znova",
+        "regen_btn": "🔄 Skúsiť znova",
+        "branch_btn": "🌿 Vetviť",
+        "branch_suffix": "Vetva",
+        "ab_toggle": "⚖️ Porovnať A/B",
+        "ab_model_b_lbl": "Druhý model (B)",
+        "ab_choose_btn": "✅ Vybrať túto odpoveď",
+        "ab_banner": "Vyberte lepšiu odpoveď — druhá sa zahodí a vybraná ostane v histórii:",
+        "pl_tab_templates": "📚 Šablóny",
+        "pl_tab_workflows": "⛓️ Mini-Workflowy",
+        "wf_input_lbl": "Vstupný text / zadanie pre workflow",
+        "wf_input_ph": "Vložte tému, podklady alebo cieľ...",
+        "wf_run_btn": "▶ Spustiť workflow",
+        "wf_running": "Spúšťam krok {step}/{total}...",
+        "wf_new_title": "Vytvoriť vlastný reťazený workflow",
+        "wf_name_lbl": "Názov workflow",
+        "wf_steps_lbl": "Kroky (jeden krok na riadok)",
+        "wf_add_btn": "Uložiť workflow",
     },
     "en": {
         "new_chat": "New thread",
@@ -925,6 +1021,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Translate",
         "share_link_lbl": "Shareable thread link",
         "share_link_help": "Append these query params to the app URL to open this exact thread anywhere.",
+        "studio_chart_tab": "Chart",
+        "studio_run_tab": "Run Python",
+        "studio_run_btn": "▶ Run code",
+        "studio_run_ok": "Execution output",
+        "studio_run_empty": "(Script finished with no console output)",
+        "chart_type_lbl": "Chart type",
+        "chart_x_lbl": "X axis (label)",
+        "chart_y_lbl": "Y axis (value)",
+        "chart_no_num": "CSV table has no numeric column to plot.",
+        "mermaid_dl_svg": "Download diagram (.svg)",
+        "url_loaded_lbl": "Loaded links",
+        "tts_read_btn": "🔊 Read aloud",
+        "tts_spinner": "Generating voice audio...",
+        "tts_err": "Could not synthesize voice audio.",
+        "user_edit_btn": "✏️ Edit",
+        "user_resend_btn": "Resend",
+        "regen_btn": "🔄 Regenerate",
+        "branch_btn": "🌿 Branch",
+        "branch_suffix": "Branch",
+        "ab_toggle": "⚖️ Compare A/B",
+        "ab_model_b_lbl": "Model B",
+        "ab_choose_btn": "✅ Choose this reply",
+        "ab_banner": "Pick the stronger response to save into your thread:",
+        "pl_tab_templates": "📚 Templates",
+        "pl_tab_workflows": "⛓️ Mini-Workflows",
+        "wf_input_lbl": "Input text / task for workflow",
+        "wf_input_ph": "Enter topic, notes, or goal...",
+        "wf_run_btn": "▶ Run workflow",
+        "wf_running": "Running step {step}/{total}...",
+        "wf_new_title": "Create custom chained workflow",
+        "wf_name_lbl": "Workflow title",
+        "wf_steps_lbl": "Steps (one step per line)",
+        "wf_add_btn": "Save workflow",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1084,6 +1213,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Přeložit",
         "share_link_lbl": "Odkaz na tuto konverzaci",
         "share_link_help": "Přidejte tyto parametry za URL aplikace pro přímé otevření vlákna.",
+        "studio_chart_tab": "Graf",
+        "studio_run_tab": "Spustit Python",
+        "studio_run_btn": "▶ Spustit kód",
+        "studio_run_ok": "Výstup spuštění",
+        "studio_run_empty": "(Skript doběhl bez výstupu do konzole)",
+        "chart_type_lbl": "Typ grafu",
+        "chart_x_lbl": "Osa X (kategorie)",
+        "chart_y_lbl": "Osa Y (hodnota)",
+        "chart_no_num": "CSV tabulka neobsahuje číselný sloupec pro graf.",
+        "mermaid_dl_svg": "Stáhnout diagram (.svg)",
+        "url_loaded_lbl": "Načtené odkazy",
+        "tts_read_btn": "🔊 Přečíst",
+        "tts_spinner": "Připravuji hlasovou nahrávku...",
+        "tts_err": "Nepodařilo se vytvořit hlasovou nahrávku.",
+        "user_edit_btn": "✏️ Upravit",
+        "user_resend_btn": "Odeslat znovu",
+        "regen_btn": "🔄 Zkusit znovu",
+        "branch_btn": "🌿 Větvit",
+        "branch_suffix": "Větev",
+        "ab_toggle": "⚖️ Porovnat A/B",
+        "ab_model_b_lbl": "Druhý model (B)",
+        "ab_choose_btn": "✅ Vybrat tuto odpověď",
+        "ab_banner": "Vyberte lepší odpověď — vybraná zůstane v historii:",
+        "pl_tab_templates": "📚 Šablony",
+        "pl_tab_workflows": "⛓️ Mini-Workflow",
+        "wf_input_lbl": "Vstupní text / zadání pro workflow",
+        "wf_input_ph": "Vložte téma, podklady nebo cíl...",
+        "wf_run_btn": "▶ Spustit workflow",
+        "wf_running": "Spouštím krok {step}/{total}...",
+        "wf_new_title": "Vytvořit vlastní zřetězený workflow",
+        "wf_name_lbl": "Název workflow",
+        "wf_steps_lbl": "Kroky (jeden krok na řádek)",
+        "wf_add_btn": "Uložit workflow",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -1243,6 +1405,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Übersetzen",
         "share_link_lbl": "Direktlink zu diesem Chat",
         "share_link_help": "Füge diese Parameter an die App-URL an, um genau diesen Chat zu öffnen.",
+        "studio_chart_tab": "Diagramm",
+        "studio_run_tab": "Python ausführen",
+        "studio_run_btn": "▶ Code ausführen",
+        "studio_run_ok": "Ausgabe",
+        "studio_run_empty": "(Skript ohne Konsolenausgabe beendet)",
+        "chart_type_lbl": "Diagrammtyp",
+        "chart_x_lbl": "X-Achse",
+        "chart_y_lbl": "Y-Achse",
+        "chart_no_num": "CSV enthält keine numerische Spalte.",
+        "mermaid_dl_svg": "Diagramm laden (.svg)",
+        "url_loaded_lbl": "Geladene Links",
+        "tts_read_btn": "🔊 Vorlesen",
+        "tts_spinner": "Erstelle Sprachausgabe...",
+        "tts_err": "Sprachausgabe konnte nicht erstellt werden.",
+        "user_edit_btn": "✏️ Bearbeiten",
+        "user_resend_btn": "Erneut senden",
+        "regen_btn": "🔄 Neu generieren",
+        "branch_btn": "🌿 Abzweigen",
+        "branch_suffix": "Zweig",
+        "ab_toggle": "⚖️ A/B-Vergleich",
+        "ab_model_b_lbl": "Modell B",
+        "ab_choose_btn": "✅ Diese Antwort wählen",
+        "ab_banner": "Wähle die bessere Antwort für den Verlauf:",
+        "pl_tab_templates": "📚 Vorlagen",
+        "pl_tab_workflows": "⛓️ Mini-Workflows",
+        "wf_input_lbl": "Eingabetext / Aufgabe",
+        "wf_input_ph": "Thema, Notizen oder Ziel eingeben...",
+        "wf_run_btn": "▶ Workflow starten",
+        "wf_running": "Schritt {step}/{total} läuft...",
+        "wf_new_title": "Eigenen Workflow erstellen",
+        "wf_name_lbl": "Workflow-Name",
+        "wf_steps_lbl": "Schritte (ein Schritt pro Zeile)",
+        "wf_add_btn": "Workflow speichern",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -1402,6 +1597,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Traducir",
         "share_link_lbl": "Enlace directo al chat",
         "share_link_help": "Añade estos parámetros a la URL para abrir este chat directamente.",
+        "studio_chart_tab": "Gráfico",
+        "studio_run_tab": "Ejecutar Python",
+        "studio_run_btn": "▶ Ejecutar código",
+        "studio_run_ok": "Salida de ejecución",
+        "studio_run_empty": "(El script terminó sin salida en consola)",
+        "chart_type_lbl": "Tipo de gráfico",
+        "chart_x_lbl": "Eje X",
+        "chart_y_lbl": "Eje Y",
+        "chart_no_num": "El CSV no tiene ninguna columna numérica.",
+        "mermaid_dl_svg": "Descargar diagrama (.svg)",
+        "url_loaded_lbl": "Enlaces cargados",
+        "tts_read_btn": "🔊 Leer en voz alta",
+        "tts_spinner": "Generando audio...",
+        "tts_err": "No se pudo generar el audio.",
+        "user_edit_btn": "✏️ Editar",
+        "user_resend_btn": "Reenviar",
+        "regen_btn": "🔄 Regenerar",
+        "branch_btn": "🌿 Bifurcar",
+        "branch_suffix": "Rama",
+        "ab_toggle": "⚖️ Comparar A/B",
+        "ab_model_b_lbl": "Modelo B",
+        "ab_choose_btn": "✅ Elegir esta respuesta",
+        "ab_banner": "Elige la mejor respuesta para conservarla en el chat:",
+        "pl_tab_templates": "📚 Plantillas",
+        "pl_tab_workflows": "⛓️ Mini-Flujos",
+        "wf_input_lbl": "Texto / tarea de entrada",
+        "wf_input_ph": "Introduce tema, notas u objetivo...",
+        "wf_run_btn": "▶ Ejecutar flujo",
+        "wf_running": "Ejecutando paso {step}/{total}...",
+        "wf_new_title": "Crear flujo encadenado propio",
+        "wf_name_lbl": "Nombre del flujo",
+        "wf_steps_lbl": "Pasos (uno por línea)",
+        "wf_add_btn": "Guardar flujo",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -1561,6 +1789,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Traduire",
         "share_link_lbl": "Lien direct vers ce chat",
         "share_link_help": "Ajoutez ces paramètres à l'URL pour ouvrir directement cette discussion.",
+        "studio_chart_tab": "Graphique",
+        "studio_run_tab": "Exécuter Python",
+        "studio_run_btn": "▶ Exécuter",
+        "studio_run_ok": "Sortie d'exécution",
+        "studio_run_empty": "(Script terminé sans sortie console)",
+        "chart_type_lbl": "Type de graphique",
+        "chart_x_lbl": "Axe X",
+        "chart_y_lbl": "Axe Y",
+        "chart_no_num": "Le CSV ne contient aucune colonne numérique.",
+        "mermaid_dl_svg": "Télécharger diagramme (.svg)",
+        "url_loaded_lbl": "Liens chargés",
+        "tts_read_btn": "🔊 Lire à voix haute",
+        "tts_spinner": "Génération audio...",
+        "tts_err": "Impossible de générer l'audio.",
+        "user_edit_btn": "✏️ Modifier",
+        "user_resend_btn": "Renvoyer",
+        "regen_btn": "🔄 Régénérer",
+        "branch_btn": "🌿 Dupliquer ici",
+        "branch_suffix": "Branche",
+        "ab_toggle": "⚖️ Comparer A/B",
+        "ab_model_b_lbl": "Modèle B",
+        "ab_choose_btn": "✅ Choisir cette réponse",
+        "ab_banner": "Choisissez la meilleure réponse à conserver :",
+        "pl_tab_templates": "📚 Modèles",
+        "pl_tab_workflows": "⛓️ Mini-Workflows",
+        "wf_input_lbl": "Texte ou tâche d'entrée",
+        "wf_input_ph": "Entrez un sujet, des notes ou un objectif...",
+        "wf_run_btn": "▶ Lancer workflow",
+        "wf_running": "Étape {step}/{total} en cours...",
+        "wf_new_title": "Créer un workflow enchaîné",
+        "wf_name_lbl": "Nom du workflow",
+        "wf_steps_lbl": "Étapes (une par ligne)",
+        "wf_add_btn": "Enregistrer",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -1720,6 +1981,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Przetłumacz",
         "share_link_lbl": "Link do tego wątku",
         "share_link_help": "Dodaj te parametry do adresu URL aplikacji, aby otworzyć dokładnie ten wątek.",
+        "studio_chart_tab": "Wykres",
+        "studio_run_tab": "Uruchom Python",
+        "studio_run_btn": "▶ Uruchom kod",
+        "studio_run_ok": "Wynik wykonania",
+        "studio_run_empty": "(Skrypt zakończony bez wyjścia w konsoli)",
+        "chart_type_lbl": "Typ wykresu",
+        "chart_x_lbl": "Oś X",
+        "chart_y_lbl": "Oś Y",
+        "chart_no_num": "Plik CSV nie ma kolumny liczbowej.",
+        "mermaid_dl_svg": "Pobierz diagram (.svg)",
+        "url_loaded_lbl": "Wczytane linki",
+        "tts_read_btn": "🔊 Przeczytaj",
+        "tts_spinner": "Generuję nagranie głosowe...",
+        "tts_err": "Nie udało się wygenerować dźwięku.",
+        "user_edit_btn": "✏️ Edytuj",
+        "user_resend_btn": "Wyślij ponownie",
+        "regen_btn": "🔄 Wygeneruj ponownie",
+        "branch_btn": "🌿 Rozgałęź",
+        "branch_suffix": "Gałąź",
+        "ab_toggle": "⚖️ Porównaj A/B",
+        "ab_model_b_lbl": "Model B",
+        "ab_choose_btn": "✅ Wybierz tę odpowiedź",
+        "ab_banner": "Wybierz lepszą odpowiedź do zapisania w historii:",
+        "pl_tab_templates": "📚 Szablony",
+        "pl_tab_workflows": "⛓️ Mini-Workflow",
+        "wf_input_lbl": "Tekst wejściowy / zadanie",
+        "wf_input_ph": "Wpisz temat, notatki lub cel...",
+        "wf_run_btn": "▶ Uruchom workflow",
+        "wf_running": "Krok {step}/{total}...",
+        "wf_new_title": "Utwórz własny workflow",
+        "wf_name_lbl": "Nazwa workflow",
+        "wf_steps_lbl": "Kroki (jeden na linię)",
+        "wf_add_btn": "Zapisz workflow",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -1879,6 +2173,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Fordítás",
         "share_link_lbl": "Közvetlen hivatkozás",
         "share_link_help": "Illeszd ezeket a paramétereket az alkalmazás URL-je végére.",
+        "studio_chart_tab": "Diagram",
+        "studio_run_tab": "Python futtatás",
+        "studio_run_btn": "▶ Kód futtatása",
+        "studio_run_ok": "Kimenet",
+        "studio_run_empty": "(A szkript konzol kimenet nélkül lefutott)",
+        "chart_type_lbl": "Diagram típusa",
+        "chart_x_lbl": "X tengely",
+        "chart_y_lbl": "Y tengely",
+        "chart_no_num": "A CSV nem tartalmaz numerikus oszlopot.",
+        "mermaid_dl_svg": "Diagram letöltése (.svg)",
+        "url_loaded_lbl": "Betöltött linkek",
+        "tts_read_btn": "🔊 Felolvasás",
+        "tts_spinner": "Hanganyag készítése...",
+        "tts_err": "Nem sikerült a hanganyag létrehozása.",
+        "user_edit_btn": "✏️ Szerkesztés",
+        "user_resend_btn": "Újraküldés",
+        "regen_btn": "🔄 Újragenerálás",
+        "branch_btn": "🌿 Elágaztatás",
+        "branch_suffix": "Ág",
+        "ab_toggle": "⚖️ A/B összevetés",
+        "ab_model_b_lbl": "B modell",
+        "ab_choose_btn": "✅ Ezt választom",
+        "ab_banner": "Válaszd ki a jobb választ az előzményekhez:",
+        "pl_tab_templates": "📚 Sablonok",
+        "pl_tab_workflows": "⛓️ Mini-munkafolyamatok",
+        "wf_input_lbl": "Bemeneti szöveg / feladat",
+        "wf_input_ph": "Add meg a témát vagy célt...",
+        "wf_run_btn": "▶ Munkafolyamat indítása",
+        "wf_running": "{step}/{total}. lépés fut...",
+        "wf_new_title": "Egyéni láncolt munkafolyamat",
+        "wf_name_lbl": "Munkafolyamat neve",
+        "wf_steps_lbl": "Lépések (soronként egy)",
+        "wf_add_btn": "Mentés",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -2038,6 +2365,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Traduci",
         "share_link_lbl": "Link diretto alla chat",
         "share_link_help": "Aggiungi questi parametri all'URL dell'app per aprire questa chat.",
+        "studio_chart_tab": "Grafico",
+        "studio_run_tab": "Esegui Python",
+        "studio_run_btn": "▶ Esegui codice",
+        "studio_run_ok": "Output esecuzione",
+        "studio_run_empty": "(Script completato senza output in console)",
+        "chart_type_lbl": "Tipo grafico",
+        "chart_x_lbl": "Asse X",
+        "chart_y_lbl": "Asse Y",
+        "chart_no_num": "Il CSV non contiene colonne numeriche.",
+        "mermaid_dl_svg": "Scarica diagramma (.svg)",
+        "url_loaded_lbl": "Link caricati",
+        "tts_read_btn": "🔊 Ascolta",
+        "tts_spinner": "Generazione audio...",
+        "tts_err": "Impossibile generare l'audio.",
+        "user_edit_btn": "✏️ Modifica",
+        "user_resend_btn": "Reinvia",
+        "regen_btn": "🔄 Rigenera",
+        "branch_btn": "🌿 Dirama",
+        "branch_suffix": "Ramo",
+        "ab_toggle": "⚖️ Confronta A/B",
+        "ab_model_b_lbl": "Modello B",
+        "ab_choose_btn": "✅ Scegli questa risposta",
+        "ab_banner": "Scegli la risposta migliore da mantenere nella chat:",
+        "pl_tab_templates": "📚 Modelli",
+        "pl_tab_workflows": "⛓️ Mini-Workflow",
+        "wf_input_lbl": "Testo o attività iniziale",
+        "wf_input_ph": "Inserisci argomento, note o obiettivo...",
+        "wf_run_btn": "▶ Avvia workflow",
+        "wf_running": "Esecuzione passo {step}/{total}...",
+        "wf_new_title": "Crea workflow personalizzato",
+        "wf_name_lbl": "Nome workflow",
+        "wf_steps_lbl": "Passaggi (uno per riga)",
+        "wf_add_btn": "Salva workflow",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -2197,6 +2557,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Перекласти",
         "share_link_lbl": "Посилання на розмову",
         "share_link_help": "Додайте ці параметри до адреси додатка, щоб відкрити цей чат.",
+        "studio_chart_tab": "Графік",
+        "studio_run_tab": "Запустити Python",
+        "studio_run_btn": "▶ Виконати код",
+        "studio_run_ok": "Результат виконання",
+        "studio_run_empty": "(Скрипт завершився без виводу в консоль)",
+        "chart_type_lbl": "Тип графіка",
+        "chart_x_lbl": "Вісь X",
+        "chart_y_lbl": "Вісь Y",
+        "chart_no_num": "CSV не містить числових стовпців.",
+        "mermaid_dl_svg": "Завантажити діаграму (.svg)",
+        "url_loaded_lbl": "Завантажені посилання",
+        "tts_read_btn": "🔊 Прочитати",
+        "tts_spinner": "Готую озвучку...",
+        "tts_err": "Не вдалося створити озвучку.",
+        "user_edit_btn": "✏️ Редагувати",
+        "user_resend_btn": "Надіслати знову",
+        "regen_btn": "🔄 Спробувати ще",
+        "branch_btn": "🌿 Відгалузити",
+        "branch_suffix": "Гілка",
+        "ab_toggle": "⚖️ Порівняти A/B",
+        "ab_model_b_lbl": "Модель B",
+        "ab_choose_btn": "✅ Обрати цю відповідь",
+        "ab_banner": "Оберіть кращу відповідь для збереження в історії:",
+        "pl_tab_templates": "📚 Шаблони",
+        "pl_tab_workflows": "⛓️ Міні-сценарії",
+        "wf_input_lbl": "Вхідний текст / завдання",
+        "wf_input_ph": "Введіть тему, дані або мету...",
+        "wf_run_btn": "▶ Запустити сценарій",
+        "wf_running": "Виконую крок {step}/{total}...",
+        "wf_new_title": "Створити власний ланцюжок",
+        "wf_name_lbl": "Назва сценарію",
+        "wf_steps_lbl": "Кроки (по одному на рядок)",
+        "wf_add_btn": "Зберегти сценарій",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -2356,6 +2749,39 @@ I18N: Dict[str, Dict[str, str]] = {
         "edit_trans_btn": "Перевести",
         "share_link_lbl": "Ссылка на диалог",
         "share_link_help": "Добавьте эти параметры к URL приложения для прямого открытия чата.",
+        "studio_chart_tab": "График",
+        "studio_run_tab": "Запустить Python",
+        "studio_run_btn": "▶ Выполнить код",
+        "studio_run_ok": "Вывод выполнения",
+        "studio_run_empty": "(Скрипт завершился без вывода в консоль)",
+        "chart_type_lbl": "Тип графика",
+        "chart_x_lbl": "Ось X",
+        "chart_y_lbl": "Ось Y",
+        "chart_no_num": "CSV не содержит числового столбца.",
+        "mermaid_dl_svg": "Скачать диаграмму (.svg)",
+        "url_loaded_lbl": "Загруженные ссылки",
+        "tts_read_btn": "🔊 Озвучить",
+        "tts_spinner": "Создаю озвучку...",
+        "tts_err": "Не удалось создать озвучку.",
+        "user_edit_btn": "✏️ Изменить",
+        "user_resend_btn": "Отправить снова",
+        "regen_btn": "🔄 Повторить",
+        "branch_btn": "🌿 Ветвь",
+        "branch_suffix": "Ветка",
+        "ab_toggle": "⚖️ Сравнить A/B",
+        "ab_model_b_lbl": "Модель B",
+        "ab_choose_btn": "✅ Выбрать этот ответ",
+        "ab_banner": "Выберите лучший ответ для сохранения в истории:",
+        "pl_tab_templates": "📚 Шаблоны",
+        "pl_tab_workflows": "⛓️ Мини-воркфлоу",
+        "wf_input_lbl": "Входной текст / задача",
+        "wf_input_ph": "Введите тему, заметки или цель...",
+        "wf_run_btn": "▶ Запустить воркфлоу",
+        "wf_running": "Выполняю шаг {step}/{total}...",
+        "wf_new_title": "Создать свой цепочный воркфлоу",
+        "wf_name_lbl": "Название воркфлоу",
+        "wf_steps_lbl": "Шаги (один шаг на строку)",
+        "wf_add_btn": "Сохранить воркфлоу",
     },
 }
 
@@ -2813,6 +3239,8 @@ def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
                 entry["image_b64"] = base64.b64encode(bytes(img_b)).decode("ascii")
             elif isinstance(m.get("image_b64"), str):
                 entry["image_b64"] = m["image_b64"]
+            if m.get("ab_candidates"):
+                entry["ab_candidates"] = m["ab_candidates"]
             clean_msgs.append(entry)
 
         serialized[tid] = {
@@ -2888,6 +3316,7 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "prefs": st.session_state.get("vesper_prefs", {}),
             "knowledge": st.session_state.get("vesper_knowledge", []),
             "custom_folders": st.session_state.get("vesper_custom_folders", {}),
+            "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
             "active_thread": st.session_state.get("vesper_active_thread", "thread_welcome"),
             "dynamic_i18n": st.session_state.get("vesper_dynamic_i18n", {}),
@@ -3018,6 +3447,8 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_dynamic_i18n"] = saved_doc["dynamic_i18n"]
             if isinstance(saved_doc.get("custom_folders"), dict):
                 st.session_state["vesper_custom_folders"] = saved_doc["custom_folders"]
+            if isinstance(saved_doc.get("custom_workflows"), list):
+                st.session_state["vesper_custom_workflows"] = saved_doc["custom_workflows"]
 
     if "vesper_prefs" not in st.session_state:
         st.session_state.vesper_prefs = _default_prefs()
@@ -3027,6 +3458,9 @@ def init_workspace_state() -> None:
 
     if "vesper_custom_folders" not in st.session_state or not isinstance(st.session_state.vesper_custom_folders, dict):
         st.session_state.vesper_custom_folders = {}
+
+    if "vesper_custom_workflows" not in st.session_state or not isinstance(st.session_state.vesper_custom_workflows, list):
+        st.session_state.vesper_custom_workflows = []
 
     if "vesper_threads" not in st.session_state:
         st.session_state.vesper_threads = _default_threads()
@@ -3066,6 +3500,15 @@ def init_workspace_state() -> None:
 
     if "vesper_last_live_audio_hash" not in st.session_state:
         st.session_state.vesper_last_live_audio_hash = ""
+
+    if "vesper_tts_cache" not in st.session_state:
+        st.session_state.vesper_tts_cache = {}
+
+    if "vesper_ab_mode" not in st.session_state:
+        st.session_state.vesper_ab_mode = False
+
+    if "vesper_ab_model_b" not in st.session_state:
+        st.session_state.vesper_ab_model_b = "gemini-4-neon"
 
 
 init_workspace_state()
@@ -3530,6 +3973,12 @@ def extract_artifacts_from_text(text: str, msg_id: str = "msg") -> List[Dict[str
         elif lang == "svg" or (code.lstrip().startswith("<svg") and "</svg>" in code):
             kind = "svg"
             title = f"SVG Diagram #{idx}"
+        elif lang in ("mermaid", "mmd") or re.match(
+            r"^(?:graph\s+(?:TD|TB|BT|RL|LR)|flowchart\s+(?:TD|TB|BT|RL|LR)|sequenceDiagram|classDiagram|stateDiagram|erDiagram|gantt|pie|mindmap)\b",
+            code.lstrip(),
+        ):
+            kind = "mermaid"
+            title = f"Mermaid Diagram #{idx}"
         elif lang == "csv":
             kind = "csv"
             title = f"CSV Tabuľka #{idx}"
@@ -3598,6 +4047,8 @@ def file_extension_for_lang(lang: str) -> str:
         "html": "html",
         "htm": "html",
         "svg": "svg",
+        "mermaid": "mmd",
+        "mmd": "mmd",
         "python": "py",
         "py": "py",
         "typescript": "ts",
@@ -4299,6 +4750,7 @@ def build_workspace_backup_json() -> str:
         "prefs": st.session_state.vesper_prefs,
         "knowledge": st.session_state.vesper_knowledge,
         "custom_folders": st.session_state.get("vesper_custom_folders", {}),
+        "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
         "threads": serializable_threads,
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
@@ -4317,6 +4769,8 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_knowledge = data["knowledge"]
         if isinstance(data.get("custom_folders"), dict):
             st.session_state.vesper_custom_folders = data["custom_folders"]
+        if isinstance(data.get("custom_workflows"), list):
+            st.session_state.vesper_custom_workflows = data["custom_workflows"]
         if isinstance(data.get("threads"), dict) and data["threads"]:
             st.session_state.vesper_threads = data["threads"]
             first_id = next(iter(data["threads"].keys()))
@@ -5021,11 +5475,465 @@ def run_vesper_live_turn(
     }
 
 
+def _is_safe_public_url(url: str) -> bool:
+    """Overí, či je URL verejná HTTP(S) adresa (ochrana pred SSRF na lokálne/privátne siete)."""
+    try:
+        parsed = urllib.parse.urlparse(url.strip())
+        if parsed.scheme not in ("http", "https") or not parsed.hostname:
+            return False
+        host = parsed.hostname.lower().strip("[]")
+        if host in ("localhost", "ip6-localhost") or host.endswith(".local"):
+            return False
+        try:
+            ip_obj = ipaddress.ip_address(host)
+            if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved or ip_obj.is_multicast:
+                return False
+        except ValueError:
+            try:
+                infos = socket.getaddrinfo(host, None)
+                for info in infos[:3]:
+                    ip_str = info[4][0]
+                    ip_obj = ipaddress.ip_address(ip_str)
+                    if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved:
+                        return False
+            except Exception:
+                return True
+        return True
+    except Exception:
+        return False
+
+
+def is_youtube_url(url: str) -> bool:
+    """Rozpozná YouTube video odkaz."""
+    low = (url or "").lower()
+    return any(dom in low for dom in ("youtube.com/watch", "youtu.be/", "youtube.com/shorts/"))
+
+
+def extract_urls_from_text(text: str, limit: int = 3) -> List[str]:
+    """Extrahuje jedinečné bezpečné HTTP(S) odkazy zo správy používateľa."""
+    raw_urls = re.findall(r"https?://[^\s<>\]\)\"']+", text or "")
+    out: List[str] = []
+    seen = set()
+    for raw_u in raw_urls:
+        clean_u = raw_u.rstrip(".,;:!?)")
+        if clean_u not in seen and _is_safe_public_url(clean_u):
+            seen.add(clean_u)
+            out.append(clean_u)
+            if len(out) >= limit:
+                break
+    return out
+
+
+class _ReadableHTMLParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._skip_depth = 0
+        self._in_title = False
+        self.title_parts: List[str] = []
+        self.text_parts: List[str] = []
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        t_low = tag.lower()
+        if t_low in ("script", "style", "noscript", "svg"):
+            self._skip_depth += 1
+        elif t_low == "title":
+            self._in_title = True
+        elif t_low in ("p", "h1", "h2", "h3", "h4", "li", "br", "tr", "div"):
+            self.text_parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        t_low = tag.lower()
+        if t_low in ("script", "style", "noscript", "svg") and self._skip_depth > 0:
+            self._skip_depth -= 1
+        elif t_low == "title":
+            self._in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth > 0:
+            return
+        if self._in_title:
+            self.title_parts.append(data)
+        else:
+            txt = data.strip()
+            if txt:
+                self.text_parts.append(txt + " ")
+
+
+def fetch_url_readable_text(url: str, max_chars: int = 9000) -> Dict[str, str]:
+    """Stiahne a vyčistí text z webovej stránky (alebo metadáta YouTube videa)."""
+    if not _is_safe_public_url(url):
+        return {"url": url, "title": "", "text": "", "is_youtube": "0"}
+
+    yt_flag = is_youtube_url(url)
+    try:
+        if yt_flag:
+            oembed_url = f"https://www.youtube.com/oembed?url={urllib.parse.quote(url, safe='')}&format=json"
+            req = urllib.request.Request(oembed_url, headers={"User-Agent": "VesperBot/1.0"})
+            with urllib.request.urlopen(req, timeout=6.0) as resp:
+                raw_json = json.loads(resp.read(120000).decode("utf-8", errors="ignore"))
+            title = str(raw_json.get("title", "YouTube Video"))
+            author = str(raw_json.get("author_name", ""))
+            return {
+                "url": url,
+                "title": title,
+                "text": f"YouTube Video: {title} | Autor/Kanál: {author} | URL: {url}",
+                "is_youtube": "1",
+            }
+    except Exception:
+        pass
+
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; VesperAssistant/1.0)",
+                "Accept-Language": "sk,en;q=0.8",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=7.0) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            raw_bytes = resp.read(650000)
+        if "json" in ctype or "text/plain" in ctype or "markdown" in ctype:
+            decoded = raw_bytes.decode("utf-8", errors="ignore")
+            return {"url": url, "title": url, "text": decoded[:max_chars], "is_youtube": "1" if yt_flag else "0"}
+
+        html_str = raw_bytes.decode("utf-8", errors="ignore")
+        parser = _ReadableHTMLParser()
+        parser.feed(html_str)
+        title = re.sub(r"\s+", " ", "".join(parser.title_parts)).strip() or url
+        body = re.sub(r"\n{3,}", "\n\n", "".join(parser.text_parts)).strip()
+        return {
+            "url": url,
+            "title": title[:140],
+            "text": body[:max_chars],
+            "is_youtube": "1" if yt_flag else "0",
+        }
+    except Exception:
+        return {"url": url, "title": url, "text": "", "is_youtube": "1" if yt_flag else "0"}
+
+
+def enrich_prompt_with_urls(prompt_text: str) -> Tuple[str, List[Dict[str, str]], List[str]]:
+    """Načíta prípadné URL / YouTube odkazy z textu a pripraví obohatený kontext pre model."""
+    urls = extract_urls_from_text(prompt_text, limit=3)
+    if not urls:
+        return "", [], []
+
+    ctx_blocks: List[str] = []
+    loaded_meta: List[Dict[str, str]] = []
+    yt_urls: List[str] = []
+
+    for u in urls:
+        info = fetch_url_readable_text(u)
+        if info.get("is_youtube") == "1":
+            yt_urls.append(u)
+        txt = (info.get("text") or "").strip()
+        if txt:
+            title = info.get("title") or u
+            loaded_meta.append({"url": u, "title": title})
+            ctx_blocks.append(f"[OBSAH ODKAZU: {title} ({u})]\n{txt}")
+
+    return "\n\n".join(ctx_blocks), loaded_meta, yt_urls
+
+
+def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[bool, str]:
+    """Bezpečne spustí Python kód zo Štúdia v izolovanom prostredí bez sieťových/systémových volaní."""
+    try:
+        tree = ast.parse(code_str)
+    except SyntaxError as syn_err:
+        return False, f"SyntaxError (riadok {syn_err.lineno}): {syn_err.msg}"
+
+    blocked_modules = {
+        "os", "sys", "subprocess", "socket", "shutil", "pathlib", "ctypes",
+        "importlib", "urllib", "requests", "http", "ftplib", "sqlite3", "pickle",
+    }
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root_mod = alias.name.split(".")[0]
+                if root_mod in blocked_modules:
+                    return False, f"Bezpečnostné obmedzenie: modul `{root_mod}` nie je v pieskovisku povolený."
+        elif isinstance(node, ast.ImportFrom):
+            root_mod = (node.module or "").split(".")[0]
+            if root_mod in blocked_modules:
+                return False, f"Bezpečnostné obmedzenie: modul `{root_mod}` nie je v pieskovisku povolený."
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            if node.func.id in ("open", "exec", "eval", "compile", "__import__", "input"):
+                return False, f"Bezpečnostné obmedzenie: funkcia `{node.func.id}()` nie je v pieskovisku povolená."
+
+    import collections
+    import itertools
+    import math
+    import random
+    import statistics
+
+    allowed_mods: Dict[str, Any] = {
+        "math": math,
+        "statistics": statistics,
+        "json": json,
+        "csv": csv,
+        "datetime": datetime,
+        "re": re,
+        "itertools": itertools,
+        "collections": collections,
+        "random": random,
+    }
+    if HAS_PANDAS and pd is not None:
+        allowed_mods["pandas"] = pd
+        allowed_mods["pd"] = pd
+
+    def _safe_import(name: str, globals_arg: Any = None, locals_arg: Any = None, fromlist: Any = (), level: int = 0) -> Any:
+        root = name.split(".")[0]
+        if root in allowed_mods:
+            return allowed_mods[root]
+        raise ImportError(f"Modul `{name}` nie je v pieskovisku povolený.")
+
+    safe_builtins: Dict[str, Any] = {
+        "abs": abs, "all": all, "any": any, "bin": bin, "bool": bool, "chr": chr,
+        "dict": dict, "divmod": divmod, "enumerate": enumerate, "filter": filter,
+        "float": float, "format": format, "frozenset": frozenset, "hex": hex,
+        "int": int, "isinstance": isinstance, "len": len, "list": list, "map": map,
+        "max": max, "min": min, "next": next, "oct": oct, "ord": ord, "pow": pow,
+        "print": print, "range": range, "repr": repr, "reversed": reversed,
+        "round": round, "set": set, "slice": slice, "sorted": sorted, "str": str,
+        "sum": sum, "tuple": tuple, "type": type, "zip": zip,
+        "Exception": Exception, "ValueError": ValueError, "TypeError": TypeError,
+        "KeyError": KeyError, "IndexError": IndexError, "ZeroDivisionError": ZeroDivisionError,
+        "__import__": _safe_import,
+    }
+    exec_ns: Dict[str, Any] = {"__builtins__": safe_builtins, **allowed_mods}
+
+    def _run_target() -> Tuple[bool, str]:
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                exec(compile(tree, "<vesper_studio>", "exec"), exec_ns, exec_ns)
+            return True, buf.getvalue().strip()
+        except Exception as run_exc:
+            out_txt = buf.getvalue().strip()
+            err_line = f"{type(run_exc).__name__}: {run_exc}"
+            return False, (f"{out_txt}\n{err_line}".strip() if out_txt else err_line)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+        fut = pool.submit(_run_target)
+        try:
+            return fut.result(timeout=timeout_sec)
+        except concurrent.futures.TimeoutError:
+            return False, f"Časový limit vykonávania ({timeout_sec:.0f}s) bol prekročený."
+
+
+def build_csv_chart_html(
+    labels: List[str],
+    values: List[float],
+    chart_type: str,
+    y_label: str,
+    theme: str,
+) -> str:
+    """Vykreslí čistý interaktívny vektorový SVG graf z CSV stĺpcov bez externých knižníc."""
+    bg = "#0B0D10" if theme == "dark" else "#FAF9F6"
+    fg = "#F4F4F5" if theme == "dark" else "#1C1917"
+    muted = "#94A3B8" if theme == "dark" else "#57534E"
+    grid_col = "rgba(255,255,255,0.1)" if theme == "dark" else "rgba(0,0,0,0.1)"
+    palette = ["#2DD4BF", "#38BDF8", "#818CF8", "#F59E0B", "#F472B6", "#34D399", "#FB7185", "#A78BFA"]
+
+    items = list(zip(labels[:24], values[:24]))
+    if not items:
+        return f"<html><body style='background:{bg};color:{fg};font-family:sans-serif;padding:20px;'>No numeric data</body></html>"
+
+    w, h = 640, 340
+    pad_l, pad_r, pad_t, pad_b = 58, 24, 28, 72
+    plot_w = w - pad_l - pad_r
+    plot_h = h - pad_t - pad_b
+    max_v = max(max(v for _, v in items), 0.0)
+    min_v = min(min(v for _, v in items), 0.0)
+    span = max(max_v - min_v, 1e-6)
+
+    svg_parts: List[str] = []
+    if chart_type == "pie":
+        total_abs = sum(abs(v) for _, v in items) or 1.0
+        cx, cy, r = 210, 165, 115
+        angle = -90.0
+        import math
+        for idx, (lbl, val) in enumerate(items[:10]):
+            frac = abs(val) / total_abs
+            sweep = frac * 360.0
+            a1 = math.radians(angle)
+            a2 = math.radians(angle + sweep)
+            x1, y1 = cx + r * math.cos(a1), cy + r * math.sin(a1)
+            x2, y2 = cx + r * math.cos(a2), cy + r * math.sin(a2)
+            large = 1 if sweep > 180 else 0
+            col = palette[idx % len(palette)]
+            if sweep >= 359.9:
+                svg_parts.append(f"<circle cx='{cx}' cy='{cy}' r='{r}' fill='{col}'><title>{html_lib.escape(lbl)}: {val:g}</title></circle>")
+            else:
+                svg_parts.append(
+                    f"<path d='M {cx} {cy} L {x1:.1f} {y1:.1f} A {r} {r} 0 {large} 1 {x2:.1f} {y2:.1f} Z' "
+                    f"fill='{col}' stroke='{bg}' stroke-width='2'><title>{html_lib.escape(lbl)}: {val:g} ({frac*100:.1f}%)</title></path>"
+                )
+            ly = 40 + idx * 24
+            svg_parts.append(f"<rect x='365' y='{ly-10}' width='12' height='12' rx='3' fill='{col}'/>")
+            svg_parts.append(f"<text x='384' y='{ly}' fill='{fg}' font-size='12'>{html_lib.escape(lbl[:22])} ({val:g})</text>")
+            angle += sweep
+    else:
+        for gi in range(5):
+            gv = min_v + (span * gi / 4.0)
+            gy = pad_t + plot_h - ((gv - min_v) / span) * plot_h
+            svg_parts.append(f"<line x1='{pad_l}' y1='{gy:.1f}' x2='{w-pad_r}' y2='{gy:.1f}' stroke='{grid_col}' stroke-dasharray='3,3'/>")
+            svg_parts.append(f"<text x='{pad_l-8}' y='{gy+4:.1f}' text-anchor='end' fill='{muted}' font-size='11'>{gv:.1f}</text>")
+
+        zero_y = pad_t + plot_h - ((0.0 - min_v) / span) * plot_h
+        n = len(items)
+        step_x = plot_w / max(n, 1)
+
+        if chart_type == "line":
+            pts = []
+            for idx, (lbl, val) in enumerate(items):
+                px = pad_l + idx * step_x + step_x / 2.0
+                py = pad_t + plot_h - ((val - min_v) / span) * plot_h
+                pts.append((px, py, lbl, val))
+            poly = " ".join(f"{px:.1f},{py:.1f}" for px, py, _, _ in pts)
+            svg_parts.append(f"<polyline fill='none' stroke='#2DD4BF' stroke-width='3' points='{poly}'/>")
+            for px, py, lbl, val in pts:
+                svg_parts.append(f"<circle cx='{px:.1f}' cy='{py:.1f}' r='5' fill='#38BDF8' stroke='{bg}' stroke-width='2'><title>{html_lib.escape(lbl)}: {val:g}</title></circle>")
+                svg_parts.append(f"<text x='{px:.1f}' y='{h-pad_b+18}' text-anchor='middle' fill='{muted}' font-size='10'>{html_lib.escape(lbl[:10])}</text>")
+        else:
+            bar_w = max(8.0, min(44.0, step_x * 0.66))
+            for idx, (lbl, val) in enumerate(items):
+                px = pad_l + idx * step_x + (step_x - bar_w) / 2.0
+                val_y = pad_t + plot_h - ((val - min_v) / span) * plot_h
+                by = min(val_y, zero_y)
+                bh = max(2.0, abs(zero_y - val_y))
+                col = palette[idx % len(palette)]
+                svg_parts.append(
+                    f"<rect x='{px:.1f}' y='{by:.1f}' width='{bar_w:.1f}' height='{bh:.1f}' rx='4' fill='{col}'>"
+                    f"<title>{html_lib.escape(lbl)}: {val:g}</title></rect>"
+                )
+                svg_parts.append(f"<text x='{px+bar_w/2:.1f}' y='{h-pad_b+18}' text-anchor='middle' fill='{muted}' font-size='10'>{html_lib.escape(lbl[:10])}</text>")
+
+    return (
+        "<!DOCTYPE html><html><head><meta charset='UTF-8' />"
+        f"<style>body{{margin:0;background:{bg};color:{fg};font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:8px;}}"
+        "svg{width:100%;max-width:680px;height:auto;}</style></head>"
+        f"<body><div style='font-size:12px;color:{muted};margin-bottom:4px;'>{html_lib.escape(y_label)}</div>"
+        f"<svg viewBox='0 0 {w} {h}' xmlns='http://www.w3.org/2000/svg'>{''.join(svg_parts)}</svg></body></html>"
+    )
+
+
+def synthesize_reply_tts_across_keys(api_keys: List[str], raw_text: str, voice_name: str = "Zephyr") -> bytes:
+    """Na vyžiadanie používateľa prevedie hotovú odpoveď na WAV audio (nikdy nespúšťa automaticky)."""
+    clean_spoken = _strip_markdown_for_doc(raw_text).strip()
+    if not clean_spoken or not api_keys:
+        return b""
+    for key in api_keys[:5]:
+        audio_bytes = _synthesize_tts_wav(key, clean_spoken[:1800], voice_name)
+        if audio_bytes:
+            if not audio_bytes.startswith(b"RIFF"):
+                return pcm24k_to_wav_bytes(audio_bytes, sample_rate=24000)
+            return audio_bytes
+    return b""
+
+
+def run_single_gemini_reply(
+    api_keys: List[str],
+    model_name: str,
+    api_contents: List[Any],
+    system_instruction: str,
+    web_search: bool,
+    temperature: float,
+    persona: str,
+    fast_mode: bool = True,
+    dead_models_snapshot: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    """Vykoná jeden kompletný ne-streamovaný dotaz (bezpečný aj pre paralelné A/B vlákna a workflow)."""
+    if not HAS_GENAI or genai is None or types is None:
+        return {"ok": False, "model": model_name, "text": "", "error": "Missing google-genai"}
+
+    t0 = time.perf_counter()
+    dead = set(dead_models_snapshot or [])
+    fallback_order = [model_name, "gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash", "gemini-4-neon"]
+    candidates: List[str] = []
+    for m in fallback_order:
+        if m not in candidates and (m not in dead or m == model_name):
+            candidates.append(m)
+
+    tools = None
+    if web_search:
+        try:
+            tools = [types.Tool(google_search=types.GoogleSearch())]
+        except Exception:
+            tools = [{"google_search": {}}]
+
+    last_err = ""
+    for m_cand in candidates:
+        is_g4 = m_cand.startswith("gemini-4-")
+        for key in api_keys:
+            try:
+                client = genai.Client(api_key=key)
+                cfg_kw: Dict[str, Any] = {"system_instruction": system_instruction}
+                if not is_g4:
+                    cfg_kw["temperature"] = temperature
+                if tools is not None:
+                    cfg_kw["tools"] = tools
+                if is_g4 and hasattr(types, "ThinkingConfig") and hasattr(types, "ThinkingLevel"):
+                    try:
+                        lvl = types.ThinkingLevel.LOW if fast_mode or persona != "thinker" else types.ThinkingLevel.MEDIUM
+                        cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_level=lvl)
+                    except Exception:
+                        pass
+                elif not is_g4 and hasattr(types, "ThinkingConfig"):
+                    try:
+                        cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_budget=0 if persona != "thinker" else 512)
+                    except Exception:
+                        pass
+
+                try:
+                    resp = client.models.generate_content(
+                        model=m_cand,
+                        contents=api_contents,
+                        config=types.GenerateContentConfig(**cfg_kw),
+                    )
+                except Exception as cfg_exc:
+                    if any(tok in str(cfg_exc).lower() for tok in ("thinking", "unknown", "invalid_argument", "tool")):
+                        cfg_kw.pop("thinking_config", None)
+                        cfg_kw.pop("tools", None)
+                        resp = client.models.generate_content(
+                            model=m_cand,
+                            contents=api_contents,
+                            config=types.GenerateContentConfig(**cfg_kw),
+                        )
+                    else:
+                        raise
+
+                txt = (getattr(resp, "text", None) or "").strip()
+                if txt:
+                    return {
+                        "ok": True,
+                        "model": m_cand,
+                        "text": txt,
+                        "latency_sec": round(max(0.1, time.perf_counter() - t0), 2),
+                        "error": "",
+                    }
+            except Exception as exc:
+                last_err = str(exc)
+                err_l = last_err.lower()
+                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l:
+                    continue
+                if "404" in err_l or "not_found" in err_l or "not found" in err_l:
+                    break
+                break
+    return {
+        "ok": False,
+        "model": model_name,
+        "text": "",
+        "latency_sec": round(max(0.1, time.perf_counter() - t0), 2),
+        "error": last_err or "Nepodarilo sa získať odpoveď.",
+    }
+
+
 # ==============================================================================
-# 11. VYKRESĽOVANIE ŠTÚDIA ARTEFAKTOV (LIVE HTML / SVG / CSV / JSON / KÓD)
+# 11. VYKRESĽOVANIE ŠTÚDIA ARTEFAKTOV (LIVE HTML / SVG / MERMAID / CSV / PYTHON)
 # ==============================================================================
 def build_sandbox_html(kind: str, code_str: str, theme: str) -> str:
-    """Zabalí HTML alebo SVG artefakt do bezpečného responzívneho dokumentu."""
+    """Zabalí HTML, SVG alebo Mermaid artefakt do bezpečného responzívneho dokumentu."""
     bg = "#0B0D10" if theme == "dark" else "#FAF9F6"
     fg = "#F4F4F5" if theme == "dark" else "#1C1917"
 
@@ -5034,6 +5942,33 @@ def build_sandbox_html(kind: str, code_str: str, theme: str) -> str:
             "<!DOCTYPE html><html><head><meta charset='UTF-8' />"
             f"<style>*{{box-sizing:border-box;margin:0;padding:0;}}body{{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:{bg};}}svg{{max-width:100%;height:auto;}}</style>"
             f"</head><body>{code_str}</body></html>"
+        )
+
+    if kind == "mermaid":
+        m_theme = "dark" if theme == "dark" else "default"
+        safe_code = html_lib.escape(code_str)
+        return (
+            "<!DOCTYPE html><html><head><meta charset='UTF-8' />"
+            f"<style>*{{box-sizing:border-box;}}body{{margin:0;padding:14px;background:{bg};color:{fg};font-family:system-ui,sans-serif;}}"
+            ".toolbar{display:flex;gap:8px;margin-bottom:10px;align-items:center;}"
+            ".btn{background:#181D26;color:#F4F4F5;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12px;}"
+            "#mwrap{overflow:auto;min-height:420px;display:flex;justify-content:center;align-items:flex-start;transform-origin:top center;}</style>"
+            "<script type='module'>"
+            "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';"
+            f"mermaid.initialize({{startOnLoad:true,theme:'{m_theme}',securityLevel:'loose'}});"
+            "window._zoom=1;window.z=function(d){window._zoom=Math.max(0.4,Math.min(2.5,window._zoom+d));"
+            "const el=document.getElementById('mwrap');if(el)el.style.transform='scale('+window._zoom+')';};"
+            "window.dlSvg=function(){const s=document.querySelector('#mwrap svg');if(!s)return;"
+            "const b=new Blob([s.outerHTML],{type:'image/svg+xml'});const a=document.createElement('a');"
+            "a.href=URL.createObjectURL(b);a.download='vesper_diagram.svg';a.click();};"
+            "</script></head><body>"
+            "<div class='toolbar'>"
+            "<button class='btn' onclick='z(0.15)'>＋ Zoom</button>"
+            "<button class='btn' onclick='z(-0.15)'>－ Zoom</button>"
+            "<button class='btn' onclick='dlSvg()'>SVG</button>"
+            "</div>"
+            f"<div id='mwrap'><pre class='mermaid'>{safe_code}</pre></div>"
+            "</body></html>"
         )
 
     low = code_str.lower()
@@ -5102,7 +6037,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
         st.caption(f"{art['language'].upper()} · {lines_cnt} {t['studio_lines_word']} · {len(current_code)} {t['studio_chars_word']}")
 
         # Podľa typu artefaktu zostavíme vhodné záložky
-        if kind in ("html", "svg"):
+        if kind in ("html", "svg", "mermaid"):
             tab_preview, tab_editor = st.tabs([t["studio_preview"], t["studio_editor"]])
             with tab_preview:
                 html_doc = build_sandbox_html(kind, current_code, theme)
@@ -5118,9 +6053,9 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                 st.session_state[editor_state_key] = updated_code
 
         elif kind == "csv":
-            tab_table, tab_editor = st.tabs([t["studio_data"], t["studio_editor"]])
+            tab_table, tab_chart, tab_editor = st.tabs([t["studio_data"], t["studio_chart_tab"], t["studio_editor"]])
+            headers, rows = parse_csv_to_rows(current_code)
             with tab_table:
-                headers, rows = parse_csv_to_rows(current_code)
                 if rows and HAS_PANDAS and pd is not None:
                     df = pd.DataFrame(rows)
                     st.dataframe(df, use_container_width=True, height=400)
@@ -5129,6 +6064,54 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                     st.table(rows)
                 else:
                     st.code(current_code, language="csv")
+            with tab_chart:
+                if headers and rows:
+                    numeric_cols: List[str] = []
+                    for h_col in headers:
+                        valid_cnt = 0
+                        for r_item in rows:
+                            raw_v = str(r_item.get(h_col, "")).strip().replace(" ", "").replace(",", ".")
+                            try:
+                                float(raw_v)
+                                valid_cnt += 1
+                            except ValueError:
+                                pass
+                        if valid_cnt > 0:
+                            numeric_cols.append(h_col)
+                    if numeric_cols:
+                        c_ct, c_cx, c_cy = st.columns(3)
+                        with c_ct:
+                            c_type = st.selectbox(
+                                t["chart_type_lbl"],
+                                options=["bar", "line", "pie"],
+                                format_func=lambda v: {"bar": "Bar", "line": "Line", "pie": "Pie"}[v],
+                                key=f"ch_type_{art_key}",
+                            )
+                        with c_cx:
+                            x_cands = [h for h in headers if h not in numeric_cols] or headers
+                            x_col = st.selectbox(t["chart_x_lbl"], options=x_cands, key=f"ch_x_{art_key}")
+                        with c_cy:
+                            y_col = st.selectbox(t["chart_y_lbl"], options=numeric_cols, key=f"ch_y_{art_key}")
+
+                        ch_labels: List[str] = []
+                        ch_vals: List[float] = []
+                        for r_item in rows:
+                            raw_num = str(r_item.get(y_col, "")).strip().replace(" ", "").replace(",", ".")
+                            try:
+                                num_val = float(raw_num)
+                                ch_labels.append(str(r_item.get(x_col, "")) or "-")
+                                ch_vals.append(num_val)
+                            except ValueError:
+                                continue
+                        if ch_vals:
+                            chart_html = build_csv_chart_html(ch_labels, ch_vals, c_type, y_col, theme)
+                            components.html(chart_html, height=380, scrolling=False)
+                        else:
+                            st.info(t["chart_no_num"])
+                    else:
+                        st.info(t["chart_no_num"])
+                else:
+                    st.info(t["chart_no_num"])
             with tab_editor:
                 updated_code = st.text_area(
                     "CSV Editor",
@@ -5154,6 +6137,32 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                     value=current_code,
                     height=400,
                     key=f"ta_json_{art_key}",
+                    label_visibility="collapsed",
+                )
+                st.session_state[editor_state_key] = updated_code
+
+        elif kind == "code" and art["language"] in ("python", "py"):
+            tab_code, tab_run, tab_editor = st.tabs([art["language"].upper(), t["studio_run_tab"], t["studio_editor"]])
+            with tab_code:
+                st.code(current_code, language="python")
+            with tab_run:
+                run_res_key = f"py_res_{art_key}"
+                if st.button(t["studio_run_btn"], type="primary", use_container_width=True, key=f"run_py_{art_key}"):
+                    ok_run, run_out = execute_python_sandbox(current_code)
+                    st.session_state[run_res_key] = (ok_run, run_out)
+                if run_res_key in st.session_state:
+                    ok_r, out_r = st.session_state[run_res_key]
+                    if ok_r:
+                        st.success(t["studio_run_ok"])
+                        st.code(out_r or t["studio_run_empty"], language="text")
+                    else:
+                        st.error(out_r)
+            with tab_editor:
+                updated_code = st.text_area(
+                    "Code Editor",
+                    value=current_code,
+                    height=440,
+                    key=f"ta_code_{art_key}",
                     label_visibility="collapsed",
                 )
                 st.session_state[editor_state_key] = updated_code
@@ -5482,84 +6491,171 @@ def render_sidebar(locale: str) -> Optional[Any]:
 # 13. POHĽAD KNIŽNICE PROMPTOV A PAMÄTE PROJEKTOV
 # ==============================================================================
 def render_prompt_library_view(locale: str) -> None:
-    """Vykreslí vyhľadávateľnú galériu 24 odborných šablón promptov."""
+    """Vykreslí galériu 24 šablón promptov a reťazené Mini-Workflowy."""
     t = get_i18n(locale)
     st.markdown(f"## {t['tab_prompts']}")
     st.caption(t["prompts_subtitle"])
 
-    c_search, c_cat = st.columns([2, 1])
-    with c_search:
-        q = st.text_input(
-            t["prompts_search_ph"],
-            placeholder=t["prompts_search_ph"],
-            label_visibility="collapsed",
-            key="pl_search",
-        )
-    with c_cat:
-        all_lbl = t["prompts_all_cat"]
-        categories = [all_lbl] + sorted(list({p["category"] for p in PROMPT_LIBRARY}))
-        cat = st.selectbox(
-            t["rule_cat_lbl"],
-            options=categories,
-            label_visibility="collapsed",
-            key="pl_cat",
-        )
-
-    q_low = q.strip().lower()
-    filtered = [
-        p
-        for p in PROMPT_LIBRARY
-        if (cat == all_lbl or p["category"] == cat)
-        and (
-            not q_low
-            or q_low in p["title_sk"].lower()
-            or q_low in p["title_en"].lower()
-            or q_low in p["desc_sk"].lower()
-            or q_low in p["prompt_sk"].lower()
-        )
-    ]
-
-    if not filtered:
-        st.info(t["prompts_empty"])
-        return
-
-    cols = st.columns(2)
+    tab_tpl, tab_wf = st.tabs([t["pl_tab_templates"], t["pl_tab_workflows"]])
     lang_key = "sk" if locale == "sk" else "en"
-    for idx, item in enumerate(filtered):
-        title = item[f"title_{lang_key}"]
-        desc = item[f"desc_{lang_key}"]
-        body = item[f"prompt_{lang_key}"]
-        p_label = get_persona_label(item["persona"], locale)
 
-        with cols[idx % 2]:
-            st.markdown(
-                f"""
-                <div class="vesper-card" style="margin-bottom:10px;">
-                    <div style="font-size:0.95rem; font-weight:700; margin-bottom:4px;">{title}</div>
-                    <div style="font-size:0.82rem; color:var(--v-text-sec); margin-bottom:8px; line-height:1.5;">{desc}</div>
-                    <div class="font-mono" style="font-size:0.74rem; color:var(--v-accent-text);">{item['category']} · {p_label}</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+    with tab_tpl:
+        c_search, c_cat = st.columns([2, 1])
+        with c_search:
+            q = st.text_input(
+                t["prompts_search_ph"],
+                placeholder=t["prompts_search_ph"],
+                label_visibility="collapsed",
+                key="pl_search",
             )
-            with st.expander(t["prompts_customize"]):
-                edited = st.text_area(
-                    "Template",
-                    value=body,
-                    height=110,
-                    key=f"tpl_edit_{item['id']}",
-                    label_visibility="collapsed",
+        with c_cat:
+            all_lbl = t["prompts_all_cat"]
+            categories = [all_lbl] + sorted(list({p["category"] for p in PROMPT_LIBRARY}))
+            cat = st.selectbox(
+                t["rule_cat_lbl"],
+                options=categories,
+                label_visibility="collapsed",
+                key="pl_cat",
+            )
+
+        q_low = q.strip().lower()
+        filtered = [
+            p
+            for p in PROMPT_LIBRARY
+            if (cat == all_lbl or p["category"] == cat)
+            and (
+                not q_low
+                or q_low in p["title_sk"].lower()
+                or q_low in p["title_en"].lower()
+                or q_low in p["desc_sk"].lower()
+                or q_low in p["prompt_sk"].lower()
+            )
+        ]
+
+        if not filtered:
+            st.info(t["prompts_empty"])
+        else:
+            cols = st.columns(2)
+            for idx, item in enumerate(filtered):
+                title = item[f"title_{lang_key}"]
+                desc = item[f"desc_{lang_key}"]
+                body = item[f"prompt_{lang_key}"]
+                p_label = get_persona_label(item["persona"], locale)
+
+                with cols[idx % 2]:
+                    st.markdown(
+                        f"""
+                        <div class="vesper-card" style="margin-bottom:10px;">
+                            <div style="font-size:0.95rem; font-weight:700; margin-bottom:4px;">{title}</div>
+                            <div style="font-size:0.82rem; color:var(--v-text-sec); margin-bottom:8px; line-height:1.5;">{desc}</div>
+                            <div class="font-mono" style="font-size:0.74rem; color:var(--v-accent-text);">{item['category']} · {p_label}</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                    with st.expander(t["prompts_customize"]):
+                        edited = st.text_area(
+                            "Template",
+                            value=body,
+                            height=110,
+                            key=f"tpl_edit_{item['id']}",
+                            label_visibility="collapsed",
+                        )
+                        if st.button(
+                            t["prompts_run"],
+                            type="primary",
+                            use_container_width=True,
+                            key=f"tpl_run_{item['id']}",
+                        ):
+                            create_new_thread(item["persona"], locale=locale)
+                            st.session_state.auto_prompt = edited
+                            st.session_state.vesper_active_view = "chat"
+                            st.rerun()
+
+    with tab_wf:
+        custom_wfs = st.session_state.get("vesper_custom_workflows", [])
+        all_wfs = list(BUILTIN_WORKFLOWS) + list(custom_wfs)
+
+        with st.expander(t["wf_new_title"], expanded=False):
+            with st.form("wf_create_form", clear_on_submit=True):
+                wf_name = st.text_input(t["wf_name_lbl"], placeholder="Audit -> Návrh -> E-mail")
+                wf_steps_raw = st.text_area(t["wf_steps_lbl"], height=110)
+                wf_persona = st.selectbox(
+                    t["persona_label"],
+                    options=list(PERSONAS.keys()),
+                    format_func=lambda k: get_persona_label(k, locale),
                 )
-                if st.button(
-                    t["prompts_run"],
-                    type="primary",
-                    use_container_width=True,
-                    key=f"tpl_run_{item['id']}",
-                ):
-                    create_new_thread(item["persona"], locale=locale)
-                    st.session_state.auto_prompt = edited
-                    st.session_state.vesper_active_view = "chat"
-                    st.rerun()
+                if st.form_submit_button(t["wf_add_btn"], type="primary", use_container_width=True):
+                    steps_clean = [s.strip() for s in wf_steps_raw.splitlines() if s.strip()]
+                    if wf_name.strip() and steps_clean:
+                        st.session_state.vesper_custom_workflows.append(
+                            {
+                                "id": f"wf_c_{int(time.time() * 1000)}",
+                                "persona": wf_persona,
+                                "title_sk": wf_name.strip(),
+                                "title_en": wf_name.strip(),
+                                "desc_sk": f"{len(steps_clean)} krokov",
+                                "desc_en": f"{len(steps_clean)} steps",
+                                "steps_sk": steps_clean,
+                                "steps_en": steps_clean,
+                                "custom": True,
+                            }
+                        )
+                        save_workspace_to_db()
+                        st.rerun()
+
+        wf_cols = st.columns(2)
+        for w_idx, wf in enumerate(all_wfs):
+            w_id = wf["id"]
+            w_title = wf.get(f"title_{lang_key}") or wf.get("title_sk", "Workflow")
+            w_desc = wf.get(f"desc_{lang_key}") or wf.get("desc_sk", "")
+            w_steps = wf.get(f"steps_{lang_key}") or wf.get("steps_sk", [])
+            with wf_cols[w_idx % 2]:
+                st.markdown(
+                    f"""
+                    <div class="vesper-card" style="margin-bottom:10px;">
+                        <div style="font-size:0.95rem; font-weight:700; margin-bottom:4px;">{w_title}</div>
+                        <div style="font-size:0.82rem; color:var(--v-text-sec); margin-bottom:6px; line-height:1.5;">{w_desc}</div>
+                        <div class="font-mono" style="font-size:0.73rem; color:var(--v-accent-text);">{len(w_steps)} · {get_persona_label(wf.get('persona', 'general'), locale)}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                with st.expander(t["wf_run_btn"]):
+                    for s_i, s_txt in enumerate(w_steps, start=1):
+                        st.caption(f"{s_i}. {s_txt}")
+                    wf_seed = st.text_area(
+                        t["wf_input_lbl"],
+                        placeholder=t["wf_input_ph"],
+                        height=90,
+                        key=f"wf_seed_{w_id}",
+                    )
+                    c_run, c_del = st.columns([3, 1]) if wf.get("custom") else (st.container(), None)
+                    with c_run:
+                        if st.button(
+                            t["wf_run_btn"],
+                            type="primary",
+                            use_container_width=True,
+                            key=f"wf_go_{w_id}",
+                        ):
+                            if wf_seed.strip():
+                                create_new_thread(wf.get("persona", "general"), locale=locale)
+                                st.session_state["vesper_pending_workflow"] = {
+                                    "title": w_title,
+                                    "persona": wf.get("persona", "general"),
+                                    "steps": list(w_steps),
+                                    "seed": wf_seed.strip(),
+                                }
+                                st.session_state.vesper_active_view = "chat"
+                                st.rerun()
+                    if c_del is not None:
+                        with c_del:
+                            if st.button("✕", use_container_width=True, key=f"wf_rm_{w_id}"):
+                                st.session_state.vesper_custom_workflows = [
+                                    x for x in st.session_state.vesper_custom_workflows if x["id"] != w_id
+                                ]
+                                save_workspace_to_db()
+                                st.rerun()
 
 
 def render_memory_and_data_view(locale: str) -> None:
@@ -6223,7 +7319,8 @@ def render_missing_key_banner(locale: str, pending_prompt: str) -> None:
         if st.button(t["activate_btn"], type="primary", use_container_width=True, key="btn_activate_inline"):
             if quick_key.strip():
                 st.session_state["session_api_key"] = quick_key.strip()
-                st.session_state["auto_prompt"] = pending_prompt
+                if pending_prompt:
+                    st.session_state["auto_prompt"] = pending_prompt
                 st.rerun()
             else:
                 st.warning(t["invalid_key_warn"])
@@ -6309,6 +7406,26 @@ def main() -> None:
                                     value=bool(st.session_state.get("vesper_force_image_mode", False)),
                                     key="vesper_force_image_mode",
                                 )
+                                ab_on_hero = st.checkbox(
+                                    t["ab_toggle"],
+                                    value=bool(st.session_state.get("vesper_ab_mode", False)),
+                                    key="vesper_hero_ab_chk",
+                                )
+                                st.session_state["vesper_ab_mode"] = ab_on_hero
+                                if ab_on_hero:
+                                    m_ids = [m["id"] for m in SUPPORTED_MODELS]
+                                    cur_b = st.session_state.get("vesper_ab_model_b", "gemini-4-neon")
+                                    if cur_b not in m_ids:
+                                        cur_b = "gemini-4-neon"
+                                    st.session_state["vesper_ab_model_b"] = st.selectbox(
+                                        t["ab_model_b_lbl"],
+                                        options=m_ids,
+                                        index=m_ids.index(cur_b),
+                                        format_func=lambda mid: next(
+                                            (m["label"] for m in SUPPORTED_MODELS if m["id"] == mid), mid
+                                        ),
+                                        key="vesper_hero_ab_model_b",
+                                    )
                                 if hasattr(st, "audio_input"):
                                     dictated_audio_clip = st.audio_input(
                                         t["dictate_lbl"],
@@ -6375,9 +7492,11 @@ def main() -> None:
         else:
             # Výpis správ vo vlákne
             running_art_offset = 0
+            supports_audio_autoplay = "autoplay" in inspect.signature(st.audio).parameters
             for m_idx, msg in enumerate(messages):
                 is_user = msg.get("role") == "user"
                 msg_content = msg.get("content", "")
+                msg_uid = msg.get("id", f"m{m_idx}")
                 ts_label = format_relative_time(msg.get("timestamp", time.time()), locale)
 
                 if is_user:
@@ -6390,7 +7509,45 @@ def main() -> None:
                             f"<div class='vesper-user-card'>{html_lib.escape(msg_content)}</div>",
                             unsafe_allow_html=True,
                         )
-                        st.caption(ts_label)
+                        u_cap_col, u_ed_col = st.columns([4.4, 1.0])
+                        with u_cap_col:
+                            st.caption(ts_label)
+                        with u_ed_col:
+                            if st.button(
+                                t["user_edit_btn"],
+                                key=f"ued_tog_{active_id}_{m_idx}",
+                                use_container_width=True,
+                            ):
+                                ed_flag_key = f"ued_open_{active_id}_{msg_uid}"
+                                st.session_state[ed_flag_key] = not st.session_state.get(ed_flag_key, False)
+                        if st.session_state.get(f"ued_open_{active_id}_{msg_uid}", False):
+                            edited_user_txt = st.text_area(
+                                t["user_edit_btn"],
+                                value=msg_content,
+                                height=96,
+                                key=f"ued_ta_{active_id}_{msg_uid}",
+                                label_visibility="collapsed",
+                            )
+                            if st.button(
+                                t["user_resend_btn"],
+                                type="primary",
+                                key=f"ued_send_{active_id}_{msg_uid}",
+                            ):
+                                clean_edited = edited_user_txt.strip()
+                                if clean_edited:
+                                    st.session_state[f"ued_open_{active_id}_{msg_uid}"] = False
+                                    if msg.get("image_bytes") or msg.get("pdf_bytes"):
+                                        st.session_state["vesper_resend_media"] = {
+                                            "image_bytes": msg.get("image_bytes"),
+                                            "image_mime": msg.get("image_mime"),
+                                            "pdf_bytes": msg.get("pdf_bytes"),
+                                            "file_name": msg.get("file_name"),
+                                        }
+                                    current_thread["messages"] = messages[:m_idx]
+                                    current_thread["updated_at"] = time.time()
+                                    save_workspace_to_db()
+                                    st.session_state["auto_prompt"] = clean_edited
+                                    st.rerun()
                 else:
                     p_key = msg.get("persona", "general")
                     p_label = get_persona_label(p_key, locale)
@@ -6418,127 +7575,264 @@ def main() -> None:
                             unsafe_allow_html=True,
                         )
 
-                        if thought_txt:
-                            with st.expander(t["thinking_label"], expanded=False):
-                                st.markdown(f"```text\n{thought_txt}\n```")
-
-                        if msg.get("image_bytes"):
-                            st.image(msg["image_bytes"], width=460)
-                            st.download_button(
-                                label=t["img_dl_btn"],
-                                data=msg["image_bytes"],
-                                file_name=f"vesper_image_{m_idx + 1}.png",
-                                mime=msg.get("image_mime") or "image/png",
-                                key=f"dl_gen_img_{m_idx}",
-                            )
-
-                        st.markdown(answer_txt or msg_content)
-
-                        # Citované webové zdroje
-                        sources = msg.get("sources") or []
-                        if sources:
-                            links_html = "".join(
-                                f"<a class='vesper-source-link' href='{s.get('url', '#')}' target='_blank' rel='noopener noreferrer'>[{i + 1}] {s.get('title', 'Web')[:34]}</a>"
-                                for i, s in enumerate(sources)
-                            )
-                            st.markdown(
-                                f"<div style='margin-top:8px; font-size:0.74rem; color:var(--v-text-sec); font-weight:600;'>{t['sources_title']}</div>{links_html}",
-                                unsafe_allow_html=True,
-                            )
-
-                        # Ak správa obsahuje artefakty, pridáme tlačidlo na otvorenie v Štúdiu
-                        msg_arts = extract_artifacts_from_text(msg_content, msg_id=msg.get("id", f"m{m_idx}"))
-                        if msg_arts:
-                            art_cols = st.columns(min(len(msg_arts), 3))
-                            for local_idx, art_item in enumerate(msg_arts[:3]):
-                                global_idx = running_art_offset + local_idx
-                                with art_cols[local_idx]:
-                                    if st.button(
-                                        f"{t['open_studio_btn']}: {art_item['language'].upper()}",
-                                        use_container_width=True,
-                                        key=f"open_art_{m_idx}_{local_idx}",
-                                    ):
-                                        st.session_state.vesper_active_artifact_idx = global_idx
-                                        st.session_state.vesper_show_studio = True
-                                        st.rerun()
-                            running_art_offset += len(msg_arts)
-
-                        # Rýchle následné akcie + Skontrolovať chyby + Rýchla úprava textu
-                        if msg_content.strip():
-                            a1, a2, a3, a4, a5, a6 = st.columns([0.9, 0.9, 0.95, 0.9, 1.2, 0.95])
-                            with a1:
-                                if st.button(t["copy_btn"], use_container_width=True, key=f"cp_{m_idx}"):
-                                    k_show = f"show_raw_{m_idx}"
-                                    st.session_state[k_show] = not st.session_state.get(k_show, False)
-                            with a2:
-                                if st.button(t["sum_btn"], use_container_width=True, key=f"sum_{m_idx}"):
-                                    st.session_state.auto_prompt = t["sum_prompt"]
-                                    st.rerun()
-                            with a3:
-                                if st.button(t["simp_btn"], use_container_width=True, key=f"sim_{m_idx}"):
-                                    st.session_state.auto_prompt = t["simp_prompt"]
-                                    st.rerun()
-                            with a4:
-                                if st.button(t["quiz_btn"], use_container_width=True, key=f"qz_{m_idx}"):
-                                    st.session_state.auto_prompt = t["quiz_prompt"]
-                                    st.rerun()
-                            with a5:
-                                if st.button(t["audit_btn"], use_container_width=True, key=f"audit_{m_idx}"):
-                                    st.session_state.auto_prompt = t["audit_prompt"]
-                                    st.session_state["audit_next_turn"] = True
-                                    st.rerun()
-                            with a6:
-                                if hasattr(st, "popover"):
-                                    with st.popover(t["edit_btn"], use_container_width=True):
-                                        excerpt = st.text_input(
-                                            t["edit_excerpt_lbl"],
-                                            placeholder=t["edit_excerpt_ph"],
-                                            key=f"edit_exc_{m_idx}",
-                                        )
-                                        scope_note = (
-                                            f"Apply ONLY to this specific excerpt from your previous response:\n\"{excerpt.strip()}\"\n"
-                                            if excerpt.strip()
-                                            else "Apply to your previous response above.\n"
-                                        )
-                                        eb1, eb2 = st.columns(2)
-                                        with eb1:
-                                            if st.button(t["edit_shorten_btn"], use_container_width=True, key=f"ed_sh_{m_idx}"):
-                                                st.session_state.auto_prompt = f"{scope_note}Make it noticeably shorter and tighter while preserving key meaning."
-                                                st.session_state["force_reply_locale"] = locale
-                                                st.rerun()
-                                            if st.button(t["edit_friendly_btn"], use_container_width=True, key=f"ed_fr_{m_idx}"):
-                                                st.session_state.auto_prompt = f"{scope_note}Rewrite in a clearer, warmer, friendlier tone."
-                                                st.session_state["force_reply_locale"] = locale
-                                                st.rerun()
-                                        with eb2:
-                                            if st.button(t["edit_formal_btn"], use_container_width=True, key=f"ed_fm_{m_idx}"):
-                                                st.session_state.auto_prompt = f"{scope_note}Rewrite in a polished, formal professional tone."
-                                                st.session_state["force_reply_locale"] = locale
-                                                st.rerun()
-                                            if st.button(t["edit_expand_btn"], use_container_width=True, key=f"ed_ex_{m_idx}"):
-                                                st.session_state.auto_prompt = f"{scope_note}Expand with concrete practical examples."
-                                                st.session_state["force_reply_locale"] = locale
-                                                st.rerun()
-                                        lang_codes = list(LANGUAGE_NAMES.keys())
-                                        tr_idx = lang_codes.index("en") if locale == "sk" and "en" in lang_codes else 0
-                                        target_tr = st.selectbox(
-                                            t["edit_trans_lbl"],
-                                            options=lang_codes,
-                                            index=tr_idx,
-                                            format_func=lambda c: LANGUAGE_NAMES.get(c, c),
-                                            key=f"ed_tr_sel_{m_idx}",
-                                        )
-                                        if st.button(t["edit_trans_btn"], type="primary", use_container_width=True, key=f"ed_tr_go_{m_idx}"):
-                                            target_name = get_language_name(target_tr)
-                                            st.session_state.auto_prompt = f"{scope_note}Translate accurately into {target_name}."
-                                            st.session_state["force_reply_locale"] = target_tr
+                        ab_cands = msg.get("ab_candidates") or []
+                        if ab_cands:
+                            st.info(t["ab_banner"])
+                            ab_cols = st.columns(len(ab_cands))
+                            for c_i, cand in enumerate(ab_cands):
+                                with ab_cols[c_i]:
+                                    cand_model = cand.get("model", f"Model {c_i + 1}")
+                                    cand_lat = cand.get("latency_sec", 0.0)
+                                    cand_txt = cand.get("content", "")
+                                    with st.container(border=True):
+                                        st.caption(f"**{'A' if c_i == 0 else 'B'} · {cand_model}** · {cand_lat:.1f}s")
+                                        st.markdown(cand_txt or "-")
+                                        if st.button(
+                                            t["ab_choose_btn"],
+                                            type="primary" if c_i == 0 else "secondary",
+                                            use_container_width=True,
+                                            key=f"ab_pick_{active_id}_{m_idx}_{c_i}",
+                                        ):
+                                            msg["content"] = cand_txt
+                                            msg["used_model"] = cand_model
+                                            msg["latency_sec"] = cand_lat
+                                            msg.pop("ab_candidates", None)
+                                            current_thread["updated_at"] = time.time()
+                                            save_workspace_to_db()
+                                            updated_arts = collect_thread_artifacts(current_thread)
+                                            if updated_arts:
+                                                st.session_state.vesper_active_artifact_idx = len(updated_arts) - 1
+                                                new_msg_arts = extract_artifacts_from_text(cand_txt)
+                                                if prefs.get("auto_studio", True) and any(
+                                                    a["kind"] in ("html", "svg", "csv", "mermaid")
+                                                    for a in new_msg_arts
+                                                ):
+                                                    st.session_state.vesper_show_studio = True
                                             st.rerun()
+                        else:
+                            if thought_txt:
+                                with st.expander(t["thinking_label"], expanded=False):
+                                    st.markdown(f"```text\n{thought_txt}\n```")
 
-                            if st.session_state.get(f"show_raw_{m_idx}", False):
-                                st.code(answer_txt or msg_content, language="markdown")
+                            if msg.get("image_bytes"):
+                                st.image(msg["image_bytes"], width=460)
+                                st.download_button(
+                                    label=t["img_dl_btn"],
+                                    data=msg["image_bytes"],
+                                    file_name=f"vesper_image_{m_idx + 1}.png",
+                                    mime=msg.get("image_mime") or "image/png",
+                                    key=f"dl_gen_img_{m_idx}",
+                                )
 
-            # Lišta rýchlych nástrojov tesne nad písacím poľom: Diktovanie + Live + Režim obrázka
-            _, c_chat_img, c_chat_dict, c_chat_live = st.columns([3.05, 1.35, 1.05, 1.05])
+                            st.markdown(answer_txt or msg_content)
+
+                            # Citované webové zdroje a načítané URL odkazy
+                            sources = msg.get("sources") or []
+                            if sources:
+                                links_html = "".join(
+                                    f"<a class='vesper-source-link' href='{s.get('url', '#')}' target='_blank' rel='noopener noreferrer'>[{i + 1}] {html_lib.escape(s.get('title', 'Web')[:34])}</a>"
+                                    for i, s in enumerate(sources)
+                                )
+                                st.markdown(
+                                    f"<div style='margin-top:8px; font-size:0.74rem; color:var(--v-text-sec); font-weight:600;'>{t['sources_title']}</div>{links_html}",
+                                    unsafe_allow_html=True,
+                                )
+
+                            # Ak správa obsahuje artefakty, pridáme tlačidlo na otvorenie v Štúdiu
+                            msg_arts = extract_artifacts_from_text(msg_content, msg_id=msg_uid)
+                            if msg_arts:
+                                art_cols = st.columns(min(len(msg_arts), 3))
+                                for local_idx, art_item in enumerate(msg_arts[:3]):
+                                    global_idx = running_art_offset + local_idx
+                                    with art_cols[local_idx]:
+                                        if st.button(
+                                            f"{t['open_studio_btn']}: {art_item['language'].upper()}",
+                                            use_container_width=True,
+                                            key=f"open_art_{m_idx}_{local_idx}",
+                                        ):
+                                            st.session_state.vesper_active_artifact_idx = global_idx
+                                            st.session_state.vesper_show_studio = True
+                                            st.rerun()
+                                running_art_offset += len(msg_arts)
+
+                            # Rýchle následné akcie pod dokončenou odpoveďou (2 čisté riadky)
+                            if msg_content.strip():
+                                a1, a2, a3, a4, a5 = st.columns([0.9, 0.9, 0.95, 0.9, 1.25])
+                                with a1:
+                                    if st.button(t["copy_btn"], use_container_width=True, key=f"cp_{m_idx}"):
+                                        k_show = f"show_raw_{m_idx}"
+                                        st.session_state[k_show] = not st.session_state.get(k_show, False)
+                                with a2:
+                                    if st.button(t["sum_btn"], use_container_width=True, key=f"sum_{m_idx}"):
+                                        st.session_state.auto_prompt = t["sum_prompt"]
+                                        st.rerun()
+                                with a3:
+                                    if st.button(t["simp_btn"], use_container_width=True, key=f"sim_{m_idx}"):
+                                        st.session_state.auto_prompt = t["simp_prompt"]
+                                        st.rerun()
+                                with a4:
+                                    if st.button(t["quiz_btn"], use_container_width=True, key=f"qz_{m_idx}"):
+                                        st.session_state.auto_prompt = t["quiz_prompt"]
+                                        st.rerun()
+                                with a5:
+                                    if st.button(t["audit_btn"], use_container_width=True, key=f"audit_{m_idx}"):
+                                        st.session_state.auto_prompt = t["audit_prompt"]
+                                        st.session_state["audit_next_turn"] = True
+                                        st.rerun()
+
+                                b1, b2, b3, b4 = st.columns([1.0, 1.25, 1.05, 1.15])
+                                with b1:
+                                    if hasattr(st, "popover"):
+                                        with st.popover(t["edit_btn"], use_container_width=True):
+                                            excerpt = st.text_input(
+                                                t["edit_excerpt_lbl"],
+                                                placeholder=t["edit_excerpt_ph"],
+                                                key=f"edit_exc_{m_idx}",
+                                            )
+                                            scope_note = (
+                                                f"Apply ONLY to this specific excerpt from your previous response:\n\"{excerpt.strip()}\"\n"
+                                                if excerpt.strip()
+                                                else "Apply to your previous response above.\n"
+                                            )
+                                            eb1, eb2 = st.columns(2)
+                                            with eb1:
+                                                if st.button(t["edit_shorten_btn"], use_container_width=True, key=f"ed_sh_{m_idx}"):
+                                                    st.session_state.auto_prompt = f"{scope_note}Make it noticeably shorter and tighter while preserving key meaning."
+                                                    st.session_state["force_reply_locale"] = locale
+                                                    st.rerun()
+                                                if st.button(t["edit_friendly_btn"], use_container_width=True, key=f"ed_fr_{m_idx}"):
+                                                    st.session_state.auto_prompt = f"{scope_note}Rewrite in a clearer, warmer, friendlier tone."
+                                                    st.session_state["force_reply_locale"] = locale
+                                                    st.rerun()
+                                            with eb2:
+                                                if st.button(t["edit_formal_btn"], use_container_width=True, key=f"ed_fm_{m_idx}"):
+                                                    st.session_state.auto_prompt = f"{scope_note}Rewrite in a polished, formal professional tone."
+                                                    st.session_state["force_reply_locale"] = locale
+                                                    st.rerun()
+                                                if st.button(t["edit_expand_btn"], use_container_width=True, key=f"ed_ex_{m_idx}"):
+                                                    st.session_state.auto_prompt = f"{scope_note}Expand with concrete practical examples."
+                                                    st.session_state["force_reply_locale"] = locale
+                                                    st.rerun()
+                                            lang_codes = list(LANGUAGE_NAMES.keys())
+                                            tr_idx = lang_codes.index("en") if locale == "sk" and "en" in lang_codes else 0
+                                            target_tr = st.selectbox(
+                                                t["edit_trans_lbl"],
+                                                options=lang_codes,
+                                                index=tr_idx,
+                                                format_func=lambda c: LANGUAGE_NAMES.get(c, c),
+                                                key=f"ed_tr_sel_{m_idx}",
+                                            )
+                                            if st.button(t["edit_trans_btn"], type="primary", use_container_width=True, key=f"ed_tr_go_{m_idx}"):
+                                                target_name = get_language_name(target_tr)
+                                                st.session_state.auto_prompt = f"{scope_note}Translate accurately into {target_name}."
+                                                st.session_state["force_reply_locale"] = target_tr
+                                                st.rerun()
+                                with b2:
+                                    prev_u_idx = None
+                                    for rev_i in range(m_idx - 1, -1, -1):
+                                        if messages[rev_i].get("role") == "user":
+                                            prev_u_idx = rev_i
+                                            break
+                                    if prev_u_idx is not None and st.button(
+                                        t["regen_btn"],
+                                        use_container_width=True,
+                                        key=f"regen_{active_id}_{m_idx}",
+                                    ):
+                                        prev_u = messages[prev_u_idx]
+                                        if prev_u.get("image_bytes") or prev_u.get("pdf_bytes"):
+                                            st.session_state["vesper_resend_media"] = {
+                                                "image_bytes": prev_u.get("image_bytes"),
+                                                "image_mime": prev_u.get("image_mime"),
+                                                "pdf_bytes": prev_u.get("pdf_bytes"),
+                                                "file_name": prev_u.get("file_name"),
+                                            }
+                                        current_thread["messages"] = messages[:prev_u_idx]
+                                        current_thread["updated_at"] = time.time()
+                                        save_workspace_to_db()
+                                        st.session_state["auto_prompt"] = prev_u.get("content", "")
+                                        st.rerun()
+                                with b3:
+                                    if st.button(
+                                        t["branch_btn"],
+                                        use_container_width=True,
+                                        key=f"branch_{active_id}_{m_idx}",
+                                    ):
+                                        new_bid = f"thread_{int(time.time() * 1000)}"
+                                        base_title = current_thread.get("title", "Vesper")[:36]
+                                        st.session_state.vesper_threads[new_bid] = {
+                                            "id": new_bid,
+                                            "title": f"{base_title} ({t['branch_suffix']})",
+                                            "persona": current_thread.get("persona", "general"),
+                                            "folder": current_thread.get("folder", "engineering"),
+                                            "pinned": False,
+                                            "web_search": bool(current_thread.get("web_search", False)),
+                                            "created_at": time.time(),
+                                            "updated_at": time.time(),
+                                            "messages": [dict(m_item) for m_item in messages[: m_idx + 1]],
+                                        }
+                                        st.session_state.vesper_active_thread = new_bid
+                                        st.session_state.vesper_active_view = "chat"
+                                        _write_query_params(get_active_workspace_id(), new_bid)
+                                        save_workspace_to_db()
+                                        st.rerun()
+                                with b4:
+                                    tts_cache_key = f"{active_id}:{msg_uid}"
+                                    if st.button(
+                                        t["tts_read_btn"],
+                                        use_container_width=True,
+                                        key=f"tts_btn_{active_id}_{m_idx}",
+                                    ):
+                                        tts_keys = get_all_gemini_api_keys()
+                                        if not tts_keys:
+                                            st.warning(t["tts_err"])
+                                        else:
+                                            with st.spinner(t["tts_spinner"]):
+                                                wav_data = synthesize_reply_tts_across_keys(
+                                                    tts_keys,
+                                                    answer_txt or msg_content,
+                                                    prefs.get("live_voice", "Zephyr"),
+                                                )
+                                            if wav_data:
+                                                st.session_state.vesper_tts_cache[tts_cache_key] = wav_data
+                                            else:
+                                                st.warning(t["tts_err"])
+
+                                if st.session_state.get(f"show_raw_{m_idx}", False):
+                                    st.code(answer_txt or msg_content, language="markdown")
+
+                                # Prehrávač hlasu sa zobrazí VÝHRADNE po tom, čo si používateľ klikne na Prečítať
+                                cached_tts_wav = st.session_state.vesper_tts_cache.get(f"{active_id}:{msg_uid}")
+                                if cached_tts_wav:
+                                    tts_audio_kw: Dict[str, Any] = {"format": "audio/wav"}
+                                    if supports_audio_autoplay:
+                                        tts_audio_kw["autoplay"] = False
+                                    st.audio(cached_tts_wav, **tts_audio_kw)
+
+            # Lišta rýchlych nástrojov tesne nad písacím poľom: A/B porovnanie + Obrázok + Diktovanie + Live
+            c_chat_ab, c_chat_ab_b, c_chat_img, c_chat_dict, c_chat_live = st.columns([1.15, 1.55, 1.35, 1.0, 1.0])
+            with c_chat_ab:
+                ab_on_chat = st.checkbox(
+                    t["ab_toggle"],
+                    value=bool(st.session_state.get("vesper_ab_mode", False)),
+                    key="vesper_chat_ab_chk",
+                )
+                st.session_state["vesper_ab_mode"] = ab_on_chat
+            with c_chat_ab_b:
+                if ab_on_chat:
+                    m_ids = [m["id"] for m in SUPPORTED_MODELS]
+                    cur_b = st.session_state.get("vesper_ab_model_b", "gemini-4-neon")
+                    if cur_b not in m_ids:
+                        cur_b = "gemini-4-neon"
+                    st.session_state["vesper_ab_model_b"] = st.selectbox(
+                        t["ab_model_b_lbl"],
+                        options=m_ids,
+                        index=m_ids.index(cur_b),
+                        format_func=lambda mid: next(
+                            (m["label"] for m in SUPPORTED_MODELS if m["id"] == mid), mid
+                        ),
+                        label_visibility="collapsed",
+                        key="vesper_chat_ab_model_b",
+                    )
             with c_chat_img:
                 st.checkbox(
                     t["img_mode_toggle"],
@@ -6584,17 +7878,118 @@ def main() -> None:
                     with chat_col:
                         st.warning(t["dictate_empty"])
 
+    # 2C. Spracovanie reťazeného mini-workflowu z Knižnice promptov
+    pending_wf = st.session_state.get("vesper_pending_workflow")
+    if pending_wf:
+        wf_keys = get_all_gemini_api_keys()
+        if not wf_keys:
+            with chat_col:
+                render_missing_key_banner(locale, "")
+            st.stop()
+        st.session_state.pop("vesper_pending_workflow", None)
+        wf_seed_raw = str(pending_wf.get("seed", "")).strip()
+        wf_steps = [str(s).strip() for s in (pending_wf.get("steps") or []) if str(s).strip()]
+        wf_persona = pending_wf.get("persona") or current_thread.get("persona", "general")
+        if wf_persona not in PERSONAS:
+            wf_persona = "general"
+        wf_title = str(pending_wf.get("title") or "Workflow")
+        current_thread["persona"] = wf_persona
+        if wf_seed_raw and wf_steps:
+            detected_wf_loc = detect_language_from_text(wf_seed_raw, fallback_locale=locale)
+            if detected_wf_loc != locale:
+                locale = detected_wf_loc
+                prefs["locale"] = detected_wf_loc
+                ensure_dynamic_locale_pack(detected_wf_loc, wf_keys)
+                t = get_i18n(detected_wf_loc)
+
+            url_ctx_wf, url_meta_wf, _ = enrich_prompt_with_urls(wf_seed_raw)
+            prev_output = ""
+            dead_snap_wf = list(st.session_state.get("vesper_dead_models", []))
+            wf_model = prefs.get("model", DEFAULT_MODEL)
+            wf_temp = float(prefs.get("temperature", PERSONAS[wf_persona]["temperature"]))
+            wf_memory = build_knowledge_context(folder_id=current_thread.get("folder"))
+            wf_lang_dir = (
+                f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
+                f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale})."
+            )
+            wf_sys = "\n\n".join(
+                p for p in (PERSONAS[wf_persona]["prompt"], wf_lang_dir, wf_memory) if p
+            )
+
+            with chat_col:
+                total_s = len(wf_steps)
+                for s_idx, step_instr in enumerate(wf_steps, start=1):
+                    step_user_txt = (
+                        f"[{wf_title} · {s_idx}/{total_s}] {step_instr}"
+                        + (f"\n\n{wf_seed_raw}" if s_idx == 1 else "")
+                    )
+                    step_api_txt = step_user_txt
+                    if s_idx == 1 and url_ctx_wf:
+                        step_api_txt = f"{step_user_txt}\n\n{url_ctx_wf}"
+                    elif s_idx > 1 and prev_output:
+                        step_api_txt = (
+                            f"{step_user_txt}\n\n"
+                            f"[INITIAL INPUT]:\n{wf_seed_raw[:1500]}\n\n"
+                            f"[OUTPUT FROM PREVIOUS STEP]:\n{prev_output}"
+                        )
+
+                    u_wf_msg = {
+                        "id": f"wfu_{int(time.time() * 1000)}_{s_idx}",
+                        "role": "user",
+                        "content": step_user_txt,
+                        "timestamp": time.time(),
+                        "persona": wf_persona,
+                    }
+                    messages.append(u_wf_msg)
+                    api_wf_msgs = list(messages[:-1]) + [{**u_wf_msg, "content": step_api_txt}]
+                    with st.spinner(t["wf_running"].format(step=s_idx, total=total_s)):
+                        wf_res = run_single_gemini_reply(
+                            api_keys=wf_keys,
+                            model_name=wf_model,
+                            api_contents=build_api_contents(api_wf_msgs, fast_mode=False),
+                            system_instruction=wf_sys,
+                            web_search=bool(current_thread.get("web_search", False)),
+                            temperature=wf_temp,
+                            persona=wf_persona,
+                            fast_mode=False,
+                            dead_models_snapshot=dead_snap_wf,
+                        )
+                    if not wf_res.get("ok"):
+                        st.error(f"**{t['api_err_prefix']}**\n\n{wf_res.get('error', '')}")
+                        break
+                    prev_output = wf_res.get("text", "")
+                    messages.append(
+                        {
+                            "id": f"wfa_{int(time.time() * 1000)}_{s_idx}",
+                            "role": "assistant",
+                            "content": prev_output,
+                            "timestamp": time.time(),
+                            "persona": wf_persona,
+                            "used_model": wf_res.get("model", wf_model),
+                            "latency_sec": wf_res.get("latency_sec", 0.0),
+                            "sources": url_meta_wf if s_idx == 1 else [],
+                        }
+                    )
+                if current_thread.get("title") in ("Nový rozhovor", "New thread", t["new_chat"], ""):
+                    current_thread["title"] = f"{wf_title}: {generate_smart_title(wf_seed_raw, wf_keys)}"[:52]
+                current_thread["updated_at"] = time.time()
+                save_workspace_to_db()
+                st.rerun()
+
     # 3. Spracovanie nového vstupu používateľa + automatické prepnutie jazyka
     chat_val = st.chat_input(t["chat_placeholder"]) if messages else None
     auto_val = st.session_state.pop("auto_prompt", None)
     forced_locale = st.session_state.pop("force_reply_locale", None)
     is_audit_turn = bool(st.session_state.pop("audit_next_turn", False))
+    resend_media = st.session_state.pop("vesper_resend_media", None)
     raw_prompt = chat_val or auto_val
     effective_uploaded_file = hero_uploaded_file or uploaded_file
 
     if raw_prompt:
         available_keys = get_all_gemini_api_keys()
         if not available_keys:
+            if resend_media:
+                st.session_state["vesper_resend_media"] = resend_media
             with chat_col:
                 render_missing_key_banner(locale, raw_prompt)
             st.stop()
@@ -6617,7 +8012,7 @@ def main() -> None:
         if target_persona != old_persona and current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
             current_thread["folder"] = PERSONAS.get(target_persona, PERSONAS["general"])["folder"]
 
-        # Spracovanie priloženého súboru
+        # Spracovanie priloženého súboru (alebo opätovne odoslanej prílohy)
         img_bytes: Optional[bytes] = None
         img_mime: Optional[str] = None
         pdf_bytes: Optional[bytes] = None
@@ -6638,6 +8033,19 @@ def main() -> None:
             else:
                 decoded = raw_b.decode("utf-8", errors="ignore")[:25000]
                 final_user_prompt = f"{expanded_prompt}\n\n[{t['attachment_lbl']}: {attached_name}]\n```\n{decoded}\n```"
+        elif isinstance(resend_media, dict):
+            img_bytes = resend_media.get("image_bytes")
+            img_mime = resend_media.get("image_mime")
+            pdf_bytes = resend_media.get("pdf_bytes")
+            attached_name = resend_media.get("file_name")
+
+        # Automatické načítanie verejných webových odkazov a YouTube videí z textu
+        url_context_text, url_loaded_sources, _ = enrich_prompt_with_urls(expanded_prompt)
+        model_user_prompt = (
+            f"{final_user_prompt}\n\n{url_context_text}"
+            if url_context_text
+            else final_user_prompt
+        )
 
         user_msg = {
             "id": f"u_{int(time.time() * 1000)}",
@@ -6670,6 +8078,9 @@ def main() -> None:
                 if attached_name and not img_bytes:
                     st.caption(f"{t['attachment_lbl']}: {attached_name}")
                 st.markdown(f"<div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div>", unsafe_allow_html=True)
+                if url_loaded_sources:
+                    loaded_titles = ", ".join(s.get("title", s.get("url", ""))[:32] for s in url_loaded_sources)
+                    st.caption(f"🌐 {t['url_loaded_lbl']}: {loaded_titles}")
 
             # Vetva A: Generovanie / úprava obrázka priamo v chate
             if is_image_req:
@@ -6700,7 +8111,7 @@ def main() -> None:
                             "persona": target_persona,
                             "used_model": img_res.get("model", "gemini-image"),
                             "latency_sec": img_res.get("latency_sec", 0.0),
-                            "sources": [],
+                            "sources": list(url_loaded_sources),
                             "image_bytes": img_res.get("image_bytes"),
                             "image_mime": img_res.get("image_mime", "image/png"),
                         }
@@ -6715,34 +8126,117 @@ def main() -> None:
                             save_workspace_to_db()
                         st.stop()
 
-            # Vetva B: Blesková textová/kódová/audit odpoveď
+            # Spoločná príprava kontextu pre textovú / A/B odpoveď
+            used_model_name = "gemini-4-neon" if is_audit_turn else prefs.get("model", DEFAULT_MODEL)
+            is_fast = False if is_audit_turn else bool(prefs.get("fast_mode", True))
+            web_enabled = bool(current_thread.get("web_search", False))
+            api_messages_for_turn = list(messages[:-1]) + [{**user_msg, "content": model_user_prompt}]
+            api_contents = build_api_contents(api_messages_for_turn, fast_mode=is_fast)
+            persona_prompt = PERSONAS.get(target_persona, PERSONAS["general"])["prompt"]
+            lang_directive = (
+                f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
+                f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale}), "
+                f"matching the exact language of the user's request, even if system notes or earlier messages used another language."
+            )
+            speed_hint = ""
+            if is_fast and target_persona != "thinker":
+                speed_hint = (
+                    "SPEED & CONCISENESS: Answer directly to the core point without filler intros "
+                    "(ideally 100-220 words for normal questions unless full code or deep analysis is requested)."
+                )
+            memory_ctx = build_knowledge_context(folder_id=current_thread.get("folder"))
+            instr_parts = [p for p in (persona_prompt, lang_directive, speed_hint, memory_ctx) if p]
+            full_instruction = "\n\n".join(instr_parts)
+            temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
+
+            # Vetva B1: Paralelné porovnanie dvoch modelov A/B vedľa seba
+            if st.session_state.get("vesper_ab_mode", False) and not is_audit_turn:
+                model_a = prefs.get("model", DEFAULT_MODEL)
+                model_b = st.session_state.get("vesper_ab_model_b", "gemini-4-neon")
+                dead_snap = list(st.session_state.get("vesper_dead_models", []))
+                with st.chat_message("assistant"):
+                    with st.spinner(f"⚖️ {model_a} vs {model_b}..."):
+                        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ab_pool:
+                            fut_a = ab_pool.submit(
+                                run_single_gemini_reply,
+                                available_keys,
+                                model_a,
+                                api_contents,
+                                full_instruction,
+                                web_enabled,
+                                temp_val,
+                                target_persona,
+                                is_fast,
+                                dead_snap,
+                            )
+                            fut_b = ab_pool.submit(
+                                run_single_gemini_reply,
+                                available_keys,
+                                model_b,
+                                api_contents,
+                                full_instruction,
+                                web_enabled,
+                                temp_val,
+                                target_persona,
+                                False,
+                                dead_snap,
+                            )
+                            res_a = fut_a.result()
+                            res_b = fut_b.result()
+
+                    ok_cands: List[Dict[str, Any]] = []
+                    for r_item, m_def in ((res_a, model_a), (res_b, model_b)):
+                        if r_item.get("ok") and r_item.get("text"):
+                            ok_cands.append(
+                                {
+                                    "model": r_item.get("model", m_def),
+                                    "content": r_item["text"],
+                                    "latency_sec": r_item.get("latency_sec", 0.0),
+                                }
+                            )
+                    if ok_cands:
+                        if len(ok_cands) == 1:
+                            bot_msg = {
+                                "id": f"a_{int(time.time() * 1000)}",
+                                "role": "assistant",
+                                "content": ok_cands[0]["content"],
+                                "timestamp": time.time(),
+                                "persona": target_persona,
+                                "used_model": ok_cands[0]["model"],
+                                "latency_sec": ok_cands[0]["latency_sec"],
+                                "sources": list(url_loaded_sources),
+                            }
+                        else:
+                            bot_msg = {
+                                "id": f"a_{int(time.time() * 1000)}",
+                                "role": "assistant",
+                                "content": ok_cands[0]["content"],
+                                "timestamp": time.time(),
+                                "persona": target_persona,
+                                "used_model": ok_cands[0]["model"],
+                                "latency_sec": ok_cands[0]["latency_sec"],
+                                "sources": list(url_loaded_sources),
+                                "ab_candidates": ok_cands,
+                            }
+                        messages.append(bot_msg)
+                        current_thread["updated_at"] = time.time()
+                        save_workspace_to_db()
+                        st.rerun()
+                    else:
+                        err_txt = res_a.get("error") or res_b.get("error") or "A/B error"
+                        st.error(f"**{t['api_err_prefix']}**\n\n{err_txt}")
+                        if messages and messages[-1]["role"] == "user":
+                            messages.pop()
+                            save_workspace_to_db()
+                        st.stop()
+
+            # Vetva B2: Blesková streamovaná textová/kódová/audit odpoveď
             with st.chat_message("assistant"):
                 placeholder = st.empty()
                 accumulated = ""
-                sources: List[Dict[str, str]] = []
+                sources: List[Dict[str, str]] = list(url_loaded_sources)
                 fallback_notice: Optional[str] = None
-                used_model_name = "gemini-4-neon" if is_audit_turn else prefs.get("model", DEFAULT_MODEL)
-                is_fast = False if is_audit_turn else bool(prefs.get("fast_mode", True))
-                web_enabled = bool(current_thread.get("web_search", False))
                 t_req_start = time.perf_counter()
-
-                api_contents = build_api_contents(messages, fast_mode=is_fast)
-                persona_prompt = PERSONAS.get(target_persona, PERSONAS["general"])["prompt"]
-                lang_directive = (
-                    f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
-                    f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale}), "
-                    f"matching the exact language of the user's request, even if system notes or earlier messages used another language."
-                )
-                speed_hint = ""
-                if is_fast and target_persona != "thinker":
-                    speed_hint = (
-                        "SPEED & CONCISENESS: Answer directly to the core point without filler intros "
-                        "(ideally 100-220 words for normal questions unless full code or deep analysis is requested)."
-                    )
-                memory_ctx = build_knowledge_context(folder_id=current_thread.get("folder"))
-                instr_parts = [p for p in (persona_prompt, lang_directive, speed_hint, memory_ctx) if p]
-                full_instruction = "\n\n".join(instr_parts)
-                temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
 
                 stream_gen = robust_stream_gemini(
                     api_keys=available_keys,
@@ -6830,7 +8324,7 @@ def main() -> None:
                         st.session_state.vesper_active_artifact_idx = len(updated_arts) - 1
                         new_msg_arts = extract_artifacts_from_text(accumulated)
                         if prefs.get("auto_studio", True) and any(
-                            a["kind"] in ("html", "svg", "csv") for a in new_msg_arts
+                            a["kind"] in ("html", "svg", "csv", "mermaid") for a in new_msg_arts
                         ):
                             st.session_state.vesper_show_studio = True
 
