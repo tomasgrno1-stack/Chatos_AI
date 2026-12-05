@@ -29,6 +29,7 @@ import base64
 import concurrent.futures
 import contextlib
 import csv
+import difflib
 import hashlib
 import html as html_lib
 import inspect
@@ -862,6 +863,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Názov workflow",
         "wf_steps_lbl": "Kroky (jeden krok na riadok)",
         "wf_add_btn": "Uložiť workflow",
+        "incognito_btn": "🕵️ Inkognito",
+        "incognito_banner": "🕵️ Inkognito režim — tento rozhovor sa neukladá do histórie ani nepoužíva projektovú pamäť.",
+        "incognito_exit": "Ukončiť inkognito",
+        "pl_tab_diff": "🔍 Porovnávač (Diff)",
+        "diff_a_lbl": "Verzia A (pôvodná)",
+        "diff_b_lbl": "Verzia B (nová)",
+        "diff_upload_lbl": "Nahrať súbor (voliteľné)",
+        "diff_stats": "+{added} pridaných · -{removed} odstránených · {unchanged} zhodných riadkov",
+        "diff_empty": "Vložte alebo nahrajte oba texty / kódy na zobrazenie presných rozdielov.",
+        "diff_ai_btn": "🤖 Analyzovať rozdiely a riziká",
+        "diff_ai_spinner": "Analyzujem rozdiely medzi verziami...",
+        "pl_tab_briefing": "☀️ Denný briefing",
+        "brief_desc": "Uložte si sledované témy alebo verejné odkazy a jedným klikom získajte aktuálny súhrn s overenými zdrojmi.",
+        "brief_topic_lbl": "Téma alebo otázka (napr. Kurz EUR/USD, novinky v AI)",
+        "brief_url_lbl": "URL adresa na sledovanie (voliteľné)",
+        "brief_add_btn": "Pridať do briefingu",
+        "brief_run_btn": "☀️ Vygenerovať briefing teraz",
+        "brief_empty": "Zatiaľ nemáte žiadne položky briefingu — pridajte prvú tému vyššie.",
+        "analytics_title": "Prehľad rýchlosti a používania modelov",
+        "analytics_empty": "Zatiaľ nemáte zaznamenané žiadne odpovede — štatistiky sa zobrazia po prvej správe.",
+        "analytics_total": "Odpovede",
+        "analytics_avg_lat": "Priemerná odozva",
+        "analytics_fast_lat": "Najrýchlejšia",
+        "analytics_top_model": "Najpoužívanejší",
+        "analytics_chart_cnt": "Počet odpovedí podľa modelu",
+        "analytics_chart_lat": "Priemerná odozva (s) podľa modelu",
+        "analytics_recent": "Posledné dopyty",
     },
     "en": {
         "new_chat": "New thread",
@@ -1054,6 +1082,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Workflow title",
         "wf_steps_lbl": "Steps (one step per line)",
         "wf_add_btn": "Save workflow",
+        "incognito_btn": "🕵️ Incognito",
+        "incognito_banner": "🕵️ Incognito mode — this thread is not saved to history and does not load project memory.",
+        "incognito_exit": "Exit incognito",
+        "pl_tab_diff": "🔍 Diff Compare",
+        "diff_a_lbl": "Version A (original)",
+        "diff_b_lbl": "Version B (updated)",
+        "diff_upload_lbl": "Upload file (optional)",
+        "diff_stats": "+{added} added · -{removed} removed · {unchanged} unchanged lines",
+        "diff_empty": "Paste or upload both versions to inspect line-by-line differences.",
+        "diff_ai_btn": "🤖 Summarize differences & risks",
+        "diff_ai_spinner": "Analyzing differences between versions...",
+        "pl_tab_briefing": "☀️ Daily Briefing",
+        "brief_desc": "Save watched topics or public URLs and generate an up-to-date grounded briefing in one click.",
+        "brief_topic_lbl": "Topic or question (e.g. AI engineering news)",
+        "brief_url_lbl": "URL to watch (optional)",
+        "brief_add_btn": "Add to briefing",
+        "brief_run_btn": "☀️ Generate briefing now",
+        "brief_empty": "No briefing items yet — add your first topic above.",
+        "analytics_title": "Model Speed & Usage Analytics",
+        "analytics_empty": "No model responses recorded yet — charts appear after your first reply.",
+        "analytics_total": "Responses",
+        "analytics_avg_lat": "Avg latency",
+        "analytics_fast_lat": "Fastest",
+        "analytics_top_model": "Top model",
+        "analytics_chart_cnt": "Responses per model",
+        "analytics_chart_lat": "Average latency (s) per model",
+        "analytics_recent": "Recent requests",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1246,6 +1301,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Název workflow",
         "wf_steps_lbl": "Kroky (jeden krok na řádek)",
         "wf_add_btn": "Uložit workflow",
+        "incognito_btn": "🕵️ Inkognito",
+        "incognito_banner": "🕵️ Režim inkognito — tato konverzace se neukládá do historie ani nepoužívá projektovou paměť.",
+        "incognito_exit": "Ukončit inkognito",
+        "pl_tab_diff": "🔍 Porovnávač (Diff)",
+        "diff_a_lbl": "Verze A (původní)",
+        "diff_b_lbl": "Verze B (nová)",
+        "diff_upload_lbl": "Nahrát soubor (volitelné)",
+        "diff_stats": "+{added} přidaných · -{removed} smazaných · {unchanged} shodných řádků",
+        "diff_empty": "Vložte nebo nahrajte oba texty / kódy pro zobrazení rozdílů.",
+        "diff_ai_btn": "🤖 Analyzovat rozdíly a rizika",
+        "diff_ai_spinner": "Analyzuji rozdíly mezi verzemi...",
+        "pl_tab_briefing": "☀️ Denní briefing",
+        "brief_desc": "Uložte si sledovaná témata nebo veřejné odkazy a jedním kliknutím získejte aktuální souhrn.",
+        "brief_topic_lbl": "Téma nebo otázka",
+        "brief_url_lbl": "URL adresa ke sledování (volitelné)",
+        "brief_add_btn": "Přidat do briefingu",
+        "brief_run_btn": "☀️ Vygenerovat briefing nyní",
+        "brief_empty": "Zatím nemáte žádné položky briefingu.",
+        "analytics_title": "Přehled rychlosti a používání modelů",
+        "analytics_empty": "Zatím nejsou zaznamenány žádné odpovědi.",
+        "analytics_total": "Odpovědi",
+        "analytics_avg_lat": "Průměrná odezva",
+        "analytics_fast_lat": "Nejrychlejší",
+        "analytics_top_model": "Nejpoužívanější",
+        "analytics_chart_cnt": "Počet odpovědí podle modelu",
+        "analytics_chart_lat": "Průměrná odezva (s) podle modelu",
+        "analytics_recent": "Poslední dotazy",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -1438,6 +1520,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Workflow-Name",
         "wf_steps_lbl": "Schritte (ein Schritt pro Zeile)",
         "wf_add_btn": "Workflow speichern",
+        "incognito_btn": "🕵️ Inkognito",
+        "incognito_banner": "🕵️ Inkognito-Modus — dieser Chat wird nicht im Verlauf gespeichert und nutzt keinen Projektspeicher.",
+        "incognito_exit": "Inkognito beenden",
+        "pl_tab_diff": "🔍 Diff-Vergleich",
+        "diff_a_lbl": "Version A (Original)",
+        "diff_b_lbl": "Version B (Neu)",
+        "diff_upload_lbl": "Datei hochladen (optional)",
+        "diff_stats": "+{added} hinzugefügt · -{removed} entfernt · {unchanged} unverändert",
+        "diff_empty": "Beide Versionen einfügen oder hochladen, um Unterschiede zu prüfen.",
+        "diff_ai_btn": "🤖 Änderungen & Risiken analysieren",
+        "diff_ai_spinner": "Analysiere Unterschiede...",
+        "pl_tab_briefing": "☀️ Tages-Briefing",
+        "brief_desc": "Themen oder öffentliche URLs speichern und per Klick ein aktuelles Briefing erstellen.",
+        "brief_topic_lbl": "Thema oder Frage",
+        "brief_url_lbl": "URL beobachten (optional)",
+        "brief_add_btn": "Zum Briefing hinzufügen",
+        "brief_run_btn": "☀️ Briefing jetzt erstellen",
+        "brief_empty": "Noch keine Briefing-Einträge vorhanden.",
+        "analytics_title": "Modell-Geschwindigkeit & Nutzung",
+        "analytics_empty": "Noch keine Antworten aufgezeichnet.",
+        "analytics_total": "Antworten",
+        "analytics_avg_lat": "Ø Latenz",
+        "analytics_fast_lat": "Schnellste",
+        "analytics_top_model": "Top-Modell",
+        "analytics_chart_cnt": "Antworten pro Modell",
+        "analytics_chart_lat": "Ø Latenz (s) pro Modell",
+        "analytics_recent": "Letzte Anfragen",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -1630,6 +1739,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Nombre del flujo",
         "wf_steps_lbl": "Pasos (uno por línea)",
         "wf_add_btn": "Guardar flujo",
+        "incognito_btn": "🕵️ Incógnito",
+        "incognito_banner": "🕵️ Modo incógnito — este chat no se guarda en el historial ni usa la memoria del proyecto.",
+        "incognito_exit": "Salir de incógnito",
+        "pl_tab_diff": "🔍 Comparar (Diff)",
+        "diff_a_lbl": "Versión A (original)",
+        "diff_b_lbl": "Versión B (nueva)",
+        "diff_upload_lbl": "Subir archivo (opcional)",
+        "diff_stats": "+{added} añadidas · -{removed} eliminadas · {unchanged} iguales",
+        "diff_empty": "Pega o sube ambas versiones para ver las diferencias línea por línea.",
+        "diff_ai_btn": "🤖 Resumir cambios y riesgos",
+        "diff_ai_spinner": "Analizando diferencias entre versiones...",
+        "pl_tab_briefing": "☀️ Resumen diario",
+        "brief_desc": "Guarda temas o URLs públicas y genera un resumen actualizado con un solo clic.",
+        "brief_topic_lbl": "Tema o pregunta",
+        "brief_url_lbl": "URL a seguir (opcional)",
+        "brief_add_btn": "Añadir al resumen",
+        "brief_run_btn": "☀️ Generar resumen ahora",
+        "brief_empty": "Todavía no hay elementos en el resumen.",
+        "analytics_title": "Velocidad y uso de modelos",
+        "analytics_empty": "Aún no hay respuestas registradas.",
+        "analytics_total": "Respuestas",
+        "analytics_avg_lat": "Latencia media",
+        "analytics_fast_lat": "Más rápida",
+        "analytics_top_model": "Más usado",
+        "analytics_chart_cnt": "Respuestas por modelo",
+        "analytics_chart_lat": "Latencia media (s) por modelo",
+        "analytics_recent": "Consultas recientes",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -1822,6 +1958,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Nom du workflow",
         "wf_steps_lbl": "Étapes (une par ligne)",
         "wf_add_btn": "Enregistrer",
+        "incognito_btn": "🕵️ Incognito",
+        "incognito_banner": "🕵️ Mode incognito — cette discussion n'est pas enregistrée et n'utilise pas la mémoire projet.",
+        "incognito_exit": "Quitter incognito",
+        "pl_tab_diff": "🔍 Comparateur (Diff)",
+        "diff_a_lbl": "Version A (originale)",
+        "diff_b_lbl": "Version B (nouvelle)",
+        "diff_upload_lbl": "Importer un fichier (optionnel)",
+        "diff_stats": "+{added} ajoutées · -{removed} supprimées · {unchanged} identiques",
+        "diff_empty": "Collez ou importez les deux versions pour afficher les différences.",
+        "diff_ai_btn": "🤖 Résumer changements et risques",
+        "diff_ai_spinner": "Analyse des différences en cours...",
+        "pl_tab_briefing": "☀️ Briefing du jour",
+        "brief_desc": "Enregistrez des sujets ou URL publiques pour générer une synthèse actualisée en un clic.",
+        "brief_topic_lbl": "Sujet ou question",
+        "brief_url_lbl": "URL à suivre (optionnel)",
+        "brief_add_btn": "Ajouter au briefing",
+        "brief_run_btn": "☀️ Générer le briefing",
+        "brief_empty": "Aucun élément de briefing enregistré.",
+        "analytics_title": "Vitesse et utilisation des modèles",
+        "analytics_empty": "Aucune réponse enregistrée pour le moment.",
+        "analytics_total": "Réponses",
+        "analytics_avg_lat": "Latence moy.",
+        "analytics_fast_lat": "Plus rapide",
+        "analytics_top_model": "Plus utilisé",
+        "analytics_chart_cnt": "Réponses par modèle",
+        "analytics_chart_lat": "Latence moyenne (s) par modèle",
+        "analytics_recent": "Requêtes récentes",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -2014,6 +2177,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Nazwa workflow",
         "wf_steps_lbl": "Kroki (jeden na linię)",
         "wf_add_btn": "Zapisz workflow",
+        "incognito_btn": "🕵️ Incognito",
+        "incognito_banner": "🕵️ Tryb incognito — ten czat nie zapisuje się w historii i nie używa pamięci projektu.",
+        "incognito_exit": "Zakończ incognito",
+        "pl_tab_diff": "🔍 Porównywarka (Diff)",
+        "diff_a_lbl": "Wersja A (oryginał)",
+        "diff_b_lbl": "Wersja B (nowa)",
+        "diff_upload_lbl": "Wgraj plik (opcjonalnie)",
+        "diff_stats": "+{added} dodanych · -{removed} usuniętych · {unchanged} bez zmian",
+        "diff_empty": "Wklej lub wgraj obie wersje, aby zobaczyć dokładne różnice.",
+        "diff_ai_btn": "🤖 Podsumuj zmiany i ryzyka",
+        "diff_ai_spinner": "Analizuję różnice między wersjami...",
+        "pl_tab_briefing": "☀️ Dzienny briefing",
+        "brief_desc": "Zapisz tematy lub publiczne linki i wygeneruj aktualne podsumowanie jednym kliknięciem.",
+        "brief_topic_lbl": "Temat lub pytanie",
+        "brief_url_lbl": "URL do śledzenia (opcjonalnie)",
+        "brief_add_btn": "Dodaj do briefingu",
+        "brief_run_btn": "☀️ Wygeneruj briefing teraz",
+        "brief_empty": "Brak zapisanych tematów briefingu.",
+        "analytics_title": "Szybkość i użycie modeli",
+        "analytics_empty": "Brak zarejestrowanych odpowiedzi modeli.",
+        "analytics_total": "Odpowiedzi",
+        "analytics_avg_lat": "Śr. czas",
+        "analytics_fast_lat": "Najszybsza",
+        "analytics_top_model": "Najczęstszy",
+        "analytics_chart_cnt": "Odpowiedzi według modelu",
+        "analytics_chart_lat": "Średni czas (s) według modelu",
+        "analytics_recent": "Ostatnie zapytania",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -2206,6 +2396,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Munkafolyamat neve",
         "wf_steps_lbl": "Lépések (soronként egy)",
         "wf_add_btn": "Mentés",
+        "incognito_btn": "🕵️ Inkognitó",
+        "incognito_banner": "🕵️ Inkognitó mód — ez a beszélgetés nem mentődik az előzményekbe és nem használja a projektmemóriát.",
+        "incognito_exit": "Kilépés inkognitóból",
+        "pl_tab_diff": "🔍 Összehasonlító (Diff)",
+        "diff_a_lbl": "A verzió (eredeti)",
+        "diff_b_lbl": "B verzió (új)",
+        "diff_upload_lbl": "Fájl feltöltése (opcionális)",
+        "diff_stats": "+{added} hozzáadva · -{removed} törölve · {unchanged} változatlan",
+        "diff_empty": "Illessz be vagy tölts fel két szöveget a különbségek megtekintéséhez.",
+        "diff_ai_btn": "🤖 Eltérések és kockázatok elemzése",
+        "diff_ai_spinner": "Eltérések elemzése...",
+        "pl_tab_briefing": "☀️ Napi összefoglaló",
+        "brief_desc": "Ments el követett témákat vagy nyilvános linkeket, és készíts friss összefoglalót egy kattintással.",
+        "brief_topic_lbl": "Téma vagy kérdés",
+        "brief_url_lbl": "Figyelt URL (opcionális)",
+        "brief_add_btn": "Hozzáadás az összefoglalóhoz",
+        "brief_run_btn": "☀️ Összefoglaló készítése",
+        "brief_empty": "Még nincs mentett téma az összefoglalóhoz.",
+        "analytics_title": "Modellek sebessége és használata",
+        "analytics_empty": "Még nincs rögzített modellválasz.",
+        "analytics_total": "Válaszok",
+        "analytics_avg_lat": "Átlag idő",
+        "analytics_fast_lat": "Leggyorsabb",
+        "analytics_top_model": "Legtöbbet használt",
+        "analytics_chart_cnt": "Válaszok száma modellenként",
+        "analytics_chart_lat": "Átlagos válaszidő (mp) modellenként",
+        "analytics_recent": "Legutóbbi kérések",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -2398,6 +2615,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Nome workflow",
         "wf_steps_lbl": "Passaggi (uno per riga)",
         "wf_add_btn": "Salva workflow",
+        "incognito_btn": "🕵️ Incognito",
+        "incognito_banner": "🕵️ Modalità incognito — questa chat non viene salvata nella cronologia e non usa la memoria progetto.",
+        "incognito_exit": "Esci da incognito",
+        "pl_tab_diff": "🔍 Confronta (Diff)",
+        "diff_a_lbl": "Versione A (originale)",
+        "diff_b_lbl": "Versione B (nuova)",
+        "diff_upload_lbl": "Carica file (opzionale)",
+        "diff_stats": "+{added} aggiunte · -{removed} rimosse · {unchanged} invariate",
+        "diff_empty": "Incolla o carica entrambe le versioni per vedere le differenze.",
+        "diff_ai_btn": "🤖 Analizza differenze e rischi",
+        "diff_ai_spinner": "Analisi delle differenze in corso...",
+        "pl_tab_briefing": "☀️ Briefing quotidiano",
+        "brief_desc": "Salva argomenti o URL pubblici e genera un riepilogo aggiornato in un clic.",
+        "brief_topic_lbl": "Argomento o domanda",
+        "brief_url_lbl": "URL da seguire (opzionale)",
+        "brief_add_btn": "Aggiungi al briefing",
+        "brief_run_btn": "☀️ Genera briefing ora",
+        "brief_empty": "Nessun elemento salvato per il briefing.",
+        "analytics_title": "Velocità e utilizzo dei modelli",
+        "analytics_empty": "Nessuna risposta registrata finora.",
+        "analytics_total": "Risposte",
+        "analytics_avg_lat": "Latenza media",
+        "analytics_fast_lat": "Più veloce",
+        "analytics_top_model": "Più usato",
+        "analytics_chart_cnt": "Risposte per modello",
+        "analytics_chart_lat": "Latenza media (s) per modello",
+        "analytics_recent": "Richieste recenti",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -2590,6 +2834,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Назва сценарію",
         "wf_steps_lbl": "Кроки (по одному на рядок)",
         "wf_add_btn": "Зберегти сценарій",
+        "incognito_btn": "🕵️ Інкогніто",
+        "incognito_banner": "🕵️ Режим інкогніто — цей чат не зберігається в історії та не використовує пам'ять проєкту.",
+        "incognito_exit": "Вийти з інкогніто",
+        "pl_tab_diff": "🔍 Порівняння (Diff)",
+        "diff_a_lbl": "Версія A (оригінал)",
+        "diff_b_lbl": "Версія B (нова)",
+        "diff_upload_lbl": "Завантажити файл (необов'язково)",
+        "diff_stats": "+{added} додано · -{removed} видалено · {unchanged} без змін",
+        "diff_empty": "Вставте або завантажте обидві версії для перегляду відмінностей.",
+        "diff_ai_btn": "🤖 Проаналізувати зміни та ризики",
+        "diff_ai_spinner": "Аналізую відмінності між версіями...",
+        "pl_tab_briefing": "☀️ Щоденний брифінг",
+        "brief_desc": "Збережіть теми або публічні посилання та отримуйте свіжий підсумок одним кліком.",
+        "brief_topic_lbl": "Тема або запитання",
+        "brief_url_lbl": "URL для відстеження (необов'язково)",
+        "brief_add_btn": "Додати до брифінгу",
+        "brief_run_btn": "☀️ Згенерувати брифінг",
+        "brief_empty": "Поки що немає тем для брифінгу.",
+        "analytics_title": "Швидкість та використання моделей",
+        "analytics_empty": "Поки що немає зафіксованих відповідей.",
+        "analytics_total": "Відповіді",
+        "analytics_avg_lat": "Середній час",
+        "analytics_fast_lat": "Найшвидша",
+        "analytics_top_model": "Найпопулярніша",
+        "analytics_chart_cnt": "Відповіді за моделлю",
+        "analytics_chart_lat": "Середній час (с) за моделлю",
+        "analytics_recent": "Останні запити",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -2782,6 +3053,33 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_name_lbl": "Название воркфлоу",
         "wf_steps_lbl": "Шаги (один шаг на строку)",
         "wf_add_btn": "Сохранить воркфлоу",
+        "incognito_btn": "🕵️ Инкогнито",
+        "incognito_banner": "🕵️ Режим инкогнито — этот чат не сохраняется в истории и не использует память проекта.",
+        "incognito_exit": "Выйти из инкогнито",
+        "pl_tab_diff": "🔍 Сравнение (Diff)",
+        "diff_a_lbl": "Версия A (оригинал)",
+        "diff_b_lbl": "Версия B (новая)",
+        "diff_upload_lbl": "Загрузить файл (необязательно)",
+        "diff_stats": "+{added} добавлено · -{removed} удалено · {unchanged} без изменений",
+        "diff_empty": "Вставьте или загрузите обе версии для просмотра различий.",
+        "diff_ai_btn": "🤖 Проанализировать изменения и риски",
+        "diff_ai_spinner": "Анализирую различия между версиями...",
+        "pl_tab_briefing": "☀️ Дневной брифинг",
+        "brief_desc": "Сохраните отслеживаемые темы или ссылки и получайте свежую сводку в один клик.",
+        "brief_topic_lbl": "Тема или вопрос",
+        "brief_url_lbl": "URL для отслеживания (необязательно)",
+        "brief_add_btn": "Добавить в брифинг",
+        "brief_run_btn": "☀️ Сформировать брифинг",
+        "brief_empty": "Пока нет сохранённых тем для брифинга.",
+        "analytics_title": "Скорость и использование моделей",
+        "analytics_empty": "Пока нет зафиксированных ответов.",
+        "analytics_total": "Ответы",
+        "analytics_avg_lat": "Среднее время",
+        "analytics_fast_lat": "Самый быстрый",
+        "analytics_top_model": "Популярная",
+        "analytics_chart_cnt": "Ответы по моделям",
+        "analytics_chart_lat": "Средняя задержка (с) по моделям",
+        "analytics_recent": "Недавние запросы",
     },
 }
 
@@ -3216,7 +3514,7 @@ def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
     """Serializuje vlákna do JSON-kompatibilnej podoby (vrátane menších obrázkov)."""
     serialized: Dict[str, Any] = {}
     for tid, tdata in (threads or {}).items():
-        if not isinstance(tdata, dict):
+        if not isinstance(tdata, dict) or tdata.get("incognito"):
             continue
         clean_msgs: List[Dict[str, Any]] = []
         for m in tdata.get("messages", []):
@@ -3317,8 +3615,16 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "knowledge": st.session_state.get("vesper_knowledge", []),
             "custom_folders": st.session_state.get("vesper_custom_folders", {}),
             "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
+            "briefing_items": st.session_state.get("vesper_briefing_items", []),
+            "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
-            "active_thread": st.session_state.get("vesper_active_thread", "thread_welcome"),
+            "active_thread": (
+                st.session_state.get("vesper_active_thread", "thread_welcome")
+                if not st.session_state.get("vesper_threads", {}).get(
+                    st.session_state.get("vesper_active_thread", ""), {}
+                ).get("incognito")
+                else "thread_welcome"
+            ),
             "dynamic_i18n": st.session_state.get("vesper_dynamic_i18n", {}),
         }
         payload_json = json.dumps(payload, ensure_ascii=False)
@@ -3449,6 +3755,10 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_custom_folders"] = saved_doc["custom_folders"]
             if isinstance(saved_doc.get("custom_workflows"), list):
                 st.session_state["vesper_custom_workflows"] = saved_doc["custom_workflows"]
+            if isinstance(saved_doc.get("briefing_items"), list):
+                st.session_state["vesper_briefing_items"] = saved_doc["briefing_items"]
+            if isinstance(saved_doc.get("usage_log"), list):
+                st.session_state["vesper_usage_log"] = saved_doc["usage_log"]
 
     if "vesper_prefs" not in st.session_state:
         st.session_state.vesper_prefs = _default_prefs()
@@ -3461,6 +3771,15 @@ def init_workspace_state() -> None:
 
     if "vesper_custom_workflows" not in st.session_state or not isinstance(st.session_state.vesper_custom_workflows, list):
         st.session_state.vesper_custom_workflows = []
+
+    if "vesper_briefing_items" not in st.session_state or not isinstance(st.session_state.vesper_briefing_items, list):
+        st.session_state.vesper_briefing_items = [
+            {"id": "br_ai", "topic": "Hlavné novinky v AI a softvérovom vývoji za posledných 24 hodín", "url": ""},
+            {"id": "br_tech", "topic": "Dôležité technologické a ekonomické správy v Európe a vo svete", "url": ""},
+        ]
+
+    if "vesper_usage_log" not in st.session_state or not isinstance(st.session_state.vesper_usage_log, list):
+        st.session_state.vesper_usage_log = []
 
     if "vesper_threads" not in st.session_state:
         st.session_state.vesper_threads = _default_threads()
@@ -4072,11 +4391,11 @@ def file_extension_for_lang(lang: str) -> str:
 # ==============================================================================
 # 9. SPRÁVA KONVERZÁCIÍ, ZNALOSTNEJ PAMÄTE A EXPORT DO MARKDOWN / JSON
 # ==============================================================================
-def create_new_thread(persona_id: str = "architect", locale: str = "sk") -> str:
-    """Vytvorí novú prázdnu konverzáciu a vráti jej ID."""
-    tid = f"thread_{int(time.time() * 1000)}"
+def create_new_thread(persona_id: str = "architect", locale: str = "sk", incognito: bool = False) -> str:
+    """Vytvorí novú prázdnu konverzáciu (bežnú alebo inkognito) a vráti jej ID."""
+    tid = f"{'incog' if incognito else 'thread'}_{int(time.time() * 1000)}"
     p_info = PERSONAS.get(persona_id, PERSONAS["general"])
-    default_title = get_i18n(locale)["new_chat"]
+    default_title = get_i18n(locale)["incognito_btn"] if incognito else get_i18n(locale)["new_chat"]
     st.session_state.vesper_threads[tid] = {
         "id": tid,
         "title": default_title,
@@ -4084,15 +4403,169 @@ def create_new_thread(persona_id: str = "architect", locale: str = "sk") -> str:
         "folder": p_info["folder"],
         "pinned": False,
         "web_search": False,
+        "incognito": bool(incognito),
         "created_at": time.time(),
         "updated_at": time.time(),
         "messages": [],
     }
     st.session_state.vesper_active_thread = tid
     st.session_state.vesper_active_view = "chat"
-    _write_query_params(get_active_workspace_id(), tid)
-    save_workspace_to_db()
+    if not incognito:
+        _write_query_params(get_active_workspace_id(), tid)
+        save_workspace_to_db()
     return tid
+
+
+def record_model_usage(model_name: str, latency_sec: float, mode: str = "chat") -> None:
+    """Zaznamená výkon a použitie modelu pre analytický prehľad."""
+    try:
+        log = st.session_state.setdefault("vesper_usage_log", [])
+        log.append(
+            {
+                "ts": time.time(),
+                "model": str(model_name or DEFAULT_MODEL),
+                "latency_sec": round(max(0.05, float(latency_sec or 0.1)), 2),
+                "mode": str(mode or "chat"),
+            }
+        )
+        if len(log) > 500:
+            st.session_state["vesper_usage_log"] = log[-500:]
+    except Exception:
+        pass
+
+
+def compute_usage_analytics(threads: Dict[str, Any], usage_log: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Vypočíta štatistiky rýchlosti a využitia modelov z logu alebo histórie rozhovorov."""
+    records: List[Dict[str, Any]] = [r for r in (usage_log or []) if isinstance(r, dict) and r.get("model")]
+    if not records:
+        for tdata in (threads or {}).values():
+            if not isinstance(tdata, dict) or tdata.get("incognito"):
+                continue
+            for m in tdata.get("messages", []):
+                if m.get("role") == "assistant" and m.get("used_model") and isinstance(m.get("latency_sec"), (int, float)):
+                    records.append(
+                        {
+                            "ts": m.get("timestamp", time.time()),
+                            "model": m["used_model"],
+                            "latency_sec": float(m["latency_sec"]),
+                            "mode": "chat",
+                        }
+                    )
+    if not records:
+        return {
+            "total_count": 0,
+            "avg_latency": 0.0,
+            "min_latency": 0.0,
+            "top_model": "-",
+            "model_counts": [],
+            "model_avg_latencies": [],
+            "recent_rows": [],
+        }
+
+    counts: Dict[str, int] = {}
+    lat_sums: Dict[str, float] = {}
+    all_lats: List[float] = []
+    for rec in records:
+        m_id = str(rec.get("model", "unknown"))
+        lat = float(rec.get("latency_sec", 0.0))
+        counts[m_id] = counts.get(m_id, 0) + 1
+        lat_sums[m_id] = lat_sums.get(m_id, 0.0) + lat
+        all_lats.append(lat)
+
+    sorted_counts = sorted(counts.items(), key=lambda x: x[1], reverse=True)
+    avg_lats = [(m_id, round(lat_sums[m_id] / counts[m_id], 2)) for m_id, _ in sorted_counts]
+    recent = sorted(records, key=lambda r: float(r.get("ts", 0.0)), reverse=True)[:10]
+
+    return {
+        "total_count": len(records),
+        "avg_latency": round(sum(all_lats) / len(all_lats), 2),
+        "min_latency": round(min(all_lats), 2),
+        "top_model": sorted_counts[0][0],
+        "model_counts": sorted_counts,
+        "model_avg_latencies": avg_lats,
+        "recent_rows": recent,
+    }
+
+
+def _extract_uploaded_diff_text(up_file: Any) -> str:
+    """Bezpečne načíta text z nahraného súboru (.txt, kód, .docx) pre Diff porovnávač."""
+    if up_file is None:
+        return ""
+    raw_b = up_file.getvalue()
+    fname = (getattr(up_file, "name", "") or "").lower()
+    if fname.endswith(".docx") and HAS_DOCX and _py_docx is not None:
+        try:
+            doc = _py_docx.Document(io.BytesIO(raw_b))
+            return "\n".join(p.text for p in doc.paragraphs)
+        except Exception:
+            pass
+    return raw_b.decode("utf-8", errors="ignore")
+
+
+def compute_diff_stats_and_html(text_a: str, text_b: str, theme: str = "dark") -> Tuple[int, int, int, str]:
+    """Vypočíta rozdiely medzi dvoma textami a vykreslí prehľadný HTML diff."""
+    lines_a = (text_a or "").splitlines()
+    lines_b = (text_b or "").splitlines()
+    sm = difflib.SequenceMatcher(None, lines_a, lines_b)
+
+    added_n = 0
+    removed_n = 0
+    same_n = 0
+    rows_html: List[str] = []
+
+    bg = "#0B0D10" if theme == "dark" else "#FAF9F6"
+    fg = "#F4F4F5" if theme == "dark" else "#1C1917"
+    muted = "#71717A"
+    border = "rgba(255,255,255,0.08)" if theme == "dark" else "rgba(0,0,0,0.08)"
+
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        if tag == "equal":
+            for off in range(i2 - i1):
+                same_n += 1
+                ln_a = i1 + off + 1
+                ln_b = j1 + off + 1
+                txt = html_lib.escape(lines_a[i1 + off]) or "&nbsp;"
+                rows_html.append(
+                    f"<tr><td class='ln'>{ln_a}</td><td class='ln'>{ln_b}</td><td class='sig'> </td><td class='code'>{txt}</td></tr>"
+                )
+        elif tag in ("replace", "delete"):
+            for off in range(i2 - i1):
+                removed_n += 1
+                ln_a = i1 + off + 1
+                txt = html_lib.escape(lines_a[i1 + off]) or "&nbsp;"
+                rows_html.append(
+                    f"<tr class='del'><td class='ln'>{ln_a}</td><td class='ln'></td><td class='sig'>-</td><td class='code'>{txt}</td></tr>"
+                )
+            if tag == "replace":
+                for off in range(j2 - j1):
+                    added_n += 1
+                    ln_b = j1 + off + 1
+                    txt = html_lib.escape(lines_b[j1 + off]) or "&nbsp;"
+                    rows_html.append(
+                        f"<tr class='add'><td class='ln'></td><td class='ln'>{ln_b}</td><td class='sig'>+</td><td class='code'>{txt}</td></tr>"
+                    )
+        elif tag == "insert":
+            for off in range(j2 - j1):
+                added_n += 1
+                ln_b = j1 + off + 1
+                txt = html_lib.escape(lines_b[j1 + off]) or "&nbsp;"
+                rows_html.append(
+                    f"<tr class='add'><td class='ln'></td><td class='ln'>{ln_b}</td><td class='sig'>+</td><td class='code'>{txt}</td></tr>"
+                )
+
+    doc_html = (
+        "<!DOCTYPE html><html><head><meta charset='UTF-8' />"
+        f"<style>body{{margin:0;background:{bg};color:{fg};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;}}"
+        f"table{{width:100%;border-collapse:collapse;}}td{{padding:2px 8px;vertical-align:top;border-bottom:1px solid {border};}}"
+        f"td.ln{{width:36px;text-align:right;color:{muted};user-select:none;}}td.sig{{width:18px;text-align:center;font-weight:700;user-select:none;}}"
+        "td.code{white-space:pre-wrap;word-break:break-word;}"
+        "tr.add{background:rgba(16,185,129,0.16);}tr.add td.sig{color:#34D399;}"
+        "tr.del{background:rgba(239,68,68,0.16);}tr.del td.sig{color:#F87171;}"
+        "</style></head><body><table>"
+        + "".join(rows_html)
+        + "</table></body></html>"
+    )
+    return added_n, removed_n, same_n, doc_html
 
 
 def format_relative_time(ts: float, locale: str = "sk") -> str:
@@ -4726,6 +5199,8 @@ def build_workspace_backup_json() -> str:
     """Exportuje vlákna, pamäť, vlastné priečinky aj nastavenia."""
     serializable_threads: Dict[str, Any] = {}
     for tid, tdata in st.session_state.vesper_threads.items():
+        if not isinstance(tdata, dict) or tdata.get("incognito"):
+            continue
         clean_msgs = []
         for m in tdata.get("messages", []):
             clean_msgs.append(
@@ -4751,6 +5226,8 @@ def build_workspace_backup_json() -> str:
         "knowledge": st.session_state.vesper_knowledge,
         "custom_folders": st.session_state.get("vesper_custom_folders", {}),
         "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
+        "briefing_items": st.session_state.get("vesper_briefing_items", []),
+        "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
         "threads": serializable_threads,
     }
     return json.dumps(payload, ensure_ascii=False, indent=2)
@@ -4771,6 +5248,10 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_custom_folders = data["custom_folders"]
         if isinstance(data.get("custom_workflows"), list):
             st.session_state.vesper_custom_workflows = data["custom_workflows"]
+        if isinstance(data.get("briefing_items"), list):
+            st.session_state.vesper_briefing_items = data["briefing_items"]
+        if isinstance(data.get("usage_log"), list):
+            st.session_state.vesper_usage_log = data["usage_log"]
         if isinstance(data.get("threads"), dict) and data["threads"]:
             st.session_state.vesper_threads = data["threads"]
             first_id = next(iter(data["threads"].keys()))
@@ -6241,10 +6722,15 @@ def render_sidebar(locale: str) -> Optional[Any]:
             unsafe_allow_html=True,
         )
 
-        # Tlačidlo nového rozhovoru
+        # Tlačidlo nového rozhovoru + dočasné inkognito vlákno
         if st.button(f"+ {t['new_chat']}", type="primary", use_container_width=True, key="btn_new_thread"):
             default_persona = current_thread.get("persona", "architect") if current_thread else "architect"
             create_new_thread(default_persona, locale=locale)
+            st.rerun()
+
+        if st.button(t["incognito_btn"], use_container_width=True, key="btn_new_incognito"):
+            default_persona = current_thread.get("persona", "architect") if current_thread else "architect"
+            create_new_thread(default_persona, locale=locale, incognito=True)
             st.rerun()
 
         st.markdown("---")
@@ -6292,14 +6778,15 @@ def render_sidebar(locale: str) -> Optional[Any]:
             filtered_threads.append(item)
 
         # Zobrazenie vlákien s čistými neorezanými ikonami
-        default_titles = {"Nový rozhovor", "New thread", t["new_chat"]}
+        default_titles = {"Nový rozhovor", "New thread", t["new_chat"], t["incognito_btn"]}
         for item in filtered_threads[:18]:
             tid = item["id"]
             is_active = tid == active_id
-            pin_prefix = "★ " if item.get("pinned") else ""
+            is_incog = bool(item.get("incognito", False))
+            pin_prefix = "🕵️ " if is_incog else ("★ " if item.get("pinned") else "")
             raw_title = item.get("title", t["new_chat"])
             if not item.get("messages") and raw_title in default_titles:
-                raw_title = t["new_chat"]
+                raw_title = t["incognito_btn"] if is_incog else t["new_chat"]
             short_lbl = f"{pin_prefix}{raw_title[:24]}{'...' if len(raw_title) > 24 else ''}"
 
             c_sel, c_pin, c_del = st.columns([4.3, 1.35, 1.35], gap="small")
@@ -6312,8 +6799,9 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 ):
                     st.session_state.vesper_active_thread = tid
                     st.session_state.vesper_active_view = "chat"
-                    _write_query_params(get_active_workspace_id(), tid)
-                    save_workspace_to_db()
+                    if not is_incog:
+                        _write_query_params(get_active_workspace_id(), tid)
+                        save_workspace_to_db()
                     st.rerun()
             with c_pin:
                 if st.button(
@@ -6322,9 +6810,10 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     use_container_width=True,
                     key=f"pin_thread_{tid}",
                 ):
-                    item["pinned"] = not item.get("pinned", False)
-                    save_workspace_to_db()
-                    st.rerun()
+                    if not is_incog:
+                        item["pinned"] = not item.get("pinned", False)
+                        save_workspace_to_db()
+                        st.rerun()
             with c_del:
                 if st.button(
                     "✕",
@@ -6335,19 +6824,26 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if len(threads) > 1:
                         del threads[tid]
                         if active_id == tid:
-                            st.session_state.vesper_active_thread = next(iter(threads.keys()))
-                        save_workspace_to_db()
+                            non_inc = [k for k, v in threads.items() if not v.get("incognito")]
+                            next_tid = non_inc[0] if non_inc else next(iter(threads.keys()))
+                            st.session_state.vesper_active_thread = next_tid
+                            if not threads[next_tid].get("incognito"):
+                                _write_query_params(get_active_workspace_id(), next_tid)
+                        if not is_incog:
+                            save_workspace_to_db()
                         st.rerun()
                     else:
                         item["messages"] = []
-                        item["title"] = t["new_chat"]
-                        save_workspace_to_db()
+                        item["title"] = t["incognito_btn"] if is_incog else t["new_chat"]
+                        if not is_incog:
+                            save_workspace_to_db()
                         st.rerun()
 
         st.markdown("---")
 
         # Nastavenia aktuálnej relácie (Persona, Model, Web Search, Prílohy)
         if current_thread:
+            cur_is_incog = bool(current_thread.get("incognito", False))
             persona_keys = list(PERSONAS.keys())
             cur_persona = current_thread.get("persona", "architect")
             if cur_persona not in persona_keys:
@@ -6364,7 +6860,8 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 current_thread["persona"] = new_persona
                 if current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
                     current_thread["folder"] = PERSONAS[new_persona]["folder"]
-                save_workspace_to_db()
+                if not cur_is_incog:
+                    save_workspace_to_db()
 
             model_ids = [m["id"] for m in SUPPORTED_MODELS]
             cur_model = prefs.get("model", DEFAULT_MODEL)
@@ -6410,7 +6907,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
             )
             prefs["auto_studio"] = auto_st
 
-            if model_changed or fast_on != old_fast or web_on != old_web or auto_st != old_auto_st:
+            if model_changed or fast_on != old_fast or auto_st != old_auto_st or (web_on != old_web and not cur_is_incog):
                 save_workspace_to_db()
 
         # Nahrávanie príloh
@@ -6422,6 +6919,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
 
         # Premenovanie aktívneho vlákna, Priečinok, Odkaz, Priestor a API kľúč
         if current_thread:
+            cur_is_incog = bool(current_thread.get("incognito", False))
             with st.expander(t["expander_tools"]):
                 new_t_title = st.text_input(
                     t["thread_title_label"],
@@ -6430,7 +6928,8 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 )
                 if new_t_title.strip() and new_t_title.strip() != current_thread.get("title"):
                     current_thread["title"] = new_t_title.strip()
-                    save_workspace_to_db()
+                    if not cur_is_incog:
+                        save_workspace_to_db()
 
                 all_f = get_all_folder_options(locale)
                 f_keys = list(all_f.keys())
@@ -6446,13 +6945,15 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 )
                 if picked_f != current_thread.get("folder"):
                     current_thread["folder"] = picked_f
-                    save_workspace_to_db()
+                    if not cur_is_incog:
+                        save_workspace_to_db()
 
                 cur_ws = get_active_workspace_id()
-                share_suffix = f"?ws={cur_ws}&chat={active_id}" if cur_ws != "default" else f"?chat={active_id}"
-                st.caption(t["share_link_lbl"])
-                st.code(share_suffix, language="text")
-                st.caption(t["share_link_help"])
+                if not cur_is_incog:
+                    share_suffix = f"?ws={cur_ws}&chat={active_id}" if cur_ws != "default" else f"?chat={active_id}"
+                    st.caption(t["share_link_lbl"])
+                    st.code(share_suffix, language="text")
+                    st.caption(t["share_link_help"])
 
                 ws_input = st.text_input(
                     t["workspace_id_label"],
@@ -6491,12 +6992,14 @@ def render_sidebar(locale: str) -> Optional[Any]:
 # 13. POHĽAD KNIŽNICE PROMPTOV A PAMÄTE PROJEKTOV
 # ==============================================================================
 def render_prompt_library_view(locale: str) -> None:
-    """Vykreslí galériu 24 šablón promptov a reťazené Mini-Workflowy."""
+    """Vykreslí galériu 24 šablón promptov, Mini-Workflowy, Diff porovnávač a Denný briefing."""
     t = get_i18n(locale)
     st.markdown(f"## {t['tab_prompts']}")
     st.caption(t["prompts_subtitle"])
 
-    tab_tpl, tab_wf = st.tabs([t["pl_tab_templates"], t["pl_tab_workflows"]])
+    tab_tpl, tab_wf, tab_diff, tab_brief = st.tabs(
+        [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_diff"], t["pl_tab_briefing"]]
+    )
     lang_key = "sk" if locale == "sk" else "en"
 
     with tab_tpl:
@@ -6657,22 +7160,151 @@ def render_prompt_library_view(locale: str) -> None:
                                 save_workspace_to_db()
                                 st.rerun()
 
+    with tab_diff:
+        d_col_a, d_col_b = st.columns(2)
+        with d_col_a:
+            up_a = st.file_uploader(
+                t["diff_upload_lbl"],
+                type=["txt", "md", "py", "ts", "tsx", "js", "json", "csv", "sql", "html", "docx"],
+                key="diff_up_a",
+            )
+            if up_a is not None:
+                raw_a = up_a.getvalue()
+                h_a = hashlib.sha256(raw_a).hexdigest()
+                if h_a != st.session_state.get("vesper_diff_last_hash_a"):
+                    st.session_state["vesper_diff_last_hash_a"] = h_a
+                    st.session_state["diff_ta_a"] = _extract_uploaded_diff_text(up_a)
+            val_a = st.text_area(t["diff_a_lbl"], height=210, key="diff_ta_a")
+        with d_col_b:
+            up_b = st.file_uploader(
+                t["diff_upload_lbl"],
+                type=["txt", "md", "py", "ts", "tsx", "js", "json", "csv", "sql", "html", "docx"],
+                key="diff_up_b",
+            )
+            if up_b is not None:
+                raw_b = up_b.getvalue()
+                h_b = hashlib.sha256(raw_b).hexdigest()
+                if h_b != st.session_state.get("vesper_diff_last_hash_b"):
+                    st.session_state["vesper_diff_last_hash_b"] = h_b
+                    st.session_state["diff_ta_b"] = _extract_uploaded_diff_text(up_b)
+            val_b = st.text_area(t["diff_b_lbl"], height=210, key="diff_ta_b")
+
+        if not (val_a.strip() or val_b.strip()):
+            st.info(t["diff_empty"])
+        else:
+            added_n, removed_n, same_n, diff_html = compute_diff_stats_and_html(val_a, val_b, theme="dark")
+            st.caption(t["diff_stats"].format(added=added_n, removed=removed_n, unchanged=same_n))
+            components.html(diff_html, height=400, scrolling=True)
+
+            if st.button(t["diff_ai_btn"], type="primary", key="btn_diff_ai_analyze"):
+                d_keys = get_all_gemini_api_keys()
+                if not d_keys:
+                    render_missing_key_banner(locale, "")
+                else:
+                    unified_txt = "\n".join(
+                        difflib.unified_diff(
+                            val_a.splitlines(),
+                            val_b.splitlines(),
+                            fromfile="Version A",
+                            tofile="Version B",
+                            lineterm="",
+                        )
+                    )[:14000]
+                    if not unified_txt.strip():
+                        unified_txt = f"No line differences.\n\n[Excerpt A]:\n{val_a[:3000]}"
+                    diff_prompt = (
+                        f"Compare Version A vs Version B below. Summarize key functional, textual, or legal changes, "
+                        f"potential risks or regressions, and actionable recommendations.\n\n```diff\n{unified_txt}\n```"
+                    )
+                    with st.spinner(t["diff_ai_spinner"]):
+                        d_res = run_single_gemini_reply(
+                            api_keys=d_keys,
+                            model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                            api_contents=build_api_contents([{"role": "user", "content": diff_prompt}], fast_mode=False),
+                            system_instruction=f"Reply exclusively in {get_language_name(locale)} (code: {locale}).",
+                            web_search=False,
+                            temperature=0.3,
+                            persona="analyst",
+                            fast_mode=False,
+                            dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                        )
+                    if d_res.get("ok"):
+                        record_model_usage(
+                            d_res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                            d_res.get("latency_sec", 0.5),
+                            mode="diff",
+                        )
+                        save_workspace_to_db()
+                        st.session_state["vesper_diff_ai_result"] = d_res.get("text", "")
+                    else:
+                        st.error(d_res.get("error", "Diff analysis error"))
+            if st.session_state.get("vesper_diff_ai_result"):
+                st.markdown(st.session_state["vesper_diff_ai_result"])
+
+    with tab_brief:
+        st.caption(t["brief_desc"])
+        brief_items = st.session_state.setdefault("vesper_briefing_items", [])
+        if st.button(t["brief_run_btn"], type="primary", use_container_width=True, key="btn_run_briefing"):
+            if brief_items:
+                b_tid = create_new_thread("analyst", locale=locale, incognito=False)
+                st.session_state.vesper_threads[b_tid]["web_search"] = True
+                st.session_state["vesper_pending_briefing"] = {"items": [dict(x) for x in brief_items]}
+                st.session_state.vesper_active_view = "chat"
+                save_workspace_to_db()
+                st.rerun()
+            else:
+                st.info(t["brief_empty"])
+
+        with st.form("brief_add_form", clear_on_submit=True):
+            br_topic = st.text_input(t["brief_topic_lbl"], placeholder="...")
+            br_url = st.text_input(t["brief_url_lbl"], placeholder="https://...")
+            if st.form_submit_button(t["brief_add_btn"], use_container_width=True):
+                clean_u = br_url.strip()
+                if clean_u and not _is_safe_public_url(clean_u):
+                    clean_u = ""
+                if br_topic.strip() or clean_u:
+                    brief_items.append(
+                        {
+                            "id": f"br_{int(time.time() * 1000)}",
+                            "topic": br_topic.strip() or clean_u,
+                            "url": clean_u,
+                        }
+                    )
+                    save_workspace_to_db()
+                    st.rerun()
+
+        if not brief_items:
+            st.info(t["brief_empty"])
+        else:
+            for b_idx, b_it in enumerate(brief_items):
+                b_c1, b_c2 = st.columns([4.5, 1.0])
+                b_id = b_it.get("id", f"b{b_idx}")
+                with b_c1:
+                    u_part = f" · `{b_it['url']}`" if b_it.get("url") else ""
+                    st.markdown(f"- **{html_lib.escape(str(b_it.get('topic', '')))}**{u_part}")
+                with b_c2:
+                    if st.button(t["delete_lbl"], key=f"br_del_{b_id}_{b_idx}", use_container_width=True):
+                        brief_items.pop(b_idx)
+                        save_workspace_to_db()
+                        st.rerun()
+
 
 def render_memory_and_data_view(locale: str) -> None:
-    """Vykreslí správu Projektovej Pamäte, profilu, štatistík a JSON zálohovania."""
+    """Vykreslí správu Projektovej Pamäte, profilu, štatistík, analytiky modelov a JSON zálohovania."""
     t = get_i18n(locale)
     prefs = st.session_state.vesper_prefs
     threads = st.session_state.vesper_threads
     knowledge = st.session_state.vesper_knowledge
 
-    # Súhrnné metriky
-    total_msgs = sum(len(th.get("messages", [])) for th in threads.values())
-    total_arts = sum(len(collect_thread_artifacts(th)) for th in threads.values())
+    # Súhrnné metriky (bez inkognito vlákien)
+    persist_threads = {k: th for k, th in threads.items() if isinstance(th, dict) and not th.get("incognito")}
+    total_msgs = sum(len(th.get("messages", [])) for th in persist_threads.values())
+    total_arts = sum(len(collect_thread_artifacts(th)) for th in persist_threads.values())
     active_rules = sum(1 for k in knowledge if k.get("enabled", True))
 
     m1, m2, m3, m4 = st.columns(4)
     metrics_data = [
-        (m1, len(threads), t["stats_threads"]),
+        (m1, len(persist_threads), t["stats_threads"]),
         (m2, total_msgs, t["stats_messages"]),
         (m3, total_arts, t["stats_artifacts"]),
         (m4, active_rules, t["stats_memory"]),
@@ -6875,6 +7507,65 @@ def render_memory_and_data_view(locale: str) -> None:
                     st.rerun()
                 else:
                     st.error(msg)
+
+    # Analytika rýchlosti a používania modelov
+    st.markdown("---")
+    st.markdown(f"### {t['analytics_title']}")
+    usage_stats = compute_usage_analytics(threads, st.session_state.get("vesper_usage_log", []))
+    if usage_stats["total_count"] == 0:
+        st.info(t["analytics_empty"])
+    else:
+        ak1, ak2, ak3, ak4 = st.columns(4)
+        a_cards = [
+            (ak1, str(usage_stats["total_count"]), t["analytics_total"]),
+            (ak2, f"{usage_stats['avg_latency']:.2f}s", t["analytics_avg_lat"]),
+            (ak3, f"{usage_stats['min_latency']:.2f}s", t["analytics_fast_lat"]),
+            (ak4, str(usage_stats["top_model"])[:22], t["analytics_top_model"]),
+        ]
+        for col, val, label in a_cards:
+            with col:
+                st.markdown(
+                    f"""
+                    <div class="vesper-metric-box">
+                        <div class="vesper-metric-value" style="font-size:1.25rem;">{html_lib.escape(val)}</div>
+                        <div class="vesper-metric-label">{html_lib.escape(label)}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+
+        ch_c1, ch_c2 = st.columns(2)
+        with ch_c1:
+            st.caption(t["analytics_chart_cnt"])
+            cnt_labels = [m for m, _ in usage_stats["model_counts"]]
+            cnt_vals = [float(c) for _, c in usage_stats["model_counts"]]
+            components.html(
+                build_csv_chart_html(cnt_labels, cnt_vals, "bar", t["analytics_total"], "dark"),
+                height=355,
+            )
+        with ch_c2:
+            st.caption(t["analytics_chart_lat"])
+            lat_labels = [m for m, _ in usage_stats["model_avg_latencies"]]
+            lat_vals = [float(v) for _, v in usage_stats["model_avg_latencies"]]
+            components.html(
+                build_csv_chart_html(lat_labels, lat_vals, "bar", "s", "dark"),
+                height=355,
+            )
+
+        st.caption(t["analytics_recent"])
+        recent_rows = [
+            {
+                "Time": datetime.fromtimestamp(float(r.get("ts", time.time()))).strftime("%Y-%m-%d %H:%M"),
+                "Model": str(r.get("model", "")),
+                "Latency (s)": float(r.get("latency_sec", 0.0)),
+                "Mode": str(r.get("mode", "chat")),
+            }
+            for r in usage_stats["recent_rows"]
+        ]
+        if HAS_PANDAS and pd is not None and hasattr(st, "dataframe"):
+            st.dataframe(pd.DataFrame(recent_rows), use_container_width=True, hide_index=True)
+        else:
+            st.table(recent_rows)
 
 
 # ==============================================================================
@@ -7280,7 +7971,9 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
                 active_thread["updated_at"] = time.time()
                 if active_thread.get("title") in ("Nový rozhovor", "New thread", ""):
                     active_thread["title"] = generate_smart_title(turn_record["user_text"])
-            save_workspace_to_db()
+            if not active_thread.get("incognito"):
+                record_model_usage(turn_record["model"], turn_record["latency_sec"], mode="live")
+                save_workspace_to_db()
             st.rerun()
         else:
             st.error(result.get("error", "Live error"))
@@ -7380,7 +8073,25 @@ def main() -> None:
     dictated_audio_clip = None
 
     # 1. Vykreslenie uvítacej obrazovky alebo histórie správ
+    is_incognito = bool(current_thread.get("incognito", False))
     with chat_col:
+        if is_incognito:
+            inc_c1, inc_c2 = st.columns([4.2, 1.3])
+            with inc_c1:
+                st.info(t["incognito_banner"])
+            with inc_c2:
+                if st.button(t["incognito_exit"], use_container_width=True, key=f"btn_exit_incog_{active_id}"):
+                    threads.pop(active_id, None)
+                    non_incog = [k for k, v in threads.items() if not v.get("incognito")]
+                    if non_incog:
+                        next_tid = non_incog[0]
+                        st.session_state.vesper_active_thread = next_tid
+                        _write_query_params(get_active_workspace_id(), next_tid)
+                        save_workspace_to_db()
+                    else:
+                        create_new_thread("general", locale=locale, incognito=False)
+                    st.rerun()
+
         if not messages:
             st.markdown("<div style='height: 18vh;'></div>", unsafe_allow_html=True)
             st.markdown(
@@ -7463,7 +8174,8 @@ def main() -> None:
                             current_thread["persona"] = picked_p
                             if current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
                                 current_thread["folder"] = PERSONAS[picked_p]["folder"]
-                            save_workspace_to_db()
+                            if not is_incognito:
+                                save_workspace_to_db()
                     with c_live:
                         if st.button(
                             f"🎙 {t['live_btn_label']}",
@@ -7545,7 +8257,8 @@ def main() -> None:
                                         }
                                     current_thread["messages"] = messages[:m_idx]
                                     current_thread["updated_at"] = time.time()
-                                    save_workspace_to_db()
+                                    if not is_incognito:
+                                        save_workspace_to_db()
                                     st.session_state["auto_prompt"] = clean_edited
                                     st.rerun()
                 else:
@@ -7598,7 +8311,8 @@ def main() -> None:
                                             msg["latency_sec"] = cand_lat
                                             msg.pop("ab_candidates", None)
                                             current_thread["updated_at"] = time.time()
-                                            save_workspace_to_db()
+                                            if not is_incognito:
+                                                save_workspace_to_db()
                                             updated_arts = collect_thread_artifacts(current_thread)
                                             if updated_arts:
                                                 st.session_state.vesper_active_artifact_idx = len(updated_arts) - 1
@@ -7748,7 +8462,8 @@ def main() -> None:
                                             }
                                         current_thread["messages"] = messages[:prev_u_idx]
                                         current_thread["updated_at"] = time.time()
-                                        save_workspace_to_db()
+                                        if not is_incognito:
+                                            save_workspace_to_db()
                                         st.session_state["auto_prompt"] = prev_u.get("content", "")
                                         st.rerun()
                                 with b3:
@@ -7757,7 +8472,7 @@ def main() -> None:
                                         use_container_width=True,
                                         key=f"branch_{active_id}_{m_idx}",
                                     ):
-                                        new_bid = f"thread_{int(time.time() * 1000)}"
+                                        new_bid = f"{'incog' if is_incognito else 'thread'}_{int(time.time() * 1000)}"
                                         base_title = current_thread.get("title", "Vesper")[:36]
                                         st.session_state.vesper_threads[new_bid] = {
                                             "id": new_bid,
@@ -7766,14 +8481,16 @@ def main() -> None:
                                             "folder": current_thread.get("folder", "engineering"),
                                             "pinned": False,
                                             "web_search": bool(current_thread.get("web_search", False)),
+                                            "incognito": is_incognito,
                                             "created_at": time.time(),
                                             "updated_at": time.time(),
                                             "messages": [dict(m_item) for m_item in messages[: m_idx + 1]],
                                         }
                                         st.session_state.vesper_active_thread = new_bid
                                         st.session_state.vesper_active_view = "chat"
-                                        _write_query_params(get_active_workspace_id(), new_bid)
-                                        save_workspace_to_db()
+                                        if not is_incognito:
+                                            _write_query_params(get_active_workspace_id(), new_bid)
+                                            save_workspace_to_db()
                                         st.rerun()
                                 with b4:
                                     tts_cache_key = f"{active_id}:{msg_uid}"
@@ -7907,7 +8624,7 @@ def main() -> None:
             dead_snap_wf = list(st.session_state.get("vesper_dead_models", []))
             wf_model = prefs.get("model", DEFAULT_MODEL)
             wf_temp = float(prefs.get("temperature", PERSONAS[wf_persona]["temperature"]))
-            wf_memory = build_knowledge_context(folder_id=current_thread.get("folder"))
+            wf_memory = "" if is_incognito else build_knowledge_context(folder_id=current_thread.get("folder"))
             wf_lang_dir = (
                 f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
                 f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale})."
@@ -7958,6 +8675,12 @@ def main() -> None:
                         st.error(f"**{t['api_err_prefix']}**\n\n{wf_res.get('error', '')}")
                         break
                     prev_output = wf_res.get("text", "")
+                    if not is_incognito:
+                        record_model_usage(
+                            wf_res.get("model", wf_model),
+                            wf_res.get("latency_sec", 0.0),
+                            mode="workflow",
+                        )
                     messages.append(
                         {
                             "id": f"wfa_{int(time.time() * 1000)}_{s_idx}",
@@ -7973,8 +8696,47 @@ def main() -> None:
                 if current_thread.get("title") in ("Nový rozhovor", "New thread", t["new_chat"], ""):
                     current_thread["title"] = f"{wf_title}: {generate_smart_title(wf_seed_raw, wf_keys)}"[:52]
                 current_thread["updated_at"] = time.time()
-                save_workspace_to_db()
+                if not is_incognito:
+                    save_workspace_to_db()
                 st.rerun()
+
+    # 2D. Spracovanie jednoklikového Denného / Týždenného briefingu
+    pending_briefing = st.session_state.pop("vesper_pending_briefing", None)
+    briefing_api_extra = ""
+    briefing_pre_sources: List[Dict[str, str]] = []
+    if pending_briefing and not st.session_state.get("auto_prompt"):
+        b_keys = get_all_gemini_api_keys()
+        if not b_keys:
+            with chat_col:
+                render_missing_key_banner(locale, "")
+            st.stop()
+        b_items = pending_briefing.get("items") or []
+        current_thread["web_search"] = True
+        topic_lines: List[str] = []
+        urls_to_fetch: List[str] = []
+        for idx_b, b_it in enumerate(b_items, start=1):
+            tp = str(b_it.get("topic") or "").strip()
+            u_str = str(b_it.get("url") or "").strip()
+            if tp and u_str:
+                topic_lines.append(f"{idx_b}. {tp} ({u_str})")
+            elif tp:
+                topic_lines.append(f"{idx_b}. {tp}")
+            elif u_str:
+                topic_lines.append(f"{idx_b}. {u_str}")
+            if u_str:
+                urls_to_fetch.append(u_str)
+        if urls_to_fetch:
+            url_ctx_b, url_meta_b, _ = enrich_prompt_with_urls(" ".join(urls_to_fetch))
+            if url_ctx_b:
+                briefing_api_extra = url_ctx_b
+            briefing_pre_sources.extend(url_meta_b)
+        if topic_lines:
+            st.session_state["auto_prompt"] = (
+                "Daily Briefing — research with Google Search and summarize the latest verified updates "
+                "and concrete key takeaways for these watched topics and sources:\n"
+                + "\n".join(topic_lines)
+            )
+            st.session_state["force_reply_locale"] = locale
 
     # 3. Spracovanie nového vstupu používateľa + automatické prepnutie jazyka
     chat_val = st.chat_input(t["chat_placeholder"]) if messages else None
@@ -8041,9 +8803,15 @@ def main() -> None:
 
         # Automatické načítanie verejných webových odkazov a YouTube videí z textu
         url_context_text, url_loaded_sources, _ = enrich_prompt_with_urls(expanded_prompt)
+        if briefing_pre_sources:
+            seen_b_u = {s.get("url") for s in url_loaded_sources}
+            for bs in briefing_pre_sources:
+                if bs.get("url") and bs.get("url") not in seen_b_u:
+                    url_loaded_sources.append(bs)
+        extra_blocks = [b for b in (url_context_text, briefing_api_extra) if b]
         model_user_prompt = (
-            f"{final_user_prompt}\n\n{url_context_text}"
-            if url_context_text
+            f"{final_user_prompt}\n\n" + "\n\n".join(extra_blocks)
+            if extra_blocks
             else final_user_prompt
         )
 
@@ -8062,11 +8830,12 @@ def main() -> None:
         current_thread["updated_at"] = time.time()
 
         # Automatický názov nového vlákna
-        if len(messages) <= 2 or current_thread.get("title") in ("Nový rozhovor", "New thread", t["new_chat"], ""):
+        if len(messages) <= 2 or current_thread.get("title") in ("Nový rozhovor", "New thread", t["new_chat"], t["incognito_btn"], ""):
             current_thread["title"] = generate_smart_title(expanded_prompt, available_keys)
 
-        _write_query_params(get_active_workspace_id(), active_id)
-        save_workspace_to_db()
+        if not is_incognito:
+            _write_query_params(get_active_workspace_id(), active_id)
+            save_workspace_to_db()
 
         force_img = bool(st.session_state.pop("vesper_force_image_mode", False))
         is_image_req = should_handle_as_image_request(raw_prompt, force_flag=force_img)
@@ -8117,13 +8886,16 @@ def main() -> None:
                         }
                         messages.append(bot_msg)
                         current_thread["updated_at"] = time.time()
-                        save_workspace_to_db()
+                        if not is_incognito:
+                            record_model_usage(bot_msg["used_model"], bot_msg["latency_sec"], mode="image")
+                            save_workspace_to_db()
                         st.rerun()
                     else:
                         st.error(f"**{t['img_err_prefix']}**\n\n{img_res.get('error', '')}")
                         if messages and messages[-1]["role"] == "user":
                             messages.pop()
-                            save_workspace_to_db()
+                            if not is_incognito:
+                                save_workspace_to_db()
                         st.stop()
 
             # Spoločná príprava kontextu pre textovú / A/B odpoveď
@@ -8144,7 +8916,7 @@ def main() -> None:
                     "SPEED & CONCISENESS: Answer directly to the core point without filler intros "
                     "(ideally 100-220 words for normal questions unless full code or deep analysis is requested)."
                 )
-            memory_ctx = build_knowledge_context(folder_id=current_thread.get("folder"))
+            memory_ctx = "" if is_incognito else build_knowledge_context(folder_id=current_thread.get("folder"))
             instr_parts = [p for p in (persona_prompt, lang_directive, speed_hint, memory_ctx) if p]
             full_instruction = "\n\n".join(instr_parts)
             temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
@@ -8220,14 +8992,18 @@ def main() -> None:
                             }
                         messages.append(bot_msg)
                         current_thread["updated_at"] = time.time()
-                        save_workspace_to_db()
+                        if not is_incognito:
+                            for cand_rec in ok_cands:
+                                record_model_usage(cand_rec["model"], cand_rec["latency_sec"], mode="ab")
+                            save_workspace_to_db()
                         st.rerun()
                     else:
                         err_txt = res_a.get("error") or res_b.get("error") or "A/B error"
                         st.error(f"**{t['api_err_prefix']}**\n\n{err_txt}")
                         if messages and messages[-1]["role"] == "user":
                             messages.pop()
-                            save_workspace_to_db()
+                            if not is_incognito:
+                                save_workspace_to_db()
                         st.stop()
 
             # Vetva B2: Blesková streamovaná textová/kódová/audit odpoveď
@@ -8288,7 +9064,8 @@ def main() -> None:
                         st.error(f"**{t['api_err_prefix']}**\n\n{info_msg}")
                         if messages and messages[-1]["role"] == "user":
                             messages.pop()
-                            save_workspace_to_db()
+                            if not is_incognito:
+                                save_workspace_to_db()
                         st.stop()
 
                 if got_chunk and accumulated.strip():
@@ -8317,7 +9094,13 @@ def main() -> None:
                     }
                     messages.append(bot_msg)
                     current_thread["updated_at"] = time.time()
-                    save_workspace_to_db()
+                    if not is_incognito:
+                        record_model_usage(
+                            used_model_name,
+                            elapsed_sec,
+                            mode="briefing" if pending_briefing else "chat",
+                        )
+                        save_workspace_to_db()
 
                     updated_arts = collect_thread_artifacts(current_thread)
                     if updated_arts:
