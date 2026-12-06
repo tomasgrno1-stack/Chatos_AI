@@ -897,6 +897,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Počet odpovedí podľa modelu",
         "analytics_chart_lat": "Priemerná odozva (s) podľa modelu",
         "analytics_recent": "Posledné dopyty",
+        "zip_summary_lbl": "ZIP archív ({n} súborov)",
+        "pl_tab_translate": "🌐 Prekladač",
+        "trans_desc": "Nahrajte dokument (.docx, .pdf, .md, .txt) alebo vložte text — Vesper ho preloží so zachovaním nadpisov a tabuliek.",
+        "trans_upload_lbl": "Dokument na preklad (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Alebo vložte text na preklad",
+        "trans_target_lbl": "Cieľový jazyk",
+        "trans_note_lbl": "Štýl / slovník (voliteľné, napr. právny štýl)",
+        "trans_run_btn": "🌐 Preložiť celý dokument",
+        "trans_spinner": "Prekladám dokument so zachovaním štruktúry...",
+        "trans_dl_md": "Stiahnuť (.md)",
+        "trans_dl_docx": "Stiahnuť (.docx)",
+        "custom_personas_title": "Vlastné AI roly (Personas)",
+        "persona_name_lbl": "Názov role (napr. Právnik SR, Účtovník)",
+        "persona_prompt_lbl": "Systémové pravidlá a štýl odpovede",
+        "persona_add_btn": "Uložiť rolu",
+        "bm_btn": "★ Uložiť",
+        "bm_saved_btn": "★ Uložené",
+        "bookmarks_title": "Obľúbené odpovede (Záložky)",
+        "bookmarks_empty": "Zatiaľ nemáte uložené žiadne obľúbené odpovede.",
+        "todo_btn": "✅ Úlohy",
+        "todo_title": "Akčné kroky (Checklist)",
+        "todo_add_ph": "Pridať vlastnú úlohu...",
+        "todo_clear_done": "Vymazať hotové",
+        "pl_tab_audit": "📑 Audit zmlúv",
+        "audit_doc_desc": "Nahrajte zmluvu, faktúru alebo obchodné podmienky — Vesper vytiahne sumy, termíny a červené vlajky do tabuľky s exportom do Excelu.",
+        "audit_doc_up_lbl": "Zmluva alebo faktúra (.pdf, .docx, .txt, obrázok)",
+        "audit_doc_ta_lbl": "Alebo vložte text dokumentu",
+        "audit_doc_run_btn": "📑 Spustiť audit rizík a termínov",
+        "audit_doc_spinner": "Kontrolujem rizikové ustanovenia, sumy a termíny...",
+        "audit_doc_dl_xlsx": "Stiahnuť tabuľku (.xlsx)",
+        "hero_sugg_1": "💻 Navrhnúť UI",
+        "hero_sugg_1_prompt": "/ui Navrhni moderný, responzívny finančný KPI dashboard v čistom HTML/CSS s prehľadnými kartami.",
+        "hero_sugg_2": "📊 Analyzovať trendy",
+        "hero_sugg_2_prompt": "Priprav prehľad 5 kľúčových technologických trendov na rok 2026 vrátane porovnávacej tabuľky.",
+        "hero_sugg_3": "🐍 Python skript",
+        "hero_sugg_3_prompt": "/kod Napíš čistý Python skript na automatické spracovanie a sumarizáciu CSV reportov.",
+        "hero_sugg_4": "☀️ Správy (Web)",
+        "hero_sugg_4_prompt": "Vyhľadaj a zhrň najdôležitejšie správy z posledných 24 hodín v oblasti AI a ekonomiky s overenými odkazmi.",
     },
     "en": {
         "new_chat": "New thread",
@@ -1116,6 +1154,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Responses per model",
         "analytics_chart_lat": "Average latency (s) per model",
         "analytics_recent": "Recent requests",
+        "zip_summary_lbl": "ZIP archive ({n} files)",
+        "pl_tab_translate": "🌐 Translator",
+        "trans_desc": "Upload a document (.docx, .pdf, .md, .txt) or paste text — Vesper translates it while preserving headings and tables.",
+        "trans_upload_lbl": "Document to translate (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Or paste text to translate",
+        "trans_target_lbl": "Target language",
+        "trans_note_lbl": "Style / glossary note (optional)",
+        "trans_run_btn": "🌐 Translate full document",
+        "trans_spinner": "Translating document while preserving structure...",
+        "trans_dl_md": "Download (.md)",
+        "trans_dl_docx": "Download (.docx)",
+        "custom_personas_title": "Custom AI Personas",
+        "persona_name_lbl": "Persona name (e.g. Legal Counsel, CFO)",
+        "persona_prompt_lbl": "System rules and response style",
+        "persona_add_btn": "Save persona",
+        "bm_btn": "★ Save",
+        "bm_saved_btn": "★ Saved",
+        "bookmarks_title": "Bookmarked Replies",
+        "bookmarks_empty": "You have no saved bookmarks yet.",
+        "todo_btn": "✅ Tasks",
+        "todo_title": "Action Checklist",
+        "todo_add_ph": "Add custom task...",
+        "todo_clear_done": "Clear done",
+        "pl_tab_audit": "📑 Contract Audit",
+        "audit_doc_desc": "Upload a contract, invoice, or terms — Vesper extracts amounts, deadlines, and red flags into a table with Excel export.",
+        "audit_doc_up_lbl": "Contract or invoice (.pdf, .docx, .txt, image)",
+        "audit_doc_ta_lbl": "Or paste document text",
+        "audit_doc_run_btn": "📑 Run risk & deadline audit",
+        "audit_doc_spinner": "Reviewing risk clauses, amounts, and deadlines...",
+        "audit_doc_dl_xlsx": "Download table (.xlsx)",
+        "hero_sugg_1": "💻 Design UI",
+        "hero_sugg_1_prompt": "/ui Design a modern responsive financial KPI dashboard in clean HTML/CSS with clear metric cards.",
+        "hero_sugg_2": "📊 Compare trends",
+        "hero_sugg_2_prompt": "Create a concise overview of 5 key technology trends for 2026 with a comparison table.",
+        "hero_sugg_3": "🐍 Python script",
+        "hero_sugg_3_prompt": "/kod Write a clean Python script for summarizing CSV reports automatically.",
+        "hero_sugg_4": "☀️ Web news",
+        "hero_sugg_4_prompt": "Search and summarize the most important AI and economic news from the last 24 hours with verified links.",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1335,6 +1411,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Počet odpovědí podle modelu",
         "analytics_chart_lat": "Průměrná odezva (s) podle modelu",
         "analytics_recent": "Poslední dotazy",
+        "zip_summary_lbl": "ZIP archiv ({n} souborů)",
+        "pl_tab_translate": "🌐 Překladač",
+        "trans_desc": "Nahrajte dokument (.docx, .pdf, .md, .txt) nebo vložte text — Vesper jej přeloží se zachováním nadpisů a tabulek.",
+        "trans_upload_lbl": "Dokument k překladu (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Nebo vložte text k překladu",
+        "trans_target_lbl": "Cílový jazyk",
+        "trans_note_lbl": "Styl / slovník (volitelné)",
+        "trans_run_btn": "🌐 Přeložit celý dokument",
+        "trans_spinner": "Překládám dokument se zachováním struktury...",
+        "trans_dl_md": "Stáhnout (.md)",
+        "trans_dl_docx": "Stáhnout (.docx)",
+        "custom_personas_title": "Vlastní AI role (Personas)",
+        "persona_name_lbl": "Název role (např. Právník, Účetní)",
+        "persona_prompt_lbl": "Systémová pravidla a styl odpovědi",
+        "persona_add_btn": "Uložit roli",
+        "bm_btn": "★ Uložit",
+        "bm_saved_btn": "★ Uloženo",
+        "bookmarks_title": "Oblíbené odpovědi (Záložky)",
+        "bookmarks_empty": "Zatím nemáte uložené žádné oblíbené odpovědi.",
+        "todo_btn": "✅ Úkoly",
+        "todo_title": "Akční kroky (Checklist)",
+        "todo_add_ph": "Přidat vlastní úkol...",
+        "todo_clear_done": "Smazat hotové",
+        "pl_tab_audit": "📑 Audit smluv",
+        "audit_doc_desc": "Nahrajte smlouvu, fakturu nebo podmínky — Vesper vytáhne částky, termíny a rizika do tabulky s exportem do Excelu.",
+        "audit_doc_up_lbl": "Smlouva nebo faktura (.pdf, .docx, .txt, obrázek)",
+        "audit_doc_ta_lbl": "Nebo vložte text dokumentu",
+        "audit_doc_run_btn": "📑 Spustit audit rizik a termínů",
+        "audit_doc_spinner": "Kontroluji riziková ustanovení, částky a termíny...",
+        "audit_doc_dl_xlsx": "Stáhnout tabulku (.xlsx)",
+        "hero_sugg_1": "💻 Navrhnout UI",
+        "hero_sugg_1_prompt": "/ui Navrhni moderní responzivní finanční KPI dashboard v čistém HTML/CSS s přehlednými kartami.",
+        "hero_sugg_2": "📊 Analyzovat trendy",
+        "hero_sugg_2_prompt": "Připrav přehled 5 klíčových technologických trendů pro rok 2026 včetně srovnávací tabulky.",
+        "hero_sugg_3": "🐍 Python skript",
+        "hero_sugg_3_prompt": "/kod Napiš čistý Python skript pro automatické zpracování a sumarizaci CSV reportů.",
+        "hero_sugg_4": "☀️ Zprávy (Web)",
+        "hero_sugg_4_prompt": "Vyhledej a shrň nejdůležitější zprávy za posledních 24 hodin v oblasti AI a ekonomiky s ověřenými odkazy.",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -1554,6 +1668,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Antworten pro Modell",
         "analytics_chart_lat": "Ø Latenz (s) pro Modell",
         "analytics_recent": "Letzte Anfragen",
+        "zip_summary_lbl": "ZIP-Archiv ({n} Dateien)",
+        "pl_tab_translate": "🌐 Übersetzer",
+        "trans_desc": "Dokument (.docx, .pdf, .md, .txt) hochladen oder Text einfügen — Vesper übersetzt unter Beibehaltung der Struktur.",
+        "trans_upload_lbl": "Dokument übersetzen (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Oder Text einfügen",
+        "trans_target_lbl": "Zielsprache",
+        "trans_note_lbl": "Stil / Glossar (optional)",
+        "trans_run_btn": "🌐 Gesamtes Dokument übersetzen",
+        "trans_spinner": "Dokument wird strukturiert übersetzt...",
+        "trans_dl_md": "Herunterladen (.md)",
+        "trans_dl_docx": "Herunterladen (.docx)",
+        "custom_personas_title": "Eigene KI-Rollen (Personas)",
+        "persona_name_lbl": "Rollenname (z. B. Rechtsberater, CFO)",
+        "persona_prompt_lbl": "Systemregeln und Antwortstil",
+        "persona_add_btn": "Rolle speichern",
+        "bm_btn": "★ Merken",
+        "bm_saved_btn": "★ Gemerkt",
+        "bookmarks_title": "Gespeicherte Antworten (Lesezeichen)",
+        "bookmarks_empty": "Noch keine Lesezeichen gespeichert.",
+        "todo_btn": "✅ Aufgaben",
+        "todo_title": "Aktions-Checkliste",
+        "todo_add_ph": "Eigene Aufgabe hinzufügen...",
+        "todo_clear_done": "Erledigte löschen",
+        "pl_tab_audit": "📑 Vertragsprüfung",
+        "audit_doc_desc": "Vertrag oder Rechnung hochladen — Vesper extrahiert Beträge, Fristen und Risiken als Tabelle mit Excel-Export.",
+        "audit_doc_up_lbl": "Vertrag oder Rechnung (.pdf, .docx, .txt, Bild)",
+        "audit_doc_ta_lbl": "Oder Dokumenttext einfügen",
+        "audit_doc_run_btn": "📑 Risiko- & Fristenprüfung starten",
+        "audit_doc_spinner": "Prüfe Klauseln, Beträge und Fristen...",
+        "audit_doc_dl_xlsx": "Tabelle (.xlsx) laden",
+        "hero_sugg_1": "💻 UI entwerfen",
+        "hero_sugg_1_prompt": "/ui Entwirf ein modernes responsives Finanz-KPI-Dashboard in sauberem HTML/CSS.",
+        "hero_sugg_2": "📊 Trends analysieren",
+        "hero_sugg_2_prompt": "Erstelle eine Übersicht über 5 wichtige Technologietrends 2026 mit Vergleichstabelle.",
+        "hero_sugg_3": "🐍 Python-Skript",
+        "hero_sugg_3_prompt": "/kod Schreibe ein sauberes Python-Skript zur automatischen Zusammenfassung von CSV-Berichten.",
+        "hero_sugg_4": "☀️ Web-News",
+        "hero_sugg_4_prompt": "Suche und fasse die wichtigsten KI- und Wirtschaftsnachrichten der letzten 24 Stunden mit Quellen zusammen.",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -1773,6 +1925,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Respuestas por modelo",
         "analytics_chart_lat": "Latencia media (s) por modelo",
         "analytics_recent": "Consultas recientes",
+        "zip_summary_lbl": "Archivo ZIP ({n} archivos)",
+        "pl_tab_translate": "🌐 Traductor",
+        "trans_desc": "Sube un documento (.docx, .pdf, .md, .txt) o pega texto — Vesper traduce conservando títulos y tablas.",
+        "trans_upload_lbl": "Documento a traducir (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "O pega texto para traducir",
+        "trans_target_lbl": "Idioma destino",
+        "trans_note_lbl": "Estilo / glosario (opcional)",
+        "trans_run_btn": "🌐 Traducir documento completo",
+        "trans_spinner": "Traduciendo documento conservando estructura...",
+        "trans_dl_md": "Descargar (.md)",
+        "trans_dl_docx": "Descargar (.docx)",
+        "custom_personas_title": "Roles IA personalizados",
+        "persona_name_lbl": "Nombre del rol (ej. Abogado, CFO)",
+        "persona_prompt_lbl": "Reglas del sistema y estilo",
+        "persona_add_btn": "Guardar rol",
+        "bm_btn": "★ Guardar",
+        "bm_saved_btn": "★ Guardado",
+        "bookmarks_title": "Respuestas favoritas",
+        "bookmarks_empty": "Aún no tienes respuestas guardadas.",
+        "todo_btn": "✅ Tareas",
+        "todo_title": "Lista de acción",
+        "todo_add_ph": "Añadir tarea personalizada...",
+        "todo_clear_done": "Limpiar hechas",
+        "pl_tab_audit": "📑 Auditoría contratos",
+        "audit_doc_desc": "Sube un contrato o factura — Vesper extrae importes, plazos y riesgos en una tabla exportable a Excel.",
+        "audit_doc_up_lbl": "Contrato o factura (.pdf, .docx, .txt, imagen)",
+        "audit_doc_ta_lbl": "O pega el texto del documento",
+        "audit_doc_run_btn": "📑 Auditar riesgos y plazos",
+        "audit_doc_spinner": "Analizando cláusulas, importes y plazos...",
+        "audit_doc_dl_xlsx": "Descargar tabla (.xlsx)",
+        "hero_sugg_1": "💻 Diseñar UI",
+        "hero_sugg_1_prompt": "/ui Diseña un panel KPI financiero moderno y responsivo en HTML/CSS limpio.",
+        "hero_sugg_2": "📊 Analizar tendencias",
+        "hero_sugg_2_prompt": "Prepara un resumen de 5 tendencias tecnológicas clave para 2026 con tabla comparativa.",
+        "hero_sugg_3": "🐍 Script Python",
+        "hero_sugg_3_prompt": "/kod Escribe un script en Python limpio para resumir informes CSV automáticamente.",
+        "hero_sugg_4": "☀️ Noticias Web",
+        "hero_sugg_4_prompt": "Busca y resume las noticias más importantes de IA y economía de las últimas 24 horas con enlaces.",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -1992,6 +2182,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Réponses par modèle",
         "analytics_chart_lat": "Latence moyenne (s) par modèle",
         "analytics_recent": "Requêtes récentes",
+        "zip_summary_lbl": "Archive ZIP ({n} fichiers)",
+        "pl_tab_translate": "🌐 Traducteur",
+        "trans_desc": "Importez un document (.docx, .pdf, .md, .txt) ou collez du texte — Vesper traduit en préservant titres et tableaux.",
+        "trans_upload_lbl": "Document à traduire (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Ou collez le texte à traduire",
+        "trans_target_lbl": "Langue cible",
+        "trans_note_lbl": "Style / glossaire (optionnel)",
+        "trans_run_btn": "🌐 Traduire tout le document",
+        "trans_spinner": "Traduction structurée du document...",
+        "trans_dl_md": "Télécharger (.md)",
+        "trans_dl_docx": "Télécharger (.docx)",
+        "custom_personas_title": "Rôles IA personnalisés",
+        "persona_name_lbl": "Nom du rôle (ex. Juriste, CFO)",
+        "persona_prompt_lbl": "Règles système et style",
+        "persona_add_btn": "Enregistrer le rôle",
+        "bm_btn": "★ Favori",
+        "bm_saved_btn": "★ Enregistré",
+        "bookmarks_title": "Réponses favorites",
+        "bookmarks_empty": "Aucun favori enregistré pour l'instant.",
+        "todo_btn": "✅ Tâches",
+        "todo_title": "Liste d'actions",
+        "todo_add_ph": "Ajouter une tâche...",
+        "todo_clear_done": "Effacer terminées",
+        "pl_tab_audit": "📑 Audit contrats",
+        "audit_doc_desc": "Importez un contrat ou une facture — Vesper extrait montants, délais et risques vers un tableau Excel.",
+        "audit_doc_up_lbl": "Contrat ou facture (.pdf, .docx, .txt, image)",
+        "audit_doc_ta_lbl": "Ou collez le texte du document",
+        "audit_doc_run_btn": "📑 Lancer l'audit risques et délais",
+        "audit_doc_spinner": "Analyse des clauses, montants et délais...",
+        "audit_doc_dl_xlsx": "Télécharger (.xlsx)",
+        "hero_sugg_1": "💻 Créer une UI",
+        "hero_sugg_1_prompt": "/ui Conçois un tableau de bord KPI financier moderne et réactif en HTML/CSS.",
+        "hero_sugg_2": "📊 Tendances 2026",
+        "hero_sugg_2_prompt": "Prépare une synthèse des 5 grandes tendances tech 2026 avec un tableau comparatif.",
+        "hero_sugg_3": "🐍 Script Python",
+        "hero_sugg_3_prompt": "/kod Écris un script Python propre pour résumer automatiquement des rapports CSV.",
+        "hero_sugg_4": "☀️ Actualités Web",
+        "hero_sugg_4_prompt": "Recherche et résume les actualités IA et économie des dernières 24h avec sources vérifiées.",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -2211,6 +2439,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Odpowiedzi według modelu",
         "analytics_chart_lat": "Średni czas (s) według modelu",
         "analytics_recent": "Ostatnie zapytania",
+        "zip_summary_lbl": "Archiwum ZIP ({n} plików)",
+        "pl_tab_translate": "🌐 Tłumacz",
+        "trans_desc": "Prześlij dokument (.docx, .pdf, .md, .txt) lub wklej tekst — Vesper przetłumaczy z zachowaniem struktury.",
+        "trans_upload_lbl": "Dokument do tłumaczenia (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Lub wklej tekst do tłumaczenia",
+        "trans_target_lbl": "Język docelowy",
+        "trans_note_lbl": "Styl / słownik (opcjonalnie)",
+        "trans_run_btn": "🌐 Przetłumacz cały dokument",
+        "trans_spinner": "Tłumaczenie dokumentu z zachowaniem układu...",
+        "trans_dl_md": "Pobierz (.md)",
+        "trans_dl_docx": "Pobierz (.docx)",
+        "custom_personas_title": "Własne role AI (Personas)",
+        "persona_name_lbl": "Nazwa roli (np. Prawnik, Księgowy)",
+        "persona_prompt_lbl": "Zasady systemowe i styl odpowiedzi",
+        "persona_add_btn": "Zapisz rolę",
+        "bm_btn": "★ Zapisz",
+        "bm_saved_btn": "★ Zapisano",
+        "bookmarks_title": "Ulubione odpowiedzi (Zakładki)",
+        "bookmarks_empty": "Brak zapisanych odpowiedzi.",
+        "todo_btn": "✅ Zadania",
+        "todo_title": "Lista zadań",
+        "todo_add_ph": "Dodaj własne zadanie...",
+        "todo_clear_done": "Usuń ukończone",
+        "pl_tab_audit": "📑 Audyt umów",
+        "audit_doc_desc": "Prześlij umowę lub fakturę — Vesper wyciągnie kwoty, terminy i ryzyka do tabeli z eksportem do Excela.",
+        "audit_doc_up_lbl": "Umowa lub faktura (.pdf, .docx, .txt, obraz)",
+        "audit_doc_ta_lbl": "Lub wklej treść dokumentu",
+        "audit_doc_run_btn": "📑 Uruchom audyt ryzyk i terminów",
+        "audit_doc_spinner": "Sprawdzam klauzule ryzyka, kwoty i terminy...",
+        "audit_doc_dl_xlsx": "Pobierz tabelę (.xlsx)",
+        "hero_sugg_1": "💻 Projekt UI",
+        "hero_sugg_1_prompt": "/ui Zaprojektuj nowoczesny responsywny dashboard KPI finansowych w czystym HTML/CSS.",
+        "hero_sugg_2": "📊 Trendy 2026",
+        "hero_sugg_2_prompt": "Przygotuj przegląd 5 głównych trendów technologicznych na 2026 z tabelą porównawczą.",
+        "hero_sugg_3": "🐍 Skrypt Python",
+        "hero_sugg_3_prompt": "/kod Napisz czysty skrypt Python do automatycznego podsumowywania raportów CSV.",
+        "hero_sugg_4": "☀️ Wiadomości Web",
+        "hero_sugg_4_prompt": "Wyszukaj i podsumuj najważniejsze wiadomości AI i gospodarcze z ostatnich 24h wraz z linkami.",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -2430,6 +2696,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Válaszok száma modellenként",
         "analytics_chart_lat": "Átlagos válaszidő (mp) modellenként",
         "analytics_recent": "Legutóbbi kérések",
+        "zip_summary_lbl": "ZIP archívum ({n} fájl)",
+        "pl_tab_translate": "🌐 Fordító",
+        "trans_desc": "Töltsön fel dokumentumot (.docx, .pdf, .md, .txt) vagy illesszen be szöveget — Vesper szerkezetmegőrzéssel fordít.",
+        "trans_upload_lbl": "Fordítandó dokumentum (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Vagy illessze be a szöveget",
+        "trans_target_lbl": "Célnyelv",
+        "trans_note_lbl": "Stílus / szószedet (opcionális)",
+        "trans_run_btn": "🌐 Teljes dokumentum fordítása",
+        "trans_spinner": "Dokumentum fordítása szerkezetmegőrzéssel...",
+        "trans_dl_md": "Letöltés (.md)",
+        "trans_dl_docx": "Letöltés (.docx)",
+        "custom_personas_title": "Egyéni AI szerepek",
+        "persona_name_lbl": "Szerep neve (pl. Jogász, Könyvelő)",
+        "persona_prompt_lbl": "Rendszerszabályok és válaszstílus",
+        "persona_add_btn": "Szerep mentése",
+        "bm_btn": "★ Mentés",
+        "bm_saved_btn": "★ Mentve",
+        "bookmarks_title": "Kedvenc válaszok (Könyvjelzők)",
+        "bookmarks_empty": "Még nincs mentett válasz.",
+        "todo_btn": "✅ Feladatok",
+        "todo_title": "Teendőlista",
+        "todo_add_ph": "Új feladat hozzáadása...",
+        "todo_clear_done": "Készek törlése",
+        "pl_tab_audit": "📑 Szerződésaudit",
+        "audit_doc_desc": "Töltsön fel szerződést vagy számlát — Vesper kinyeri az összegeket, határidőket és kockázatokat Excel exporttal.",
+        "audit_doc_up_lbl": "Szerződés vagy számla (.pdf, .docx, .txt, kép)",
+        "audit_doc_ta_lbl": "Vagy illessze be a dokumentum szövegét",
+        "audit_doc_run_btn": "📑 Kockázat- és határidő-audit",
+        "audit_doc_spinner": "Kockázatok, összegek és határidők ellenőrzése...",
+        "audit_doc_dl_xlsx": "Táblázat (.xlsx)",
+        "hero_sugg_1": "💻 UI tervezés",
+        "hero_sugg_1_prompt": "/ui Tervezz modern reszponzív pénzügyi KPI irányítópultot tiszta HTML/CSS kódban.",
+        "hero_sugg_2": "📊 2026 trendek",
+        "hero_sugg_2_prompt": "Készíts összefoglalót a 2026-os év 5 fő technológiai trendjéről összehasonlító táblázattal.",
+        "hero_sugg_3": "🐍 Python szkript",
+        "hero_sugg_3_prompt": "/kod Írj tiszta Python szkriptet CSV riportok automatikus összegzéséhez.",
+        "hero_sugg_4": "☀️ Webes hírek",
+        "hero_sugg_4_prompt": "Keress rá és foglald össze az elmúlt 24 óra legfontosabb AI és gazdasági híreit forrásokkal.",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -2649,6 +2953,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Risposte per modello",
         "analytics_chart_lat": "Latenza media (s) per modello",
         "analytics_recent": "Richieste recenti",
+        "zip_summary_lbl": "Archivio ZIP ({n} file)",
+        "pl_tab_translate": "🌐 Traduttore",
+        "trans_desc": "Carica un documento (.docx, .pdf, .md, .txt) o incolla testo — Vesper traduce preservando titoli e tabelle.",
+        "trans_upload_lbl": "Documento da tradurre (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Oppure incolla il testo",
+        "trans_target_lbl": "Lingua di destinazione",
+        "trans_note_lbl": "Stile / glossario (opzionale)",
+        "trans_run_btn": "🌐 Traduci intero documento",
+        "trans_spinner": "Traduzione strutturata del documento...",
+        "trans_dl_md": "Scarica (.md)",
+        "trans_dl_docx": "Scarica (.docx)",
+        "custom_personas_title": "Ruoli IA personalizzati",
+        "persona_name_lbl": "Nome ruolo (es. Avvocato, CFO)",
+        "persona_prompt_lbl": "Regole di sistema e stile",
+        "persona_add_btn": "Salva ruolo",
+        "bm_btn": "★ Salva",
+        "bm_saved_btn": "★ Salvato",
+        "bookmarks_title": "Risposte preferite",
+        "bookmarks_empty": "Nessuna risposta salvata finora.",
+        "todo_btn": "✅ Attività",
+        "todo_title": "Lista azioni",
+        "todo_add_ph": "Aggiungi attività...",
+        "todo_clear_done": "Rimuovi completate",
+        "pl_tab_audit": "📑 Audit contratti",
+        "audit_doc_desc": "Carica contratto o fattura — Vesper estrae importi, scadenze e rischi in tabella esportabile in Excel.",
+        "audit_doc_up_lbl": "Contratto o fattura (.pdf, .docx, .txt, immagine)",
+        "audit_doc_ta_lbl": "Oppure incolla testo documento",
+        "audit_doc_run_btn": "📑 Avvia audit rischi e scadenze",
+        "audit_doc_spinner": "Verifica clausole, importi e scadenze...",
+        "audit_doc_dl_xlsx": "Scarica tabella (.xlsx)",
+        "hero_sugg_1": "💻 Crea UI",
+        "hero_sugg_1_prompt": "/ui Progetta una dashboard KPI finanziaria moderna e responsive in HTML/CSS pulito.",
+        "hero_sugg_2": "📊 Trend 2026",
+        "hero_sugg_2_prompt": "Prepara una panoramica sui 5 principali trend tech 2026 con tabella comparativa.",
+        "hero_sugg_3": "🐍 Script Python",
+        "hero_sugg_3_prompt": "/kod Scrivi uno script Python pulito per riassumere automaticamente report CSV.",
+        "hero_sugg_4": "☀️ Notizie Web",
+        "hero_sugg_4_prompt": "Cerca e riassumi le notizie IA ed economiche più importanti delle ultime 24 ore con fonti.",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -2868,6 +3210,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Відповіді за моделлю",
         "analytics_chart_lat": "Середній час (с) за моделлю",
         "analytics_recent": "Останні запити",
+        "zip_summary_lbl": "ZIP-архів ({n} файлів)",
+        "pl_tab_translate": "🌐 Перекладач",
+        "trans_desc": "Завантажте документ (.docx, .pdf, .md, .txt) або вставте текст — Vesper перекладе зі збереженням структури.",
+        "trans_upload_lbl": "Документ для перекладу (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Або вставте текст",
+        "trans_target_lbl": "Цільова мова",
+        "trans_note_lbl": "Стиль / глосарій (необов'язково)",
+        "trans_run_btn": "🌐 Перекласти весь документ",
+        "trans_spinner": "Перекладаю документ зі збереженням структури...",
+        "trans_dl_md": "Завантажити (.md)",
+        "trans_dl_docx": "Завантажити (.docx)",
+        "custom_personas_title": "Власні ролі AI",
+        "persona_name_lbl": "Назва ролі (напр. Юрист, Бухгалтер)",
+        "persona_prompt_lbl": "Системні правила та стиль відповіді",
+        "persona_add_btn": "Зберегти роль",
+        "bm_btn": "★ Зберегти",
+        "bm_saved_btn": "★ Збережено",
+        "bookmarks_title": "Обрані відповіді (Закладки)",
+        "bookmarks_empty": "Поки що немає збережених відповідей.",
+        "todo_btn": "✅ Завдання",
+        "todo_title": "Список дій",
+        "todo_add_ph": "Додати завдання...",
+        "todo_clear_done": "Видалити виконані",
+        "pl_tab_audit": "📑 Аудит договорів",
+        "audit_doc_desc": "Завантажте договір або рахунок — Vesper виділить суми, терміни та ризики у таблицю Excel.",
+        "audit_doc_up_lbl": "Договір або рахунок (.pdf, .docx, .txt, фото)",
+        "audit_doc_ta_lbl": "Або вставте текст документа",
+        "audit_doc_run_btn": "📑 Запустити аудит ризиків",
+        "audit_doc_spinner": "Перевіряю ризики, суми та терміни...",
+        "audit_doc_dl_xlsx": "Завантажити (.xlsx)",
+        "hero_sugg_1": "💻 Дизайн UI",
+        "hero_sugg_1_prompt": "/ui Створи сучасний адаптивний фінансовий KPI-дашборд на чистому HTML/CSS.",
+        "hero_sugg_2": "📊 Тренди 2026",
+        "hero_sugg_2_prompt": "Підготуй огляд 5 ключових технологічних трендів 2026 року з порівняльною таблицею.",
+        "hero_sugg_3": "🐍 Python-скрипт",
+        "hero_sugg_3_prompt": "/kod Напиши чистий Python-скрипт для автоматичного зведення CSV-звітів.",
+        "hero_sugg_4": "☀️ Новини Web",
+        "hero_sugg_4_prompt": "Знайди та підсумуй найважливіші новини ШІ та економіки за останні 24 години з посиланнями.",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -3087,6 +3467,44 @@ I18N: Dict[str, Dict[str, str]] = {
         "analytics_chart_cnt": "Ответы по моделям",
         "analytics_chart_lat": "Средняя задержка (с) по моделям",
         "analytics_recent": "Недавние запросы",
+        "zip_summary_lbl": "ZIP-архив ({n} файлов)",
+        "pl_tab_translate": "🌐 Переводчик",
+        "trans_desc": "Загрузите документ (.docx, .pdf, .md, .txt) или вставьте текст — Vesper переведёт с сохранением структуры.",
+        "trans_upload_lbl": "Документ для перевода (.docx, .pdf, .md, .txt)",
+        "trans_text_lbl": "Или вставьте текст",
+        "trans_target_lbl": "Целевой язык",
+        "trans_note_lbl": "Стиль / глоссарий (необязательно)",
+        "trans_run_btn": "🌐 Перевести весь документ",
+        "trans_spinner": "Перевожу документ с сохранением структуры...",
+        "trans_dl_md": "Скачать (.md)",
+        "trans_dl_docx": "Скачать (.docx)",
+        "custom_personas_title": "Свои роли ИИ",
+        "persona_name_lbl": "Название роли (напр. Юрист, Бухгалтер)",
+        "persona_prompt_lbl": "Системные правила и стиль ответа",
+        "persona_add_btn": "Сохранить роль",
+        "bm_btn": "★ В избранное",
+        "bm_saved_btn": "★ Сохранено",
+        "bookmarks_title": "Избранные ответы (Закладки)",
+        "bookmarks_empty": "Пока нет сохранённых ответов.",
+        "todo_btn": "✅ Задачи",
+        "todo_title": "Чек-лист действий",
+        "todo_add_ph": "Добавить задачу...",
+        "todo_clear_done": "Удалить выполненные",
+        "pl_tab_audit": "📑 Аудит договоров",
+        "audit_doc_desc": "Загрузите договор или счёт — Vesper выделит суммы, сроки и риски в таблицу с экспортом в Excel.",
+        "audit_doc_up_lbl": "Договор или счёт (.pdf, .docx, .txt, фото)",
+        "audit_doc_ta_lbl": "Или вставьте текст документа",
+        "audit_doc_run_btn": "📑 Запустить аудит рисков",
+        "audit_doc_spinner": "Проверяю риски, суммы и сроки...",
+        "audit_doc_dl_xlsx": "Скачать (.xlsx)",
+        "hero_sugg_1": "💻 Создать UI",
+        "hero_sugg_1_prompt": "/ui Разработай современный адаптивный финансовый KPI-дашборд на чистом HTML/CSS.",
+        "hero_sugg_2": "📊 Тренды 2026",
+        "hero_sugg_2_prompt": "Подготовь обзор 5 ключевых технологических трендов 2026 года со сравнительной таблицей.",
+        "hero_sugg_3": "🐍 Python-скрипт",
+        "hero_sugg_3_prompt": "/kod Напиши чистый Python-скрипт для автоматической сводки CSV-отчётов.",
+        "hero_sugg_4": "☀️ Новости Web",
+        "hero_sugg_4_prompt": "Найди и кратко опиши главные новости ИИ и экономики за последние 24 часа со ссылками.",
     },
 }
 
@@ -3102,8 +3520,40 @@ def get_i18n(locale: str) -> Dict[str, str]:
     return base
 
 
+def get_all_persona_keys() -> List[str]:
+    """Vráti zoznam vstavaných aj používateľom vytvorených rolí."""
+    custom_p = st.session_state.get("vesper_custom_personas", {})
+    keys = list(PERSONAS.keys())
+    if isinstance(custom_p, dict):
+        for pid in custom_p.keys():
+            if pid not in keys:
+                keys.append(pid)
+    return keys
+
+
+def get_persona_meta(persona_key: str) -> Dict[str, Any]:
+    """Vráti konfiguráciu pre vstavanú alebo vlastnú rolu s bezpečným fallbackom."""
+    if persona_key in PERSONAS:
+        return PERSONAS[persona_key]
+    custom_p = st.session_state.get("vesper_custom_personas", {})
+    if isinstance(custom_p, dict) and isinstance(custom_p.get(persona_key), dict):
+        meta = custom_p[persona_key]
+        return {
+            "label_sk": str(meta.get("name") or persona_key),
+            "label_en": str(meta.get("name") or persona_key),
+            "folder": str(meta.get("folder") or "analysis"),
+            "temperature": float(meta.get("temperature", 0.55)),
+            "prompt": str(meta.get("prompt") or PERSONAS["general"]["prompt"]),
+            "custom": True,
+        }
+    return PERSONAS["general"]
+
+
 def get_persona_label(persona_key: str, locale: str) -> str:
-    """Vráti lokalizovaný názov režimu asistenta."""
+    """Vráti lokalizovaný názov režimu asistenta (vrátane vlastných rolí)."""
+    custom_p = st.session_state.get("vesper_custom_personas", {})
+    if isinstance(custom_p, dict) and isinstance(custom_p.get(persona_key), dict):
+        return f"🎭 {custom_p[persona_key].get('name', persona_key)}"
     t = get_i18n(locale)
     k = f"persona_{persona_key}"
     if k in t:
@@ -3555,6 +4005,7 @@ def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
             "folder": tdata.get("folder", "analysis"),
             "pinned": bool(tdata.get("pinned", False)),
             "web_search": bool(tdata.get("web_search", False)),
+            "todos": tdata.get("todos", []),
             "created_at": tdata.get("created_at", time.time()),
             "updated_at": tdata.get("updated_at", time.time()),
             "messages": clean_msgs,
@@ -3622,6 +4073,8 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "knowledge": st.session_state.get("vesper_knowledge", []),
             "custom_folders": st.session_state.get("vesper_custom_folders", {}),
             "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
+            "custom_personas": st.session_state.get("vesper_custom_personas", {}),
+            "bookmarks": st.session_state.get("vesper_bookmarks", [])[:200],
             "briefing_items": st.session_state.get("vesper_briefing_items", []),
             "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
@@ -3762,6 +4215,10 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_custom_folders"] = saved_doc["custom_folders"]
             if isinstance(saved_doc.get("custom_workflows"), list):
                 st.session_state["vesper_custom_workflows"] = saved_doc["custom_workflows"]
+            if isinstance(saved_doc.get("custom_personas"), dict):
+                st.session_state["vesper_custom_personas"] = saved_doc["custom_personas"]
+            if isinstance(saved_doc.get("bookmarks"), list):
+                st.session_state["vesper_bookmarks"] = saved_doc["bookmarks"]
             if isinstance(saved_doc.get("briefing_items"), list):
                 st.session_state["vesper_briefing_items"] = saved_doc["briefing_items"]
             if isinstance(saved_doc.get("usage_log"), list):
@@ -3778,6 +4235,12 @@ def init_workspace_state() -> None:
 
     if "vesper_custom_workflows" not in st.session_state or not isinstance(st.session_state.vesper_custom_workflows, list):
         st.session_state.vesper_custom_workflows = []
+
+    if "vesper_custom_personas" not in st.session_state or not isinstance(st.session_state.vesper_custom_personas, dict):
+        st.session_state.vesper_custom_personas = {}
+
+    if "vesper_bookmarks" not in st.session_state or not isinstance(st.session_state.vesper_bookmarks, list):
+        st.session_state.vesper_bookmarks = []
 
     if "vesper_briefing_items" not in st.session_state or not isinstance(st.session_state.vesper_briefing_items, list):
         st.session_state.vesper_briefing_items = [
@@ -4404,7 +4867,7 @@ def file_extension_for_lang(lang: str) -> str:
 def create_new_thread(persona_id: str = "architect", locale: str = "sk", incognito: bool = False) -> str:
     """Vytvorí novú prázdnu konverzáciu (bežnú alebo inkognito) a vráti jej ID."""
     tid = f"{'incog' if incognito else 'thread'}_{int(time.time() * 1000)}"
-    p_info = PERSONAS.get(persona_id, PERSONAS["general"])
+    p_info = get_persona_meta(persona_id)
     default_title = get_i18n(locale)["incognito_btn"] if incognito else get_i18n(locale)["new_chat"]
     st.session_state.vesper_threads[tid] = {
         "id": tid,
@@ -5236,6 +5699,8 @@ def build_workspace_backup_json() -> str:
         "knowledge": st.session_state.vesper_knowledge,
         "custom_folders": st.session_state.get("vesper_custom_folders", {}),
         "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
+        "custom_personas": st.session_state.get("vesper_custom_personas", {}),
+        "bookmarks": st.session_state.get("vesper_bookmarks", [])[:200],
         "briefing_items": st.session_state.get("vesper_briefing_items", []),
         "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
         "threads": serializable_threads,
@@ -5258,6 +5723,10 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_custom_folders = data["custom_folders"]
         if isinstance(data.get("custom_workflows"), list):
             st.session_state.vesper_custom_workflows = data["custom_workflows"]
+        if isinstance(data.get("custom_personas"), dict):
+            st.session_state.vesper_custom_personas = data["custom_personas"]
+        if isinstance(data.get("bookmarks"), list):
+            st.session_state.vesper_bookmarks = data["bookmarks"]
         if isinstance(data.get("briefing_items"), list):
             st.session_state.vesper_briefing_items = data["briefing_items"]
         if isinstance(data.get("usage_log"), list):
@@ -5362,8 +5831,172 @@ def _condense_old_message_text(text_val: str, max_chars: int = 1600) -> str:
     return condensed
 
 
+def _extract_document_text_for_tool(up_file: Any) -> str:
+    """Extrahuje štruktúrovaný text (vrátane tabuliek v .docx) pre Prekladač a Audit zmlúv."""
+    if up_file is None:
+        return ""
+    raw_b = up_file.getvalue()
+    fname = (getattr(up_file, "name", "") or "").lower()
+    if fname.endswith(".docx") and HAS_DOCX and _py_docx is not None:
+        try:
+            doc = _py_docx.Document(io.BytesIO(raw_b))
+            chunks: List[str] = []
+            for p in doc.paragraphs:
+                if p.text.strip():
+                    style_name = (getattr(getattr(p, "style", None), "name", "") or "").lower()
+                    if "heading 1" in style_name:
+                        chunks.append(f"# {p.text.strip()}")
+                    elif "heading 2" in style_name:
+                        chunks.append(f"## {p.text.strip()}")
+                    elif "heading" in style_name:
+                        chunks.append(f"### {p.text.strip()}")
+                    else:
+                        chunks.append(p.text.strip())
+            for tbl in getattr(doc, "tables", []):
+                t_rows: List[List[str]] = []
+                for row in tbl.rows:
+                    t_rows.append([cell.text.strip().replace("\n", " ") for cell in row.cells])
+                if t_rows:
+                    hdr = t_rows[0]
+                    chunks.append("| " + " | ".join(hdr) + " |")
+                    chunks.append("| " + " | ".join(["---"] * len(hdr)) + " |")
+                    for r in t_rows[1:]:
+                        chunks.append("| " + " | ".join(r) + " |")
+            return "\n\n".join(chunks)
+        except Exception:
+            pass
+    return raw_b.decode("utf-8", errors="ignore")
+
+
+def _markdown_to_docx_bytes(title: str, content_md: str) -> bytes:
+    """Vytvorí čistý Word (.docx) súbor z preloženého Markdown textu."""
+    pseudo_thread = {
+        "title": title or "Vesper Document",
+        "created_at": time.time(),
+        "messages": [{"role": "assistant", "content": content_md, "timestamp": time.time()}],
+    }
+    return export_thread_docx(pseudo_thread)
+
+
+def _extract_action_items(text: str) -> List[str]:
+    """Deterministicky extrahuje konkrétne akčné úlohy (checklist) z odpovede modelu."""
+    clean_src = split_thought_and_answer(text or "")[1] or (text or "")
+    clean_src = re.sub(r"```[\s\S]*?```", "", clean_src)
+    tasks: List[str] = []
+    seen_low: set[str] = set()
+    for ln in clean_src.splitlines():
+        s = ln.strip()
+        m = re.match(r"^(?:[-*•]\s+\[[ xX]\]\s+|[-*•]\s+|\d{1,2}[.)]\s+)(.+)$", s)
+        if m:
+            candidate = _strip_markdown_for_doc(m.group(1)).strip()
+            if 6 <= len(candidate) <= 180 and candidate.lower() not in seen_low:
+                seen_low.add(candidate.lower())
+                tasks.append(candidate)
+    if not tasks:
+        for sent in re.split(r"(?<=[.!?])\s+", clean_src):
+            cand = _strip_markdown_for_doc(sent).strip()
+            if 12 <= len(cand) <= 160 and cand.lower() not in seen_low:
+                seen_low.add(cand.lower())
+                tasks.append(cand)
+            if len(tasks) >= 6:
+                break
+    return tasks[:12]
+
+
+def _process_uploaded_files(
+    uploaded_items: Any,
+    locale: str = "sk",
+) -> Tuple[Optional[bytes], Optional[str], Optional[bytes], List[Dict[str, Any]], str, Optional[str]]:
+    """
+    Spracuje jeden alebo viac nahratých súborov (vrátane bezpečného rozbalenia .zip archívov).
+    Vráti: (first_img_b, first_img_mime, first_pdf_b, extra_media_list, text_blocks_md, combined_names)
+    """
+    if not uploaded_items:
+        return None, None, None, [], "", None
+    files_list = list(uploaded_items) if isinstance(uploaded_items, (list, tuple)) else [uploaded_items]
+    files_list = [f for f in files_list if f is not None]
+    if not files_list:
+        return None, None, None, [], "", None
+
+    t = get_i18n(locale)
+    first_img_b: Optional[bytes] = None
+    first_img_mime: Optional[str] = None
+    first_pdf_b: Optional[bytes] = None
+    extra_media: List[Dict[str, Any]] = []
+    text_blocks: List[str] = []
+    names: List[str] = []
+    text_exts = (".txt", ".md", ".py", ".ts", ".tsx", ".js", ".jsx", ".csv", ".json", ".sql", ".html", ".css", ".yml", ".yaml", ".toml")
+
+    for uf in files_list[:12]:
+        try:
+            raw_b = uf.getvalue()
+        except Exception:
+            continue
+        fname = getattr(uf, "name", "file") or "file"
+        ftype = getattr(uf, "type", "") or ""
+        flow = fname.lower()
+        names.append(fname)
+
+        if ftype.startswith("image/") or flow.endswith((".png", ".jpg", ".jpeg", ".webp")):
+            mime = ftype or "image/png"
+            if first_img_b is None:
+                first_img_b = raw_b
+                first_img_mime = mime
+            else:
+                extra_media.append({"kind": "image", "bytes": raw_b, "mime": mime, "name": fname})
+        elif ftype == "application/pdf" or flow.endswith(".pdf"):
+            if first_pdf_b is None:
+                first_pdf_b = raw_b
+            else:
+                extra_media.append({"kind": "pdf", "bytes": raw_b, "mime": "application/pdf", "name": fname})
+        elif flow.endswith(".docx"):
+            extracted = _extract_document_text_for_tool(uf)[:24000]
+            text_blocks.append(f"[{t['attachment_lbl']}: {fname}]\n```\n{extracted}\n```")
+        elif flow.endswith(".zip"):
+            try:
+                with zipfile.ZipFile(io.BytesIO(raw_b), "r") as zf:
+                    zip_chunks: List[str] = []
+                    total_zip_chars = 0
+                    file_cnt = 0
+                    for info in zf.infolist():
+                        if info.is_dir():
+                            continue
+                        zname = info.filename
+                        if ".." in zname or zname.startswith("/") or any(
+                            seg in zname.lower() for seg in ("node_modules/", ".git/", "__pycache__/", ".venv/")
+                        ):
+                            continue
+                        if info.file_size > 250_000:
+                            continue
+                        if zname.lower().endswith(text_exts):
+                            try:
+                                content_str = zf.read(info).decode("utf-8", errors="ignore")
+                            except Exception:
+                                continue
+                            piece = content_str[:8000]
+                            zip_chunks.append(f"--- {zname} ---\n{piece}")
+                            total_zip_chars += len(piece)
+                            file_cnt += 1
+                            if file_cnt >= 20 or total_zip_chars >= 36000:
+                                break
+                    if zip_chunks:
+                        summary_hdr = t["zip_summary_lbl"].format(n=file_cnt)
+                        text_blocks.append(
+                            f"[{t['attachment_lbl']}: {fname} · {summary_hdr}]\n```\n" + "\n\n".join(zip_chunks) + "\n```"
+                        )
+            except Exception:
+                pass
+        else:
+            decoded = raw_b.decode("utf-8", errors="ignore")[:22000]
+            text_blocks.append(f"[{t['attachment_lbl']}: {fname}]\n```\n{decoded}\n```")
+
+    combined_names = ", ".join(names) if names else None
+    combined_text = "\n\n".join(text_blocks)
+    return first_img_b, first_img_mime, first_pdf_b, extra_media, combined_text, combined_names
+
+
 def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -> List[Any]:
-    """Zostaví zoznam types.Content z posledných správ vrátane príloh (optimalizované pre latenciu)."""
+    """Zostaví zoznam types.Content z posledných správ vrátane viacerých príloh (optimalizované pre latenciu)."""
     window = 8 if fast_mode else 14
     recent = messages[-window:] if len(messages) > window else messages
     formatted: List[Any] = []
@@ -5371,7 +6004,8 @@ def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -
 
     for idx, msg in enumerate(recent):
         text_val = msg.get("content", "")
-        if not text_val and not msg.get("image_bytes") and not msg.get("pdf_bytes"):
+        has_extra = bool(msg.get("extra_media"))
+        if not text_val and not msg.get("image_bytes") and not msg.get("pdf_bytes") and not has_extra:
             continue
 
         parts: List[Any] = []
@@ -5390,6 +6024,12 @@ def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -
                     mime_type="application/pdf",
                 )
             )
+        if is_latest_attachments and has_extra:
+            for xm in msg.get("extra_media", [])[:8]:
+                xb = xm.get("bytes")
+                xmime = xm.get("mime")
+                if isinstance(xb, (bytes, bytearray)) and xmime:
+                    parts.append(types.Part.from_bytes(data=bytes(xb), mime_type=xmime))
         if text_val:
             if fast_mode and idx < total - 2:
                 text_val = _condense_old_message_text(text_val, max_chars=1400)
@@ -6985,7 +7625,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
         # Nastavenia aktuálnej relácie (Persona, Model, Web Search, Prílohy)
         if current_thread:
             cur_is_incog = bool(current_thread.get("incognito", False))
-            persona_keys = list(PERSONAS.keys())
+            persona_keys = get_all_persona_keys()
             cur_persona = current_thread.get("persona", "architect")
             if cur_persona not in persona_keys:
                 cur_persona = "general"
@@ -7000,7 +7640,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
             if new_persona != cur_persona:
                 current_thread["persona"] = new_persona
                 if current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
-                    current_thread["folder"] = PERSONAS[new_persona]["folder"]
+                    current_thread["folder"] = get_persona_meta(new_persona)["folder"]
                 if not cur_is_incog:
                     save_workspace_to_db()
 
@@ -7051,10 +7691,11 @@ def render_sidebar(locale: str) -> Optional[Any]:
             if model_changed or fast_on != old_fast or auto_st != old_auto_st or (web_on != old_web and not cur_is_incog):
                 save_workspace_to_db()
 
-        # Nahrávanie príloh
+        # Nahrávanie príloh (viacero súborov naraz + .zip / .docx)
         uploaded_file = st.file_uploader(
             t["attach_label"],
-            type=["png", "jpg", "jpeg", "webp", "pdf", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+            type=["png", "jpg", "jpeg", "webp", "pdf", "docx", "zip", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+            accept_multiple_files=True,
             key="vesper_file_uploader",
         )
 
@@ -7107,7 +7748,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -7138,8 +7779,15 @@ def render_prompt_library_view(locale: str) -> None:
     st.markdown(f"## {t['tab_prompts']}")
     st.caption(t["prompts_subtitle"])
 
-    tab_tpl, tab_wf, tab_diff, tab_brief = st.tabs(
-        [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_diff"], t["pl_tab_briefing"]]
+    tab_tpl, tab_wf, tab_diff, tab_trans, tab_audit, tab_brief = st.tabs(
+        [
+            t["pl_tab_templates"],
+            t["pl_tab_workflows"],
+            t["pl_tab_diff"],
+            t["pl_tab_translate"],
+            t["pl_tab_audit"],
+            t["pl_tab_briefing"],
+        ]
     )
     lang_key = "sk" if locale == "sk" else "en"
 
@@ -7226,7 +7874,7 @@ def render_prompt_library_view(locale: str) -> None:
                 wf_steps_raw = st.text_area(t["wf_steps_lbl"], height=110)
                 wf_persona = st.selectbox(
                     t["persona_label"],
-                    options=list(PERSONAS.keys()),
+                    options=get_all_persona_keys(),
                     format_func=lambda k: get_persona_label(k, locale),
                 )
                 if st.form_submit_button(t["wf_add_btn"], type="primary", use_container_width=True):
@@ -7382,6 +8030,280 @@ def render_prompt_library_view(locale: str) -> None:
             if st.session_state.get("vesper_diff_ai_result"):
                 st.markdown(st.session_state["vesper_diff_ai_result"])
 
+    with tab_trans:
+        st.caption(t["trans_desc"])
+        up_tr = st.file_uploader(
+            t["trans_upload_lbl"],
+            type=["docx", "pdf", "md", "txt"],
+            key="doc_trans_up",
+        )
+        if up_tr is not None:
+            raw_tr = up_tr.getvalue()
+            h_tr = hashlib.sha256(raw_tr).hexdigest()
+            if h_tr != st.session_state.get("vesper_trans_last_hash"):
+                st.session_state["vesper_trans_last_hash"] = h_tr
+                if up_tr.name.lower().endswith(".pdf") or up_tr.type == "application/pdf":
+                    st.session_state["vesper_trans_pdf_bytes"] = raw_tr
+                    st.session_state["vesper_trans_pdf_name"] = up_tr.name
+                    st.session_state["doc_trans_ta"] = f"[PDF: {up_tr.name}]"
+                else:
+                    st.session_state.pop("vesper_trans_pdf_bytes", None)
+                    st.session_state.pop("vesper_trans_pdf_name", None)
+                    st.session_state["doc_trans_ta"] = _extract_document_text_for_tool(up_tr)
+
+        tr_text = st.text_area(t["trans_text_lbl"], height=190, key="doc_trans_ta")
+        lang_codes_tr = list(LANGUAGE_NAMES.keys())
+        def_tr_idx = lang_codes_tr.index("en") if (locale == "sk" and "en" in lang_codes_tr) else (lang_codes_tr.index("sk") if "sk" in lang_codes_tr else 0)
+        tr_c1, tr_c2 = st.columns([1.0, 1.8])
+        with tr_c1:
+            target_lang_code = st.selectbox(
+                t["trans_target_lbl"],
+                options=lang_codes_tr,
+                index=def_tr_idx,
+                format_func=lambda c: LANGUAGE_NAMES.get(c, c),
+                key="doc_trans_lang",
+            )
+        with tr_c2:
+            tr_note = st.text_input(
+                t["trans_note_lbl"],
+                placeholder="SaaS / Legal / B2B...",
+                key="doc_trans_note",
+            )
+
+        if st.button(t["trans_run_btn"], type="primary", key="btn_doc_trans_run"):
+            tr_keys = get_all_gemini_api_keys()
+            if not tr_keys:
+                render_missing_key_banner(locale, "")
+            else:
+                target_lang_name = get_language_name(target_lang_code)
+                note_part = f"\nGlossary / Style Instructions: {tr_note.strip()}" if tr_note.strip() else ""
+                sys_tr = (
+                    f"You are an expert native literary and technical translator. Translate faithfully into {target_lang_name} "
+                    f"(code: {target_lang_code}). Preserve Markdown headings, bullet lists, tables, numbers, and code blocks intact. "
+                    f"Return ONLY the translated document without preamble or commentary.{note_part}"
+                )
+                pdf_raw_tr = st.session_state.get("vesper_trans_pdf_bytes")
+                pdf_name_tr = st.session_state.get("vesper_trans_pdf_name", "")
+                if pdf_raw_tr and tr_text.strip() == f"[PDF: {pdf_name_tr}]":
+                    with st.spinner(t["trans_spinner"]):
+                        tr_res = run_single_gemini_reply(
+                            api_keys=tr_keys,
+                            model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                            api_contents=build_api_contents(
+                                [
+                                    {
+                                        "role": "user",
+                                        "content": f"Translate the entire attached PDF document into {target_lang_name}.{note_part}",
+                                        "pdf_bytes": pdf_raw_tr,
+                                    }
+                                ],
+                                fast_mode=False,
+                            ),
+                            system_instruction=sys_tr,
+                            web_search=False,
+                            temperature=0.25,
+                            persona="writer",
+                            fast_mode=False,
+                            dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                        )
+                    if tr_res.get("ok"):
+                        record_model_usage(
+                            tr_res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                            tr_res.get("latency_sec", 0.5),
+                            mode="translate",
+                        )
+                        save_workspace_to_db()
+                        st.session_state["vesper_doc_trans_result"] = tr_res.get("text", "")
+                        st.session_state["vesper_doc_trans_target"] = target_lang_code
+                    else:
+                        st.error(tr_res.get("error", "Translation error"))
+                elif tr_text.strip():
+                    paragraphs = tr_text.split("\n\n")
+                    chunks: List[str] = []
+                    cur_chunk = ""
+                    for para in paragraphs:
+                        if len(cur_chunk) + len(para) + 2 <= 11000:
+                            cur_chunk = f"{cur_chunk}\n\n{para}".strip() if cur_chunk else para
+                        else:
+                            if cur_chunk:
+                                chunks.append(cur_chunk)
+                            if len(para) <= 11000:
+                                cur_chunk = para
+                            else:
+                                for i_c in range(0, len(para), 11000):
+                                    chunks.append(para[i_c : i_c + 11000])
+                                cur_chunk = ""
+                    if cur_chunk:
+                        chunks.append(cur_chunk)
+
+                    out_parts: List[str] = []
+                    ok_all = True
+                    err_msg_tr = ""
+                    with st.spinner(t["trans_spinner"]):
+                        for ch_txt in chunks:
+                            tr_res = run_single_gemini_reply(
+                                api_keys=tr_keys,
+                                model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                                api_contents=build_api_contents([{"role": "user", "content": ch_txt}], fast_mode=False),
+                                system_instruction=sys_tr,
+                                web_search=False,
+                                temperature=0.25,
+                                persona="writer",
+                                fast_mode=False,
+                                dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                            )
+                            if tr_res.get("ok"):
+                                out_parts.append((tr_res.get("text") or "").strip())
+                                record_model_usage(
+                                    tr_res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                                    tr_res.get("latency_sec", 0.5),
+                                    mode="translate",
+                                )
+                            else:
+                                ok_all = False
+                                err_msg_tr = tr_res.get("error", "Translation error")
+                                break
+                    if ok_all and out_parts:
+                        save_workspace_to_db()
+                        st.session_state["vesper_doc_trans_result"] = "\n\n".join(out_parts)
+                        st.session_state["vesper_doc_trans_target"] = target_lang_code
+                    elif err_msg_tr:
+                        st.error(err_msg_tr)
+
+        if st.session_state.get("vesper_doc_trans_result"):
+            res_tr_md = st.session_state["vesper_doc_trans_result"]
+            st.markdown(res_tr_md)
+            dl_tgt = st.session_state.get("vesper_doc_trans_target", "doc")
+            tr_dl1, tr_dl2 = st.columns(2)
+            with tr_dl1:
+                st.download_button(
+                    label=t["trans_dl_md"],
+                    data=res_tr_md,
+                    file_name=f"vesper_translation_{dl_tgt}.md",
+                    mime="text/markdown",
+                    use_container_width=True,
+                    key="dl_trans_md",
+                )
+            with tr_dl2:
+                st.download_button(
+                    label=t["trans_dl_docx"],
+                    data=_markdown_to_docx_bytes(f"Vesper ({dl_tgt})", res_tr_md),
+                    file_name=f"vesper_translation_{dl_tgt}.docx",
+                    mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    use_container_width=True,
+                    key="dl_trans_docx",
+                )
+
+    with tab_audit:
+        st.caption(t["audit_doc_desc"])
+        up_aud = st.file_uploader(
+            t["audit_doc_up_lbl"],
+            type=["pdf", "docx", "txt", "md", "png", "jpg", "jpeg", "webp"],
+            key="doc_audit_up",
+        )
+        if up_aud is not None:
+            raw_au = up_aud.getvalue()
+            h_au = hashlib.sha256(raw_au).hexdigest()
+            if h_au != st.session_state.get("vesper_audit_last_hash"):
+                st.session_state["vesper_audit_last_hash"] = h_au
+                au_low = up_aud.name.lower()
+                au_type = up_aud.type or ""
+                is_pdf_au = au_type == "application/pdf" or au_low.endswith(".pdf")
+                is_img_au = au_type.startswith("image/") or au_low.endswith((".png", ".jpg", ".jpeg", ".webp"))
+                if is_pdf_au or is_img_au:
+                    st.session_state["vesper_audit_media"] = {
+                        "bytes": raw_au,
+                        "mime": au_type or ("application/pdf" if is_pdf_au else "image/png"),
+                        "name": up_aud.name,
+                        "is_pdf": is_pdf_au,
+                    }
+                    st.session_state["doc_audit_ta"] = f"[FILE: {up_aud.name}]"
+                else:
+                    st.session_state.pop("vesper_audit_media", None)
+                    st.session_state["doc_audit_ta"] = _extract_document_text_for_tool(up_aud)
+
+        aud_txt = st.text_area(t["audit_doc_ta_lbl"], height=160, key="doc_audit_ta")
+        if st.button(t["audit_doc_run_btn"], type="primary", key="btn_doc_audit_run"):
+            au_keys = get_all_gemini_api_keys()
+            if not au_keys:
+                render_missing_key_banner(locale, "")
+            else:
+                au_prompt = (
+                    f"Perform a thorough legal and financial risk audit of this contract/invoice. "
+                    f"Respond exclusively in {get_language_name(locale)} (code: {locale}) using clean Markdown:\n"
+                    f"1. **Key Entities, Amounts & Deadlines** as a Markdown pipe table (`| Field | Value | Notes |`).\n"
+                    f"2. **Risks, Penalties & Red Flags** as a Markdown pipe table (`| Severity | Clause / Item | Risk | Recommendation |`).\n"
+                    f"3. **Negotiation & Verification Checklist** of concrete next steps."
+                )
+                media_au = st.session_state.get("vesper_audit_media")
+                msg_au: Optional[Dict[str, Any]] = None
+                if media_au and aud_txt.strip() == f"[FILE: {media_au['name']}]":
+                    if media_au.get("is_pdf"):
+                        msg_au = {"role": "user", "content": au_prompt, "pdf_bytes": media_au["bytes"]}
+                    else:
+                        msg_au = {
+                            "role": "user",
+                            "content": au_prompt,
+                            "image_bytes": media_au["bytes"],
+                            "image_mime": media_au["mime"],
+                        }
+                elif aud_txt.strip():
+                    msg_au = {"role": "user", "content": f"{au_prompt}\n\n---\n{aud_txt[:28000]}"}
+
+                if msg_au is not None:
+                    with st.spinner(t["audit_doc_spinner"]):
+                        au_res = run_single_gemini_reply(
+                            api_keys=au_keys,
+                            model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                            api_contents=build_api_contents([msg_au], fast_mode=False),
+                            system_instruction=(
+                                f"You are an expert legal and financial contract auditor. "
+                                f"Reply exclusively in {get_language_name(locale)} (code: {locale}) and include structured Markdown tables."
+                            ),
+                            web_search=False,
+                            temperature=0.2,
+                            persona="analyst",
+                            fast_mode=False,
+                            dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                        )
+                    if au_res.get("ok"):
+                        record_model_usage(
+                            au_res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                            au_res.get("latency_sec", 0.5),
+                            mode="contract_audit",
+                        )
+                        save_workspace_to_db()
+                        st.session_state["vesper_doc_audit_result"] = au_res.get("text", "")
+                    else:
+                        st.error(au_res.get("error", "Audit error"))
+
+        if st.session_state.get("vesper_doc_audit_result"):
+            res_au_md = st.session_state["vesper_doc_audit_result"]
+            st.markdown(res_au_md)
+            au_vthread = {
+                "title": "Vesper Contract Audit",
+                "messages": [{"role": "assistant", "content": res_au_md, "timestamp": time.time()}],
+            }
+            au_dl1, au_dl2 = st.columns(2)
+            with au_dl1:
+                st.download_button(
+                    label=t["audit_doc_dl_xlsx"],
+                    data=export_thread_xlsx(au_vthread),
+                    file_name="vesper_contract_audit.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    use_container_width=True,
+                    key="dl_audit_xlsx",
+                )
+            with au_dl2:
+                st.download_button(
+                    label=t["trans_dl_md"],
+                    data=res_au_md,
+                    file_name="vesper_contract_audit.md",
+                    mime="text/markdown",
+                    use_container_width=True,
+                    key="dl_audit_md",
+                )
+
     with tab_brief:
         st.caption(t["brief_desc"])
         brief_items = st.session_state.setdefault("vesper_briefing_items", [])
@@ -7493,6 +8415,51 @@ def render_memory_and_data_view(locale: str) -> None:
                 with c_fd:
                     if st.button(t["delete_lbl"], key=f"del_cf_{cf_id}", use_container_width=True):
                         custom_folders.pop(cf_id, None)
+                        save_workspace_to_db()
+                        st.rerun()
+
+        st.markdown("---")
+        st.markdown(f"### {t['custom_personas_title']}")
+        custom_personas = st.session_state.setdefault("vesper_custom_personas", {})
+        with st.form("form_add_custom_persona", clear_on_submit=True):
+            cp_name = st.text_input(t["persona_name_lbl"], placeholder="Legal Counsel / CTO...")
+            cp_c1, cp_c2 = st.columns([1.2, 1.0])
+            with cp_c1:
+                cp_folder = st.selectbox(
+                    t["thread_folder_lbl"],
+                    options=list(all_f_map.keys()),
+                    format_func=lambda fid: all_f_map.get(fid, fid),
+                    key="cp_folder_sel",
+                )
+            with cp_c2:
+                cp_temp = st.slider(
+                    t["temp_lbl"],
+                    min_value=0.0,
+                    max_value=1.0,
+                    value=0.45,
+                    step=0.05,
+                    key="cp_temp_sl",
+                )
+            cp_prompt = st.text_area(t["persona_prompt_lbl"], placeholder="...", height=72)
+            if st.form_submit_button(t["persona_add_btn"], use_container_width=True) and cp_name.strip() and cp_prompt.strip():
+                cp_id = f"cp_{int(time.time() * 1000)}"
+                custom_personas[cp_id] = {
+                    "name": cp_name.strip(),
+                    "folder": cp_folder,
+                    "temperature": float(cp_temp),
+                    "prompt": cp_prompt.strip(),
+                }
+                save_workspace_to_db()
+                st.rerun()
+
+        if custom_personas:
+            for cp_id, cp_meta in list(custom_personas.items()):
+                c_pn, c_pd = st.columns([3.2, 1])
+                with c_pn:
+                    st.caption(f"🎭 **{cp_meta.get('name', cp_id)}** — {cp_meta.get('prompt', '')[:90]}")
+                with c_pd:
+                    if st.button(t["delete_lbl"], key=f"del_cp_{cp_id}", use_container_width=True):
+                        custom_personas.pop(cp_id, None)
                         save_workspace_to_db()
                         st.rerun()
 
@@ -7648,6 +8615,32 @@ def render_memory_and_data_view(locale: str) -> None:
                     st.rerun()
                 else:
                     st.error(msg)
+
+    # Obľúbené uložené odpovede (Bookmarks)
+    st.markdown("---")
+    st.markdown(f"### ★ {t['bookmarks_title']}")
+    bookmarks = st.session_state.setdefault("vesper_bookmarks", [])
+    if not bookmarks:
+        st.info(t["bookmarks_empty"])
+    else:
+        for bm_idx, bm in enumerate(bookmarks):
+            bm_id = str(bm.get("id") or f"bm_{bm_idx}")
+            bm_c1, bm_c2 = st.columns([4.4, 0.9])
+            with bm_c1:
+                st.markdown(
+                    f"""
+                    <div class="vesper-card" style="margin-bottom:8px;">
+                        <div style="font-size:0.86rem; font-weight:700;">★ {html_lib.escape(str(bm.get('thread_title', 'Vesper')))} <span class="font-mono" style="font-size:0.74rem; color:var(--v-accent-text);">· {get_persona_label(str(bm.get('persona', 'general')), locale)}</span></div>
+                        <div style="font-size:0.82rem; color:var(--v-text-sec); margin-top:4px; line-height:1.45;">{html_lib.escape(str(bm.get('snippet', ''))[:320])}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+            with bm_c2:
+                if st.button(t["delete_lbl"], key=f"del_bm_{bm_id}_{bm_idx}", use_container_width=True):
+                    bookmarks.pop(bm_idx)
+                    save_workspace_to_db()
+                    st.rerun()
 
     # Analytika rýchlosti a používania modelov
     st.markdown("---")
@@ -8250,7 +9243,8 @@ def main() -> None:
                             with st.popover("＋", use_container_width=True):
                                 hero_uploaded_file = st.file_uploader(
                                     t["attach_label"],
-                                    type=["png", "jpg", "jpeg", "webp", "pdf", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+                                    type=["png", "jpg", "jpeg", "webp", "pdf", "docx", "zip", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+                                    accept_multiple_files=True,
                                     key="vesper_hero_file_uploader",
                                 )
                                 st.checkbox(
@@ -8295,7 +9289,7 @@ def main() -> None:
                             on_change=_submit_hero_prompt,
                         )
                     with c_mode:
-                        p_keys = list(PERSONAS.keys())
+                        p_keys = get_all_persona_keys()
                         cur_p = current_thread.get("persona", "general")
                         if cur_p not in p_keys:
                             cur_p = "general"
@@ -8314,7 +9308,7 @@ def main() -> None:
                         if picked_p != cur_p:
                             current_thread["persona"] = picked_p
                             if current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
-                                current_thread["folder"] = PERSONAS[picked_p]["folder"]
+                                current_thread["folder"] = get_persona_meta(picked_p)["folder"]
                             if not is_incognito:
                                 save_workspace_to_db()
                     with c_live:
@@ -8336,10 +9330,23 @@ def main() -> None:
                             help=t["send_help"],
                         )
 
+                st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+                sc_cols = st.columns(4, gap="small")
+                for s_num in range(1, 5):
+                    with sc_cols[s_num - 1]:
+                        if st.button(t[f"hero_sugg_{s_num}"], key=f"hero_chip_{s_num}", use_container_width=True):
+                            if s_num == 4:
+                                current_thread["web_search"] = True
+                                if not is_incognito:
+                                    save_workspace_to_db()
+                            st.session_state["auto_prompt"] = t[f"hero_sugg_{s_num}_prompt"]
+                            st.rerun()
+
                 if st.session_state.get("hero_show_attach", False) and not hasattr(st, "popover"):
                     hero_uploaded_file = st.file_uploader(
                         t["attach_label"],
-                        type=["png", "jpg", "jpeg", "webp", "pdf", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+                        type=["png", "jpg", "jpeg", "webp", "pdf", "docx", "zip", "txt", "md", "py", "ts", "tsx", "js", "csv", "json", "sql", "html"],
+                        accept_multiple_files=True,
                         key="vesper_hero_file_uploader",
                     )
         else:
@@ -8356,7 +9363,10 @@ def main() -> None:
                     with st.chat_message("user"):
                         if msg.get("image_bytes"):
                             st.image(msg["image_bytes"], width=280)
-                        if msg.get("file_name") and not msg.get("image_bytes"):
+                        for xm in msg.get("extra_media") or []:
+                            if xm.get("kind") == "image" and xm.get("bytes"):
+                                st.image(xm["bytes"], width=240)
+                        if msg.get("file_name") and (not msg.get("image_bytes") or msg.get("extra_media") or "," in str(msg.get("file_name", ""))):
                             st.caption(f"{t['attachment_lbl']}: {msg['file_name']}")
                         st.markdown(
                             f"<div class='vesper-user-card'>{html_lib.escape(msg_content)}</div>",
@@ -8389,11 +9399,12 @@ def main() -> None:
                                 clean_edited = edited_user_txt.strip()
                                 if clean_edited:
                                     st.session_state[f"ued_open_{active_id}_{msg_uid}"] = False
-                                    if msg.get("image_bytes") or msg.get("pdf_bytes"):
+                                    if msg.get("image_bytes") or msg.get("pdf_bytes") or msg.get("extra_media"):
                                         st.session_state["vesper_resend_media"] = {
                                             "image_bytes": msg.get("image_bytes"),
                                             "image_mime": msg.get("image_mime"),
                                             "pdf_bytes": msg.get("pdf_bytes"),
+                                            "extra_media": list(msg.get("extra_media") or []),
                                             "file_name": msg.get("file_name"),
                                         }
                                     current_thread["messages"] = messages[:m_idx]
@@ -8512,7 +9523,7 @@ def main() -> None:
 
                             # Rýchle následné akcie pod dokončenou odpoveďou (2 čisté riadky)
                             if msg_content.strip():
-                                a1, a2, a3 = st.columns([1.0, 1.05, 1.35])
+                                a1, a2, a3, a4 = st.columns([0.95, 1.0, 1.35, 1.0])
                                 with a1:
                                     if st.button(t["copy_btn"], use_container_width=True, key=f"cp_{m_idx}"):
                                         k_show = f"show_raw_{m_idx}"
@@ -8526,8 +9537,21 @@ def main() -> None:
                                         st.session_state.auto_prompt = t["audit_prompt"]
                                         st.session_state["audit_next_turn"] = True
                                         st.rerun()
+                                with a4:
+                                    if st.button(t["todo_btn"], use_container_width=True, key=f"todo_btn_{active_id}_{m_idx}"):
+                                        extracted_tasks = _extract_action_items(answer_txt or msg_content)
+                                        todo_list = current_thread.setdefault("todos", [])
+                                        existing_low = {str(td.get("text", "")).strip().lower() for td in todo_list}
+                                        base_ts = int(time.time() * 1000)
+                                        for t_i, t_txt in enumerate(extracted_tasks):
+                                            if t_txt.strip() and t_txt.strip().lower() not in existing_low:
+                                                existing_low.add(t_txt.strip().lower())
+                                                todo_list.append({"id": f"td_{base_ts}_{t_i}", "text": t_txt.strip(), "done": False})
+                                        if not is_incognito:
+                                            save_workspace_to_db()
+                                        st.rerun()
 
-                                b1, b2, b3, b4 = st.columns([1.0, 1.25, 1.05, 1.15])
+                                b1, b2, b3, b4, b5 = st.columns([0.95, 1.15, 1.0, 1.05, 0.95])
                                 with b1:
                                     if hasattr(st, "popover"):
                                         with st.popover(t["edit_btn"], use_container_width=True):
@@ -8586,11 +9610,12 @@ def main() -> None:
                                         key=f"regen_{active_id}_{m_idx}",
                                     ):
                                         prev_u = messages[prev_u_idx]
-                                        if prev_u.get("image_bytes") or prev_u.get("pdf_bytes"):
+                                        if prev_u.get("image_bytes") or prev_u.get("pdf_bytes") or prev_u.get("extra_media"):
                                             st.session_state["vesper_resend_media"] = {
                                                 "image_bytes": prev_u.get("image_bytes"),
                                                 "image_mime": prev_u.get("image_mime"),
                                                 "pdf_bytes": prev_u.get("pdf_bytes"),
+                                                "extra_media": list(prev_u.get("extra_media") or []),
                                                 "file_name": prev_u.get("file_name"),
                                             }
                                         current_thread["messages"] = messages[:prev_u_idx]
@@ -8649,6 +9674,35 @@ def main() -> None:
                                                 last_tts_err = st.session_state.get("vesper_last_tts_error", "")
                                                 if last_tts_err:
                                                     st.caption(last_tts_err)
+                                with b5:
+                                    bm_key = f"{active_id}:{msg_uid}"
+                                    bm_list = st.session_state.setdefault("vesper_bookmarks", [])
+                                    is_bm = any(str(item.get("id")) == bm_key for item in bm_list)
+                                    if st.button(
+                                        t["bm_saved_btn"] if is_bm else t["bm_btn"],
+                                        use_container_width=True,
+                                        key=f"bm_btn_{active_id}_{m_idx}",
+                                    ):
+                                        if is_bm:
+                                            st.session_state.vesper_bookmarks = [
+                                                item for item in bm_list if str(item.get("id")) != bm_key
+                                            ]
+                                        else:
+                                            snippet = _strip_markdown_for_doc(answer_txt or msg_content)[:400]
+                                            bm_list.insert(
+                                                0,
+                                                {
+                                                    "id": bm_key,
+                                                    "thread_id": active_id,
+                                                    "thread_title": current_thread.get("title", "Vesper"),
+                                                    "persona": p_key,
+                                                    "snippet": snippet,
+                                                    "ts": time.time(),
+                                                },
+                                            )
+                                        if not is_incognito:
+                                            save_workspace_to_db()
+                                        st.rerun()
 
                                 if st.session_state.get(f"show_raw_{m_idx}", False):
                                     st.code(answer_txt or msg_content, language="markdown")
@@ -8660,6 +9714,51 @@ def main() -> None:
                                     if supports_audio_autoplay:
                                         tts_audio_kw["autoplay"] = False
                                     st.audio(cached_tts_wav, **tts_audio_kw)
+
+            # Akčný Checklist úloh vlákna (ak existujú extrahované alebo pridané úlohy)
+            thread_todos = current_thread.get("todos") or []
+            if thread_todos:
+                done_n = sum(1 for td in thread_todos if td.get("done"))
+                with st.expander(f"{t['todo_title']} ({done_n}/{len(thread_todos)})", expanded=True):
+                    td_changed = False
+                    for ti, td in enumerate(thread_todos):
+                        prev_d = bool(td.get("done", False))
+                        new_d = st.checkbox(
+                            str(td.get("text", "")),
+                            value=prev_d,
+                            key=f"td_chk_{active_id}_{td.get('id', ti)}_{ti}",
+                        )
+                        if new_d != prev_d:
+                            td["done"] = new_d
+                            td_changed = True
+                    if td_changed and not is_incognito:
+                        save_workspace_to_db()
+                    add_c1, add_c2, add_c3 = st.columns([3.2, 0.9, 1.3])
+                    with add_c1:
+                        new_td_txt = st.text_input(
+                            t["todo_add_ph"],
+                            placeholder=t["todo_add_ph"],
+                            label_visibility="collapsed",
+                            key=f"td_new_inp_{active_id}",
+                        )
+                    with add_c2:
+                        if st.button("＋", key=f"td_add_go_{active_id}", use_container_width=True) and new_td_txt.strip():
+                            thread_todos.append(
+                                {
+                                    "id": f"td_{int(time.time() * 1000)}",
+                                    "text": new_td_txt.strip(),
+                                    "done": False,
+                                }
+                            )
+                            if not is_incognito:
+                                save_workspace_to_db()
+                            st.rerun()
+                    with add_c3:
+                        if st.button(t["todo_clear_done"], key=f"td_clr_{active_id}", use_container_width=True):
+                            current_thread["todos"] = [td for td in thread_todos if not td.get("done")]
+                            if not is_incognito:
+                                save_workspace_to_db()
+                            st.rerun()
 
             # Lišta rýchlych nástrojov tesne nad písacím poľom: A/B porovnanie + Obrázok + Diktovanie + Live
             c_chat_ab, c_chat_ab_b, c_chat_img, c_chat_dict, c_chat_live = st.columns([1.15, 1.55, 1.35, 1.0, 1.0])
@@ -8743,8 +9842,9 @@ def main() -> None:
         wf_seed_raw = str(pending_wf.get("seed", "")).strip()
         wf_steps = [str(s).strip() for s in (pending_wf.get("steps") or []) if str(s).strip()]
         wf_persona = pending_wf.get("persona") or current_thread.get("persona", "general")
-        if wf_persona not in PERSONAS:
+        if wf_persona not in get_all_persona_keys():
             wf_persona = "general"
+        wf_pmeta = get_persona_meta(wf_persona)
         wf_title = str(pending_wf.get("title") or "Workflow")
         current_thread["persona"] = wf_persona
         if wf_seed_raw and wf_steps:
@@ -8759,14 +9859,14 @@ def main() -> None:
             prev_output = ""
             dead_snap_wf = list(st.session_state.get("vesper_dead_models", []))
             wf_model = prefs.get("model", DEFAULT_MODEL)
-            wf_temp = float(prefs.get("temperature", PERSONAS[wf_persona]["temperature"]))
+            wf_temp = float(prefs.get("temperature", wf_pmeta["temperature"]))
             wf_memory = "" if is_incognito else build_knowledge_context(folder_id=current_thread.get("folder"))
             wf_lang_dir = (
                 f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
                 f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale})."
             )
             wf_sys = "\n\n".join(
-                p for p in (PERSONAS[wf_persona]["prompt"], wf_lang_dir, wf_memory) if p
+                p for p in (wf_pmeta["prompt"], wf_lang_dir, wf_memory) if p
             )
 
             with chat_col:
@@ -8881,7 +9981,7 @@ def main() -> None:
     is_audit_turn = bool(st.session_state.pop("audit_next_turn", False))
     resend_media = st.session_state.pop("vesper_resend_media", None)
     raw_prompt = chat_val or auto_val
-    effective_uploaded_file = hero_uploaded_file or uploaded_file
+    effective_uploaded_file = (hero_uploaded_file if hero_uploaded_file else None) or (uploaded_file if uploaded_file else None)
 
     if raw_prompt:
         available_keys = get_all_gemini_api_keys()
@@ -8908,33 +10008,28 @@ def main() -> None:
         )
         current_thread["persona"] = target_persona
         if target_persona != old_persona and current_thread.get("folder") not in st.session_state.get("vesper_custom_folders", {}):
-            current_thread["folder"] = PERSONAS.get(target_persona, PERSONAS["general"])["folder"]
+            current_thread["folder"] = get_persona_meta(target_persona)["folder"]
 
-        # Spracovanie priloženého súboru (alebo opätovne odoslanej prílohy)
+        # Spracovanie jedného alebo viacerých priložených súborov / .zip archívov (alebo opätovne odoslanej prílohy)
         img_bytes: Optional[bytes] = None
         img_mime: Optional[str] = None
         pdf_bytes: Optional[bytes] = None
+        extra_media: List[Dict[str, Any]] = []
         attached_name: Optional[str] = None
         final_user_prompt = expanded_prompt
 
         if effective_uploaded_file is not None:
-            raw_b = effective_uploaded_file.getvalue()
-            attached_name = effective_uploaded_file.name
-            f_type = effective_uploaded_file.type or ""
-            f_low = attached_name.lower()
-
-            if f_type.startswith("image/") or f_low.endswith((".png", ".jpg", ".jpeg", ".webp")):
-                img_bytes = raw_b
-                img_mime = f_type or "image/png"
-            elif f_type == "application/pdf" or f_low.endswith(".pdf"):
-                pdf_bytes = raw_b
-            else:
-                decoded = raw_b.decode("utf-8", errors="ignore")[:25000]
-                final_user_prompt = f"{expanded_prompt}\n\n[{t['attachment_lbl']}: {attached_name}]\n```\n{decoded}\n```"
+            img_bytes, img_mime, pdf_bytes, extra_media, file_text_blocks, attached_name = _process_uploaded_files(
+                effective_uploaded_file,
+                locale=locale,
+            )
+            if file_text_blocks:
+                final_user_prompt = f"{expanded_prompt}\n\n{file_text_blocks}"
         elif isinstance(resend_media, dict):
             img_bytes = resend_media.get("image_bytes")
             img_mime = resend_media.get("image_mime")
             pdf_bytes = resend_media.get("pdf_bytes")
+            extra_media = list(resend_media.get("extra_media") or [])
             attached_name = resend_media.get("file_name")
 
         # Automatické načítanie verejných webových odkazov a YouTube videí z textu
@@ -8960,6 +10055,7 @@ def main() -> None:
             "image_bytes": img_bytes,
             "image_mime": img_mime,
             "pdf_bytes": pdf_bytes,
+            "extra_media": extra_media,
             "file_name": attached_name,
         }
         messages.append(user_msg)
@@ -8980,7 +10076,10 @@ def main() -> None:
             with st.chat_message("user"):
                 if img_bytes:
                     st.image(img_bytes, width=280)
-                if attached_name and not img_bytes:
+                for xm in extra_media:
+                    if xm.get("kind") == "image" and xm.get("bytes"):
+                        st.image(xm["bytes"], width=240)
+                if attached_name and (not img_bytes or extra_media or "," in str(attached_name)):
                     st.caption(f"{t['attachment_lbl']}: {attached_name}")
                 st.markdown(f"<div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div>", unsafe_allow_html=True)
                 if url_loaded_sources:
@@ -9040,7 +10139,8 @@ def main() -> None:
             web_enabled = bool(current_thread.get("web_search", False))
             api_messages_for_turn = list(messages[:-1]) + [{**user_msg, "content": model_user_prompt}]
             api_contents = build_api_contents(api_messages_for_turn, fast_mode=is_fast)
-            persona_prompt = PERSONAS.get(target_persona, PERSONAS["general"])["prompt"]
+            target_pmeta = get_persona_meta(target_persona)
+            persona_prompt = target_pmeta["prompt"]
             lang_directive = (
                 f"MANDATORY RESPONSE LANGUAGE / POVINNÝ JAZYK ODPOVEDE: "
                 f"Reply EXCLUSIVELY in {get_language_name(locale)} (code: {locale}), "
@@ -9055,7 +10155,7 @@ def main() -> None:
             memory_ctx = "" if is_incognito else build_knowledge_context(folder_id=current_thread.get("folder"))
             instr_parts = [p for p in (persona_prompt, lang_directive, speed_hint, memory_ctx) if p]
             full_instruction = "\n\n".join(instr_parts)
-            temp_val = float(prefs.get("temperature", PERSONAS[target_persona]["temperature"]))
+            temp_val = float(prefs.get("temperature", target_pmeta["temperature"]))
 
             # Vetva B1: Paralelné porovnanie dvoch modelov A/B vedľa seba
             if st.session_state.get("vesper_ab_mode", False) and not is_audit_turn:
