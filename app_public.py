@@ -48,7 +48,7 @@ import urllib.parse
 import urllib.request
 import wave
 import zipfile
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from typing import Any, Dict, Generator, List, Optional, Tuple
 from xml.sax.saxutils import escape as xml_escape
@@ -935,6 +935,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Napíš čistý Python skript na automatické spracovanie a sumarizáciu CSV reportov.",
         "hero_sugg_4": "☀️ Správy (Web)",
         "hero_sugg_4_prompt": "Vyhľadaj a zhrň najdôležitejšie správy z posledných 24 hodín v oblasti AI a ekonomiky s overenými odkazmi.",
+        "pl_cat_create": "✨ Prompty & Tvorba",
+        "pl_cat_docs": "📊 Dokumenty, Dáta & Web",
+        "pl_cat_strategy": "🧠 Stratégia, Plány & Učenie",
+        "pl_tab_slides": "🎞️ Prezentácie",
+        "slides_desc": "Zadajte tému alebo text — Vesper vytvorí kompletnú prezentáciu s náhľadom, poznámkami a exportom do PowerPointu (.pptx).",
+        "slides_topic_lbl": "Téma, cieľ alebo text podkladu",
+        "slides_count_lbl": "Počet slidov",
+        "slides_run_btn": "🎞️ Vytvoriť prezentáciu",
+        "slides_spinner": "Pripravujem štruktúru slidov a poznámky pre rečníka...",
+        "slides_dl_pptx": "Stiahnuť (.pptx)",
+        "slides_notes_lbl": "Poznámky rečníka",
+        "pl_tab_meeting": "🎙️ Stretnutia",
+        "meet_desc": "Nahrajte audio (.mp3, .wav, .m4a) alebo nahrajte hlas — Vesper vytvorí zápisnicu, rozhodnutia, úlohy a follow-up e-mail.",
+        "meet_up_lbl": "Audio záznam stretnutia / prednášky",
+        "meet_mic_lbl": "Alebo nahrajte priamo cez mikrofón",
+        "meet_run_btn": "🎙️ Analyzovať stretnutie",
+        "meet_spinner": "Prepisujem nahrávku a extrahujem rozhodnutia a úlohy...",
+        "meet_push_todo_btn": "✅ Pridať úlohy do aktívneho rozhovoru",
+        "meet_pushed_ok": "Úlohy boli pridané do checklistu aktívneho rozhovoru.",
+        "pl_tab_bi": "📊 Excel/CSV Analýza",
+        "bi_desc": "Nahrajte .csv alebo .xlsx tabuľku — okamžite uvidíte štatistiky, grafy a môžete sa pýtať ľudskou rečou.",
+        "bi_up_lbl": "Dátová tabuľka (.csv, .xlsx)",
+        "bi_q_lbl": "Otázka k dátam (napr. Trendy, anomálie, TOP položky)",
+        "bi_run_btn": "📊 Analyzovať dáta",
+        "bi_spinner": "Analyzujem stĺpce, korelácie a anomálie...",
+        "bi_rows_lbl": "Riadky",
+        "bi_cols_lbl": "Stĺpce",
+        "bi_miss_lbl": "Chýbajúce",
+        "pl_tab_roundtable": "🗣️ Porada AI",
+        "rt_desc": "Vyberte 2 až 4 expertov — rozoberú váš nápad z viacerých uhlov pohľadu a vytvoria víťazný plán.",
+        "rt_personas_lbl": "Účastníci porady (2–4 roly)",
+        "rt_topic_lbl": "Téma alebo problém na poradu",
+        "rt_run_btn": "🗣️ Spustiť poradu expertov",
+        "rt_spinner": "Experti diskutujú a hľadajú riešenie...",
+        "rt_send_chat_btn": "💬 Preniesť závery do nového rozhovoru",
+        "pl_tab_planner": "📅 Plánovač (.ics)",
+        "plan_desc": "Zadajte cieľ a dátum štartu — Vesper zostaví harmonogram s míľnikmi, Gantt diagramom a súborom .ics pre kalendár.",
+        "plan_goal_lbl": "Cieľ projektu a obmedzenia",
+        "plan_start_lbl": "Dátum štartu",
+        "plan_weeks_lbl": "Trvanie (týždne)",
+        "plan_run_btn": "📅 Vytvoriť harmonogram",
+        "plan_spinner": "Plánujem fázy, míľniky a termíny...",
+        "plan_dl_ics": "Stiahnuť do kalendára (.ics)",
+        "pl_tab_study": "🧠 Štúdium",
+        "study_desc": "Vložte poznámky alebo nahrajte dokument — Vesper vytvorí interaktívne kartičky s adaptívnym precvičovaním.",
+        "study_up_lbl": "Študijný materiál (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Alebo vložte poznámky / učivo",
+        "study_run_btn": "🧠 Vygenerovať kartičky",
+        "study_spinner": "Vytváram pamäťové kartičky...",
+        "study_flip_btn": "👁️ Ukázať / Skryť odpoveď",
+        "study_know_btn": "✅ Viem",
+        "study_again_btn": "🔁 Ešte precvičiť",
+        "study_only_todo": "Skúšať len neovládané",
+        "study_reset_btn": "🔄 Resetovať pokrok",
+        "study_all_done": "🎉 Všetky kartičky v tomto balíku ovládaš!",
+        "pl_tab_decision": "⚖️ Rozhodnutia",
+        "dec_desc": "Porovnajte možnosti cez váženú bodovaciu maticu a 3 scenáre (optimistický, reálny, krízový).",
+        "dec_problem_lbl": "Čo sa rozhodujete vybrať?",
+        "dec_options_lbl": "Možnosti (oddelené čiarkou alebo po riadkoch)",
+        "dec_criteria_lbl": "Dôležité kritériá (napr. Cena, Kvalita, Riziko)",
+        "dec_run_btn": "⚖️ Vyhodnotiť možnosti",
+        "dec_spinner": "Počítam bodovanie a modelujem scenáre...",
+        "pl_tab_reply": "✉️ Odpovede",
+        "rep_desc": "Vložte prijatý e-mail, správu alebo screenshot — jedným klikom dostanete 3 hotové odpovede v rôznych tónoch.",
+        "rep_up_lbl": "Screenshot správy (nepovinné)",
+        "rep_ta_lbl": "Text prijatého e-mailu / správy",
+        "rep_goal_lbl": "Čo chcete dosiahnuť (nepovinné)",
+        "rep_run_btn": "✉️ Pripraviť 3 odpovede",
+        "rep_spinner": "Pripravujem 3 varianty odpovede...",
+        "pl_tab_watch": "🌐 Sledovač webov",
+        "watch_desc": "Sledujte zmeny na vybraných stránkach (cenníky, konkurencia, zákony) oproti poslednej uloženej snímke.",
+        "watch_name_lbl": "Názov sledovania",
+        "watch_url_lbl": "Verejná URL adresa (https://...)",
+        "watch_add_btn": "Pridať stránku",
+        "watch_check_btn": "🔍 Skontrolovať zmeny",
+        "watch_spinner": "Sťahujem stránku a porovnávam rozdiely...",
+        "watch_empty": "Zatiaľ nesledujete žiadnu stránku.",
+        "watch_init_snap": "Prvá snímka uložená. Pri ďalšej kontrole uvidíte presné rozdiely.",
+        "watch_no_diff": "Žiadna zmena od poslednej kontroly.",
+        "brand_title": "🎨 Firemný Brand Kit",
+        "brand_desc": "Nastavte farby, tón a štýl značky — Vesper ich použije pri tvorbe webov, SVG a prezentácií.",
+        "brand_enable_lbl": "Používať Brand Kit v odpovediach a Štúdiu",
+        "brand_name_lbl": "Názov značky",
+        "brand_primary_lbl": "Primárna farba",
+        "brand_accent_lbl": "Akcentová farba",
+        "brand_tone_lbl": "Tón a štýl značky",
+        "brand_logo_lbl": "Logo/ukážka pre vytiahnutie farieb (nepovinné)",
+        "brand_extract_btn": "🎨 Vytiahnuť farby a tón z obrázka",
     },
     "en": {
         "new_chat": "New thread",
@@ -1192,6 +1280,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Write a clean Python script for summarizing CSV reports automatically.",
         "hero_sugg_4": "☀️ Web news",
         "hero_sugg_4_prompt": "Search and summarize the most important AI and economic news from the last 24 hours with verified links.",
+        "pl_cat_create": "✨ Prompts & Creation",
+        "pl_cat_docs": "📊 Docs, Data & Web",
+        "pl_cat_strategy": "🧠 Strategy, Plans & Study",
+        "pl_tab_slides": "🎞️ Presentations",
+        "slides_desc": "Enter a topic or source notes — Vesper builds a full presentation with speaker notes and PowerPoint (.pptx) export.",
+        "slides_topic_lbl": "Topic, goal, or source text",
+        "slides_count_lbl": "Slide count",
+        "slides_run_btn": "🎞️ Create Presentation",
+        "slides_spinner": "Building slide deck structure and speaker notes...",
+        "slides_dl_pptx": "Download (.pptx)",
+        "slides_notes_lbl": "Speaker notes",
+        "pl_tab_meeting": "🎙️ Meetings",
+        "meet_desc": "Upload audio (.mp3, .wav, .m4a) or record via mic — Vesper extracts transcript, decisions, tasks, and follow-up email.",
+        "meet_up_lbl": "Meeting / lecture audio file",
+        "meet_mic_lbl": "Or record directly via microphone",
+        "meet_run_btn": "🎙️ Analyze Meeting",
+        "meet_spinner": "Transcribing audio and extracting decisions & tasks...",
+        "meet_push_todo_btn": "✅ Add tasks to active thread",
+        "meet_pushed_ok": "Tasks added to the active thread checklist.",
+        "pl_tab_bi": "📊 Excel/CSV BI",
+        "bi_desc": "Upload a .csv or .xlsx table — inspect instant stats, charts, and ask questions in plain language.",
+        "bi_up_lbl": "Data table (.csv, .xlsx)",
+        "bi_q_lbl": "Question about the data (trends, anomalies, top items...)",
+        "bi_run_btn": "📊 Analyze Data",
+        "bi_spinner": "Analyzing columns, correlations, and anomalies...",
+        "bi_rows_lbl": "Rows",
+        "bi_cols_lbl": "Columns",
+        "bi_miss_lbl": "Missing",
+        "pl_tab_roundtable": "🗣️ AI Roundtable",
+        "rt_desc": "Pick 2 to 4 expert personas — they debate your idea from multiple angles and synthesize a winning plan.",
+        "rt_personas_lbl": "Panelists (2–4 personas)",
+        "rt_topic_lbl": "Topic or challenge to debate",
+        "rt_run_btn": "🗣️ Start AI Roundtable",
+        "rt_spinner": "Experts are debating and synthesizing recommendations...",
+        "rt_send_chat_btn": "💬 Send summary to new chat",
+        "pl_tab_planner": "📅 Planner (.ics)",
+        "plan_desc": "Enter goal and start date — Vesper builds a phased roadmap, Gantt chart, and .ics calendar file.",
+        "plan_goal_lbl": "Project goal and constraints",
+        "plan_start_lbl": "Start date",
+        "plan_weeks_lbl": "Duration (weeks)",
+        "plan_run_btn": "📅 Build Roadmap",
+        "plan_spinner": "Planning phases, milestones, and dates...",
+        "plan_dl_ics": "Download Calendar (.ics)",
+        "pl_tab_study": "🧠 Study Arena",
+        "study_desc": "Paste notes or upload a document — Vesper creates interactive flashcards with adaptive review.",
+        "study_up_lbl": "Study material (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Or paste study notes",
+        "study_run_btn": "🧠 Generate Flashcards",
+        "study_spinner": "Generating flashcards...",
+        "study_flip_btn": "👁️ Show / Hide Answer",
+        "study_know_btn": "✅ Got it",
+        "study_again_btn": "🔁 Practice again",
+        "study_only_todo": "Only unmastered cards",
+        "study_reset_btn": "🔄 Reset progress",
+        "study_all_done": "🎉 You mastered every card in this deck!",
+        "pl_tab_decision": "⚖️ Decision Lab",
+        "dec_desc": "Compare options with a weighted scoring matrix and 3 scenarios (best, base, worst case).",
+        "dec_problem_lbl": "What decision are you making?",
+        "dec_options_lbl": "Options (comma or newline separated)",
+        "dec_criteria_lbl": "Key criteria (e.g. Cost, Quality, Risk)",
+        "dec_run_btn": "⚖️ Evaluate Options",
+        "dec_spinner": "Scoring options and modeling scenarios...",
+        "pl_tab_reply": "✉️ Smart Reply",
+        "rep_desc": "Paste an incoming email, message, or screenshot — get 3 ready-to-send replies in distinct tones.",
+        "rep_up_lbl": "Message screenshot (optional)",
+        "rep_ta_lbl": "Incoming email / message text",
+        "rep_goal_lbl": "Desired outcome (optional)",
+        "rep_run_btn": "✉️ Draft 3 Replies",
+        "rep_spinner": "Drafting 3 tailored replies...",
+        "pl_tab_watch": "🌐 Web Watch",
+        "watch_desc": "Track changes on watched pages (pricing, competitors, regulations) against the last saved snapshot.",
+        "watch_name_lbl": "Watch title",
+        "watch_url_lbl": "Public URL (https://...)",
+        "watch_add_btn": "Add page",
+        "watch_check_btn": "🔍 Check Changes",
+        "watch_spinner": "Fetching page and comparing diffs...",
+        "watch_empty": "No watched pages yet.",
+        "watch_init_snap": "Initial snapshot saved. Next check will highlight exact changes.",
+        "watch_no_diff": "No changes since the last check.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Configure brand colors, tone, and style — Vesper applies them to HTML/SVG Studio outputs and slide decks.",
+        "brand_enable_lbl": "Apply Brand Kit in replies & Studio",
+        "brand_name_lbl": "Brand name",
+        "brand_primary_lbl": "Primary color",
+        "brand_accent_lbl": "Accent color",
+        "brand_tone_lbl": "Brand voice & style",
+        "brand_logo_lbl": "Upload logo/sample to auto-extract colors (optional)",
+        "brand_extract_btn": "🎨 Extract colors & tone from image",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1448,7 +1624,95 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3": "🐍 Python skript",
         "hero_sugg_3_prompt": "/kod Napiš čistý Python skript pro automatické zpracování a sumarizaci CSV reportů.",
         "hero_sugg_4": "☀️ Zprávy (Web)",
-        "hero_sugg_4_prompt": "Vyhledej a shrň nejdůležitější zprávy za posledních 24 hodin v oblasti AI a ekonomiky s ověřenými odkazy.",
+        "hero_sugg_4_prompt": "Vyhledej a shrň nejdůležitější zprávy za posledných 24 hodin v oblasti AI a ekonomiky s ověřenými odkazy.",
+        "pl_cat_create": "✨ Prompty & Tvorba",
+        "pl_cat_docs": "📊 Dokumenty, Data & Web",
+        "pl_cat_strategy": "🧠 Strategie, Plány & Studium",
+        "pl_tab_slides": "🎞️ Prezentace",
+        "slides_desc": "Zadejte téma nebo text — Vesper vytvoří prezentaci s náhledem, poznámkami řečníka a exportem do PowerPointu (.pptx).",
+        "slides_topic_lbl": "Téma, cíl nebo text podkladu",
+        "slides_count_lbl": "Počet slidů",
+        "slides_run_btn": "🎞️ Vytvořit prezentaci",
+        "slides_spinner": "Připravuji strukturu slidů a poznámky řečníka...",
+        "slides_dl_pptx": "Stáhnout (.pptx)",
+        "slides_notes_lbl": "Poznámky řečníka",
+        "pl_tab_meeting": "🎙️ Schůzky",
+        "meet_desc": "Nahrajte audio (.mp3, .wav, .m4a) nebo mikrofonem — Vesper vytvoří zápis, rozhodnutí, úkoly a follow-up e-mail.",
+        "meet_up_lbl": "Audio záznam schůzky / přednášky",
+        "meet_mic_lbl": "Nebo nahrajte přímo přes mikrofon",
+        "meet_run_btn": "🎙️ Analyzovat schůzku",
+        "meet_spinner": "Přepisuji nahrávku a extrahuji rozhodnutí a úkoly...",
+        "meet_push_todo_btn": "✅ Přidat úkoly do aktivního chatu",
+        "meet_pushed_ok": "Úkoly byly přidány do checklistu aktivního chatu.",
+        "pl_tab_bi": "📊 Excel/CSV Analýza",
+        "bi_desc": "Nahrajte .csv nebo .xlsx tabulku — ihned uvidíte statistiky, grafy a můžete se ptát lidskou řečí.",
+        "bi_up_lbl": "Datová tabulka (.csv, .xlsx)",
+        "bi_q_lbl": "Otázka k datům (trendy, anomálie, TOP položky)",
+        "bi_run_btn": "📊 Analyzovat data",
+        "bi_spinner": "Analyzuji sloupce, korelace a anomálie...",
+        "bi_rows_lbl": "Řádky",
+        "bi_cols_lbl": "Sloupce",
+        "bi_miss_lbl": "Chybějící",
+        "pl_tab_roundtable": "🗣️ Porada AI",
+        "rt_desc": "Vyberte 2 až 4 experty — rozeberou váš nápad z více pohledů a vytvoří vítězný plán.",
+        "rt_personas_lbl": "Účastníci porady (2–4 role)",
+        "rt_topic_lbl": "Téma nebo problém k poradě",
+        "rt_run_btn": "🗣️ Spustit poradu expertů",
+        "rt_spinner": "Experti diskutují a hledají řešení...",
+        "rt_send_chat_btn": "💬 Přenést závěry do nového chatu",
+        "pl_tab_planner": "📅 Plánovač (.ics)",
+        "plan_desc": "Zadejte cíl a datum startu — Vesper sestaví harmonogram s milníky, Gantt diagramem a souborem .ics do kalendáře.",
+        "plan_goal_lbl": "Cíl projektu a omezení",
+        "plan_start_lbl": "Datum startu",
+        "plan_weeks_lbl": "Trvání (týdny)",
+        "plan_run_btn": "📅 Vytvořit harmonogram",
+        "plan_spinner": "Plánuji fáze, milníky a termíny...",
+        "plan_dl_ics": "Stáhnout do kalendáře (.ics)",
+        "pl_tab_study": "🧠 Studium",
+        "study_desc": "Vložte poznámky nebo nahrajte dokument — Vesper vytvoří interaktivní kartičky s adaptivním procvičováním.",
+        "study_up_lbl": "Studijní materiál (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Nebo vložte poznámky / učivo",
+        "study_run_btn": "🧠 Vygenerovat kartičky",
+        "study_spinner": "Vytvářím paměťové kartičky...",
+        "study_flip_btn": "👁️ Ukázat / Skrýt odpověď",
+        "study_know_btn": "✅ Umím",
+        "study_again_btn": "🔁 Ještě procvičit",
+        "study_only_todo": "Zkoušet jen neovládané",
+        "study_reset_btn": "🔄 Resetovat pokrok",
+        "study_all_done": "🎉 Všechny kartičky v tomto balíku už umíš!",
+        "pl_tab_decision": "⚖️ Rozhodování",
+        "dec_desc": "Porovnejte možnosti pomocí vážené bodovací matice a 3 scénářů (optimistický, reálný, krizový).",
+        "dec_problem_lbl": "Co se rozhodujete vybrat?",
+        "dec_options_lbl": "Možnosti (oddělené čárkou nebo po řádcích)",
+        "dec_criteria_lbl": "Důležitá kritéria (např. Cena, Kvalita, Riziko)",
+        "dec_run_btn": "⚖️ Vyhodnotit možnosti",
+        "dec_spinner": "Počítám bodování a modeluji scénáře...",
+        "pl_tab_reply": "✉️ Odpovědi",
+        "rep_desc": "Vložte přijatý e-mail, zprávu nebo screenshot — jedním kliknutím získáte 3 hotové odpovědi v různých tónech.",
+        "rep_up_lbl": "Screenshot zprávy (volitelné)",
+        "rep_ta_lbl": "Text přijatého e-mailu / zprávy",
+        "rep_goal_lbl": "Čeho chcete dosáhnout (volitelné)",
+        "rep_run_btn": "✉️ Připravit 3 odpovědi",
+        "rep_spinner": "Připravuji 3 varianty odpovědi...",
+        "pl_tab_watch": "🌐 Sledovač webů",
+        "watch_desc": "Sledujte změny na vybraných stránkách (ceníky, konkurence, zákony) oproti poslední uložené verzi.",
+        "watch_name_lbl": "Název sledování",
+        "watch_url_lbl": "Veřejná URL adresa (https://...)",
+        "watch_add_btn": "Přidat stránku",
+        "watch_check_btn": "🔍 Zkontrolovat změny",
+        "watch_spinner": "Stahuji stránku a porovnávám rozdíly...",
+        "watch_empty": "Zatím nesledujete žádnou stránku.",
+        "watch_init_snap": "První snímek uložen. Při příští kontrole uvidíte přesné rozdíly.",
+        "watch_no_diff": "Žádná změna od poslední kontroly.",
+        "brand_title": "🎨 Firemní Brand Kit",
+        "brand_desc": "Nastavte barvy, tón a styl značky — Vesper je použije při tvorbě webů, SVG a prezentací.",
+        "brand_enable_lbl": "Používat Brand Kit v odpovědích a Studiu",
+        "brand_name_lbl": "Název značky",
+        "brand_primary_lbl": "Primární barva",
+        "brand_accent_lbl": "Akcentová barva",
+        "brand_tone_lbl": "Tón a styl značky",
+        "brand_logo_lbl": "Logo/ukázka pro vytažení barev (volitelné)",
+        "brand_extract_btn": "🎨 Vytáhnout barvy a tón z obrázku",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -1706,6 +1970,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Schreibe ein sauberes Python-Skript zur automatischen Zusammenfassung von CSV-Berichten.",
         "hero_sugg_4": "☀️ Web-News",
         "hero_sugg_4_prompt": "Suche und fasse die wichtigsten KI- und Wirtschaftsnachrichten der letzten 24 Stunden mit Quellen zusammen.",
+        "pl_cat_create": "✨ Prompts & Erstellung",
+        "pl_cat_docs": "📊 Doku, Daten & Web",
+        "pl_cat_strategy": "🧠 Strategie, Pläne & Lernen",
+        "pl_tab_slides": "🎞️ Präsentationen",
+        "slides_desc": "Thema oder Notizen eingeben — Vesper erstellt eine Präsentation mit Sprechernotizen und PowerPoint-Export (.pptx).",
+        "slides_topic_lbl": "Thema, Ziel oder Quelltext",
+        "slides_count_lbl": "Folienanzahl",
+        "slides_run_btn": "🎞️ Präsentation erstellen",
+        "slides_spinner": "Erstelle Folienstruktur und Sprechernotizen...",
+        "slides_dl_pptx": "Herunterladen (.pptx)",
+        "slides_notes_lbl": "Sprechernotizen",
+        "pl_tab_meeting": "🎙️ Meetings",
+        "meet_desc": "Audio (.mp3, .wav, .m4a) hochladen oder aufnehmen — Vesper erstellt Transkript, Beschlüsse, Aufgaben & Follow-up-Mail.",
+        "meet_up_lbl": "Meeting- / Vorlesungs-Audio",
+        "meet_mic_lbl": "Oder direkt über Mikrofon aufnehmen",
+        "meet_run_btn": "🎙️ Meeting analysieren",
+        "meet_spinner": "Transkribiere Audio und extrahiere Aufgaben...",
+        "meet_push_todo_btn": "✅ Aufgaben in aktiven Chat übernehmen",
+        "meet_pushed_ok": "Aufgaben zur Checkliste des aktiven Chats hinzugefügt.",
+        "pl_tab_bi": "📊 Excel/CSV BI",
+        "bi_desc": "CSV- oder XLSX-Tabelle hochladen — sofort Statistiken, Diagramme sehen und Fragen stellen.",
+        "bi_up_lbl": "Datentabelle (.csv, .xlsx)",
+        "bi_q_lbl": "Frage zu den Daten (Trends, Anomalien...)",
+        "bi_run_btn": "📊 Daten analysieren",
+        "bi_spinner": "Analysiere Spalten, Korrelationen und Anomalien...",
+        "bi_rows_lbl": "Zeilen",
+        "bi_cols_lbl": "Spalten",
+        "bi_miss_lbl": "Fehlend",
+        "pl_tab_roundtable": "🗣️ KI-Expertenrunde",
+        "rt_desc": "Wähle 2 bis 4 Rollen — sie debattieren deine Idee aus verschiedenen Blickwinkeln und erstellen einen Plan.",
+        "rt_personas_lbl": "Teilnehmer (2–4 Rollen)",
+        "rt_topic_lbl": "Thema oder Herausforderung",
+        "rt_run_btn": "🗣️ Expertenrunde starten",
+        "rt_spinner": "Experten diskutieren und erstellen einen Aktionsplan...",
+        "rt_send_chat_btn": "💬 Fazit in neuen Chat übernehmen",
+        "pl_tab_planner": "📅 Planer (.ics)",
+        "plan_desc": "Ziel und Startdatum eingeben — Vesper erstellt Meilensteine, Gantt-Diagramm und .ics-Kalenderdatei.",
+        "plan_goal_lbl": "Projektziel und Rahmenbedingungen",
+        "plan_start_lbl": "Startdatum",
+        "plan_weeks_lbl": "Dauer (Wochen)",
+        "plan_run_btn": "📅 Zeitplan erstellen",
+        "plan_spinner": "Plane Phasen, Meilensteine und Termine...",
+        "plan_dl_ics": "Kalender herunterladen (.ics)",
+        "pl_tab_study": "🧠 Lernarena",
+        "study_desc": "Notizen einfügen oder Dokument hochladen — Vesper erstellt interaktive Lernkarten.",
+        "study_up_lbl": "Lernmaterial (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Oder Lernnotizen einfügen",
+        "study_run_btn": "🧠 Lernkarten generieren",
+        "study_spinner": "Erstelle Lernkarten...",
+        "study_flip_btn": "👁️ Antwort zeigen / verbergen",
+        "study_know_btn": "✅ Gewusst",
+        "study_again_btn": "🔁 Noch üben",
+        "study_only_todo": "Nur ungelöste Karten",
+        "study_reset_btn": "🔄 Fortschritt zurücksetzen",
+        "study_all_done": "🎉 Alle Karten in diesem Stapel gemeistert!",
+        "pl_tab_decision": "⚖️ Entscheidungslabor",
+        "dec_desc": "Vergleiche Optionen mit gewichteter Bewertungsmatrix und 3 Szenarien.",
+        "dec_problem_lbl": "Welche Entscheidung triffst du?",
+        "dec_options_lbl": "Optionen (Komma oder Zeilenumbruch)",
+        "dec_criteria_lbl": "Wichtige Kriterien (z.B. Preis, Qualität, Risiko)",
+        "dec_run_btn": "⚖️ Optionen bewerten",
+        "dec_spinner": "Berechne Punktzahl und Szenarien...",
+        "pl_tab_reply": "✉️ Smart-Antwort",
+        "rep_desc": "E-Mail, Nachricht oder Screenshot einfügen — 3 fertige Antworten in verschiedenen Tönen erhalten.",
+        "rep_up_lbl": "Nachrichten-Screenshot (optional)",
+        "rep_ta_lbl": "Empfangener E-Mail- / Nachrichtentext",
+        "rep_goal_lbl": "Gewünschtes Ziel (optional)",
+        "rep_run_btn": "✉️ 3 Antworten erstellen",
+        "rep_spinner": "Erstelle 3 Antwortvarianten...",
+        "pl_tab_watch": "🌐 Web-Wächter",
+        "watch_desc": "Überwache Änderungen auf gewählten Webseiten im Vergleich zum letzten Snapshot.",
+        "watch_name_lbl": "Name der Überwachung",
+        "watch_url_lbl": "Öffentliche URL (https://...)",
+        "watch_add_btn": "Seite hinzufügen",
+        "watch_check_btn": "🔍 Änderungen prüfen",
+        "watch_spinner": "Lade Seite und vergleiche Unterschiede...",
+        "watch_empty": "Noch keine überwachten Seiten.",
+        "watch_init_snap": "Erster Snapshot gespeichert. Beim nächsten Check siehst du genaue Änderungen.",
+        "watch_no_diff": "Keine Änderungen seit der letzten Prüfung.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Markenfarben, Tonfall und Stil festlegen — Vesper nutzt sie im Studio und bei Präsentationen.",
+        "brand_enable_lbl": "Brand Kit in Antworten & Studio verwenden",
+        "brand_name_lbl": "Markenname",
+        "brand_primary_lbl": "Primärfarbe",
+        "brand_accent_lbl": "Akzentfarbe",
+        "brand_tone_lbl": "Markenton & Stil",
+        "brand_logo_lbl": "Logo/Beispiel für Farbextraktion hochladen (optional)",
+        "brand_extract_btn": "🎨 Farben & Ton aus Bild extrahieren",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -1963,6 +2315,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Escribe un script en Python limpio para resumir informes CSV automáticamente.",
         "hero_sugg_4": "☀️ Noticias Web",
         "hero_sugg_4_prompt": "Busca y resume las noticias más importantes de IA y economía de las últimas 24 horas con enlaces.",
+        "pl_cat_create": "✨ Prompts y Creación",
+        "pl_cat_docs": "📊 Docs, Datos y Web",
+        "pl_cat_strategy": "🧠 Estrategia, Planes y Estudio",
+        "pl_tab_slides": "🎞️ Presentaciones",
+        "slides_desc": "Introduce tema o notas — Vesper crea presentaciones con notas del orador y exportación .pptx.",
+        "slides_topic_lbl": "Tema, objetivo o texto base",
+        "slides_count_lbl": "Número de diapositivas",
+        "slides_run_btn": "🎞️ Crear presentación",
+        "slides_spinner": "Generando diapositivas y notas...",
+        "slides_dl_pptx": "Descargar (.pptx)",
+        "slides_notes_lbl": "Notas del orador",
+        "pl_tab_meeting": "🎙️ Reuniones",
+        "meet_desc": "Sube audio (.mp3, .wav, .m4a) o graba por micrófono — obtén transcripción, decisiones, tareas y correo.",
+        "meet_up_lbl": "Archivo de audio de reunión",
+        "meet_mic_lbl": "O graba directamente con micrófono",
+        "meet_run_btn": "🎙️ Analizar reunión",
+        "meet_spinner": "Transcribiendo audio y extrayendo tareas...",
+        "meet_push_todo_btn": "✅ Añadir tareas al chat activo",
+        "meet_pushed_ok": "Tareas añadidas al checklist del chat activo.",
+        "pl_tab_bi": "📊 Análisis Excel/CSV",
+        "bi_desc": "Sube .csv o .xlsx — consulta métricas, gráficos y haz preguntas en lenguaje natural.",
+        "bi_up_lbl": "Tabla de datos (.csv, .xlsx)",
+        "bi_q_lbl": "Pregunta sobre los datos",
+        "bi_run_btn": "📊 Analizar datos",
+        "bi_spinner": "Analizando columnas y anomalías...",
+        "bi_rows_lbl": "Filas",
+        "bi_cols_lbl": "Columnas",
+        "bi_miss_lbl": "Faltantes",
+        "pl_tab_roundtable": "🗣️ Mesa Redonda IA",
+        "rt_desc": "Elige 2 a 4 expertos — debaten tu idea desde varios ángulos y crean un plan final.",
+        "rt_personas_lbl": "Participantes (2–4 roles)",
+        "rt_topic_lbl": "Tema o reto",
+        "rt_run_btn": "🗣️ Iniciar Mesa Redonda",
+        "rt_spinner": "Los expertos están debatiendo...",
+        "rt_send_chat_btn": "💬 Enviar resumen a nuevo chat",
+        "pl_tab_planner": "📅 Planificador (.ics)",
+        "plan_desc": "Indica objetivo y fecha de inicio — genera hitos, diagrama Gantt y archivo .ics.",
+        "plan_goal_lbl": "Objetivo del proyecto",
+        "plan_start_lbl": "Fecha de inicio",
+        "plan_weeks_lbl": "Duración (semanas)",
+        "plan_run_btn": "📅 Crear plan",
+        "plan_spinner": "Planificando fases y fechas...",
+        "plan_dl_ics": "Descargar calendario (.ics)",
+        "pl_tab_study": "🧠 Estudio",
+        "study_desc": "Pega apuntes o sube un documento — genera tarjetas interactivas.",
+        "study_up_lbl": "Material de estudio (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "O pega tus apuntes",
+        "study_run_btn": "🧠 Generar tarjetas",
+        "study_spinner": "Generando tarjetas de estudio...",
+        "study_flip_btn": "👁️ Mostrar / Ocultar respuesta",
+        "study_know_btn": "✅ Lo sé",
+        "study_again_btn": "🔁 Repasar",
+        "study_only_todo": "Solo pendientes",
+        "study_reset_btn": "🔄 Reiniciar progreso",
+        "study_all_done": "🎉 ¡Dominas todas las tarjetas!",
+        "pl_tab_decision": "⚖️ Laboratorio Decisión",
+        "dec_desc": "Compara opciones con matriz ponderada y 3 escenarios.",
+        "dec_problem_lbl": "¿Qué decisión estás tomando?",
+        "dec_options_lbl": "Opciones (coma o línea nueva)",
+        "dec_criteria_lbl": "Criterios clave (ej. Precio, Calidad, Riesgo)",
+        "dec_run_btn": "⚖️ Evaluar opciones",
+        "dec_spinner": "Calculando puntuación y escenarios...",
+        "pl_tab_reply": "✉️ Respuestas",
+        "rep_desc": "Pega un correo, mensaje o captura — obtén 3 respuestas listas en distintos tonos.",
+        "rep_up_lbl": "Captura del mensaje (opcional)",
+        "rep_ta_lbl": "Texto recibido",
+        "rep_goal_lbl": "Objetivo deseado (opcional)",
+        "rep_run_btn": "✉️ Redactar 3 respuestas",
+        "rep_spinner": "Redactando 3 variantes...",
+        "pl_tab_watch": "🌐 Monitor Web",
+        "watch_desc": "Vigila cambios en páginas públicas frente a la última captura guardada.",
+        "watch_name_lbl": "Nombre del monitor",
+        "watch_url_lbl": "URL pública (https://...)",
+        "watch_add_btn": "Añadir página",
+        "watch_check_btn": "🔍 Comprobar cambios",
+        "watch_spinner": "Descargando y comparando diferencias...",
+        "watch_empty": "Aún no hay páginas vigiladas.",
+        "watch_init_snap": "Primera captura guardada.",
+        "watch_no_diff": "Sin cambios desde la última comprobación.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Configura colores, tono y estilo de marca para Estudio y presentaciones.",
+        "brand_enable_lbl": "Usar Brand Kit en respuestas y Estudio",
+        "brand_name_lbl": "Nombre de marca",
+        "brand_primary_lbl": "Color primario",
+        "brand_accent_lbl": "Color acento",
+        "brand_tone_lbl": "Tono y estilo",
+        "brand_logo_lbl": "Subir logo/muestra para extraer colores (opcional)",
+        "brand_extract_btn": "🎨 Extraer colores y tono de imagen",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -2220,6 +2660,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Écris un script Python propre pour résumer automatiquement des rapports CSV.",
         "hero_sugg_4": "☀️ Actualités Web",
         "hero_sugg_4_prompt": "Recherche et résume les actualités IA et économie des dernières 24h avec sources vérifiées.",
+        "pl_cat_create": "✨ Prompts & Création",
+        "pl_cat_docs": "📊 Docs, Données & Web",
+        "pl_cat_strategy": "🧠 Stratégie, Plans & Étude",
+        "pl_tab_slides": "🎞️ Présentations",
+        "slides_desc": "Saisissez un sujet ou texte — Vesper crée des diapositives avec notes et export PowerPoint (.pptx).",
+        "slides_topic_lbl": "Sujet, objectif ou texte source",
+        "slides_count_lbl": "Nombre de diapositives",
+        "slides_run_btn": "🎞️ Créer la présentation",
+        "slides_spinner": "Génération des diapositives et notes...",
+        "slides_dl_pptx": "Télécharger (.pptx)",
+        "slides_notes_lbl": "Notes de l'orateur",
+        "pl_tab_meeting": "🎙️ Réunions",
+        "meet_desc": "Importez un audio (.mp3, .wav, .m4a) ou enregistrez — Vesper extrait transcription, décisions et tâches.",
+        "meet_up_lbl": "Audio de réunion / cours",
+        "meet_mic_lbl": "Ou enregistrer au micro",
+        "meet_run_btn": "🎙️ Analyser la réunion",
+        "meet_spinner": "Transcription et extraction des tâches...",
+        "meet_push_todo_btn": "✅ Ajouter tâches au chat actif",
+        "meet_pushed_ok": "Tâches ajoutées à la check-list du chat actif.",
+        "pl_tab_bi": "📊 Analyse Excel/CSV",
+        "bi_desc": "Importez un fichier .csv ou .xlsx — statistiques, graphiques et questions en langage naturel.",
+        "bi_up_lbl": "Tableau de données (.csv, .xlsx)",
+        "bi_q_lbl": "Question sur les données",
+        "bi_run_btn": "📊 Analyser les données",
+        "bi_spinner": "Analyse des colonnes et anomalies...",
+        "bi_rows_lbl": "Lignes",
+        "bi_cols_lbl": "Colonnes",
+        "bi_miss_lbl": "Manquants",
+        "pl_tab_roundtable": "🗣️ Table Ronde IA",
+        "rt_desc": "Choisissez 2 à 4 experts — ils débattent votre idée et rédigent un plan d'action.",
+        "rt_personas_lbl": "Participants (2–4 rôles)",
+        "rt_topic_lbl": "Sujet ou défi",
+        "rt_run_btn": "🗣️ Lancer la Table Ronde",
+        "rt_spinner": "Les experts débattent...",
+        "rt_send_chat_btn": "💬 Envoyer vers un nouveau chat",
+        "pl_tab_planner": "📅 Planificateur (.ics)",
+        "plan_desc": "Indiquez objectif et date de début — jalons, diagramme Gantt et fichier calendrier .ics.",
+        "plan_goal_lbl": "Objectif du projet",
+        "plan_start_lbl": "Date de début",
+        "plan_weeks_lbl": "Durée (semaines)",
+        "plan_run_btn": "📅 Créer le planning",
+        "plan_spinner": "Planification des phases et dates...",
+        "plan_dl_ics": "Télécharger calendrier (.ics)",
+        "pl_tab_study": "🧠 Étude",
+        "study_desc": "Collez des notes ou importez un document — crée des cartes mémoire interactives.",
+        "study_up_lbl": "Support d'étude (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Ou collez vos notes",
+        "study_run_btn": "🧠 Générer les cartes",
+        "study_spinner": "Génération des cartes mémoire...",
+        "study_flip_btn": "👁️ Afficher / Masquer réponse",
+        "study_know_btn": "✅ Je sais",
+        "study_again_btn": "🔁 À revoir",
+        "study_only_todo": "Uniquement non maîtrisées",
+        "study_reset_btn": "🔄 Réinitialiser",
+        "study_all_done": "🎉 Toutes les cartes sont maîtrisées !",
+        "pl_tab_decision": "⚖️ Labo Décision",
+        "dec_desc": "Comparez les options avec une matrice pondérée et 3 scénarios.",
+        "dec_problem_lbl": "Quelle décision prenez-vous ?",
+        "dec_options_lbl": "Options (virgule ou retour ligne)",
+        "dec_criteria_lbl": "Critères clés (ex. Prix, Qualité, Risque)",
+        "dec_run_btn": "⚖️ Évaluer les options",
+        "dec_spinner": "Calcul des scores et scénarios...",
+        "pl_tab_reply": "✉️ Réponses",
+        "rep_desc": "Collez un e-mail, message ou capture — obtenez 3 réponses prêtes selon le ton.",
+        "rep_up_lbl": "Capture d'écran (optionnel)",
+        "rep_ta_lbl": "Texte reçu",
+        "rep_goal_lbl": "Objectif souhaité (optionnel)",
+        "rep_run_btn": "✉️ Rédiger 3 réponses",
+        "rep_spinner": "Rédaction de 3 variantes...",
+        "pl_tab_watch": "🌐 Veille Web",
+        "watch_desc": "Surveillez les changements sur des pages publiques par rapport à la dernière capture.",
+        "watch_name_lbl": "Nom de la veille",
+        "watch_url_lbl": "URL publique (https://...)",
+        "watch_add_btn": "Ajouter la page",
+        "watch_check_btn": "🔍 Vérifier changements",
+        "watch_spinner": "Récupération et comparaison...",
+        "watch_empty": "Aucune page surveillée.",
+        "watch_init_snap": "Première capture enregistrée.",
+        "watch_no_diff": "Aucun changement détecté.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Configurez couleurs, ton et style de marque pour le Studio et les présentations.",
+        "brand_enable_lbl": "Appliquer Brand Kit dans le chat & Studio",
+        "brand_name_lbl": "Nom de la marque",
+        "brand_primary_lbl": "Couleur principale",
+        "brand_accent_lbl": "Couleur d'accent",
+        "brand_tone_lbl": "Ton et style",
+        "brand_logo_lbl": "Logo/aperçu pour extraire les couleurs (optionnel)",
+        "brand_extract_btn": "🎨 Extraire couleurs & ton de l'image",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -2477,6 +3005,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Napisz czysty skrypt Python do automatycznego podsumowywania raportów CSV.",
         "hero_sugg_4": "☀️ Wiadomości Web",
         "hero_sugg_4_prompt": "Wyszukaj i podsumuj najważniejsze wiadomości AI i gospodarcze z ostatnich 24h wraz z linkami.",
+        "pl_cat_create": "✨ Prompty i Tworzenie",
+        "pl_cat_docs": "📊 Dokumenty, Dane i Web",
+        "pl_cat_strategy": "🧠 Strategia, Plany i Nauka",
+        "pl_tab_slides": "🎞️ Prezentacje",
+        "slides_desc": "Podaj temat lub notatki — Vesper stworzy prezentację z notatkami mówcy i eksportem .pptx.",
+        "slides_topic_lbl": "Temat, cel lub tekst źródłowy",
+        "slides_count_lbl": "Liczba slajdów",
+        "slides_run_btn": "🎞️ Utwórz prezentację",
+        "slides_spinner": "Tworzę strukturę slajdów i notatki...",
+        "slides_dl_pptx": "Pobierz (.pptx)",
+        "slides_notes_lbl": "Notatki mówcy",
+        "pl_tab_meeting": "🎙️ Spotkania",
+        "meet_desc": "Wgraj audio (.mp3, .wav, .m4a) lub nagraj mikrofonem — transkrypcja, decyzje, zadania i e-mail.",
+        "meet_up_lbl": "Nagranie audio ze spotkania",
+        "meet_mic_lbl": "Lub nagraj mikrofonem",
+        "meet_run_btn": "🎙️ Analizuj spotkanie",
+        "meet_spinner": "Transkrybuję i wyciągam zadania...",
+        "meet_push_todo_btn": "✅ Dodaj zadania do aktywnego czatu",
+        "meet_pushed_ok": "Zadania dodane do listy w aktywnym czacie.",
+        "pl_tab_bi": "📊 Analiza Excel/CSV",
+        "bi_desc": "Wgraj .csv lub .xlsx — zobacz statystyki, wykresy i zadawaj pytania.",
+        "bi_up_lbl": "Tabela danych (.csv, .xlsx)",
+        "bi_q_lbl": "Pytanie do danych",
+        "bi_run_btn": "📊 Analizuj dane",
+        "bi_spinner": "Analizuję kolumny i anomalie...",
+        "bi_rows_lbl": "Wiersze",
+        "bi_cols_lbl": "Kolumny",
+        "bi_miss_lbl": "Braki",
+        "pl_tab_roundtable": "🗣️ Narada AI",
+        "rt_desc": "Wybierz 2–4 role — przedyskutują pomysł z różnych stron i stworzą plan.",
+        "rt_personas_lbl": "Uczestnicy (2–4 role)",
+        "rt_topic_lbl": "Temat lub problem",
+        "rt_run_btn": "🗣️ Rozpocznij naradę",
+        "rt_spinner": "Eksperci dyskutują...",
+        "rt_send_chat_btn": "💬 Przenieś wnioski do nowego czatu",
+        "pl_tab_planner": "📅 Planer (.ics)",
+        "plan_desc": "Podaj cel i datę startu — kamienie milowe, diagram Gantta i plik kalendarza .ics.",
+        "plan_goal_lbl": "Cel projektu",
+        "plan_start_lbl": "Data startu",
+        "plan_weeks_lbl": "Czas trwania (tygodnie)",
+        "plan_run_btn": "📅 Utwórz harmonogram",
+        "plan_spinner": "Planuję etapy i daty...",
+        "plan_dl_ics": "Pobierz kalendarz (.ics)",
+        "pl_tab_study": "🧠 Nauka",
+        "study_desc": "Wklej notatki lub wgraj plik — wygeneruje interaktywne fiszki.",
+        "study_up_lbl": "Materiał do nauki (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Lub wklej notatki",
+        "study_run_btn": "🧠 Generuj fiszki",
+        "study_spinner": "Tworzę fiszki...",
+        "study_flip_btn": "👁️ Pokaż / Ukryj odpowiedź",
+        "study_know_btn": "✅ Umiem",
+        "study_again_btn": "🔁 Powtórz",
+        "study_only_todo": "Tylko nieopanowane",
+        "study_reset_btn": "🔄 Resetuj postęp",
+        "study_all_done": "🎉 Opanowałeś wszystkie fiszki!",
+        "pl_tab_decision": "⚖️ Decyzje",
+        "dec_desc": "Porównaj opcje w macierzy ważonej oraz 3 scenariuszach.",
+        "dec_problem_lbl": "Jaką decyzję podejmujesz?",
+        "dec_options_lbl": "Opcje (przecinek lub nowa linia)",
+        "dec_criteria_lbl": "Kluczowe kryteria (np. Cena, Jakość, Ryzyko)",
+        "dec_run_btn": "⚖️ Oceń opcje",
+        "dec_spinner": "Liczę punktację i scenariusze...",
+        "pl_tab_reply": "✉️ Odpowiedzi",
+        "rep_desc": "Wklej otrzymany e-mail, wiadomość lub zrzut ekranu — otrzymasz 3 gotowe odpowiedzi.",
+        "rep_up_lbl": "Zrzut ekranu wiadomości (opcjonalnie)",
+        "rep_ta_lbl": "Treść otrzymanej wiadomości",
+        "rep_goal_lbl": "Cel odpowiedzi (opcjonalnie)",
+        "rep_run_btn": "✉️ Przygotuj 3 odpowiedzi",
+        "rep_spinner": "Przygotowuję 3 warianty...",
+        "pl_tab_watch": "🌐 Monitor WWW",
+        "watch_desc": "Śledź zmiany na wybranych stronach względem ostatnio zapisanej wersji.",
+        "watch_name_lbl": "Nazwa monitoringu",
+        "watch_url_lbl": "Publiczny URL (https://...)",
+        "watch_add_btn": "Dodaj stronę",
+        "watch_check_btn": "🔍 Sprawdź zmiany",
+        "watch_spinner": "Pobieram stronę i porównuję różnice...",
+        "watch_empty": "Brak obserwowanych stron.",
+        "watch_init_snap": "Zapisano pierwszą migawkę.",
+        "watch_no_diff": "Brak zmian od ostatniego sprawdzenia.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Ustaw kolory, ton i styl marki dla Studia i prezentacji.",
+        "brand_enable_lbl": "Używaj Brand Kit w czacie i Studiu",
+        "brand_name_lbl": "Nazwa marki",
+        "brand_primary_lbl": "Kolor główny",
+        "brand_accent_lbl": "Kolor akcentowy",
+        "brand_tone_lbl": "Ton i styl",
+        "brand_logo_lbl": "Logo/próbka do pobrania kolorów (opcjonalnie)",
+        "brand_extract_btn": "🎨 Pobierz kolory i ton z obrazu",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -2734,6 +3350,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Írj tiszta Python szkriptet CSV riportok automatikus összegzéséhez.",
         "hero_sugg_4": "☀️ Webes hírek",
         "hero_sugg_4_prompt": "Keress rá és foglald össze az elmúlt 24 óra legfontosabb AI és gazdasági híreit forrásokkal.",
+        "pl_cat_create": "✨ Promptok & Alkotás",
+        "pl_cat_docs": "📊 Dokumentumok, Adatok & Web",
+        "pl_cat_strategy": "🧠 Stratégia, Tervek & Tanulás",
+        "pl_tab_slides": "🎞️ Prezentációk",
+        "slides_desc": "Add meg a témát — a Vesper előadói jegyzetekkel és .pptx exporttal készít prezentációt.",
+        "slides_topic_lbl": "Téma vagy forrásszöveg",
+        "slides_count_lbl": "Diák száma",
+        "slides_run_btn": "🎞️ Prezentáció készítése",
+        "slides_spinner": "Diák és jegyzetek készítése...",
+        "slides_dl_pptx": "Letöltés (.pptx)",
+        "slides_notes_lbl": "Előadói jegyzetek",
+        "pl_tab_meeting": "🎙️ Megbeszélések",
+        "meet_desc": "Tölts fel hangot (.mp3, .wav, .m4a) vagy rögzíts — átirat, döntések, feladatok és follow-up e-mail.",
+        "meet_up_lbl": "Megbeszélés hangfájlja",
+        "meet_mic_lbl": "Vagy rögzíts mikrofonnal",
+        "meet_run_btn": "🎙️ Megbeszélés elemzése",
+        "meet_spinner": "Hang átírása és feladatok kinyerése...",
+        "meet_push_todo_btn": "✅ Feladatok hozzáadása a chathez",
+        "meet_pushed_ok": "Feladatok hozzáadva az aktív chat listájához.",
+        "pl_tab_bi": "📊 Excel/CSV Elemzés",
+        "bi_desc": "Tölts fel .csv vagy .xlsx táblázatot — statisztikák, grafikonok és kérdések.",
+        "bi_up_lbl": "Adattábla (.csv, .xlsx)",
+        "bi_q_lbl": "Kérdés az adatokhoz",
+        "bi_run_btn": "📊 Adatok elemzése",
+        "bi_spinner": "Oszlopok és anomáliák elemzése...",
+        "bi_rows_lbl": "Sorok",
+        "bi_cols_lbl": "Oszlopok",
+        "bi_miss_lbl": "Hiányzó",
+        "pl_tab_roundtable": "🗣️ AI Kerekasztal",
+        "rt_desc": "Válassz 2–4 szakértőt — több nézőpontból vitatják meg az ötleted és tervet készítenek.",
+        "rt_personas_lbl": "Résztvevők (2–4 szerep)",
+        "rt_topic_lbl": "Téma vagy kihívás",
+        "rt_run_btn": "🗣️ Kerekasztal indítása",
+        "rt_spinner": "A szakértők vitáznak...",
+        "rt_send_chat_btn": "💬 Átvitel új csevegésbe",
+        "pl_tab_planner": "📅 Tervező (.ics)",
+        "plan_desc": "Adj meg célt és kezdési dátumot — mérföldkövek, Gantt-diagram és .ics naptárfájl.",
+        "plan_goal_lbl": "Projekt célja",
+        "plan_start_lbl": "Kezdés dátuma",
+        "plan_weeks_lbl": "Időtartam (hét)",
+        "plan_run_btn": "📅 Ütemterv készítése",
+        "plan_spinner": "Fázisok és dátumok tervezése...",
+        "plan_dl_ics": "Naptár letöltése (.ics)",
+        "pl_tab_study": "🧠 Tanulás",
+        "study_desc": "Illessz be jegyzetet vagy tölts fel anyagot — interaktív tanulókártyák.",
+        "study_up_lbl": "Tananyag (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Vagy illeszd be a jegyzetet",
+        "study_run_btn": "🧠 Kártyák generálása",
+        "study_spinner": "Tanulókártyák készítése...",
+        "study_flip_btn": "👁️ Válasz mutatása / elrejtése",
+        "study_know_btn": "✅ Tudom",
+        "study_again_btn": "🔁 Gyakorlás",
+        "study_only_todo": "Csak a még nem tudottak",
+        "study_reset_btn": "🔄 Haladás törlése",
+        "study_all_done": "🎉 Minden kártyát megtanultál!",
+        "pl_tab_decision": "⚖️ Döntési Labor",
+        "dec_desc": "Opciók összehasonlítása súlyozott mátrixszal és 3 forgatókönyvvel.",
+        "dec_problem_lbl": "Milyen döntés előtt állsz?",
+        "dec_options_lbl": "Opciók (vesszővel vagy soronként)",
+        "dec_criteria_lbl": "Fő szempontok (pl. Ár, Minőség, Kockázat)",
+        "dec_run_btn": "⚖️ Opciók értékelése",
+        "dec_spinner": "Pontozás és forgatókönyvek számítása...",
+        "pl_tab_reply": "✉️ Válaszíró",
+        "rep_desc": "Illessz be üzenetet vagy képernyőképet — 3 kész válasz különböző hangnemben.",
+        "rep_up_lbl": "Üzenet képernyőképe (opcionális)",
+        "rep_ta_lbl": "Beérkezett e-mail / üzenet",
+        "rep_goal_lbl": "Elérendő cél (opcionális)",
+        "rep_run_btn": "✉️ 3 válasz készítése",
+        "rep_spinner": "3 válaszváltozat készítése...",
+        "pl_tab_watch": "🌐 Webfigyelő",
+        "watch_desc": "Oldalak változásainak figyelése a legutóbbi mentett állapothoz képest.",
+        "watch_name_lbl": "Figyelés neve",
+        "watch_url_lbl": "Nyilvános URL (https://...)",
+        "watch_add_btn": "Oldal hozzáadása",
+        "watch_check_btn": "🔍 Változások ellenőrzése",
+        "watch_spinner": "Oldal letöltése és összehasonlítása...",
+        "watch_empty": "Nincs figyelt oldal.",
+        "watch_init_snap": "Első pillanatkép elmentve.",
+        "watch_no_diff": "Nincs változás az utolsó ellenőrzés óta.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Állítsd be a márka színeit és stílusát a Stúdióhoz és prezentációkhoz.",
+        "brand_enable_lbl": "Brand Kit használata válaszokban és Stúdióban",
+        "brand_name_lbl": "Márkanév",
+        "brand_primary_lbl": "Elsődleges szín",
+        "brand_accent_lbl": "Kiemelő szín",
+        "brand_tone_lbl": "Hangnem és stílus",
+        "brand_logo_lbl": "Logó feltöltése színkinyeréshez (opcionális)",
+        "brand_extract_btn": "🎨 Színek és stílus kinyerése képből",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -2991,6 +3695,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Scrivi uno script Python pulito per riassumere automaticamente report CSV.",
         "hero_sugg_4": "☀️ Notizie Web",
         "hero_sugg_4_prompt": "Cerca e riassumi le notizie IA ed economiche più importanti delle ultime 24 ore con fonti.",
+        "pl_cat_create": "✨ Prompt e Creazione",
+        "pl_cat_docs": "📊 Documenti, Dati e Web",
+        "pl_cat_strategy": "🧠 Strategia, Piani e Studio",
+        "pl_tab_slides": "🎞️ Presentazioni",
+        "slides_desc": "Inserisci tema o appunti — Vesper crea slide con note del relatore ed export .pptx.",
+        "slides_topic_lbl": "Tema o testo sorgente",
+        "slides_count_lbl": "Numero di slide",
+        "slides_run_btn": "🎞️ Crea presentazione",
+        "slides_spinner": "Creazione slide e note...",
+        "slides_dl_pptx": "Scarica (.pptx)",
+        "slides_notes_lbl": "Note del relatore",
+        "pl_tab_meeting": "🎙️ Riunioni",
+        "meet_desc": "Carica audio (.mp3, .wav, .m4a) o registra — trascrizione, decisioni, attività ed e-mail.",
+        "meet_up_lbl": "File audio riunione",
+        "meet_mic_lbl": "Oppure registra dal microfono",
+        "meet_run_btn": "🎙️ Analizza riunione",
+        "meet_spinner": "Trascrizione ed estrazione attività...",
+        "meet_push_todo_btn": "✅ Aggiungi attività alla chat attiva",
+        "meet_pushed_ok": "Attività aggiunte alla checklist della chat attiva.",
+        "pl_tab_bi": "📊 Analisi Excel/CSV",
+        "bi_desc": "Carica .csv o .xlsx — statistiche, grafici e domande in linguaggio naturale.",
+        "bi_up_lbl": "Tabella dati (.csv, .xlsx)",
+        "bi_q_lbl": "Domanda sui dati",
+        "bi_run_btn": "📊 Analizza dati",
+        "bi_spinner": "Analisi colonne e anomalie...",
+        "bi_rows_lbl": "Righe",
+        "bi_cols_lbl": "Colonne",
+        "bi_miss_lbl": "Mancanti",
+        "pl_tab_roundtable": "🗣️ Tavola Rotonda IA",
+        "rt_desc": "Scegli 2–4 esperti — discutono l'idea da più prospettive e creano un piano.",
+        "rt_personas_lbl": "Partecipanti (2–4 ruoli)",
+        "rt_topic_lbl": "Tema o sfida",
+        "rt_run_btn": "🗣️ Avvia Tavola Rotonda",
+        "rt_spinner": "Gli esperti stanno discutendo...",
+        "rt_send_chat_btn": "💬 Porta riepilogo in nuova chat",
+        "pl_tab_planner": "📅 Pianificatore (.ics)",
+        "plan_desc": "Inserisci obiettivo e data di inizio — milestone, Gantt e file calendario .ics.",
+        "plan_goal_lbl": "Obiettivo del progetto",
+        "plan_start_lbl": "Data di inizio",
+        "plan_weeks_lbl": "Durata (settimane)",
+        "plan_run_btn": "📅 Crea roadmap",
+        "plan_spinner": "Pianificazione fasi e date...",
+        "plan_dl_ics": "Scarica calendario (.ics)",
+        "pl_tab_study": "🧠 Studio",
+        "study_desc": "Incolla appunti o carica un file — crea flashcard interattive.",
+        "study_up_lbl": "Materiale di studio (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Oppure incolla appunti",
+        "study_run_btn": "🧠 Genera flashcard",
+        "study_spinner": "Generazione flashcard...",
+        "study_flip_btn": "👁️ Mostra / Nascondi risposta",
+        "study_know_btn": "✅ Lo so",
+        "study_again_btn": "🔁 Ripassa",
+        "study_only_todo": "Solo non padroneggiate",
+        "study_reset_btn": "🔄 Reimposta progresso",
+        "study_all_done": "🎉 Hai padroneggiato tutte le schede!",
+        "pl_tab_decision": "⚖️ Lab Decisioni",
+        "dec_desc": "Confronta opzioni con matrice ponderata e 3 scenari.",
+        "dec_problem_lbl": "Quale decisione devi prendere?",
+        "dec_options_lbl": "Opzioni (virgola o riga nuova)",
+        "dec_criteria_lbl": "Criteri chiave (es. Prezzo, Qualità, Rischio)",
+        "dec_run_btn": "⚖️ Valuta opzioni",
+        "dec_spinner": "Calcolo punteggi e scenari...",
+        "pl_tab_reply": "✉️ Risposte",
+        "rep_desc": "Incolla e-mail, messaggio o screenshot — ottieni 3 risposte pronte in toni diversi.",
+        "rep_up_lbl": "Screenshot messaggio (opzionale)",
+        "rep_ta_lbl": "Testo ricevuto",
+        "rep_goal_lbl": "Obiettivo desiderato (opzionale)",
+        "rep_run_btn": "✉️ Prepara 3 risposte",
+        "rep_spinner": "Preparazione di 3 varianti...",
+        "pl_tab_watch": "🌐 Monitor Web",
+        "watch_desc": "Controlla le modifiche sulle pagine pubbliche rispetto all'ultimo snapshot salvato.",
+        "watch_name_lbl": "Nome monitor",
+        "watch_url_lbl": "URL pubblico (https://...)",
+        "watch_add_btn": "Aggiungi pagina",
+        "watch_check_btn": "🔍 Controlla modifiche",
+        "watch_spinner": "Scaricamento e confronto...",
+        "watch_empty": "Nessuna pagina monitorata.",
+        "watch_init_snap": "Primo snapshot salvato.",
+        "watch_no_diff": "Nessuna modifica dall'ultimo controllo.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Configura colori, tono e stile del brand per Studio e presentazioni.",
+        "brand_enable_lbl": "Usa Brand Kit nelle risposte e Studio",
+        "brand_name_lbl": "Nome del brand",
+        "brand_primary_lbl": "Colore primario",
+        "brand_accent_lbl": "Colore accento",
+        "brand_tone_lbl": "Tono e stile",
+        "brand_logo_lbl": "Carica logo/campione per estrarre colori (opzionale)",
+        "brand_extract_btn": "🎨 Estrai colori e tono dall'immagine",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -3248,6 +4040,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Напиши чистий Python-скрипт для автоматичного зведення CSV-звітів.",
         "hero_sugg_4": "☀️ Новини Web",
         "hero_sugg_4_prompt": "Знайди та підсумуй найважливіші новини ШІ та економіки за останні 24 години з посиланнями.",
+        "pl_cat_create": "✨ Промпти та Творчість",
+        "pl_cat_docs": "📊 Документи, Дані та Веб",
+        "pl_cat_strategy": "🧠 Стратегія, Плани та Навчання",
+        "pl_tab_slides": "🎞️ Презентації",
+        "slides_desc": "Введіть тему або нотатки — Vesper створить презентацію з нотатками спікера та експортом .pptx.",
+        "slides_topic_lbl": "Тема або вихідний текст",
+        "slides_count_lbl": "Кількість слайдів",
+        "slides_run_btn": "🎞️ Створити презентацію",
+        "slides_spinner": "Готую структуру слайдів і нотатки...",
+        "slides_dl_pptx": "Завантажити (.pptx)",
+        "slides_notes_lbl": "Нотатки спікера",
+        "pl_tab_meeting": "🎙️ Зустрічі",
+        "meet_desc": "Завантажте аудіо (.mp3, .wav, .m4a) або запишіть — розшифровка, рішення, завдання та follow-up лист.",
+        "meet_up_lbl": "Аудіозапис зустрічі",
+        "meet_mic_lbl": "Або запишіть з мікрофона",
+        "meet_run_btn": "🎙️ Аналізувати зустріч",
+        "meet_spinner": "Розшифровую запис і виділяю завдання...",
+        "meet_push_todo_btn": "✅ Додати завдання до активного чату",
+        "meet_pushed_ok": "Завдання додано до списку активного чату.",
+        "pl_tab_bi": "📊 Аналіз Excel/CSV",
+        "bi_desc": "Завантажте .csv або .xlsx — дивіться статистику, графіки та ставте запитання.",
+        "bi_up_lbl": "Таблиця даних (.csv, .xlsx)",
+        "bi_q_lbl": "Запитання до даних",
+        "bi_run_btn": "📊 Аналізувати дані",
+        "bi_spinner": "Аналізую стовпці та аномалії...",
+        "bi_rows_lbl": "Рядки",
+        "bi_cols_lbl": "Стовпці",
+        "bi_miss_lbl": "Пропуски",
+        "pl_tab_roundtable": "🗣️ Нарада ШІ",
+        "rt_desc": "Оберіть 2–4 експертів — вони обговорять ідею з різних сторін та складуть план.",
+        "rt_personas_lbl": "Учасники (2–4 ролі)",
+        "rt_topic_lbl": "Тема або завдання",
+        "rt_run_btn": "🗣️ Почати нараду",
+        "rt_spinner": "Експерти дискутують...",
+        "rt_send_chat_btn": "💬 Перенести підсумки в новий чат",
+        "pl_tab_planner": "📅 Планувальник (.ics)",
+        "plan_desc": "Вкажіть мету та дату старту — етапи, діаграма Ганта та файл календаря .ics.",
+        "plan_goal_lbl": "Мета проєкту",
+        "plan_start_lbl": "Дата старту",
+        "plan_weeks_lbl": "Тривалість (тижні)",
+        "plan_run_btn": "📅 Створити графік",
+        "plan_spinner": "Планую етапи та дати...",
+        "plan_dl_ics": "Завантажити календар (.ics)",
+        "pl_tab_study": "🧠 Навчання",
+        "study_desc": "Вставте конспект або завантажте файл — інтерактивні картки для запам'ятовування.",
+        "study_up_lbl": "Матеріал (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Або вставте конспект",
+        "study_run_btn": "🧠 Створити картки",
+        "study_spinner": "Створюю картки...",
+        "study_flip_btn": "👁️ Показати / Сховати відповідь",
+        "study_know_btn": "✅ Знаю",
+        "study_again_btn": "🔁 Повторити",
+        "study_only_todo": "Лише невивчені",
+        "study_reset_btn": "🔄 Скинути прогрес",
+        "study_all_done": "🎉 Усі картки вивчено!",
+        "pl_tab_decision": "⚖️ Рішення",
+        "dec_desc": "Порівняйте варіанти через зважену матрицю та 3 сценарії.",
+        "dec_problem_lbl": "Яке рішення приймаєте?",
+        "dec_options_lbl": "Варіанти (через кому або рядок)",
+        "dec_criteria_lbl": "Критерії (Ціна, Якість, Ризик...)",
+        "dec_run_btn": "⚖️ Оцінити варіанти",
+        "dec_spinner": "Рахую бали та сценарії...",
+        "pl_tab_reply": "✉️ Відповіді",
+        "rep_desc": "Вставте лист, повідомлення або скріншот — 3 готові відповіді в різних тонах.",
+        "rep_up_lbl": "Скріншот повідомлення (необов'язково)",
+        "rep_ta_lbl": "Текст вхідного повідомлення",
+        "rep_goal_lbl": "Бажаний результат (необов'язково)",
+        "rep_run_btn": "✉️ Підготувати 3 відповіді",
+        "rep_spinner": "Готую 3 варіанти відповіді...",
+        "pl_tab_watch": "🌐 Монітор сайтів",
+        "watch_desc": "Відстежуйте зміни на публічних сторінках порівняно з останнім знімком.",
+        "watch_name_lbl": "Назва моніторингу",
+        "watch_url_lbl": "Публічна URL (https://...)",
+        "watch_add_btn": "Додати сторінку",
+        "watch_check_btn": "🔍 Перевірити зміни",
+        "watch_spinner": "Завантажую та порівнюю зміни...",
+        "watch_empty": "Поки немає сторінок для відстеження.",
+        "watch_init_snap": "Перший знімок збережено.",
+        "watch_no_diff": "Змін не виявлено.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Налаштуйте кольори, тон і стиль бренду для Студії та презентацій.",
+        "brand_enable_lbl": "Використовувати Brand Kit у відповідях та Студії",
+        "brand_name_lbl": "Назва бренду",
+        "brand_primary_lbl": "Основний колір",
+        "brand_accent_lbl": "Акцентний колір",
+        "brand_tone_lbl": "Тон і стиль",
+        "brand_logo_lbl": "Логотип/зразок для витягування кольорів (необов'язково)",
+        "brand_extract_btn": "🎨 Витягти кольори й тон із зображення",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -3505,6 +4385,94 @@ I18N: Dict[str, Dict[str, str]] = {
         "hero_sugg_3_prompt": "/kod Напиши чистый Python-скрипт для автоматической сводки CSV-отчётов.",
         "hero_sugg_4": "☀️ Новости Web",
         "hero_sugg_4_prompt": "Найди и кратко опиши главные новости ИИ и экономики за последние 24 часа со ссылками.",
+        "pl_cat_create": "✨ Промпты и Создание",
+        "pl_cat_docs": "📊 Документы, Данные и Веб",
+        "pl_cat_strategy": "🧠 Стратегия, Планы и Учёба",
+        "pl_tab_slides": "🎞️ Презентации",
+        "slides_desc": "Введите тему или заметки — Vesper создаст презентацию с заметками спикера и экспортом .pptx.",
+        "slides_topic_lbl": "Тема или исходный текст",
+        "slides_count_lbl": "Количество слайдов",
+        "slides_run_btn": "🎞️ Создать презентацию",
+        "slides_spinner": "Готовлю слайды и заметки спикера...",
+        "slides_dl_pptx": "Скачать (.pptx)",
+        "slides_notes_lbl": "Заметки спикера",
+        "pl_tab_meeting": "🎙️ Встречи",
+        "meet_desc": "Загрузите аудио (.mp3, .wav, .m4a) или запишите — расшифровка, решения, задачи и follow-up письмо.",
+        "meet_up_lbl": "Аудиозапись встречи",
+        "meet_mic_lbl": "Или запишите с микрофона",
+        "meet_run_btn": "🎙️ Анализировать встречу",
+        "meet_spinner": "Расшифровываю запись и извлекаю задачи...",
+        "meet_push_todo_btn": "✅ Добавить задачи в активный чат",
+        "meet_pushed_ok": "Задачи добавлены в чек-лист активного чата.",
+        "pl_tab_bi": "📊 Анализ Excel/CSV",
+        "bi_desc": "Загрузите .csv или .xlsx — статистика, графики и вопросы обычным языком.",
+        "bi_up_lbl": "Таблица данных (.csv, .xlsx)",
+        "bi_q_lbl": "Вопрос к данным",
+        "bi_run_btn": "📊 Анализировать данные",
+        "bi_spinner": "Анализирую столбцы и аномалии...",
+        "bi_rows_lbl": "Строки",
+        "bi_cols_lbl": "Столбцы",
+        "bi_miss_lbl": "Пропуски",
+        "pl_tab_roundtable": "🗣️ Совет ИИ",
+        "rt_desc": "Выберите 2–4 экспертов — они обсудят идею с разных сторон и составят план.",
+        "rt_personas_lbl": "Участники (2–4 роли)",
+        "rt_topic_lbl": "Тема или задача",
+        "rt_run_btn": "🗣️ Начать совет экспертов",
+        "rt_spinner": "Эксперты обсуждают...",
+        "rt_send_chat_btn": "💬 Перенести итоги в новый чат",
+        "pl_tab_planner": "📅 Планировщик (.ics)",
+        "plan_desc": "Укажите цель и дату старта — этапы, диаграмма Ганта и файл календаря .ics.",
+        "plan_goal_lbl": "Цель проекта",
+        "plan_start_lbl": "Дата старта",
+        "plan_weeks_lbl": "Длительность (недель)",
+        "plan_run_btn": "📅 Создать график",
+        "plan_spinner": "Планирую этапы и даты...",
+        "plan_dl_ics": "Скачать календарь (.ics)",
+        "pl_tab_study": "🧠 Учёба",
+        "study_desc": "Вставьте конспект или загрузите файл — интерактивные карточки для запоминания.",
+        "study_up_lbl": "Учебный материал (.pdf, .docx, .md, .txt)",
+        "study_ta_lbl": "Или вставьте заметки",
+        "study_run_btn": "🧠 Создать карточки",
+        "study_spinner": "Создаю карточки...",
+        "study_flip_btn": "👁️ Показать / Скрыть ответ",
+        "study_know_btn": "✅ Знаю",
+        "study_again_btn": "🔁 Повторить",
+        "study_only_todo": "Только невыученные",
+        "study_reset_btn": "🔄 Сбросить прогресс",
+        "study_all_done": "🎉 Все карточки изучены!",
+        "pl_tab_decision": "⚖️ Решения",
+        "dec_desc": "Сравните варианты по взвешенной матрице и 3 сценариям.",
+        "dec_problem_lbl": "Какое решение принимаете?",
+        "dec_options_lbl": "Варианты (через запятую или строку)",
+        "dec_criteria_lbl": "Критерии (Цена, Качество, Риск...)",
+        "dec_run_btn": "⚖️ Оценить варианты",
+        "dec_spinner": "Считаю баллы и сценарии...",
+        "pl_tab_reply": "✉️ Ответы",
+        "rep_desc": "Вставьте письмо, сообщение или скриншот — 3 готовых ответа в разных тонах.",
+        "rep_up_lbl": "Скриншот сообщения (необязательно)",
+        "rep_ta_lbl": "Текст входящего сообщения",
+        "rep_goal_lbl": "Желаемый итог (необязательно)",
+        "rep_run_btn": "✉️ Подготовить 3 ответа",
+        "rep_spinner": "Готовлю 3 варианта ответа...",
+        "pl_tab_watch": "🌐 Монитор сайтов",
+        "watch_desc": "Отслеживайте изменения на публичных страницах относительно последнего снимка.",
+        "watch_name_lbl": "Название отслеживания",
+        "watch_url_lbl": "Публичный URL (https://...)",
+        "watch_add_btn": "Добавить страницу",
+        "watch_check_btn": "🔍 Проверить изменения",
+        "watch_spinner": "Загружаю и сравниваю различия...",
+        "watch_empty": "Пока нет отслеживаемых страниц.",
+        "watch_init_snap": "Первый снимок сохранён.",
+        "watch_no_diff": "Изменений нет.",
+        "brand_title": "🎨 Brand Kit",
+        "brand_desc": "Настройте цвета, тон и стиль бренда для Студии и презентаций.",
+        "brand_enable_lbl": "Использовать Brand Kit в ответах и Студии",
+        "brand_name_lbl": "Название бренда",
+        "brand_primary_lbl": "Основной цвет",
+        "brand_accent_lbl": "Акцентный цвет",
+        "brand_tone_lbl": "Тон и стиль",
+        "brand_logo_lbl": "Логотип/образец для извлечения цветов (необязательно)",
+        "brand_extract_btn": "🎨 Извлечь цвета и тон из изображения",
     },
 }
 
@@ -4075,6 +5043,9 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
             "custom_personas": st.session_state.get("vesper_custom_personas", {}),
             "bookmarks": st.session_state.get("vesper_bookmarks", [])[:200],
+            "brand_kit": st.session_state.get("vesper_brand_kit", {}),
+            "web_watches": st.session_state.get("vesper_web_watches", [])[:40],
+            "flashcards": st.session_state.get("vesper_flashcards", [])[:200],
             "briefing_items": st.session_state.get("vesper_briefing_items", []),
             "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
@@ -4219,6 +5190,12 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_custom_personas"] = saved_doc["custom_personas"]
             if isinstance(saved_doc.get("bookmarks"), list):
                 st.session_state["vesper_bookmarks"] = saved_doc["bookmarks"]
+            if isinstance(saved_doc.get("brand_kit"), dict):
+                st.session_state["vesper_brand_kit"] = saved_doc["brand_kit"]
+            if isinstance(saved_doc.get("web_watches"), list):
+                st.session_state["vesper_web_watches"] = saved_doc["web_watches"]
+            if isinstance(saved_doc.get("flashcards"), list):
+                st.session_state["vesper_flashcards"] = saved_doc["flashcards"]
             if isinstance(saved_doc.get("briefing_items"), list):
                 st.session_state["vesper_briefing_items"] = saved_doc["briefing_items"]
             if isinstance(saved_doc.get("usage_log"), list):
@@ -4241,6 +5218,21 @@ def init_workspace_state() -> None:
 
     if "vesper_bookmarks" not in st.session_state or not isinstance(st.session_state.vesper_bookmarks, list):
         st.session_state.vesper_bookmarks = []
+
+    if "vesper_brand_kit" not in st.session_state or not isinstance(st.session_state.vesper_brand_kit, dict):
+        st.session_state.vesper_brand_kit = {
+            "enabled": False,
+            "name": "",
+            "primary": "#1E293B",
+            "accent": "#F59E0B",
+            "tone": "Modern, crisp, executive",
+        }
+
+    if "vesper_web_watches" not in st.session_state or not isinstance(st.session_state.vesper_web_watches, list):
+        st.session_state.vesper_web_watches = []
+
+    if "vesper_flashcards" not in st.session_state or not isinstance(st.session_state.vesper_flashcards, list):
+        st.session_state.vesper_flashcards = []
 
     if "vesper_briefing_items" not in st.session_state or not isinstance(st.session_state.vesper_briefing_items, list):
         st.session_state.vesper_briefing_items = [
@@ -5112,7 +6104,29 @@ def build_knowledge_context(folder_id: Optional[str] = None) -> str:
     if custom:
         blocks.append("OSOBNÉ INŠTRUKCIE POUŽÍVATEĽA:\n" + custom)
 
+    brand_ctx = build_brand_kit_context()
+    if brand_ctx:
+        blocks.append(brand_ctx)
+
     return "\n\n".join(blocks)
+
+
+def build_brand_kit_context() -> str:
+    """Vráti inštrukcie Firemného Brand Kitu pre HTML/SVG, texty a prezentácie, ak je aktívny."""
+    bk = st.session_state.get("vesper_brand_kit", {})
+    if not isinstance(bk, dict) or not bk.get("enabled"):
+        return ""
+    b_name = str(bk.get("name") or "Brand").strip()
+    b_prim = str(bk.get("primary") or "#1E293B").strip()
+    b_acc = str(bk.get("accent") or "#F59E0B").strip()
+    b_tone = str(bk.get("tone") or "Modern, crisp, executive").strip()
+    return (
+        f"FIREMNÝ BRAND KIT (POVINNÝ DIZAJN A TÓN):\n"
+        f"- Značka: {b_name}\n"
+        f"- Primárna farba: {b_prim} | Akcentová farba: {b_acc}\n"
+        f"- Tón a štýl: {b_tone}\n"
+        f"Pri tvorbe akéhokoľvek HTML, CSS, SVG, grafov alebo textov používaj túto farebnú paletu a štýl komunikácie."
+    )
 
 
 def export_thread_markdown(thread: Dict[str, Any]) -> str:
@@ -5701,6 +6715,9 @@ def build_workspace_backup_json() -> str:
         "custom_workflows": st.session_state.get("vesper_custom_workflows", []),
         "custom_personas": st.session_state.get("vesper_custom_personas", {}),
         "bookmarks": st.session_state.get("vesper_bookmarks", [])[:200],
+        "brand_kit": st.session_state.get("vesper_brand_kit", {}),
+        "web_watches": st.session_state.get("vesper_web_watches", [])[:40],
+        "flashcards": st.session_state.get("vesper_flashcards", [])[:200],
         "briefing_items": st.session_state.get("vesper_briefing_items", []),
         "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
         "threads": serializable_threads,
@@ -5727,6 +6744,12 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_custom_personas = data["custom_personas"]
         if isinstance(data.get("bookmarks"), list):
             st.session_state.vesper_bookmarks = data["bookmarks"]
+        if isinstance(data.get("brand_kit"), dict):
+            st.session_state.vesper_brand_kit = data["brand_kit"]
+        if isinstance(data.get("web_watches"), list):
+            st.session_state.vesper_web_watches = data["web_watches"]
+        if isinstance(data.get("flashcards"), list):
+            st.session_state.vesper_flashcards = data["flashcards"]
         if isinstance(data.get("briefing_items"), list):
             st.session_state.vesper_briefing_items = data["briefing_items"]
         if isinstance(data.get("usage_log"), list):
@@ -5993,6 +7016,588 @@ def _process_uploaded_files(
     combined_names = ", ".join(names) if names else None
     combined_text = "\n\n".join(text_blocks)
     return first_img_b, first_img_mime, first_pdf_b, extra_media, combined_text, combined_names
+
+
+def _parse_json_from_llm(raw_text: str) -> Any:
+    """Bezpečne vytiahne JSON objekt alebo pole z odpovede modelu (aj v ```json blokoch)."""
+    txt = (raw_text or "").strip()
+    if not txt:
+        return None
+    fenced = re.search(r"```(?:json)?\s*([\s\S]*?)```", txt, flags=re.I)
+    if fenced:
+        txt = fenced.group(1).strip()
+    try:
+        return json.loads(txt)
+    except Exception:
+        pass
+    for open_ch, close_ch in (("{", "}"), ("[", "]")):
+        s_idx = txt.find(open_ch)
+        e_idx = txt.rfind(close_ch)
+        if s_idx != -1 and e_idx > s_idx:
+            try:
+                return json.loads(txt[s_idx : e_idx + 1])
+            except Exception:
+                continue
+    return None
+
+
+def _norm_hex_no_hash(hex_color: str, fallback: str = "1E293B") -> str:
+    m = re.search(r"([0-9A-Fa-f]{6})", str(hex_color or ""))
+    return m.group(1).upper() if m else fallback
+
+
+def _export_slides_pptx_bytes(
+    deck_title: str,
+    slides: List[Dict[str, Any]],
+    primary_hex: str = "#1E293B",
+    accent_hex: str = "#F59E0B",
+) -> bytes:
+    """Vygeneruje plne validný 16:9 PowerPoint (.pptx) balík vrátane poznámok pre rečníka."""
+    prim = _norm_hex_no_hash(primary_hex, "1E293B")
+    acc = _norm_hex_no_hash(accent_hex, "F59E0B")
+    safe_slides = slides[:20] if slides else [{"title": deck_title or "Vesper", "bullets": ["Summary"], "notes": ""}]
+
+    content_types_entries = [
+        '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>',
+        '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>',
+        '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>',
+        '<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>',
+        '<Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml"/>',
+    ]
+
+    pres_rels_xml = [
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>',
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster" Target="notesMasters/notesMaster1.xml"/>',
+        '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>',
+    ]
+    sld_id_list_xml: List[str] = []
+
+    theme_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="VesperTheme">'
+        '<a:themeElements><a:clrScheme name="Vesper">'
+        '<a:dk1><a:srgbClr val="0F172A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1>'
+        f'<a:dk2><a:srgbClr val="{prim}"/></a:dk2><a:lt2><a:srgbClr val="F8FAFC"/></a:lt2>'
+        f'<a:accent1><a:srgbClr val="{acc}"/></a:accent1><a:accent2><a:srgbClr val="3B82F6"/></a:accent2>'
+        '<a:accent3><a:srgbClr val="10B981"/></a:accent3><a:accent4><a:srgbClr val="8B5CF6"/></a:accent4>'
+        '<a:accent5><a:srgbClr val="EC4899"/></a:accent5><a:accent6><a:srgbClr val="64748B"/></a:accent6>'
+        '<a:hlink><a:srgbClr val="2563EB"/></a:hlink><a:folHlink><a:srgbClr val="7C3AED"/></a:folHlink>'
+        '</a:clrScheme>'
+        '<a:fontScheme name="VesperFonts"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>'
+        '<a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme>'
+        '<a:fmtScheme name="VesperFmt"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst>'
+        '<a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst>'
+        '<a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst>'
+        '<a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme>'
+        '</a:themeElements></a:theme>'
+    )
+
+    slide_master_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+        '<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+        '<p:grpSpPr/></p:spTree></p:cSld>'
+        '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" '
+        'accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>'
+        '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>'
+        '</p:sldMaster>'
+    )
+    slide_master_rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>'
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>'
+        '</Relationships>'
+    )
+    slide_layout_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">'
+        '<p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+        '<p:grpSpPr/></p:spTree></p:cSld></p:sldLayout>'
+    )
+    slide_layout_rels = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>'
+        '</Relationships>'
+    )
+    notes_master_xml = (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<p:notesMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+        '<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+        '<p:grpSpPr/></p:spTree></p:cSld></p:notesMaster>'
+    )
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for idx, sld in enumerate(safe_slides, start=1):
+            s_title = xml_escape(_sanitize_xml_text(str(sld.get("title") or f"Slide {idx}")))
+            s_sub = xml_escape(_sanitize_xml_text(str(sld.get("subtitle") or "")))
+            raw_bullets = sld.get("bullets") or []
+            if isinstance(raw_bullets, str):
+                raw_bullets = [raw_bullets]
+            bullet_paras = []
+            for b_item in raw_bullets[:8]:
+                b_clean = xml_escape(_sanitize_xml_text(str(b_item).strip()))
+                if b_clean:
+                    bullet_paras.append(
+                        '<a:p><a:pPr marL="285750" indent="-285750"><a:buChar char="•"/></a:pPr>'
+                        f'<a:r><a:rPr lang="en-US" sz="2000" dirty="0"><a:solidFill><a:srgbClr val="1E293B"/></a:solidFill></a:rPr>'
+                        f'<a:t>{b_clean}</a:t></a:r></a:p>'
+                    )
+            if not bullet_paras:
+                bullet_paras.append('<a:p><a:r><a:rPr lang="en-US" sz="2000"/><a:t> </a:t></a:r></a:p>')
+
+            subtitle_para = (
+                f'<a:p><a:r><a:rPr lang="en-US" sz="1500" i="1"><a:solidFill><a:srgbClr val="CBD5E1"/></a:solidFill></a:rPr>'
+                f'<a:t>{s_sub}</a:t></a:r></a:p>'
+                if s_sub
+                else ""
+            )
+
+            slide_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+                'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+                '<p:cSld><p:bg><p:bgPr><a:solidFill><a:srgbClr val="F8FAFC"/></a:solidFill><a:effectLst/></p:bgPr></p:bg>'
+                '<p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+                '<p:grpSpPr/>'
+                # Header banner
+                '<p:sp><p:nvSpPr><p:cNvPr id="2" name="Banner"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+                '<p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="12192000" cy="1480000"/></a:xfrm>'
+                f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="{prim}"/></a:solidFill></p:spPr>'
+                '<p:txBody><a:bodyPr wrap="square" lIns="548640" rIns="548640" tIns="220000" bIns="120000"/><a:lstStyle/>'
+                f'<a:p><a:r><a:rPr lang="en-US" sz="2800" b="1"><a:solidFill><a:srgbClr val="FFFFFF"/></a:solidFill></a:rPr>'
+                f'<a:t>{s_title}</a:t></a:r></a:p>{subtitle_para}</p:txBody></p:sp>'
+                # Accent bar
+                '<p:sp><p:nvSpPr><p:cNvPr id="3" name="AccentBar"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+                '<p:spPr><a:xfrm><a:off x="0" y="1480000"/><a:ext cx="12192000" cy="91440"/></a:xfrm>'
+                f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:solidFill><a:srgbClr val="{acc}"/></a:solidFill></p:spPr>'
+                '</p:sp>'
+                # Body content box
+                '<p:sp><p:nvSpPr><p:cNvPr id="4" name="Content"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+                '<p:spPr><a:xfrm><a:off x="640080" y="1900000"/><a:ext cx="10911840" cy="4450000"/></a:xfrm>'
+                '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>'
+                '<p:txBody><a:bodyPr wrap="square" lIns="91440" rIns="91440" tIns="91440" bIns="91440"/><a:lstStyle/>'
+                + "".join(bullet_paras)
+                + '</p:txBody></p:sp>'
+                # Footer slide number
+                '<p:sp><p:nvSpPr><p:cNvPr id="5" name="Footer"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>'
+                '<p:spPr><a:xfrm><a:off x="640080" y="6420000"/><a:ext cx="10911840" cy="300000"/></a:xfrm>'
+                '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/></p:spPr>'
+                '<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="1100">'
+                '<a:solidFill><a:srgbClr val="64748B"/></a:solidFill></a:rPr>'
+                f'<a:t>{xml_escape(_sanitize_xml_text(deck_title or "Vesper"))} · {idx}/{len(safe_slides)}</a:t>'
+                '</a:r></a:p></p:txBody></p:sp>'
+                '</p:spTree></p:cSld></p:sld>'
+            )
+
+            slide_rels_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>'
+                f'<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide{idx}.xml"/>'
+                '</Relationships>'
+            )
+
+            s_notes = xml_escape(_sanitize_xml_text(str(sld.get("notes") or "")))
+            notes_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+                'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+                '<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>'
+                '<p:grpSpPr/>'
+                '<p:sp><p:nvSpPr><p:cNvPr id="2" name="Notes"/><p:cNvSpPr/><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr>'
+                '<p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>'
+                f'<a:p><a:r><a:rPr lang="en-US"/><a:t>{s_notes}</a:t></a:r></a:p>'
+                '</p:txBody></p:sp></p:spTree></p:cSld></p:notes>'
+            )
+            notes_rels_xml = (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                f'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="../slides/slide{idx}.xml"/>'
+                '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster" Target="../notesMasters/notesMaster1.xml"/>'
+                '</Relationships>'
+            )
+
+            zf.writestr(f"ppt/slides/slide{idx}.xml", slide_xml.encode("utf-8"))
+            zf.writestr(f"ppt/slides/_rels/slide{idx}.xml.rels", slide_rels_xml.encode("utf-8"))
+            zf.writestr(f"ppt/notesSlides/notesSlide{idx}.xml", notes_xml.encode("utf-8"))
+            zf.writestr(f"ppt/notesSlides/_rels/notesSlide{idx}.xml.rels", notes_rels_xml.encode("utf-8"))
+
+            content_types_entries.append(
+                f'<Override PartName="/ppt/slides/slide{idx}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>'
+            )
+            content_types_entries.append(
+                f'<Override PartName="/ppt/notesSlides/notesSlide{idx}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>'
+            )
+            rid = 3 + idx
+            pres_rels_xml.append(
+                f'<Relationship Id="rId{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide{idx}.xml"/>'
+            )
+            sld_id_list_xml.append(f'<p:sldId id="{255 + idx}" r:id="rId{rid}"/>')
+
+        pres_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+            'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
+            '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>'
+            '<p:notesMasterIdLst><p:notesMasterId r:id="rId2"/></p:notesMasterIdLst>'
+            f'<p:sldIdLst>{"".join(sld_id_list_xml)}</p:sldIdLst>'
+            '<p:sldSz cx="12192000" cy="6858000"/>'
+            '<p:notesSz cx="6858000" cy="9144000"/>'
+            '</p:presentation>'
+        )
+        root_rels_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>'
+            '</Relationships>'
+        )
+        ct_xml = (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            + "".join(content_types_entries)
+            + '</Types>'
+        ).replace(
+            'Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"',
+            'Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"',
+        )
+
+        zf.writestr("[Content_Types].xml", ct_xml.encode("utf-8"))
+        zf.writestr("_rels/.rels", root_rels_xml.encode("utf-8"))
+        zf.writestr("ppt/presentation.xml", pres_xml.encode("utf-8"))
+        zf.writestr(
+            "ppt/_rels/presentation.xml.rels",
+            (
+                '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                + "".join(pres_rels_xml)
+                + "</Relationships>"
+            ).encode("utf-8"),
+        )
+        zf.writestr("ppt/theme/theme1.xml", theme_xml.encode("utf-8"))
+        zf.writestr("ppt/slideMasters/slideMaster1.xml", slide_master_xml.encode("utf-8"))
+        zf.writestr("ppt/slideMasters/_rels/slideMaster1.xml.rels", slide_master_rels.encode("utf-8"))
+        zf.writestr("ppt/slideLayouts/slideLayout1.xml", slide_layout_xml.encode("utf-8"))
+        zf.writestr("ppt/slideLayouts/_rels/slideLayout1.xml.rels", slide_layout_rels.encode("utf-8"))
+        zf.writestr("ppt/notesMasters/notesMaster1.xml", notes_master_xml.encode("utf-8"))
+
+    return buf.getvalue()
+
+
+def _build_slides_preview_html(
+    deck_title: str,
+    slides: List[Dict[str, Any]],
+    primary_hex: str = "#1E293B",
+    accent_hex: str = "#F59E0B",
+    notes_lbl: str = "Speaker notes",
+) -> str:
+    """Vykreslí interaktívny HTML carousel prezentácie priamo v rozhraní."""
+    prim = "#" + _norm_hex_no_hash(primary_hex, "1E293B")
+    acc = "#" + _norm_hex_no_hash(accent_hex, "F59E0B")
+    cards_js = json.dumps(slides[:20], ensure_ascii=False)
+    safe_title = html_lib.escape(deck_title or "Vesper Deck")
+    safe_notes = html_lib.escape(notes_lbl)
+    return f"""
+    <!doctype html><html><head><meta charset="utf-8"><style>
+      body{{margin:0;padding:8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:transparent;color:#0F172A;}}
+      .deck-wrap{{border-radius:14px;overflow:hidden;border:1px solid #334155;background:#F8FAFC;box-shadow:0 12px 30px rgba(0,0,0,0.35);}}
+      .slide-head{{background:{prim};color:#FFF;padding:20px 26px;border-bottom:4px solid {acc};}}
+      .slide-title{{font-size:22px;font-weight:700;margin:0;}}
+      .slide-sub{{font-size:13px;color:#CBD5E1;margin-top:4px;}}
+      .slide-body{{padding:22px 28px;min-height:190px;}}
+      .slide-body ul{{margin:0;padding-left:20px;line-height:1.65;font-size:15px;}}
+      .slide-notes{{background:#E2E8F0;padding:10px 24px;font-size:12.5px;color:#334155;border-top:1px solid #CBD5E1;}}
+      .deck-bar{{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;background:#0F172A;color:#E2E8F0;font-size:13px;}}
+      button{{background:{acc};color:#0F172A;border:none;border-radius:8px;padding:6px 14px;font-weight:700;cursor:pointer;}}
+    </style></head><body>
+      <div class="deck-wrap">
+        <div class="slide-head"><div class="slide-title" id="st">{safe_title}</div><div class="slide-sub" id="ss"></div></div>
+        <div class="slide-body"><ul id="sb"></ul></div>
+        <div class="slide-notes"><strong>{safe_notes}:</strong> <span id="sn"></span></div>
+        <div class="deck-bar">
+          <button onclick="go(-1)">← Prev</button>
+          <span id="sc"></span>
+          <button onclick="go(1)">Next →</button>
+        </div>
+      </div>
+      <script>
+        const slides = {cards_js};
+        let idx = 0;
+        function render() {{
+          if (!slides.length) return;
+          const s = slides[idx];
+          document.getElementById('st').textContent = s.title || '{safe_title}';
+          document.getElementById('ss').textContent = s.subtitle || '';
+          const ul = document.getElementById('sb');
+          ul.innerHTML = '';
+          (s.bullets || []).forEach(b => {{ const li = document.createElement('li'); li.textContent = b; ul.appendChild(li); }});
+          document.getElementById('sn').textContent = s.notes || '-';
+          document.getElementById('sc').textContent = (idx + 1) + ' / ' + slides.length;
+        }}
+        function go(d) {{ idx = (idx + d + slides.length) % slides.length; render(); }}
+        render();
+      </script>
+    </body></html>
+    """
+
+
+def _guess_audio_mime(filename: str, ftype: str = "") -> str:
+    low = (filename or "").lower()
+    if ftype and ftype.startswith("audio/"):
+        return ftype
+    if low.endswith(".mp3"):
+        return "audio/mpeg"
+    if low.endswith(".m4a") or low.endswith(".mp4"):
+        return "audio/mp4"
+    if low.endswith(".ogg"):
+        return "audio/ogg"
+    if low.endswith(".webm"):
+        return "audio/webm"
+    if low.endswith(".flac"):
+        return "audio/flac"
+    return "audio/wav"
+
+
+def analyze_meeting_audio(
+    api_keys: List[str],
+    audio_bytes: bytes,
+    audio_mime: str,
+    locale: str = "sk",
+) -> Dict[str, Any]:
+    """Prepíše záznam zo stretnutia a extrahuje rozhodnutia, riziká, akčné úlohy a follow-up e-mail."""
+    if not audio_bytes or not HAS_GENAI or genai is None or types is None or not api_keys:
+        return {"ok": False, "error": "Missing audio bytes or Gemini API key."}
+    lang_name = get_language_name(locale)
+    prompt = (
+        f"Listen carefully to this meeting or lecture audio recording and respond exclusively in {lang_name} (code: {locale}) "
+        f"using crisp Markdown sections:\n"
+        f"## 1. Executive Summary\nBrief 3-5 bullet overview.\n"
+        f"## 2. Key Decisions\nConcrete decisions agreed upon.\n"
+        f"## 3. Action Checklist\nConcrete tasks formatted strictly as `- [ ] Task — Owner / Deadline`.\n"
+        f"## 4. Follow-Up Email Draft\nReady-to-send email summarizing outcomes & next steps.\n"
+        f"## 5. Clean Transcript Highlights\nSpeaker-attributed clean transcript or key quotes."
+    )
+    t_start = time.perf_counter()
+    errors: List[str] = []
+    for m_name in ("gemini-2.5-flash", "gemini-3.1-flash-lite", "gemini-4-hydrogen"):
+        for key in api_keys[:3]:
+            try:
+                client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                resp = client.models.generate_content(
+                    model=m_name,
+                    contents=[
+                        types.Content(
+                            role="user",
+                            parts=[
+                                types.Part.from_bytes(data=audio_bytes, mime_type=audio_mime or "audio/wav"),
+                                types.Part.from_text(text=prompt),
+                            ],
+                        )
+                    ],
+                )
+                txt = (getattr(resp, "text", None) or "").strip()
+                if txt:
+                    return {
+                        "ok": True,
+                        "text": txt,
+                        "model": m_name,
+                        "latency_sec": round(max(0.1, time.perf_counter() - t_start), 2),
+                    }
+            except Exception as exc:
+                errors.append(f"{m_name}: {exc}")
+                err_l = str(exc).lower()
+                if any(tok in err_l for tok in ("429", "quota", "503", "unavailable")):
+                    continue
+                break
+    return {"ok": False, "error": "\n".join(errors[:3]) or "Audio analysis failed."}
+
+
+def _load_tabular_file(up_file: Any) -> Tuple[Optional[Any], List[str], List[Dict[str, Any]], str]:
+    """Načíta .csv alebo .xlsx do DataFrame/zoznamu slovníkov a pripraví štatistický profil."""
+    if up_file is None:
+        return None, [], [], ""
+    raw_b = up_file.getvalue()
+    fname = (getattr(up_file, "name", "") or "").lower()
+    headers: List[str] = []
+    rows_dicts: List[Dict[str, Any]] = []
+    df_obj: Any = None
+
+    if fname.endswith(".xlsx") and HAS_PANDAS and pd is not None:
+        try:
+            df_obj = pd.read_excel(io.BytesIO(raw_b))
+            headers = [str(c) for c in df_obj.columns]
+            rows_dicts = df_obj.fillna("").to_dict(orient="records")
+        except Exception:
+            df_obj = None
+
+    if df_obj is None and not fname.endswith(".xlsx"):
+        txt = raw_b.decode("utf-8", errors="ignore")
+        if txt.strip():
+            try:
+                dialect = csv.Sniffer().sniff(txt[:4096], delimiters=",;\t|")
+                delim = dialect.delimiter
+            except Exception:
+                delim = ";" if txt.count(";") > txt.count(",") else ","
+            reader = csv.reader(io.StringIO(txt), delimiter=delim)
+            all_rows = [r for r in reader if any(str(c).strip() for c in r)]
+            if all_rows:
+                headers = [str(h).strip() or f"col_{i+1}" for i, h in enumerate(all_rows[0])]
+                for r in all_rows[1:]:
+                    padded = list(r) + [""] * max(0, len(headers) - len(r))
+                    rows_dicts.append({headers[i]: padded[i] for i in range(len(headers))})
+                if HAS_PANDAS and pd is not None:
+                    try:
+                        df_obj = pd.DataFrame(rows_dicts)
+                    except Exception:
+                        df_obj = None
+
+    if not headers:
+        return None, [], [], ""
+
+    # Profilovanie dát (stĺpce, číselné súhrny, chýbajúce hodnoty, ukážka)
+    missing_cnt = 0
+    num_summaries: List[str] = []
+    cat_chart_labels: List[str] = []
+    cat_chart_vals: List[float] = []
+
+    for h in headers[:18]:
+        vals = [r.get(h, "") for r in rows_dicts]
+        missing_cnt += sum(1 for v in vals if v is None or str(v).strip() == "")
+        nums: List[float] = []
+        for v in vals:
+            s_v = str(v).strip().replace(" ", "").replace(",", ".")
+            if re.match(r"^-?\d+(?:\.\d+)?$", s_v):
+                try:
+                    nums.append(float(s_v))
+                except Exception:
+                    pass
+        if len(nums) >= max(2, len(rows_dicts) // 2):
+            num_summaries.append(
+                f"- `{h}` (numeric n={len(nums)}): sum={sum(nums):.2f}, avg={sum(nums)/len(nums):.2f}, min={min(nums):.2f}, max={max(nums):.2f}"
+            )
+            if not cat_chart_labels:
+                cat_chart_labels = [str(rows_dicts[i].get(headers[0], f"Row {i+1}"))[:22] for i in range(min(10, len(rows_dicts)))]
+                cat_chart_vals = [float(str(rows_dicts[i].get(h, 0)).replace(",", ".") or 0) if re.match(r"^-?\d+(?:[.,]\d+)?$", str(rows_dicts[i].get(h, "")).strip()) else 0.0 for i in range(min(10, len(rows_dicts)))]
+
+    sample_lines = [" | ".join(headers)]
+    for r in rows_dicts[:25]:
+        sample_lines.append(" | ".join(str(r.get(h, ""))[:40] for h in headers))
+    profile_txt = (
+        f"Dataset: {getattr(up_file, 'name', 'data')} | Rows: {len(rows_dicts)} | Cols: {len(headers)} | Missing cells: {missing_cnt}\n"
+        f"Numeric Stats:\n" + ("\n".join(num_summaries) or "(no dominant numeric columns)") + "\n\n"
+        f"First rows sample:\n" + "\n".join(sample_lines)
+    )
+    meta_out = {
+        "rows": len(rows_dicts),
+        "cols": len(headers),
+        "missing": missing_cnt,
+        "chart_labels": cat_chart_labels,
+        "chart_vals": cat_chart_vals,
+        "profile_text": profile_txt,
+    }
+    return df_obj, headers, rows_dicts, json.dumps(meta_out, ensure_ascii=False)
+
+
+def _ics_escape(txt: str) -> str:
+    return (
+        str(txt or "")
+        .replace("\\", "\\\\")
+        .replace("\n", "\\n")
+        .replace(",", "\\,")
+        .replace(";", "\\;")
+    )
+
+
+def _build_ics_calendar_bytes(
+    project_title: str,
+    start_date_obj: Any,
+    milestones: List[Dict[str, Any]],
+) -> bytes:
+    """Vygeneruje platný RFC 5545 .ics súbor pre import míľnikov do Google/Apple Kalendára."""
+    if isinstance(start_date_obj, datetime):
+        base_d = start_date_obj.date()
+    elif isinstance(start_date_obj, date):
+        base_d = start_date_obj
+    else:
+        base_d = datetime.now().date()
+
+    stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Vesper Workspace//Project Planner//EN",
+        "CALSCALE:GREGORIAN",
+    ]
+    safe_milestones = milestones or [{"title": f"{project_title} Kickoff", "offset_days": 0, "duration_days": 1, "description": ""}]
+    for idx, ms in enumerate(safe_milestones[:40], start=1):
+        off_d = int(ms.get("offset_days", (idx - 1) * 7) or 0)
+        dur_d = max(1, int(ms.get("duration_days", 1) or 1))
+        ev_start = base_d + timedelta(days=off_d)
+        ev_end = ev_start + timedelta(days=dur_d)
+        summary = _ics_escape(f"[{project_title}] {ms.get('title', f'Milestone {idx}')}")
+        desc = _ics_escape(ms.get("description", ""))
+        lines.extend(
+            [
+                "BEGIN:VEVENT",
+                f"UID:vesper-{int(time.time())}-{idx}@vesper.app",
+                f"DTSTAMP:{stamp}",
+                f"DTSTART;VALUE=DATE:{ev_start.strftime('%Y%m%d')}",
+                f"DTEND;VALUE=DATE:{ev_end.strftime('%Y%m%d')}",
+                f"SUMMARY:{summary}",
+                f"DESCRIPTION:{desc}",
+                "END:VEVENT",
+            ]
+        )
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(lines).encode("utf-8")
+
+
+def _extract_brand_kit_from_image(api_keys: List[str], img_bytes: bytes, img_mime: str) -> Dict[str, str]:
+    """Automaticky vytiahne primárnu/akcentovú hex farbu a tón komunikácie z obrázka/loga."""
+    if not api_keys or not img_bytes or not HAS_GENAI or genai is None or types is None:
+        return {}
+    prompt = (
+        "Analyze this brand logo/visual sample and return ONLY valid JSON with keys: "
+        '{"primary":"#RRGGBB","accent":"#RRGGBB","tone":"3-5 word style description"}.'
+    )
+    for key in api_keys[:2]:
+        try:
+            client = get_cached_genai_client(key) or genai.Client(api_key=key)
+            resp = client.models.generate_content(
+                model="gemini-3.1-flash-lite",
+                contents=[
+                    types.Content(
+                        role="user",
+                        parts=[
+                            types.Part.from_bytes(data=img_bytes, mime_type=img_mime or "image/png"),
+                            types.Part.from_text(text=prompt),
+                        ],
+                    )
+                ],
+            )
+            parsed = _parse_json_from_llm(getattr(resp, "text", None) or "")
+            if isinstance(parsed, dict):
+                return {
+                    "primary": "#" + _norm_hex_no_hash(str(parsed.get("primary") or "#1E293B"), "1E293B"),
+                    "accent": "#" + _norm_hex_no_hash(str(parsed.get("accent") or "#F59E0B"), "F59E0B"),
+                    "tone": str(parsed.get("tone") or "Modern, clean").strip()[:120],
+                }
+        except Exception:
+            continue
+    return {}
 
 
 def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -> List[Any]:
@@ -7748,7 +9353,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -7773,22 +9378,746 @@ def render_sidebar(locale: str) -> Optional[Any]:
 # ==============================================================================
 # 13. POHĽAD KNIŽNICE PROMPTOV A PAMÄTE PROJEKTOV
 # ==============================================================================
+def _render_pl_tab_slides(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["slides_desc"])
+    sl_topic = st.text_area(t["slides_topic_lbl"], height=120, key="slides_topic_ta")
+    sl_cnt = st.slider(t["slides_count_lbl"], min_value=3, max_value=14, value=7, key="slides_count_sl")
+    if st.button(t["slides_run_btn"], type="primary", key="btn_slides_run"):
+        s_keys = get_all_gemini_api_keys()
+        if not s_keys:
+            render_missing_key_banner(locale, "")
+        elif sl_topic.strip():
+            bk = st.session_state.get("vesper_brand_kit", {})
+            prim_hex = bk.get("primary", "#1E293B") if bk.get("enabled") else "#1E293B"
+            acc_hex = bk.get("accent", "#F59E0B") if bk.get("enabled") else "#F59E0B"
+            brand_line = build_brand_kit_context()
+            sl_prompt = (
+                f"Create a crisp {sl_cnt}-slide presentation in {get_language_name(locale)} (code: {locale}) about:\n"
+                f"{sl_topic.strip()[:16000]}\n\n"
+                f"Return ONLY valid JSON matching:\n"
+                f'{{"deck_title":"...","slides":[{{"title":"...","subtitle":"...","bullets":["point 1","point 2","point 3"],"notes":"speaker talking points"}}]}}'
+            )
+            with st.spinner(t["slides_spinner"]):
+                res = run_single_gemini_reply(
+                    api_keys=s_keys,
+                    model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                    api_contents=build_api_contents([{"role": "user", "content": sl_prompt}], fast_mode=False),
+                    system_instruction=f"You are an executive presentation designer. Output valid JSON only. {brand_line}".strip(),
+                    web_search=False,
+                    temperature=0.35,
+                    persona="writer",
+                    fast_mode=False,
+                    dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                )
+            if res.get("ok"):
+                parsed = _parse_json_from_llm(res.get("text", ""))
+                if isinstance(parsed, dict) and isinstance(parsed.get("slides"), list) and parsed["slides"]:
+                    st.session_state["vesper_slides_deck"] = {
+                        "title": str(parsed.get("deck_title") or "Vesper Deck"),
+                        "slides": parsed["slides"][:16],
+                        "primary": prim_hex,
+                        "accent": acc_hex,
+                    }
+                    record_model_usage(
+                        res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                        res.get("latency_sec", 0.5),
+                        mode="slides",
+                    )
+                    save_workspace_to_db()
+                else:
+                    st.error("Nepodarilo sa načítať štruktúru slidov. Skúste to znova.")
+            else:
+                st.error(res.get("error", "Slide generation error"))
+
+    deck = st.session_state.get("vesper_slides_deck")
+    if isinstance(deck, dict) and deck.get("slides"):
+        components.html(
+            _build_slides_preview_html(
+                deck.get("title", "Vesper"),
+                deck["slides"],
+                primary_hex=deck.get("primary", "#1E293B"),
+                accent_hex=deck.get("accent", "#F59E0B"),
+                notes_lbl=t["slides_notes_lbl"],
+            ),
+            height=410,
+        )
+        pptx_data = _export_slides_pptx_bytes(
+            deck.get("title", "Vesper"),
+            deck["slides"],
+            primary_hex=deck.get("primary", "#1E293B"),
+            accent_hex=deck.get("accent", "#F59E0B"),
+        )
+        st.download_button(
+            label=t["slides_dl_pptx"],
+            data=pptx_data,
+            file_name="vesper_presentation.pptx",
+            mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            use_container_width=True,
+            key="dl_slides_pptx",
+        )
+
+
+def _render_pl_tab_reply(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["rep_desc"])
+    up_rep = st.file_uploader(t["rep_up_lbl"], type=["png", "jpg", "jpeg", "webp"], key="rep_img_up")
+    rep_ta = st.text_area(t["rep_ta_lbl"], height=130, key="rep_msg_ta")
+    rep_goal = st.text_input(t["rep_goal_lbl"], placeholder="...", key="rep_goal_inp")
+    if st.button(t["rep_run_btn"], type="primary", key="btn_rep_run"):
+        r_keys = get_all_gemini_api_keys()
+        if not r_keys:
+            render_missing_key_banner(locale, "")
+        elif up_rep is not None or rep_ta.strip():
+            goal_note = f"\nUser goal: {rep_goal.strip()}" if rep_goal.strip() else ""
+            prompt = (
+                f"Draft 3 distinct, ready-to-send replies to this incoming message in {get_language_name(locale)} "
+                f"(or match the exact language of the incoming message if different).{goal_note}\n"
+                f"Incoming message:\n{rep_ta.strip()[:12000]}\n\n"
+                f"Return ONLY valid JSON array of 3 objects:\n"
+                f'[{{"tone":"Brief & Direct","subject":"...","body":"..."}},{{"tone":"Diplomatic & Warm","subject":"...","body":"..."}},{{"tone":"Firm Business","subject":"...","body":"..."}}]'
+            )
+            u_msg: Dict[str, Any] = {"role": "user", "content": prompt}
+            if up_rep is not None:
+                u_msg["image_bytes"] = up_rep.getvalue()
+                u_msg["image_mime"] = up_rep.type or "image/png"
+            with st.spinner(t["rep_spinner"]):
+                res = run_single_gemini_reply(
+                    api_keys=r_keys,
+                    model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                    api_contents=build_api_contents([u_msg], fast_mode=False),
+                    system_instruction=f"You are an executive communication strategist. {build_brand_kit_context()} Output valid JSON array only.".strip(),
+                    web_search=False,
+                    temperature=0.45,
+                    persona="writer",
+                    fast_mode=False,
+                    dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                )
+            if res.get("ok"):
+                parsed = _parse_json_from_llm(res.get("text", ""))
+                if isinstance(parsed, list) and parsed:
+                    st.session_state["vesper_smart_replies"] = parsed[:3]
+                    record_model_usage(
+                        res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                        res.get("latency_sec", 0.5),
+                        mode="smart_reply",
+                    )
+                    save_workspace_to_db()
+                else:
+                    st.markdown(res.get("text", ""))
+            else:
+                st.error(res.get("error", "Reply error"))
+
+    variants = st.session_state.get("vesper_smart_replies") or []
+    if variants:
+        v_cols = st.columns(len(variants))
+        for vi, var in enumerate(variants):
+            with v_cols[vi]:
+                with st.container(border=True):
+                    st.markdown(f"**{html_lib.escape(str(var.get('tone', f'Variant {vi+1}')))}**")
+                    subj = str(var.get("subject") or "").strip()
+                    if subj:
+                        st.caption(f"Subject: {subj}")
+                    st.code(str(var.get("body") or ""), language="text")
+
+
+def _render_pl_tab_bi(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["bi_desc"])
+    up_bi = st.file_uploader(t["bi_up_lbl"], type=["csv", "xlsx"], key="bi_file_up")
+    if up_bi is not None:
+        raw_bi = up_bi.getvalue()
+        h_bi = hashlib.sha256(raw_bi).hexdigest()
+        if h_bi != st.session_state.get("vesper_bi_hash"):
+            st.session_state["vesper_bi_hash"] = h_bi
+            df_obj, hdrs, r_dicts, meta_json = _load_tabular_file(up_bi)
+            st.session_state["vesper_bi_cache"] = {
+                "df": df_obj,
+                "headers": hdrs,
+                "rows": r_dicts,
+                "meta": json.loads(meta_json) if meta_json else {},
+            }
+
+    bi_c = st.session_state.get("vesper_bi_cache")
+    if isinstance(bi_c, dict) and bi_c.get("headers"):
+        meta = bi_c.get("meta") or {}
+        bk1, bk2, bk3 = st.columns(3)
+        for col, v, lbl in (
+            (bk1, meta.get("rows", 0), t["bi_rows_lbl"]),
+            (bk2, meta.get("cols", 0), t["bi_cols_lbl"]),
+            (bk3, meta.get("missing", 0), t["bi_miss_lbl"]),
+        ):
+            with col:
+                st.markdown(
+                    f"<div class='vesper-metric-box'><div class='vesper-metric-value'>{v}</div><div class='vesper-metric-label'>{html_lib.escape(lbl)}</div></div>",
+                    unsafe_allow_html=True,
+                )
+        if bi_c.get("df") is not None and hasattr(st, "dataframe"):
+            st.dataframe(bi_c["df"].head(40), use_container_width=True, hide_index=True)
+        else:
+            st.table(bi_c["rows"][:25])
+
+        ch_l = meta.get("chart_labels") or []
+        ch_v = meta.get("chart_vals") or []
+        if ch_l and ch_v:
+            components.html(build_csv_chart_html(ch_l, ch_v, "bar", bi_c["headers"][0], "dark"), height=330)
+
+        bi_q = st.text_input(t["bi_q_lbl"], placeholder="...", key="bi_question_inp")
+        if st.button(t["bi_run_btn"], type="primary", key="btn_bi_run"):
+            b_keys = get_all_gemini_api_keys()
+            if not b_keys:
+                render_missing_key_banner(locale, "")
+            else:
+                q_part = bi_q.strip() or "Identify the top KPIs, trends, anomalies, and actionable insights."
+                prompt = (
+                    f"Analyze the following tabular dataset profile in {get_language_name(locale)} (code: {locale}) "
+                    f"and answer the user's question with exact numbers, anomalies, and a concise Markdown summary table:\n\n"
+                    f"Question: {q_part}\n\n{meta.get('profile_text', '')[:24000]}"
+                )
+                with st.spinner(t["bi_spinner"]):
+                    res = run_single_gemini_reply(
+                        api_keys=b_keys,
+                        model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                        api_contents=build_api_contents([{"role": "user", "content": prompt}], fast_mode=False),
+                        system_instruction=f"You are a senior BI data analyst. Reply in {get_language_name(locale)} (code: {locale}).",
+                        web_search=False,
+                        temperature=0.2,
+                        persona="analyst",
+                        fast_mode=False,
+                        dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                    )
+                if res.get("ok"):
+                    st.session_state["vesper_bi_answer"] = res.get("text", "")
+                    record_model_usage(
+                        res.get("model", st.session_state.vesper_prefs.get("model", DEFAULT_MODEL)),
+                        res.get("latency_sec", 0.5),
+                        mode="bi_data",
+                    )
+                    save_workspace_to_db()
+                else:
+                    st.error(res.get("error", "BI analysis error"))
+        if st.session_state.get("vesper_bi_answer"):
+            st.markdown(st.session_state["vesper_bi_answer"])
+
+
+def _render_pl_tab_meeting(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["meet_desc"])
+    up_meet = st.file_uploader(
+        t["meet_up_lbl"],
+        type=["mp3", "wav", "m4a", "ogg", "webm", "flac"],
+        key="meet_audio_up",
+    )
+    mic_meet = st.audio_input(t["meet_mic_lbl"], key="meet_mic_rec") if hasattr(st, "audio_input") else None
+    audio_src = up_meet or mic_meet
+    if st.button(t["meet_run_btn"], type="primary", key="btn_meet_run"):
+        m_keys = get_all_gemini_api_keys()
+        if not m_keys:
+            render_missing_key_banner(locale, "")
+        elif audio_src is not None:
+            raw_a = audio_src.getvalue()
+            a_mime = _guess_audio_mime(getattr(audio_src, "name", "rec.wav"), getattr(audio_src, "type", ""))
+            with st.spinner(t["meet_spinner"]):
+                res = analyze_meeting_audio(m_keys, raw_a, a_mime, locale=locale)
+            if res.get("ok"):
+                st.session_state["vesper_meeting_result"] = res.get("text", "")
+                record_model_usage(res.get("model", "gemini-2.5-flash"), res.get("latency_sec", 0.5), mode="meeting")
+                save_workspace_to_db()
+            else:
+                st.error(res.get("error", "Meeting analysis error"))
+
+    m_res = st.session_state.get("vesper_meeting_result")
+    if m_res:
+        st.markdown(m_res)
+        if st.button(t["meet_push_todo_btn"], key="btn_meet_push_todos"):
+            active_id = st.session_state.get("vesper_active_thread")
+            th = st.session_state.vesper_threads.get(active_id)
+            if isinstance(th, dict):
+                tasks = _extract_action_items(m_res)
+                td_list = th.setdefault("todos", [])
+                seen_l = {str(x.get("text", "")).strip().lower() for x in td_list}
+                base_t = int(time.time() * 1000)
+                for idx_t, task_s in enumerate(tasks):
+                    if task_s.strip() and task_s.strip().lower() not in seen_l:
+                        seen_l.add(task_s.strip().lower())
+                        td_list.append({"id": f"td_{base_t}_{idx_t}", "text": task_s.strip(), "done": False})
+                if not th.get("incognito"):
+                    save_workspace_to_db()
+                st.success(t["meet_pushed_ok"])
+
+
+def _render_pl_tab_watch(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["watch_desc"])
+    watches = st.session_state.setdefault("vesper_web_watches", [])
+    with st.form("form_add_web_watch", clear_on_submit=True):
+        w_c1, w_c2 = st.columns([1.2, 2.0])
+        with w_c1:
+            w_name = st.text_input(t["watch_name_lbl"], placeholder="Competitor Pricing...")
+        with w_c2:
+            w_url = st.text_input(t["watch_url_lbl"], placeholder="https://...")
+        if st.form_submit_button(t["watch_add_btn"], use_container_width=True):
+            clean_u = w_url.strip()
+            if clean_u and _is_safe_public_url(clean_u):
+                watches.insert(
+                    0,
+                    {
+                        "id": f"ww_{int(time.time() * 1000)}",
+                        "name": w_name.strip() or clean_u,
+                        "url": clean_u,
+                        "last_snapshot": "",
+                        "last_checked": 0.0,
+                        "last_diff_summary": "",
+                    },
+                )
+                save_workspace_to_db()
+                st.rerun()
+
+    if not watches:
+        st.info(t["watch_empty"])
+    else:
+        for wi, w_item in enumerate(watches):
+            wid = str(w_item.get("id") or f"w_{wi}")
+            with st.container(border=True):
+                wc1, wc2, wc3 = st.columns([3.0, 1.3, 0.7])
+                with wc1:
+                    chk_ts = w_item.get("last_checked") or 0.0
+                    chk_lbl = format_relative_time(float(chk_ts), locale) if chk_ts else "-"
+                    st.markdown(f"**🌐 {html_lib.escape(str(w_item.get('name', '')))}**")
+                    st.caption(f"{w_item.get('url', '')} · {chk_lbl}")
+                with wc2:
+                    if st.button(t["watch_check_btn"], key=f"watch_chk_{wid}_{wi}", use_container_width=True):
+                        with st.spinner(t["watch_spinner"]):
+                            _, fresh_txt = fetch_url_text(w_item.get("url", ""), max_chars=16000)
+                        if fresh_txt:
+                            old_snap = w_item.get("last_snapshot", "")
+                            w_item["last_checked"] = time.time()
+                            if not old_snap:
+                                w_item["last_snapshot"] = fresh_txt
+                                w_item["last_diff_summary"] = t["watch_init_snap"]
+                            elif old_snap.strip() == fresh_txt.strip():
+                                w_item["last_diff_summary"] = t["watch_no_diff"]
+                            else:
+                                add_n, rem_n, _, _ = compute_diff_stats_and_html(old_snap, fresh_txt, theme="dark")
+                                unified = "\n".join(difflib.unified_diff(old_snap.splitlines(), fresh_txt.splitlines(), lineterm=""))[:9000]
+                                w_item["last_snapshot"] = fresh_txt
+                                w_keys = get_all_gemini_api_keys()
+                                if w_keys and unified.strip():
+                                    s_res = run_single_gemini_reply(
+                                        api_keys=w_keys,
+                                        model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                                        api_contents=build_api_contents([{"role": "user", "content": f"Summarize key material changes (+{add_n}/-{rem_n}) on this monitored webpage:\n```diff\n{unified}\n```"}], fast_mode=True),
+                                        system_instruction=f"Reply concisely in {get_language_name(locale)} (code: {locale}).",
+                                        web_search=False,
+                                        temperature=0.2,
+                                        persona="analyst",
+                                        fast_mode=True,
+                                        dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                                    )
+                                    w_item["last_diff_summary"] = s_res.get("text") or f"+{add_n} / -{rem_n}"
+                                    if s_res.get("ok"):
+                                        record_model_usage(s_res.get("model", DEFAULT_MODEL), s_res.get("latency_sec", 0.5), mode="web_watch")
+                                else:
+                                    w_item["last_diff_summary"] = f"+{add_n} / -{rem_n}"
+                            save_workspace_to_db()
+                            st.rerun()
+                with wc3:
+                    if st.button("✕", key=f"watch_del_{wid}_{wi}", use_container_width=True):
+                        watches.pop(wi)
+                        save_workspace_to_db()
+                        st.rerun()
+                if w_item.get("last_diff_summary"):
+                    st.markdown(w_item["last_diff_summary"])
+
+
+def _render_pl_tab_roundtable(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["rt_desc"])
+    all_pk = get_all_persona_keys()
+    def_roles = [k for k in ("architect", "analyst", "critic") if k in all_pk][:3]
+    picked_roles = st.multiselect(
+        t["rt_personas_lbl"],
+        options=all_pk,
+        default=def_roles,
+        format_func=lambda k: get_persona_label(k, locale),
+        max_selections=4,
+        key="rt_roles_ms",
+    )
+    rt_topic = st.text_area(t["rt_topic_lbl"], height=100, key="rt_topic_ta")
+    if st.button(t["rt_run_btn"], type="primary", key="btn_rt_run"):
+        rt_keys = get_all_gemini_api_keys()
+        if not rt_keys:
+            render_missing_key_banner(locale, "")
+        elif len(picked_roles) >= 2 and rt_topic.strip():
+            turns: List[Dict[str, str]] = []
+            prior_transcript = ""
+            ok_rt = True
+            with st.spinner(t["rt_spinner"]):
+                for r_key in picked_roles:
+                    r_meta = get_persona_meta(r_key)
+                    r_lbl = get_persona_label(r_key, locale)
+                    r_prompt = (
+                        f"You are joining an executive roundtable as: {r_lbl}.\n"
+                        f"Topic: {rt_topic.strip()}\n"
+                        + (f"\nPrevious panelists said:\n{prior_transcript}\n\n" if prior_transcript else "")
+                        + "Give your sharp, distinct 120-180 word perspective, critique blind spots, and propose concrete actions."
+                    )
+                    res = run_single_gemini_reply(
+                        api_keys=rt_keys,
+                        model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                        api_contents=build_api_contents([{"role": "user", "content": r_prompt}], fast_mode=True),
+                        system_instruction=f"{r_meta['prompt']}\nReply exclusively in {get_language_name(locale)} (code: {locale}).",
+                        web_search=False,
+                        temperature=float(r_meta.get("temperature", 0.55)),
+                        persona=r_key,
+                        fast_mode=True,
+                        dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                    )
+                    if res.get("ok"):
+                        txt = (res.get("text") or "").strip()
+                        turns.append({"role": r_lbl, "text": txt})
+                        prior_transcript += f"\n[{r_lbl}]:\n{txt}\n"
+                        record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="roundtable")
+                    else:
+                        ok_rt = False
+                        st.error(res.get("error", "Roundtable error"))
+                        break
+
+                verdict = ""
+                if ok_rt and turns:
+                    v_res = run_single_gemini_reply(
+                        api_keys=rt_keys,
+                        model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                        api_contents=build_api_contents([{"role": "user", "content": f"Topic: {rt_topic.strip()}\n\nPanel discussion:\n{prior_transcript}\n\nSynthesize consensus, unresolved trade-offs, and a numbered winning Action Plan."}], fast_mode=False),
+                        system_instruction=f"You are the roundtable moderator. Reply exclusively in {get_language_name(locale)} (code: {locale}).",
+                        web_search=False,
+                        temperature=0.35,
+                        persona="analyst",
+                        fast_mode=False,
+                        dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                    )
+                    verdict = (v_res.get("text") or "").strip() if v_res.get("ok") else ""
+                    if verdict:
+                        record_model_usage(v_res.get("model", DEFAULT_MODEL), v_res.get("latency_sec", 0.5), mode="roundtable")
+
+            if turns:
+                st.session_state["vesper_roundtable_res"] = {"topic": rt_topic.strip(), "turns": turns, "verdict": verdict}
+                save_workspace_to_db()
+
+    rt_out = st.session_state.get("vesper_roundtable_res")
+    if isinstance(rt_out, dict) and rt_out.get("turns"):
+        for item in rt_out["turns"]:
+            with st.container(border=True):
+                st.markdown(f"**{html_lib.escape(item['role'])}**")
+                st.markdown(item["text"])
+        if rt_out.get("verdict"):
+            st.markdown("---")
+            st.markdown(rt_out["verdict"])
+        if st.button(t["rt_send_chat_btn"], key="btn_rt_to_chat"):
+            nid = create_new_thread("analyst", locale=locale, incognito=False)
+            combined_md = "\n\n".join(f"### {x['role']}\n{x['text']}" for x in rt_out["turns"])
+            if rt_out.get("verdict"):
+                combined_md += f"\n\n---\n{rt_out['verdict']}"
+            st.session_state.vesper_threads[nid]["title"] = rt_out.get("topic", "Roundtable")[:48]
+            st.session_state.vesper_threads[nid]["messages"] = [
+                {"id": f"u_rt_{int(time.time()*1000)}", "role": "user", "content": rt_out.get("topic", ""), "timestamp": time.time(), "persona": "analyst"},
+                {"id": f"a_rt_{int(time.time()*1000)}", "role": "assistant", "content": combined_md, "timestamp": time.time(), "persona": "analyst"},
+            ]
+            save_workspace_to_db()
+            st.rerun()
+
+
+def _render_pl_tab_planner(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["plan_desc"])
+    pl_goal = st.text_area(t["plan_goal_lbl"], height=100, key="plan_goal_ta")
+    pl_c1, pl_c2 = st.columns(2)
+    with pl_c1:
+        pl_start = st.date_input(t["plan_start_lbl"], key="plan_start_dt")
+    with pl_c2:
+        pl_weeks = st.slider(t["plan_weeks_lbl"], min_value=1, max_value=24, value=6, key="plan_weeks_sl")
+    if st.button(t["plan_run_btn"], type="primary", key="btn_plan_run"):
+        p_keys = get_all_gemini_api_keys()
+        if not p_keys:
+            render_missing_key_banner(locale, "")
+        elif pl_goal.strip():
+            total_days = pl_weeks * 7
+            prompt = (
+                f"Create a realistic project roadmap in {get_language_name(locale)} (code: {locale}) starting {pl_start} "
+                f"spanning {pl_weeks} weeks ({total_days} days) for:\n{pl_goal.strip()[:12000]}\n\n"
+                f"Return ONLY valid JSON:\n"
+                f'{{"project_title":"...","summary_md":"Markdown roadmap & risks","mermaid_gantt":"gantt\\n    title ...\\n    dateFormat  YYYY-MM-DD\\n    section Phase 1\\n    Task :2026-01-01, 5d","milestones":[{{"title":"...","offset_days":0,"duration_days":5,"description":"..."}}]}}'
+            )
+            with st.spinner(t["plan_spinner"]):
+                res = run_single_gemini_reply(
+                    api_keys=p_keys,
+                    model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                    api_contents=build_api_contents([{"role": "user", "content": prompt}], fast_mode=False),
+                    system_instruction=f"You are an expert project manager. Reply in {get_language_name(locale)}. Output valid JSON only.",
+                    web_search=False,
+                    temperature=0.3,
+                    persona="architect",
+                    fast_mode=False,
+                    dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                )
+            if res.get("ok"):
+                parsed = _parse_json_from_llm(res.get("text", ""))
+                if isinstance(parsed, dict) and parsed.get("milestones"):
+                    st.session_state["vesper_planner_res"] = {
+                        **parsed,
+                        "start_date": pl_start.isoformat() if hasattr(pl_start, "isoformat") else str(pl_start),
+                    }
+                    record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="planner")
+                    save_workspace_to_db()
+                else:
+                    st.markdown(res.get("text", ""))
+            else:
+                st.error(res.get("error", "Planner error"))
+
+    plan_res = st.session_state.get("vesper_planner_res")
+    if isinstance(plan_res, dict) and plan_res.get("milestones"):
+        if plan_res.get("summary_md"):
+            st.markdown(plan_res["summary_md"])
+        gantt = str(plan_res.get("mermaid_gantt") or "").strip()
+        if gantt:
+            components.html(render_mermaid_html(gantt, "dark"), height=360, scrolling=True)
+        try:
+            s_date_obj = datetime.strptime(str(plan_res.get("start_date", "")), "%Y-%m-%d").date()
+        except Exception:
+            s_date_obj = datetime.now().date()
+        ics_bytes = _build_ics_calendar_bytes(
+            str(plan_res.get("project_title") or "Vesper Project"),
+            s_date_obj,
+            plan_res["milestones"],
+        )
+        st.download_button(
+            label=t["plan_dl_ics"],
+            data=ics_bytes,
+            file_name="vesper_roadmap.ics",
+            mime="text/calendar",
+            use_container_width=True,
+            key="dl_planner_ics",
+        )
+
+
+def _render_pl_tab_decision(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["dec_desc"])
+    dec_prob = st.text_input(t["dec_problem_lbl"], placeholder="...", key="dec_prob_inp")
+    dc1, dc2 = st.columns(2)
+    with dc1:
+        dec_opts = st.text_area(t["dec_options_lbl"], height=100, key="dec_opts_ta")
+    with dc2:
+        dec_crit = st.text_area(t["dec_criteria_lbl"], height=100, key="dec_crit_ta")
+    if st.button(t["dec_run_btn"], type="primary", key="btn_dec_run"):
+        d_keys = get_all_gemini_api_keys()
+        if not d_keys:
+            render_missing_key_banner(locale, "")
+        elif dec_prob.strip() and dec_opts.strip():
+            prompt = (
+                f"Evaluate this decision in {get_language_name(locale)} (code: {locale}):\n"
+                f"Decision: {dec_prob.strip()}\nOptions: {dec_opts.strip()}\nCriteria: {dec_crit.strip() or 'Impact, Cost, Risk, Speed'}\n\n"
+                f"Return ONLY valid JSON:\n"
+                f'{{"matrix":[{{"option":"...","score":8.5,"pros":"...","risks":"..."}}],"scenarios":{{"best":"...","base":"...","worst":"..."}},"winner":"...","recommendation":"..."}}'
+            )
+            with st.spinner(t["dec_spinner"]):
+                res = run_single_gemini_reply(
+                    api_keys=d_keys,
+                    model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                    api_contents=build_api_contents([{"role": "user", "content": prompt}], fast_mode=False),
+                    system_instruction=f"You are a quantitative decision analyst. Reply in {get_language_name(locale)}. Output valid JSON only.",
+                    web_search=False,
+                    temperature=0.25,
+                    persona="analyst",
+                    fast_mode=False,
+                    dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                )
+            if res.get("ok"):
+                parsed = _parse_json_from_llm(res.get("text", ""))
+                if isinstance(parsed, dict) and parsed.get("matrix"):
+                    st.session_state["vesper_decision_res"] = parsed
+                    record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="decision")
+                    save_workspace_to_db()
+                else:
+                    st.markdown(res.get("text", ""))
+            else:
+                st.error(res.get("error", "Decision error"))
+
+    dec_res = st.session_state.get("vesper_decision_res")
+    if isinstance(dec_res, dict) and dec_res.get("matrix"):
+        m_rows = dec_res["matrix"]
+        labels = [str(r.get("option", ""))[:24] for r in m_rows]
+        vals = [float(r.get("score", 0) or 0) for r in m_rows]
+        components.html(build_csv_chart_html(labels, vals, "bar", "Score / 10", "dark"), height=300)
+        if HAS_PANDAS and pd is not None and hasattr(st, "dataframe"):
+            st.dataframe(pd.DataFrame(m_rows), use_container_width=True, hide_index=True)
+        else:
+            st.table(m_rows)
+        scen = dec_res.get("scenarios") or {}
+        if scen:
+            sc1, sc2, sc3 = st.columns(3)
+            for col, title_s, key_s in ((sc1, "Best Case", "best"), (sc2, "Base Case", "base"), (sc3, "Worst Case", "worst")):
+                with col:
+                    with st.container(border=True):
+                        st.markdown(f"**{title_s}**")
+                        st.caption(str(scen.get(key_s, "-")))
+        if dec_res.get("recommendation"):
+            st.success(f"**{dec_res.get('winner', '')}** — {dec_res['recommendation']}")
+
+
+def _render_pl_tab_study(t: Dict[str, str], locale: str) -> None:
+    st.caption(t["study_desc"])
+    up_st = st.file_uploader(t["study_up_lbl"], type=["pdf", "docx", "md", "txt"], key="study_up_file")
+    if up_st is not None:
+        raw_s = up_st.getvalue()
+        h_s = hashlib.sha256(raw_s).hexdigest()
+        if h_s != st.session_state.get("vesper_study_last_hash"):
+            st.session_state["vesper_study_last_hash"] = h_s
+            if up_st.name.lower().endswith(".pdf") or up_st.type == "application/pdf":
+                st.session_state["vesper_study_pdf"] = raw_s
+                st.session_state["vesper_study_pdf_name"] = up_st.name
+                st.session_state["study_notes_ta"] = f"[PDF: {up_st.name}]"
+            else:
+                st.session_state.pop("vesper_study_pdf", None)
+                st.session_state["study_notes_ta"] = _extract_document_text_for_tool(up_st)
+
+    st_notes = st.text_area(t["study_ta_lbl"], height=120, key="study_notes_ta")
+    if st.button(t["study_run_btn"], type="primary", key="btn_study_run"):
+        st_keys = get_all_gemini_api_keys()
+        if not st_keys:
+            render_missing_key_banner(locale, "")
+        else:
+            pdf_s = st.session_state.get("vesper_study_pdf")
+            prompt = (
+                f"Create 8 high-yield active-recall study flashcards in {get_language_name(locale)} (code: {locale}). "
+                f'Return ONLY valid JSON array: [{{"q":"...","a":"...","hint":"..."}}]'
+            )
+            if pdf_s and st_notes.strip() == f"[PDF: {st.session_state.get('vesper_study_pdf_name', '')}]":
+                msg_s = {"role": "user", "content": prompt, "pdf_bytes": pdf_s}
+            elif st_notes.strip():
+                msg_s = {"role": "user", "content": f"{prompt}\n\nMaterial:\n{st_notes[:24000]}"}
+            else:
+                msg_s = None
+            if msg_s:
+                with st.spinner(t["study_spinner"]):
+                    res = run_single_gemini_reply(
+                        api_keys=st_keys,
+                        model_name=st.session_state.vesper_prefs.get("model", DEFAULT_MODEL),
+                        api_contents=build_api_contents([msg_s], fast_mode=False),
+                        system_instruction=f"You are an expert tutor. Output valid JSON array only.",
+                        web_search=False,
+                        temperature=0.3,
+                        persona="teacher",
+                        fast_mode=False,
+                        dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+                    )
+                if res.get("ok"):
+                    parsed = _parse_json_from_llm(res.get("text", ""))
+                    if isinstance(parsed, list) and parsed:
+                        base_ts = int(time.time() * 1000)
+                        st.session_state["vesper_flashcards"] = [
+                            {
+                                "id": f"fc_{base_ts}_{i}",
+                                "q": str(item.get("q") or ""),
+                                "a": str(item.get("a") or ""),
+                                "hint": str(item.get("hint") or ""),
+                                "mastered": False,
+                            }
+                            for i, item in enumerate(parsed[:20])
+                            if isinstance(item, dict) and item.get("q")
+                        ]
+                        st.session_state["vesper_study_idx"] = 0
+                        st.session_state["vesper_study_flipped"] = False
+                        record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="study")
+                        save_workspace_to_db()
+                    else:
+                        st.error("Nepodarilo sa vytvoriť kartičky.")
+                else:
+                    st.error(res.get("error", "Study error"))
+
+    cards = st.session_state.setdefault("vesper_flashcards", [])
+    if cards:
+        mastered_n = sum(1 for c in cards if c.get("mastered"))
+        sc_top1, sc_top2, sc_top3 = st.columns([2.0, 1.5, 1.2])
+        with sc_top1:
+            st.caption(f"Progress: **{mastered_n} / {len(cards)}**")
+        with sc_top2:
+            only_todo = st.checkbox(t["study_only_todo"], value=True, key="study_only_todo_chk")
+        with sc_top3:
+            if st.button(t["study_reset_btn"], key="btn_study_reset", use_container_width=True):
+                for c in cards:
+                    c["mastered"] = False
+                st.session_state["vesper_study_idx"] = 0
+                st.session_state["vesper_study_flipped"] = False
+                save_workspace_to_db()
+                st.rerun()
+
+        pool = [c for c in cards if (not only_todo or not c.get("mastered"))]
+        if not pool:
+            st.success(t["study_all_done"])
+        else:
+            cur_i = int(st.session_state.get("vesper_study_idx", 0)) % len(pool)
+            card = pool[cur_i]
+            with st.container(border=True):
+                st.markdown(f"#### {html_lib.escape(card.get('q', ''))}")
+                if card.get("hint"):
+                    st.caption(f"💡 {card['hint']}")
+                if st.session_state.get("vesper_study_flipped", False):
+                    st.info(card.get("a", ""))
+                fb1, fb2, fb3 = st.columns(3)
+                with fb1:
+                    if st.button(t["study_flip_btn"], key="btn_study_flip", use_container_width=True):
+                        st.session_state["vesper_study_flipped"] = not st.session_state.get("vesper_study_flipped", False)
+                        st.rerun()
+                with fb2:
+                    if st.button(t["study_know_btn"], type="primary", key="btn_study_know", use_container_width=True):
+                        card["mastered"] = True
+                        st.session_state["vesper_study_idx"] = cur_i + 1
+                        st.session_state["vesper_study_flipped"] = False
+                        save_workspace_to_db()
+                        st.rerun()
+                with fb3:
+                    if st.button(t["study_again_btn"], key="btn_study_again", use_container_width=True):
+                        card["mastered"] = False
+                        st.session_state["vesper_study_idx"] = cur_i + 1
+                        st.session_state["vesper_study_flipped"] = False
+                        save_workspace_to_db()
+                        st.rerun()
+
+
 def render_prompt_library_view(locale: str) -> None:
-    """Vykreslí galériu 24 šablón promptov, Mini-Workflowy, Diff porovnávač a Denný briefing."""
+    """Vykreslí organizované pracovné nástroje: Prompty & Tvorba, Dokumenty/Dáta/Web a Stratégia/Učenie."""
     t = get_i18n(locale)
     st.markdown(f"## {t['tab_prompts']}")
     st.caption(t["prompts_subtitle"])
 
-    tab_tpl, tab_wf, tab_diff, tab_trans, tab_audit, tab_brief = st.tabs(
-        [
-            t["pl_tab_templates"],
-            t["pl_tab_workflows"],
-            t["pl_tab_diff"],
-            t["pl_tab_translate"],
-            t["pl_tab_audit"],
-            t["pl_tab_briefing"],
-        ]
+    cat_create, cat_docs, cat_strategy = st.tabs(
+        [t["pl_cat_create"], t["pl_cat_docs"], t["pl_cat_strategy"]]
     )
+    with cat_create:
+        tab_tpl, tab_wf, tab_slides, tab_reply = st.tabs(
+            [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_reply"]]
+        )
+    with cat_docs:
+        tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch = st.tabs(
+            [t["pl_tab_diff"], t["pl_tab_translate"], t["pl_tab_audit"], t["pl_tab_bi"], t["pl_tab_meeting"], t["pl_tab_watch"]]
+        )
+    with cat_strategy:
+        tab_roundtable, tab_planner, tab_decision, tab_study, tab_brief = st.tabs(
+            [t["pl_tab_roundtable"], t["pl_tab_planner"], t["pl_tab_decision"], t["pl_tab_study"], t["pl_tab_briefing"]]
+        )
+
+    with tab_slides:
+        _render_pl_tab_slides(t, locale)
+    with tab_reply:
+        _render_pl_tab_reply(t, locale)
+    with tab_bi:
+        _render_pl_tab_bi(t, locale)
+    with tab_meeting:
+        _render_pl_tab_meeting(t, locale)
+    with tab_watch:
+        _render_pl_tab_watch(t, locale)
+    with tab_roundtable:
+        _render_pl_tab_roundtable(t, locale)
+    with tab_planner:
+        _render_pl_tab_planner(t, locale)
+    with tab_decision:
+        _render_pl_tab_decision(t, locale)
+    with tab_study:
+        _render_pl_tab_study(t, locale)
+
     lang_key = "sk" if locale == "sk" else "en"
 
     with tab_tpl:
@@ -8615,6 +10944,46 @@ def render_memory_and_data_view(locale: str) -> None:
                     st.rerun()
                 else:
                     st.error(msg)
+
+    # Firemný Brand Kit (#10)
+    st.markdown("---")
+    st.markdown(f"### {t['brand_title']}")
+    st.caption(t["brand_desc"])
+    bk = st.session_state.setdefault(
+        "vesper_brand_kit",
+        {"enabled": False, "name": "", "primary": "#1E293B", "accent": "#F59E0B", "tone": "Modern, crisp, executive"},
+    )
+    old_bk = dict(bk)
+    bk_c1, bk_c2, bk_c3, bk_c4 = st.columns([1.4, 1.4, 0.8, 0.8])
+    with bk_c1:
+        bk["enabled"] = st.checkbox(t["brand_enable_lbl"], value=bool(bk.get("enabled", False)), key="bk_enabled_chk")
+    with bk_c2:
+        bk["name"] = st.text_input(t["brand_name_lbl"], value=str(bk.get("name") or ""), key="bk_name_inp")
+    with bk_c3:
+        if hasattr(st, "color_picker"):
+            bk["primary"] = st.color_picker(t["brand_primary_lbl"], value="#" + _norm_hex_no_hash(str(bk.get("primary") or "#1E293B"), "1E293B"), key="bk_prim_cp")
+        else:
+            bk["primary"] = st.text_input(t["brand_primary_lbl"], value=str(bk.get("primary") or "#1E293B"), key="bk_prim_cp")
+    with bk_c4:
+        if hasattr(st, "color_picker"):
+            bk["accent"] = st.color_picker(t["brand_accent_lbl"], value="#" + _norm_hex_no_hash(str(bk.get("accent") or "#F59E0B"), "F59E0B"), key="bk_acc_cp")
+        else:
+            bk["accent"] = st.text_input(t["brand_accent_lbl"], value=str(bk.get("accent") or "#F59E0B"), key="bk_acc_cp")
+
+    bk["tone"] = st.text_input(t["brand_tone_lbl"], value=str(bk.get("tone") or "Modern, crisp, executive"), key="bk_tone_inp")
+    if bk != old_bk:
+        save_workspace_to_db()
+
+    bk_logo_up = st.file_uploader(t["brand_logo_lbl"], type=["png", "jpg", "jpeg", "webp"], key="bk_logo_up")
+    if bk_logo_up is not None and st.button(t["brand_extract_btn"], key="btn_bk_extract"):
+        ex_keys = get_all_gemini_api_keys()
+        if ex_keys:
+            extracted = _extract_brand_kit_from_image(ex_keys, bk_logo_up.getvalue(), bk_logo_up.type or "image/png")
+            if extracted:
+                bk.update(extracted)
+                bk["enabled"] = True
+                save_workspace_to_db()
+                st.rerun()
 
     # Obľúbené uložené odpovede (Bookmarks)
     st.markdown("---")
