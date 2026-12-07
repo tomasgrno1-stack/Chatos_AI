@@ -1023,6 +1023,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Tón a štýl značky",
         "brand_logo_lbl": "Logo/ukážka pre vytiahnutie farieb (nepovinné)",
         "brand_extract_btn": "🎨 Vytiahnuť farby a tón z obrázka",
+        "nav_feedback": "💬 Spätná väzba",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Spätná väzba a nahlásenie problému",
+        "fb_desc": "Narazili ste na chybu alebo máte nápad? Pošlite nám správu priamo na tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Typ správy",
+        "fb_subj_lbl": "Predmet",
+        "fb_msg_lbl": "Popis problému alebo návrhu",
+        "fb_email_lbl": "Váš kontaktný e-mail (nepovinné)",
+        "fb_diag_chk": "Priložiť technickú diagnostiku (model, jazyk — bez obsahu chatov)",
+        "fb_send_btn": "📨 Odoslať spätnú väzbu",
+        "fb_mailto_btn": "✉️ Otvoriť e-mail pre tomasgrno1@outlook.com",
+        "fb_sent_ok": "Spätná väzba bola odoslaná na tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Ak sa automatický odosielač nepoužil, kliknite na tlačidlo nižšie — okamžite otvorí predvyplnený e-mail pre tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Riešenie problémov",
+        "help_desc": "Rýchle riešenia najčastejších situácií. Ak vám postup nepomôže, napíšte nám cez Spätnú väzbu.",
+        "help_go_fb": "💬 Nefunguje to? Poslať spätnú väzbu na tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Hľadať všade",
+        "gsearch_ph": "Hľadať v chatoch, záložkách, pamäti, úlohách...",
+        "opt_prompt_btn": "✨ Vylepšiť",
+        "opt_prompt_ph": "Napíšte krátky nápad na vylepšenie...",
+        "opt_apply_btn": "🚀 Odoslať vylepšený prompt",
+        "pii_toggle": "🛡️ Anonymizér",
+        "pii_help": "Pred odoslaním skryje e-maily, IBAN, telefóny a API kľúče a v odpovedi ich vráti späť.",
+        "ab_persona_b_lbl": "Persona B (súboj)",
+        "timetravel_btn": "⏪ Sem",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Automatizácia, Tréning & Zdieľanie",
+        "pl_tab_invoice": "🧾 Faktúry & Ponuky",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Klonovač",
+        "pl_tab_career": "📄 CV & Kariéra",
+        "pl_tab_mindmap": "🎨 Mind-Map & Info",
+        "pl_tab_receipts": "🧾 Bločky → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Video Dekodér",
+        "pl_tab_finlab": "🧮 Finančné Lab.",
+        "pl_tab_travel": "🌍 Cesty & Eventy",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Týždenný Digest",
+        "pl_tab_roleplay": "🎭 Roleplay Tréner",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 Vytvoriť PDF faktúru / ponuku",
+        "inv_dl": "⬇️ Stiahnuť PDF dokument",
+        "soc_run": "📱 Vygenerovať kampaň pre siete",
+        "uic_run": "📸 Nakódovať UI prototyp",
+        "car_run": "📄 Analyzovať CV a ponuku",
+        "mm_run": "🎨 Vytvoriť infografiku / mind-mapu",
+        "rec_run": "🧾 Vyťažiť doklady do Excelu",
+        "res_run": "🕵️ Spustiť Deep Research",
+        "vid_run": "🎬 Dekódovať video / podcast",
+        "fin_run": "🧮 Vypočítať scenár & AI stratégiu",
+        "trv_run": "🌍 Naplánovať itinerár + .ics",
+        "pip_run": "🔗 Spustiť reťazec úloh",
+        "cr_run": "💻 Spustiť Code & Security Audit",
+        "dig_run": "📊 Vyhodnotiť týždenný digest",
+        "rp_run": "🎭 Odoslať odpoveď v simulácii",
+        "snap_dl": "⬇️ Stiahnuť zdieľateľnú .html stránku",
     },
     "en": {
         "new_chat": "New thread",
@@ -1368,6 +1426,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Brand voice & style",
         "brand_logo_lbl": "Upload logo/sample to auto-extract colors (optional)",
         "brand_extract_btn": "🎨 Extract colors & tone from image",
+        "nav_feedback": "💬 Feedback",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Feedback & Bug Report",
+        "fb_desc": "Found an issue or have a great idea? Send us a message directly to tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Category",
+        "fb_subj_lbl": "Subject",
+        "fb_msg_lbl": "Detailed description",
+        "fb_email_lbl": "Your reply e-mail (optional)",
+        "fb_diag_chk": "Include anonymous technical diagnostics (model, locale — no chat content)",
+        "fb_send_btn": "📨 Send Feedback",
+        "fb_mailto_btn": "✉️ Open E-mail to tomasgrno1@outlook.com",
+        "fb_sent_ok": "Feedback sent to tomasgrno1@outlook.com!",
+        "fb_mailto_note": "If auto-mailer is not configured on this server, click below to open a pre-filled e-mail to tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Troubleshooting",
+        "help_desc": "Quick fixes for common issues. If it still does not work, write to us via Feedback.",
+        "help_go_fb": "💬 Still not working? Send Feedback to tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Search Everywhere",
+        "gsearch_ph": "Search chats, bookmarks, memory, todos...",
+        "opt_prompt_btn": "✨ Optimize",
+        "opt_prompt_ph": "Write a short draft to expand...",
+        "opt_apply_btn": "🚀 Send Optimized Prompt",
+        "pii_toggle": "🛡️ Privacy Shield",
+        "pii_help": "Masks emails, IBANs, phone numbers and API keys before sending and restores them in replies.",
+        "ab_persona_b_lbl": "Persona B (duel)",
+        "timetravel_btn": "⏪ Here",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Automation, Training & Sharing",
+        "pl_tab_invoice": "🧾 Invoices & Quotes",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Cloner",
+        "pl_tab_career": "📄 CV & Career",
+        "pl_tab_mindmap": "🎨 Mind-Map & Info",
+        "pl_tab_receipts": "🧾 Receipts → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Video Decoder",
+        "pl_tab_finlab": "🧮 Financial Lab",
+        "pl_tab_travel": "🌍 Travel & Events",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Weekly Digest",
+        "pl_tab_roleplay": "🎭 Roleplay Trainer",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 Build PDF Invoice / Quote",
+        "inv_dl": "⬇️ Download PDF Document",
+        "soc_run": "📱 Generate Social Campaign",
+        "uic_run": "📸 Build UI Prototype",
+        "car_run": "📄 Analyze CV & Job Offer",
+        "mm_run": "🎨 Generate Infographic / Mind-Map",
+        "rec_run": "🧾 Extract Receipts to Excel",
+        "res_run": "🕵️ Run Deep Research",
+        "vid_run": "🎬 Decode Video / Podcast",
+        "fin_run": "🧮 Compute Scenario & Strategy",
+        "trv_run": "🌍 Plan Itinerary + .ics",
+        "pip_run": "🔗 Run Pipeline",
+        "cr_run": "💻 Run Code & Security Audit",
+        "dig_run": "📊 Generate Weekly Digest",
+        "rp_run": "🎭 Send Roleplay Turn",
+        "snap_dl": "⬇️ Download Shareable .html Page",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1713,6 +1829,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Tón a styl značky",
         "brand_logo_lbl": "Logo/ukázka pro vytažení barev (volitelné)",
         "brand_extract_btn": "🎨 Vytáhnout barvy a tón z obrázku",
+        "nav_feedback": "💬 Zpětná vazba",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Zpětná vazba a hlášení chyb",
+        "fb_desc": "Narazili jste na problém nebo máte nápad? Napište nám přímo na tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Typ zprávy",
+        "fb_subj_lbl": "Předmět",
+        "fb_msg_lbl": "Podrobný popis",
+        "fb_email_lbl": "Váš e-mail (nepovinné)",
+        "fb_diag_chk": "Přiložit anonymní diagnostiku (model, jazyk — bez obsahu chatů)",
+        "fb_send_btn": "📨 Odeslat zpětnou vazbu",
+        "fb_mailto_btn": "✉️ Otevřít e-mail pro tomasgrno1@outlook.com",
+        "fb_sent_ok": "Zpětná vazba byla odeslána na tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Pokud není SMTP nakonfigurováno, klikněte níže pro otevření předvyplněného e-mailu pro tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Řešení potíží",
+        "help_desc": "Rychlá řešení častých problémů. Pokud potíže trvají, napište na Zpětnou vazbu.",
+        "help_go_fb": "💬 Nefunguje to? Napsat na tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Hledat všude",
+        "gsearch_ph": "Hledat v chatech, záložkách, paměti, úkolech...",
+        "opt_prompt_btn": "✨ Vylepšit",
+        "opt_prompt_ph": "Krátký nápad k rozvinutí...",
+        "opt_apply_btn": "🚀 Odeslat vylepšený prompt",
+        "pii_toggle": "🛡️ Anonymizér",
+        "pii_help": "Skryje e-maily, IBAN, telefony a klíče před odesláním.",
+        "ab_persona_b_lbl": "Persona B (souboj)",
+        "timetravel_btn": "⏪ Sem",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Automatizace, Trénink & Sdílení",
+        "pl_tab_invoice": "🧾 Faktury & Nabídky",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Klonovač",
+        "pl_tab_career": "📄 CV & Kariéra",
+        "pl_tab_mindmap": "🎨 Mind-Map & Info",
+        "pl_tab_receipts": "🧾 Účtenky → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Video Dekodér",
+        "pl_tab_finlab": "🧮 Finanční Lab.",
+        "pl_tab_travel": "🌍 Cesty & Eventy",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Týdenní Digest",
+        "pl_tab_roleplay": "🎭 Roleplay Trenér",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 Vytvořit PDF fakturu / nabídku",
+        "inv_dl": "⬇️ Stáhnout PDF dokument",
+        "soc_run": "📱 Vygenerovat kampaň",
+        "uic_run": "📸 Nakódovat UI prototyp",
+        "car_run": "📄 Analyzovat CV a nabídku",
+        "mm_run": "🎨 Vytvořit infografiku / mind-mapu",
+        "rec_run": "🧾 Vytěžit doklady do Excelu",
+        "res_run": "🕵️ Spustit Deep Research",
+        "vid_run": "🎬 Dekódovat video / podcast",
+        "fin_run": "🧮 Spočítat scénář & strategii",
+        "trv_run": "🌍 Naplánovat itinerář + .ics",
+        "pip_run": "🔗 Spustit pipeline",
+        "cr_run": "💻 Spustit Code & Security Audit",
+        "dig_run": "📊 Vyhodnotit týdenní digest",
+        "rp_run": "🎭 Odeslat tah v simulaci",
+        "snap_dl": "⬇️ Stáhnout sdílenou .html stránku",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2058,6 +2232,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Markenton & Stil",
         "brand_logo_lbl": "Logo/Beispiel für Farbextraktion hochladen (optional)",
         "brand_extract_btn": "🎨 Farben & Ton aus Bild extrahieren",
+        "nav_feedback": "💬 Feedback",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Feedback & Problem melden",
+        "fb_desc": "Fehler gefunden oder Idee? Senden Sie uns eine Nachricht direkt an tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Kategorie",
+        "fb_subj_lbl": "Betreff",
+        "fb_msg_lbl": "Beschreibung",
+        "fb_email_lbl": "Ihre E-Mail (optional)",
+        "fb_diag_chk": "Anonyme Diagnose anhängen (Modell, Sprache — ohne Chat-Inhalte)",
+        "fb_send_btn": "📨 Feedback senden",
+        "fb_mailto_btn": "✉️ E-Mail an tomasgrno1@outlook.com öffnen",
+        "fb_sent_ok": "Feedback an tomasgrno1@outlook.com gesendet!",
+        "fb_mailto_note": "Falls kein Auto-Mailer konfiguriert ist, klicken Sie unten für eine vorausgefüllte E-Mail an tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Fehlerbehebung",
+        "help_desc": "Schnelle Lösungen für häufige Probleme. Falls es weiter nicht klappt, schreiben Sie uns im Feedback.",
+        "help_go_fb": "💬 Funktioniert nicht? Feedback an tomasgrno1@outlook.com senden",
+        "gsearch_lbl": "🔍 Überall suchen",
+        "gsearch_ph": "Chats, Lesezeichen, Wissen, Aufgaben durchsuchen...",
+        "opt_prompt_btn": "✨ Optimieren",
+        "opt_prompt_ph": "Kurzen Entwurf eingeben...",
+        "opt_apply_btn": "🚀 Optimierten Prompt senden",
+        "pii_toggle": "🛡️ Privacy Shield",
+        "pii_help": "Maskiert E-Mails, IBANs, Telefonnummern und API-Keys automatisch.",
+        "ab_persona_b_lbl": "Persona B (Duell)",
+        "timetravel_btn": "⏪ Hier",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Automation, Training & Teilen",
+        "pl_tab_invoice": "🧾 Rechnungen & Angebote",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Cloner",
+        "pl_tab_career": "📄 CV & Karriere",
+        "pl_tab_mindmap": "🎨 Mind-Map & Info",
+        "pl_tab_receipts": "🧾 Belege → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Video Decoder",
+        "pl_tab_finlab": "🧮 Finanz-Labor",
+        "pl_tab_travel": "🌍 Reisen & Events",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Wochen-Digest",
+        "pl_tab_roleplay": "🎭 Roleplay Trainer",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 PDF-Rechnung erstellen",
+        "inv_dl": "⬇️ PDF herunterladen",
+        "soc_run": "📱 Social-Kampagne erstellen",
+        "uic_run": "📸 UI-Prototyp generieren",
+        "car_run": "📄 CV & Stelle analysieren",
+        "mm_run": "🎨 Infografik / Mind-Map erstellen",
+        "rec_run": "🧾 Belege nach Excel extrahieren",
+        "res_run": "🕵️ Deep Research starten",
+        "vid_run": "🎬 Video / Podcast dekodieren",
+        "fin_run": "🧮 Szenario & Strategie berechnen",
+        "trv_run": "🌍 Reiseplan + .ics erstellen",
+        "pip_run": "🔗 Pipeline ausführen",
+        "cr_run": "💻 Code & Security Audit starten",
+        "dig_run": "📊 Wochen-Digest erstellen",
+        "rp_run": "🎭 Antwort im Rollenspiel senden",
+        "snap_dl": "⬇️ Teilbare .html-Seite laden",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -2403,6 +2635,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Tono y estilo",
         "brand_logo_lbl": "Subir logo/muestra para extraer colores (opcional)",
         "brand_extract_btn": "🎨 Extraer colores y tono de imagen",
+        "nav_feedback": "💬 Comentarios",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Comentarios y reporte de errores",
+        "fb_desc": "¿Encontraste un problema o tienes una idea? Escríbenos a tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Categoría",
+        "fb_subj_lbl": "Asunto",
+        "fb_msg_lbl": "Descripción detallada",
+        "fb_email_lbl": "Tu correo (opcional)",
+        "fb_diag_chk": "Incluir diagnóstico anónimo (modelo, idioma — sin chats)",
+        "fb_send_btn": "📨 Enviar comentarios",
+        "fb_mailto_btn": "✉️ Abrir correo para tomasgrno1@outlook.com",
+        "fb_sent_ok": "¡Comentarios enviados a tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Si no hay SMTP automático, pulsa abajo para abrir un correo prellenado para tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Solución de problemas",
+        "help_desc": "Soluciones rápidas para problemas frecuentes. Si persiste, escríbenos en Comentarios.",
+        "help_go_fb": "💬 ¿No funciona? Enviar comentarios a tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Buscar en todo",
+        "gsearch_ph": "Buscar en chats, marcadores, memoria, tareas...",
+        "opt_prompt_btn": "✨ Optimizar",
+        "opt_prompt_ph": "Escribe una idea corta...",
+        "opt_apply_btn": "🚀 Enviar prompt optimizado",
+        "pii_toggle": "🛡️ Escudo Privacidad",
+        "pii_help": "Oculta correos, IBAN, teléfonos y claves antes de enviar.",
+        "ab_persona_b_lbl": "Persona B (duelo)",
+        "timetravel_btn": "⏪ Aquí",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Automatización, Entrenamiento y Compartir",
+        "pl_tab_invoice": "🧾 Facturas y Presupuestos",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 Clonador UI",
+        "pl_tab_career": "📄 CV y Carrera",
+        "pl_tab_mindmap": "🎨 Mapa Mental e Info",
+        "pl_tab_receipts": "🧾 Recibos → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Decodificador Video",
+        "pl_tab_finlab": "🧮 Lab. Financiero",
+        "pl_tab_travel": "🌍 Viajes y Eventos",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Resumen Semanal",
+        "pl_tab_roleplay": "🎭 Entrenador Roleplay",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 Crear Factura PDF",
+        "inv_dl": "⬇️ Descargar PDF",
+        "soc_run": "📱 Generar Campaña Social",
+        "uic_run": "📸 Crear Prototipo UI",
+        "car_run": "📄 Analizar CV y Oferta",
+        "mm_run": "🎨 Crear Infografía / Mapa",
+        "rec_run": "🧾 Extraer Recibos a Excel",
+        "res_run": "🕵️ Iniciar Deep Research",
+        "vid_run": "🎬 Decodificar Video / Podcast",
+        "fin_run": "🧮 Calcular Escenario",
+        "trv_run": "🌍 Planificar Itinerario + .ics",
+        "pip_run": "🔗 Ejecutar Pipeline",
+        "cr_run": "💻 Auditoría de Código",
+        "dig_run": "📊 Generar Resumen Semanal",
+        "rp_run": "🎭 Enviar Turno",
+        "snap_dl": "⬇️ Descargar Página .html",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -2748,6 +3038,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Ton et style",
         "brand_logo_lbl": "Logo/aperçu pour extraire les couleurs (optionnel)",
         "brand_extract_btn": "🎨 Extraire couleurs & ton de l'image",
+        "nav_feedback": "💬 Retours",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Retours & Signalement",
+        "fb_desc": "Un problème ou une idée ? Écrivez directement à tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Catégorie",
+        "fb_subj_lbl": "Objet",
+        "fb_msg_lbl": "Description détaillée",
+        "fb_email_lbl": "Votre e-mail (optionnel)",
+        "fb_diag_chk": "Inclure le diagnostic anonyme (modèle, langue — sans messages)",
+        "fb_send_btn": "📨 Envoyer le retour",
+        "fb_mailto_btn": "✉️ Ouvrir l'e-mail vers tomasgrno1@outlook.com",
+        "fb_sent_ok": "Retour envoyé à tomasgrno1@outlook.com !",
+        "fb_mailto_note": "Si le SMTP automatique n'est pas configuré, cliquez ci-dessous pour ouvrir un e-mail prérempli vers tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Dépannage",
+        "help_desc": "Solutions rapides aux problèmes courants. Si cela persiste, écrivez-nous via Retours.",
+        "help_go_fb": "💬 Toujours bloqué ? Envoyer un retour à tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Rechercher partout",
+        "gsearch_ph": "Rechercher chats, favoris, mémoire, tâches...",
+        "opt_prompt_btn": "✨ Optimiser",
+        "opt_prompt_ph": "Écrivez une courte ébauche...",
+        "opt_apply_btn": "🚀 Envoyer le prompt optimisé",
+        "pii_toggle": "🛡️ Bouclier Privé",
+        "pii_help": "Masque e-mails, IBAN, téléphones et clés avant l'envoi.",
+        "ab_persona_b_lbl": "Persona B (duel)",
+        "timetravel_btn": "⏪ Ici",
+        "export_html_snap": "🌐 Snapshot HTML",
+        "pl_cat_auto": "⚡ Automatisation, Formation & Partage",
+        "pl_tab_invoice": "🧾 Factures & Devis",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 Cloneur UI",
+        "pl_tab_career": "📄 CV & Carrière",
+        "pl_tab_mindmap": "🎨 Mind-Map & Info",
+        "pl_tab_receipts": "🧾 Reçus → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Décodeur Vidéo",
+        "pl_tab_finlab": "🧮 Labo Financier",
+        "pl_tab_travel": "🌍 Voyages & Événements",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Bilan Hebdo",
+        "pl_tab_roleplay": "🎭 Coach Roleplay",
+        "pl_tab_snapshot": "🌐 Snapshot HTML",
+        "inv_run": "🧾 Créer Facture PDF",
+        "inv_dl": "⬇️ Télécharger PDF",
+        "soc_run": "📱 Générer Campagne Sociale",
+        "uic_run": "📸 Créer Prototype UI",
+        "car_run": "📄 Analyser CV & Offre",
+        "mm_run": "🎨 Créer Infographie / Carte",
+        "rec_run": "🧾 Extraire Reçus vers Excel",
+        "res_run": "🕵️ Lancer Deep Research",
+        "vid_run": "🎬 Décoder Vidéo / Podcast",
+        "fin_run": "🧮 Calculer Scénario",
+        "trv_run": "🌍 Planifier Itinéraire + .ics",
+        "pip_run": "🔗 Lancer Pipeline",
+        "cr_run": "💻 Audit Code & Sécurité",
+        "dig_run": "📊 Générer Bilan Hebdo",
+        "rp_run": "🎭 Envoyer Réponse",
+        "snap_dl": "⬇️ Télécharger Page .html",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -3093,6 +3441,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Ton i styl",
         "brand_logo_lbl": "Logo/próbka do pobrania kolorów (opcjonalnie)",
         "brand_extract_btn": "🎨 Pobierz kolory i ton z obrazu",
+        "nav_feedback": "💬 Opinia",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Opinia i zgłoszenie błędu",
+        "fb_desc": "Znalazłeś problem lub masz pomysł? Napisz do nas na tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Kategoria",
+        "fb_subj_lbl": "Temat",
+        "fb_msg_lbl": "Szczegółowy opis",
+        "fb_email_lbl": "Twój e-mail (opcjonalnie)",
+        "fb_diag_chk": "Dołącz anonimową diagnostykę (model, język — bez czatów)",
+        "fb_send_btn": "📨 Wyślij opinię",
+        "fb_mailto_btn": "✉️ Otwórz e-mail do tomasgrno1@outlook.com",
+        "fb_sent_ok": "Opinia wysłana na tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Jeśli automatyczny SMTP nie jest skonfigurowany, kliknij poniżej, aby otworzyć gotowy e-mail do tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Rozwiązywanie problemów",
+        "help_desc": "Szybkie rozwiązania częstych problemów. Jeśli nie pomogą, napisz przez Opinię.",
+        "help_go_fb": "💬 Nadal nie działa? Wyślij opinię na tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Szukaj wszędzie",
+        "gsearch_ph": "Szukaj w czatach, zakładkach, pamięci, zadaniach...",
+        "opt_prompt_btn": "✨ Ulepsz",
+        "opt_prompt_ph": "Wpisz krótki szkic...",
+        "opt_apply_btn": "🚀 Wyślij ulepszony prompt",
+        "pii_toggle": "🛡️ Anonimizator",
+        "pii_help": "Ukrywa e-maile, IBAN, telefony i klucze przed wysłaniem.",
+        "ab_persona_b_lbl": "Persona B (pojedynek)",
+        "timetravel_btn": "⏪ Tu",
+        "export_html_snap": "🌐 Snapshot HTML",
+        "pl_cat_auto": "⚡ Automatyzacja, Trening & Udostępnianie",
+        "pl_tab_invoice": "🧾 Faktury & Oferty",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 Kloner UI",
+        "pl_tab_career": "📄 CV & Kariera",
+        "pl_tab_mindmap": "🎨 Mapa Myśli",
+        "pl_tab_receipts": "🧾 Paragony → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Dekoder Wideo",
+        "pl_tab_finlab": "🧮 Lab. Finansowe",
+        "pl_tab_travel": "🌍 Podróże & Eventy",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Raport Tygodnia",
+        "pl_tab_roleplay": "🎭 Trener Roleplay",
+        "pl_tab_snapshot": "🌐 Snapshot HTML",
+        "inv_run": "🧾 Generuj Fakturę PDF",
+        "inv_dl": "⬇️ Pobierz PDF",
+        "soc_run": "📱 Generuj Kampanię Social",
+        "uic_run": "📸 Zbuduj Prototyp UI",
+        "car_run": "📄 Analizuj CV i Ofertę",
+        "mm_run": "🎨 Generuj Infografikę",
+        "rec_run": "🧾 Eksportuj Paragony do Excela",
+        "res_run": "🕵️ Uruchom Deep Research",
+        "vid_run": "🎬 Dekoduj Wideo / Podcast",
+        "fin_run": "🧮 Oblicz Scenariusz",
+        "trv_run": "🌍 Zaplanuj Plan + .ics",
+        "pip_run": "🔗 Uruchom Pipeline",
+        "cr_run": "💻 Audyt Kodu i Bezpieczeństwa",
+        "dig_run": "📊 Generuj Raport Tygodnia",
+        "rp_run": "🎭 Wyślij Odpowiedź",
+        "snap_dl": "⬇️ Pobierz Stronę .html",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -3438,6 +3844,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Hangnem és stílus",
         "brand_logo_lbl": "Logó feltöltése színkinyeréshez (opcionális)",
         "brand_extract_btn": "🎨 Színek és stílus kinyerése képből",
+        "nav_feedback": "💬 Visszajelzés",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Visszajelzés és hibajelentés",
+        "fb_desc": "Hibát találtál vagy ötleted van? Írj közvetlenül ide: tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Kategória",
+        "fb_subj_lbl": "Tárgy",
+        "fb_msg_lbl": "Részletes leírás",
+        "fb_email_lbl": "E-mail címed (opcionális)",
+        "fb_diag_chk": "Anonim diagnosztika csatolása (modell, nyelv — csevegés nélkül)",
+        "fb_send_btn": "📨 Visszajelzés küldése",
+        "fb_mailto_btn": "✉️ E-mail megnyitása: tomasgrno1@outlook.com",
+        "fb_sent_ok": "Visszajelzés elküldve: tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Ha nincs SMTP beállítva, kattints alább a tomasgrno1@outlook.com címre előre kitöltött e-mailhez.",
+        "help_title": "❓ Get Help — Hibaelhárítás",
+        "help_desc": "Gyors megoldások gyakori gondokra. Ha továbbra sem működik, írj a Visszajelzés menüben.",
+        "help_go_fb": "💬 Mégsem jó? Visszajelzés küldése (tomasgrno1@outlook.com)",
+        "gsearch_lbl": "🔍 Keresés mindenhol",
+        "gsearch_ph": "Keresés csevegésekben, könyvjelzőkben, memóriában...",
+        "opt_prompt_btn": "✨ Finomítás",
+        "opt_prompt_ph": "Írj egy rövid vázlatot...",
+        "opt_apply_btn": "🚀 Finomított prompt küldése",
+        "pii_toggle": "🛡️ Adatvédelem",
+        "pii_help": "Elküldés előtt elrejti az e-mail, IBAN, telefon és kulcs adatokat.",
+        "ab_persona_b_lbl": "Persona B (párbaj)",
+        "timetravel_btn": "⏪ Ide",
+        "export_html_snap": "🌐 HTML Pillanatkép",
+        "pl_cat_auto": "⚡ Automatizálás, Tréning & Megosztás",
+        "pl_tab_invoice": "🧾 Számlák & Ajánlatok",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Klónozó",
+        "pl_tab_career": "📄 CV & Karrier",
+        "pl_tab_mindmap": "🎨 Gondolattérkép",
+        "pl_tab_receipts": "🧾 Nyugták → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Videó Dekóder",
+        "pl_tab_finlab": "🧮 Pénzügyi Labor",
+        "pl_tab_travel": "🌍 Utazás & Esemény",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Heti Összegző",
+        "pl_tab_roleplay": "🎭 Szerepjáték Tréner",
+        "pl_tab_snapshot": "🌐 HTML Pillanatkép",
+        "inv_run": "🧾 PDF Számla készítése",
+        "inv_dl": "⬇️ PDF letöltése",
+        "soc_run": "📱 Social kampány készítése",
+        "uic_run": "📸 UI prototípus építése",
+        "car_run": "📄 CV & Állás elemzése",
+        "mm_run": "🎨 Infografika készítése",
+        "rec_run": "🧾 Nyugták Excelbe",
+        "res_run": "🕵️ Deep Research indítása",
+        "vid_run": "🎬 Videó / Podcast dekódolása",
+        "fin_run": "🧮 Számítás & Stratégia",
+        "trv_run": "🌍 Útiterv + .ics",
+        "pip_run": "🔗 Folyamat futtatása",
+        "cr_run": "💻 Kód & Biztonsági Audit",
+        "dig_run": "📊 Heti összesítő készítése",
+        "rp_run": "🎭 Válasz küldése",
+        "snap_dl": "⬇️ Megosztható .html letöltése",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -3783,6 +4247,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Tono e stile",
         "brand_logo_lbl": "Carica logo/campione per estrarre colori (opzionale)",
         "brand_extract_btn": "🎨 Estrai colori e tono dall'immagine",
+        "nav_feedback": "💬 Feedback",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Feedback e segnalazioni",
+        "fb_desc": "Hai trovato un errore o hai un'idea? Scrivici a tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Categoria",
+        "fb_subj_lbl": "Oggetto",
+        "fb_msg_lbl": "Descrizione dettagliata",
+        "fb_email_lbl": "La tua email (opzionale)",
+        "fb_diag_chk": "Allega diagnostica anonima (modello, lingua — senza chat)",
+        "fb_send_btn": "📨 Invia Feedback",
+        "fb_mailto_btn": "✉️ Apri email per tomasgrno1@outlook.com",
+        "fb_sent_ok": "Feedback inviato a tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Se SMTP non è configurato, clicca sotto per aprire un'email precompilata per tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Risoluzione problemi",
+        "help_desc": "Soluzioni rapide per i problemi comuni. Se persiste, scrivici nel Feedback.",
+        "help_go_fb": "💬 Non funziona ancora? Invia feedback a tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Cerca ovunque",
+        "gsearch_ph": "Cerca in chat, preferiti, memoria, attività...",
+        "opt_prompt_btn": "✨ Ottimizza",
+        "opt_prompt_ph": "Scrivi una breve bozza...",
+        "opt_apply_btn": "🚀 Invia prompt ottimizzato",
+        "pii_toggle": "🛡️ Scudo Privacy",
+        "pii_help": "Maschera email, IBAN, telefoni e chiavi prima dell'invio.",
+        "ab_persona_b_lbl": "Persona B (duello)",
+        "timetravel_btn": "⏪ Qui",
+        "export_html_snap": "🌐 Snapshot HTML",
+        "pl_cat_auto": "⚡ Automazione, Training & Condivisione",
+        "pl_tab_invoice": "🧾 Fatture & Preventivi",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Cloner",
+        "pl_tab_career": "📄 CV & Carriera",
+        "pl_tab_mindmap": "🎨 Mind-Map & Info",
+        "pl_tab_receipts": "🧾 Ricevute → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Decoder Video",
+        "pl_tab_finlab": "🧮 Lab. Finanziario",
+        "pl_tab_travel": "🌍 Viaggi & Eventi",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Digest Settimanale",
+        "pl_tab_roleplay": "🎭 Coach Roleplay",
+        "pl_tab_snapshot": "🌐 Snapshot HTML",
+        "inv_run": "🧾 Crea Fattura PDF",
+        "inv_dl": "⬇️ Scarica PDF",
+        "soc_run": "📱 Genera Campagna Social",
+        "uic_run": "📸 Crea Prototipo UI",
+        "car_run": "📄 Analizza CV & Offerta",
+        "mm_run": "🎨 Crea Infografica / Mappa",
+        "rec_run": "🧾 Estrai Ricevute in Excel",
+        "res_run": "🕵️ Avvia Deep Research",
+        "vid_run": "🎬 Decodifica Video / Podcast",
+        "fin_run": "🧮 Calcola Scenario",
+        "trv_run": "🌍 Pianifica Itinerario + .ics",
+        "pip_run": "🔗 Esegui Pipeline",
+        "cr_run": "💻 Audit Codice & Sicurezza",
+        "dig_run": "📊 Genera Digest Settimanale",
+        "rp_run": "🎭 Invia Risposta",
+        "snap_dl": "⬇️ Scarica Pagina .html",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -4128,6 +4650,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Тон і стиль",
         "brand_logo_lbl": "Логотип/зразок для витягування кольорів (необов'язково)",
         "brand_extract_btn": "🎨 Витягти кольори й тон із зображення",
+        "nav_feedback": "💬 Зворотний зв'язок",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Зворотний зв'язок та помилки",
+        "fb_desc": "Знайшли помилку чи маєте ідею? Напишіть на tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Категорія",
+        "fb_subj_lbl": "Тема",
+        "fb_msg_lbl": "Детальний опис",
+        "fb_email_lbl": "Ваш e-mail (необов'язково)",
+        "fb_diag_chk": "Додати анонімну діагностику (модель, мова — без текстів чату)",
+        "fb_send_btn": "📨 Надіслати відгук",
+        "fb_mailto_btn": "✉️ Відкрити лист для tomasgrno1@outlook.com",
+        "fb_sent_ok": "Відгук надіслано на tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Якщо авто-відправка не налаштована, натисніть нижче, щоб відкрити готовий лист на tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Допомога",
+        "help_desc": "Швидкі рішення частых проблем. Якщо проблема лишається, напишіть у Зворотний зв'язок.",
+        "help_go_fb": "💬 Не працює? Написати на tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Шукати всюди",
+        "gsearch_ph": "Пошук у чатах, закладках, пам'яті, задачах...",
+        "opt_prompt_btn": "✨ Покращити",
+        "opt_prompt_ph": "Напишіть коротку чернетку...",
+        "opt_apply_btn": "🚀 Надіслати покращений промпт",
+        "pii_toggle": "🛡️ Анонімайзер",
+        "pii_help": "Маскує e-mail, IBAN, телефони та ключі перед відправкою.",
+        "ab_persona_b_lbl": "Персона B (дуель)",
+        "timetravel_btn": "⏪ Сюди",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Автоматизація, Тренінг & Експорт",
+        "pl_tab_invoice": "🧾 Рахунки & Оферти",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Клонер",
+        "pl_tab_career": "📄 CV & Кар'єра",
+        "pl_tab_mindmap": "🎨 Mind-Map & Інфо",
+        "pl_tab_receipts": "🧾 Чеки → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Відео Декодер",
+        "pl_tab_finlab": "🧮 Фінансова Лаб.",
+        "pl_tab_travel": "🌍 Подорожі & Події",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Тижневий Дайджест",
+        "pl_tab_roleplay": "🎭 Roleplay Тренер",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 Створити PDF рахунок",
+        "inv_dl": "⬇️ Завантажити PDF",
+        "soc_run": "📱 Згенерувати кампанію",
+        "uic_run": "📸 Створити UI прототип",
+        "car_run": "📄 Аналіз CV та вакансії",
+        "mm_run": "🎨 Створити інфографіку",
+        "rec_run": "🧾 Витягти чеки в Excel",
+        "res_run": "🕵️ Запустити Deep Research",
+        "vid_run": "🎬 Декодувати відео / подкаст",
+        "fin_run": "🧮 Розрахувати сценарій",
+        "trv_run": "🌍 Спланувати маршрут + .ics",
+        "pip_run": "🔗 Запустити пайплайн",
+        "cr_run": "💻 Аудит коду та безпеки",
+        "dig_run": "📊 Зібрати тижневий дайджест",
+        "rp_run": "🎭 Надіслати репліку",
+        "snap_dl": "⬇️ Завантажити .html сторінку",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -4473,6 +5053,64 @@ I18N: Dict[str, Dict[str, str]] = {
         "brand_tone_lbl": "Тон и стиль",
         "brand_logo_lbl": "Логотип/образец для извлечения цветов (необязательно)",
         "brand_extract_btn": "🎨 Извлечь цвета и тон из изображения",
+        "nav_feedback": "💬 Обратная связь",
+        "nav_help": "❓ Get Help",
+        "fb_title": "💬 Обратная связь и ошибки",
+        "fb_desc": "Нашли ошибку или есть идея? Напишите прямо на tomasgrno1@outlook.com.",
+        "fb_cat_lbl": "Категория",
+        "fb_subj_lbl": "Тема",
+        "fb_msg_lbl": "Подробное описание",
+        "fb_email_lbl": "Ваш e-mail (необязательно)",
+        "fb_diag_chk": "Приложить анонимную диагностику (модель, язык — без чатов)",
+        "fb_send_btn": "📨 Отправить отзыв",
+        "fb_mailto_btn": "✉️ Открыть письмо для tomasgrno1@outlook.com",
+        "fb_sent_ok": "Отзыв отправлен на tomasgrno1@outlook.com!",
+        "fb_mailto_note": "Если авто-SMTP не настроен, нажмите ниже, чтобы открыть готовое письмо для tomasgrno1@outlook.com.",
+        "help_title": "❓ Get Help — Помощь",
+        "help_desc": "Быстрые решения частых проблем. Если не помогло, напишите в Обратную связь.",
+        "help_go_fb": "💬 Не работает? Написать на tomasgrno1@outlook.com",
+        "gsearch_lbl": "🔍 Искать везде",
+        "gsearch_ph": "Поиск по чатам, закладкам, памяти, задачам...",
+        "opt_prompt_btn": "✨ Улучшить",
+        "opt_prompt_ph": "Короткий черновик...",
+        "opt_apply_btn": "🚀 Отправить улучшенный промпт",
+        "pii_toggle": "🛡️ Анонимайзер",
+        "pii_help": "Скрывает e-mail, IBAN, телефоны и ключи перед отправкой.",
+        "ab_persona_b_lbl": "Персона B (дуэль)",
+        "timetravel_btn": "⏪ Сюда",
+        "export_html_snap": "🌐 HTML Snapshot",
+        "pl_cat_auto": "⚡ Автоматизация, Тренинг & Экспорт",
+        "pl_tab_invoice": "🧾 Счета & Оферты",
+        "pl_tab_social": "📱 Social Studio",
+        "pl_tab_uiclone": "📸 UI Клонер",
+        "pl_tab_career": "📄 CV & Карьера",
+        "pl_tab_mindmap": "🎨 Mind-Map & Инфо",
+        "pl_tab_receipts": "🧾 Чеки → Excel",
+        "pl_tab_research": "🕵️ Deep Research",
+        "pl_tab_video": "🎬 Видео Декодер",
+        "pl_tab_finlab": "🧮 Финансовая Лаб.",
+        "pl_tab_travel": "🌍 Путешествия & События",
+        "pl_tab_pipeline": "🔗 Pipeline Studio",
+        "pl_tab_coderev": "💻 Code Review",
+        "pl_tab_digest": "📊 Недельный Дайджест",
+        "pl_tab_roleplay": "🎭 Roleplay Тренер",
+        "pl_tab_snapshot": "🌐 HTML Snapshot",
+        "inv_run": "🧾 Создать PDF счёт",
+        "inv_dl": "⬇️ Скачать PDF",
+        "soc_run": "📱 Создать кампанию",
+        "uic_run": "📸 Создать UI прототип",
+        "car_run": "📄 Анализ CV и вакансии",
+        "mm_run": "🎨 Создать инфографику",
+        "rec_run": "🧾 Выгрузить чеки в Excel",
+        "res_run": "🕵️ Запустить Deep Research",
+        "vid_run": "🎬 Декодировать видео / подкаст",
+        "fin_run": "🧮 Рассчитать сценарий",
+        "trv_run": "🌍 Спланировать маршрут + .ics",
+        "pip_run": "🔗 Запустить пайплайн",
+        "cr_run": "💻 Аудит кода и безопасности",
+        "dig_run": "📊 Собрать недельный дайджест",
+        "rp_run": "🎭 Отправить реплику",
+        "snap_dl": "⬇️ Скачать .html страницу",
     },
 }
 
@@ -5046,6 +5684,8 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "brand_kit": st.session_state.get("vesper_brand_kit", {}),
             "web_watches": st.session_state.get("vesper_web_watches", [])[:40],
             "flashcards": st.session_state.get("vesper_flashcards", [])[:200],
+            "pipelines": st.session_state.get("vesper_pipelines", [])[:40],
+            "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
             "briefing_items": st.session_state.get("vesper_briefing_items", []),
             "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
@@ -5196,6 +5836,10 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_web_watches"] = saved_doc["web_watches"]
             if isinstance(saved_doc.get("flashcards"), list):
                 st.session_state["vesper_flashcards"] = saved_doc["flashcards"]
+            if isinstance(saved_doc.get("pipelines"), list):
+                st.session_state["vesper_pipelines"] = saved_doc["pipelines"]
+            if isinstance(saved_doc.get("feedback_log"), list):
+                st.session_state["vesper_feedback_log"] = saved_doc["feedback_log"]
             if isinstance(saved_doc.get("briefing_items"), list):
                 st.session_state["vesper_briefing_items"] = saved_doc["briefing_items"]
             if isinstance(saved_doc.get("usage_log"), list):
@@ -5233,6 +5877,12 @@ def init_workspace_state() -> None:
 
     if "vesper_flashcards" not in st.session_state or not isinstance(st.session_state.vesper_flashcards, list):
         st.session_state.vesper_flashcards = []
+
+    if "vesper_pipelines" not in st.session_state or not isinstance(st.session_state.vesper_pipelines, list):
+        st.session_state.vesper_pipelines = []
+
+    if "vesper_feedback_log" not in st.session_state or not isinstance(st.session_state.vesper_feedback_log, list):
+        st.session_state.vesper_feedback_log = []
 
     if "vesper_briefing_items" not in st.session_state or not isinstance(st.session_state.vesper_briefing_items, list):
         st.session_state.vesper_briefing_items = [
@@ -6718,6 +7368,8 @@ def build_workspace_backup_json() -> str:
         "brand_kit": st.session_state.get("vesper_brand_kit", {}),
         "web_watches": st.session_state.get("vesper_web_watches", [])[:40],
         "flashcards": st.session_state.get("vesper_flashcards", [])[:200],
+        "pipelines": st.session_state.get("vesper_pipelines", [])[:40],
+        "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
         "briefing_items": st.session_state.get("vesper_briefing_items", []),
         "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
         "threads": serializable_threads,
@@ -6750,6 +7402,10 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_web_watches = data["web_watches"]
         if isinstance(data.get("flashcards"), list):
             st.session_state.vesper_flashcards = data["flashcards"]
+        if isinstance(data.get("pipelines"), list):
+            st.session_state.vesper_pipelines = data["pipelines"]
+        if isinstance(data.get("feedback_log"), list):
+            st.session_state.vesper_feedback_log = data["feedback_log"]
         if isinstance(data.get("briefing_items"), list):
             st.session_state.vesper_briefing_items = data["briefing_items"]
         if isinstance(data.get("usage_log"), list):
@@ -7598,6 +8254,569 @@ def _extract_brand_kit_from_image(api_keys: List[str], img_bytes: bytes, img_mim
         except Exception:
             continue
     return {}
+
+
+FEEDBACK_TARGET_EMAIL = "tomasgrno1@outlook.com"
+
+
+def _anonymize_pii_text(text: str) -> Tuple[str, Dict[str, str]]:
+    """Zamaskuje citlivé PII údaje (e-maily, IBAN, API kľúče, telefóny, IP) a vráti mapu na obnovenie."""
+    if not text:
+        return "", {}
+    mapping: Dict[str, str] = {}
+    counters: Dict[str, int] = {}
+    out = text
+
+    def _mask(pattern: str, tag: str, src_txt: str, flags: int = 0) -> str:
+        def _repl(m: re.Match) -> str:
+            val = m.group(0)
+            for k_ex, v_ex in mapping.items():
+                if v_ex == val:
+                    return k_ex
+            idx = counters.get(tag, 0) + 1
+            counters[tag] = idx
+            token = f"[{tag}_{idx}]"
+            mapping[token] = val
+            return token
+        return re.sub(pattern, _repl, src_txt, flags=flags)
+
+    out = _mask(r"\b(?:AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{16,}|ghp_[0-9A-Za-z]{20,})\b", "API_KEY", out)
+    out = _mask(r"\b[A-Z]{2}\d{2}(?:\s?[0-9A-Z]{4}){3,7}(?:\s?[0-9A-Z]{1,4})?\b", "IBAN", out)
+    out = _mask(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", "EMAIL", out)
+    out = _mask(r"(?:\+\d{1,3}[\s-]?)?(?:\(?\d{3,4}\)?[\s-]?)\d{3}[\s-]?\d{3,4}\b", "TEL", out)
+    out = _mask(r"\b(?:\d{1,3}\.){3}\d{1,3}\b", "IP", out)
+    return out, mapping
+
+
+def _restore_pii_text(text: str, mapping: Dict[str, str]) -> str:
+    """Vráti zamaskované tokeny späť na pôvodné hodnoty v odpovedi."""
+    if not text or not mapping:
+        return text
+    out = text
+    for tok, orig in mapping.items():
+        out = out.replace(tok, orig)
+    return out
+
+
+def _optimize_prompt_with_gemini(api_keys: List[str], draft_text: str, locale: str = "sk") -> str:
+    """Rozvinie krátku otázku používateľa na precízny štruktúrovaný expertný prompt."""
+    clean = (draft_text or "").strip()
+    if not clean:
+        return ""
+    if not api_keys or not HAS_GENAI or genai is None:
+        return clean
+    lang_name = get_language_name(locale)
+    prompt = (
+        f"You are an expert Prompt Engineer. Rewrite the user's brief draft into a clear, actionable, high-precision prompt "
+        f"in {lang_name} (code: {locale}) with explicit Role, Goal, Constraints, and Output Format. "
+        f"Return ONLY the improved prompt text without preamble or quotes.\n\nDraft:\n{clean[:2000]}"
+    )
+    for key in api_keys[:2]:
+        try:
+            client = get_cached_genai_client(key) or genai.Client(api_key=key)
+            resp = client.models.generate_content(model="gemini-3.1-flash-lite", contents=prompt)
+            txt = (getattr(resp, "text", None) or "").strip()
+            if txt:
+                return txt
+        except Exception:
+            continue
+    return clean
+
+
+def _export_invoice_pdf_bytes(
+    doc_type: str,
+    doc_number: str,
+    issue_date: str,
+    due_date: str,
+    supplier: str,
+    client: str,
+    currency: str,
+    vat_rate: float,
+    items: List[Dict[str, Any]],
+    notes: str = "",
+    primary_hex: str = "#1E293B",
+    accent_hex: str = "#F59E0B",
+) -> bytes:
+    """Vygeneruje čistú PDF faktúru alebo cenovú ponuku vo farbách Brand Kitu."""
+    prim_raw = _norm_hex_no_hash(primary_hex, "1E293B")
+    acc_raw = _norm_hex_no_hash(accent_hex, "F59E0B")
+    pr, pg, pb = int(prim_raw[0:2], 16), int(prim_raw[2:4], 16), int(prim_raw[4:6], 16)
+    ar, ag, ab = int(acc_raw[0:2], 16), int(acc_raw[2:4], 16), int(acc_raw[4:6], 16)
+
+    clean_items: List[Tuple[str, float, float, float]] = []
+    subtotal = 0.0
+    for it in items:
+        desc = str(it.get("desc") or "").strip()
+        if not desc:
+            continue
+        try:
+            qty = float(it.get("qty", 1) or 1)
+            unit_p = float(it.get("price", 0) or 0)
+        except Exception:
+            qty, unit_p = 1.0, 0.0
+        line_tot = round(qty * unit_p, 2)
+        subtotal += line_tot
+        clean_items.append((desc, qty, unit_p, line_tot))
+
+    subtotal = round(subtotal, 2)
+    vat_amt = round(subtotal * (float(vat_rate or 0.0) / 100.0), 2)
+    grand_total = round(subtotal + vat_amt, 2)
+
+    if HAS_FPDF and _FPDF_CLS is not None:
+        try:
+            pdf = _FPDF_CLS()
+            pdf.set_margins(15, 15, 15)
+            pdf.set_auto_page_break(auto=True, margin=15)
+            pdf.add_page()
+
+            unicode_font = None
+            for font_cand in (
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+                "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+                "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+            ):
+                if os.path.exists(font_cand):
+                    unicode_font = font_cand
+                    break
+
+            def _sf(sz: int, style: str = "") -> None:
+                if unicode_font:
+                    pdf.set_font("VesperSans", "", sz)
+                else:
+                    pdf.set_font("Helvetica", style, sz)
+
+            def _st(s: Any) -> str:
+                txt = str(s or "")
+                return txt if unicode_font else _to_ascii_latin(txt)
+
+            if unicode_font:
+                pdf.add_font("VesperSans", "", unicode_font)
+
+            # Hlavičkový pásik vo farbe Brand Kitu
+            pdf.set_fill_color(pr, pg, pb)
+            pdf.rect(0, 0, 210, 32, "F")
+            pdf.set_fill_color(ar, ag, ab)
+            pdf.rect(0, 30, 210, 2.5, "F")
+            pdf.set_text_color(255, 255, 255)
+            pdf.set_xy(15, 8)
+            _sf(18, "B")
+            pdf.cell(120, 10, _st(f"{doc_type} #{doc_number}"))
+            _sf(10)
+            pdf.set_xy(15, 19)
+            pdf.cell(180, 6, _st(f"Issue: {issue_date}   |   Due: {due_date}"))
+
+            pdf.set_text_color(20, 25, 35)
+            pdf.set_xy(15, 39)
+            _sf(10, "B")
+            pdf.cell(90, 6, _st("SUPPLIER / DODAVATEL"))
+            pdf.cell(90, 6, _st("CLIENT / ODBERATEL"))
+            pdf.ln(6)
+            y_party = pdf.get_y()
+            _sf(9)
+            pdf.set_xy(15, y_party)
+            pdf.multi_cell(86, 5, _st(supplier or "-"))
+            y_end1 = pdf.get_y()
+            pdf.set_xy(108, y_party)
+            pdf.multi_cell(86, 5, _st(client or "-"))
+            y_end2 = pdf.get_y()
+            pdf.set_y(max(y_end1, y_end2) + 8)
+
+            # Hlavička tabuľky položiek
+            pdf.set_fill_color(241, 245, 249)
+            _sf(9, "B")
+            pdf.cell(96, 8, _st("Description"), border=1, fill=True)
+            pdf.cell(22, 8, _st("Qty"), border=1, align="R", fill=True)
+            pdf.cell(31, 8, _st(f"Unit ({currency})"), border=1, align="R", fill=True)
+            pdf.cell(31, 8, _st(f"Total ({currency})"), border=1, align="R", fill=True)
+            pdf.ln()
+
+            _sf(9)
+            for desc, qty, unit_p, line_tot in clean_items:
+                pdf.cell(96, 7, _st(desc[:54]), border=1)
+                pdf.cell(22, 7, f"{qty:g}", border=1, align="R")
+                pdf.cell(31, 7, f"{unit_p:.2f}", border=1, align="R")
+                pdf.cell(31, 7, f"{line_tot:.2f}", border=1, align="R")
+                pdf.ln()
+
+            pdf.ln(5)
+            _sf(10)
+            pdf.cell(149, 6, _st("Subtotal:"), align="R")
+            pdf.cell(31, 6, _st(f"{subtotal:.2f} {currency}"), align="R")
+            pdf.ln()
+            pdf.cell(149, 6, _st(f"VAT / DPH ({vat_rate:g}%):"), align="R")
+            pdf.cell(31, 6, _st(f"{vat_amt:.2f} {currency}"), align="R")
+            pdf.ln()
+            _sf(12, "B")
+            pdf.set_text_color(pr, pg, pb)
+            pdf.cell(149, 8, _st("TOTAL TO PAY:"), align="R")
+            pdf.cell(31, 8, _st(f"{grand_total:.2f} {currency}"), align="R")
+            pdf.ln(12)
+
+            if notes.strip():
+                pdf.set_text_color(70, 80, 95)
+                _sf(9)
+                _pdf_safe_multicell(pdf, 5, _st(notes.strip()))
+
+            return bytes(pdf.output())
+        except Exception:
+            pass
+
+    fallback_thread = {
+        "title": f"{doc_type} #{doc_number}",
+        "messages": [
+            {
+                "role": "assistant",
+                "content": (
+                    f"{doc_type} #{doc_number} | Issue: {issue_date} | Due: {due_date}\n\n"
+                    f"Supplier:\n{supplier}\n\nClient:\n{client}\n\n"
+                    + "\n".join(f"- {d}: {q:g} x {p:.2f} = {lt:.2f} {currency}" for d, q, p, lt in clean_items)
+                    + f"\n\nSubtotal: {subtotal:.2f} {currency}\nVAT ({vat_rate:g}%): {vat_amt:.2f} {currency}\nTOTAL: {grand_total:.2f} {currency}\n\n{notes}"
+                ),
+            }
+        ],
+    }
+    return export_thread_pdf(fallback_thread)
+
+
+def _extract_receipts_data(api_keys: List[str], files: List[Any]) -> List[Dict[str, Any]]:
+    """Extrahuje štruktúrované účtovné položky z viacerých fotiek bločkov alebo PDF faktúr."""
+    results: List[Dict[str, Any]] = []
+    if not files or not api_keys or not HAS_GENAI or genai is None or types is None:
+        return results
+    prompt = (
+        "Extract accounting invoice/receipt fields from this document and return ONLY valid JSON: "
+        '{"date":"YYYY-MM-DD","vendor":"Name","category":"Food/Travel/Software/Office/Services/Other",'
+        '"currency":"EUR","net":0.0,"vat":0.0,"total":0.0,"note":"brief item summary"}.'
+    )
+    for f_obj in files[:15]:
+        raw_b = f_obj.getvalue()
+        fname = getattr(f_obj, "name", "receipt")
+        mime = getattr(f_obj, "type", "") or ("application/pdf" if fname.lower().endswith(".pdf") else "image/png")
+        row_out = {"file": fname, "date": "", "vendor": "Unknown", "category": "Other", "currency": "EUR", "net": 0.0, "vat": 0.0, "total": 0.0, "note": ""}
+        for key in api_keys[:2]:
+            try:
+                client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                resp = client.models.generate_content(
+                    model="gemini-3.1-flash-lite",
+                    contents=[
+                        types.Content(
+                            role="user",
+                            parts=[
+                                types.Part.from_bytes(data=raw_b, mime_type=mime),
+                                types.Part.from_text(text=prompt),
+                            ],
+                        )
+                    ],
+                )
+                parsed = _parse_json_from_llm(getattr(resp, "text", None) or "")
+                if isinstance(parsed, dict):
+                    row_out.update(
+                        {
+                            "date": str(parsed.get("date") or ""),
+                            "vendor": str(parsed.get("vendor") or "Unknown"),
+                            "category": str(parsed.get("category") or "Other"),
+                            "currency": str(parsed.get("currency") or "EUR"),
+                            "net": float(parsed.get("net") or 0.0),
+                            "vat": float(parsed.get("vat") or 0.0),
+                            "total": float(parsed.get("total") or 0.0),
+                            "note": str(parsed.get("note") or ""),
+                        }
+                    )
+                    break
+            except Exception:
+                continue
+        results.append(row_out)
+    return results
+
+
+def _export_receipts_xlsx_bytes(rows: List[Dict[str, Any]]) -> bytes:
+    """Vyexportuje spracované bločky a faktúry do čistého .xlsx zošita."""
+    table_rows: List[List[str]] = [["File", "Date", "Vendor", "Category", "Currency", "Net", "VAT", "Total", "Note"]]
+    tot_net = 0.0
+    tot_vat = 0.0
+    tot_sum = 0.0
+    for r in rows:
+        n_v = float(r.get("net", 0.0) or 0.0)
+        v_v = float(r.get("vat", 0.0) or 0.0)
+        t_v = float(r.get("total", 0.0) or 0.0)
+        tot_net += n_v
+        tot_vat += v_v
+        tot_sum += t_v
+        table_rows.append([
+            str(r.get("file", "")),
+            str(r.get("date", "")),
+            str(r.get("vendor", "")),
+            str(r.get("category", "")),
+            str(r.get("currency", "EUR")),
+            f"{n_v:.2f}",
+            f"{v_v:.2f}",
+            f"{t_v:.2f}",
+            str(r.get("note", "")),
+        ])
+    table_rows.append(["TOTAL", "", "", "", "", f"{tot_net:.2f}", f"{tot_vat:.2f}", f"{tot_sum:.2f}", ""])
+    return export_tables_xlsx([("Receipts", table_rows)])
+
+
+def _compute_financial_lab(
+    mode: str,
+    principal: float,
+    rate_pct: float,
+    years: int,
+    price_per_unit: float = 49.0,
+    var_cost_unit: float = 12.0,
+    fixed_cost_month: float = 2500.0,
+    monthly_units: int = 120,
+) -> Dict[str, Any]:
+    """Deterministicky spočíta hypotéku/úver alebo firemný break-even model a grafy."""
+    if mode == "loan":
+        months = max(1, int(years) * 12)
+        r_m = (float(rate_pct) / 100.0) / 12.0
+        if r_m > 0:
+            pmt = principal * (r_m * (1 + r_m) ** months) / ((1 + r_m) ** months - 1)
+        else:
+            pmt = principal / months
+        total_paid = pmt * months
+        total_interest = max(0.0, total_paid - principal)
+        bal = float(principal)
+        sched_labels: List[str] = []
+        sched_vals: List[float] = []
+        table: List[Dict[str, Any]] = []
+        for yr in range(1, max(1, int(years)) + 1):
+            yr_int = 0.0
+            yr_prin = 0.0
+            for _ in range(12):
+                if bal <= 0:
+                    break
+                m_int = bal * r_m
+                m_prin = min(bal, pmt - m_int)
+                bal = max(0.0, bal - m_prin)
+                yr_int += m_int
+                yr_prin += m_prin
+            sched_labels.append(f"Y{yr}")
+            sched_vals.append(round(bal, 2))
+            table.append({
+                "Year": yr,
+                "Principal Paid": round(yr_prin, 2),
+                "Interest Paid": round(yr_int, 2),
+                "Remaining Balance": round(bal, 2),
+            })
+        return {
+            "kpis": [
+                ("Monthly Payment", f"{pmt:,.2f}"),
+                ("Total Interest", f"{total_interest:,.2f}"),
+                ("Total Repaid", f"{total_paid:,.2f}"),
+            ],
+            "chart_labels": sched_labels,
+            "chart_vals": sched_vals,
+            "chart_title": "Remaining Balance",
+            "table": table,
+        }
+
+    # Business Unit Economics & Break-Even
+    margin = float(price_per_unit) - float(var_cost_unit)
+    break_even_units = (float(fixed_cost_month) / margin) if margin > 0 else float("inf")
+    m_rev = float(monthly_units) * float(price_per_unit)
+    m_cost = float(fixed_cost_month) + float(monthly_units) * float(var_cost_unit)
+    m_profit = m_rev - m_cost
+    labels = [f"M{m}" for m in range(1, 13)]
+    cum_profit = [round(m_profit * m, 2) for m in range(1, 13)]
+    table_b = [
+        {"Month": m, "Revenue": round(m_rev, 2), "Costs": round(m_cost, 2), "Net Profit": round(m_profit, 2), "Cumulative": round(m_profit * m, 2)}
+        for m in range(1, 13)
+    ]
+    return {
+        "kpis": [
+            ("Monthly Net Profit", f"{m_profit:,.2f}"),
+            ("Unit Margin", f"{margin:,.2f}"),
+            ("Break-Even Units/mo", f"{break_even_units:,.1f}" if margin > 0 else "N/A"),
+        ],
+        "chart_labels": labels,
+        "chart_vals": cum_profit,
+        "chart_title": "12-Month Cumulative Profit",
+        "table": table_b,
+    }
+
+
+def _export_thread_html_snapshot(thread: Dict[str, Any], brand_kit: Optional[Dict[str, Any]] = None) -> str:
+    """Vytvorí samostatnú, zdieľateľnú interaktívnu HTML stránku (dark/light + vyhľadávanie) pre kolegu/klienta."""
+    bk = brand_kit if isinstance(brand_kit, dict) and brand_kit.get("enabled") else {}
+    prim = "#" + _norm_hex_no_hash(str(bk.get("primary") or "#1E293B"), "1E293B")
+    acc = "#" + _norm_hex_no_hash(str(bk.get("accent") or "#2563EB"), "2563EB")
+    title = html_lib.escape(str(thread.get("title") or "Vesper Snapshot"))
+    ts_str = datetime.fromtimestamp(float(thread.get("updated_at") or time.time())).strftime("%Y-%m-%d %H:%M")
+
+    msg_blocks: List[str] = []
+    for idx, m in enumerate(thread.get("messages", []), start=1):
+        role = m.get("role", "assistant")
+        speaker = "User" if role == "user" else html_lib.escape(str(bk.get("name") or "Vesper"))
+        cls = "msg-user" if role == "user" else "msg-bot"
+        _, body = split_thought_and_answer(str(m.get("content") or ""))
+        esc_body = html_lib.escape(body or str(m.get("content") or "")).replace("\n", "<br>")
+        msg_blocks.append(
+            f'<article class="msg {cls}" data-idx="{idx}"><div class="meta">{speaker}</div><div class="body">{esc_body}</div></article>'
+        )
+
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} — Vesper Snapshot</title>
+<style>
+  :root {{ --bg:#0B0D10; --fg:#F3F4F6; --card:#14171D; --border:#262B35; --muted:#9CA3AF; --prim:{prim}; --acc:{acc}; }}
+  body.light {{ --bg:#F8FAFC; --fg:#0F172A; --card:#FFFFFF; --border:#E2E8F0; --muted:#475569; }}
+  body {{ margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; background:var(--bg); color:var(--fg); line-height:1.6; }}
+  header {{ background:var(--prim); color:#fff; padding:20px 24px; border-bottom:3px solid var(--acc); display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }}
+  header h1 {{ margin:0; font-size:1.25rem; }}
+  header .sub {{ font-size:0.8rem; opacity:0.85; }}
+  .controls {{ display:flex; gap:8px; align-items:center; }}
+  input {{ padding:7px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.25); background:rgba(0,0,0,0.25); color:#fff; }}
+  button {{ padding:7px 12px; border-radius:8px; border:none; background:var(--acc); color:#fff; font-weight:600; cursor:pointer; }}
+  main {{ max-width:920px; margin:24px auto; padding:0 16px 48px; }}
+  .msg {{ background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; margin-bottom:14px; }}
+  .msg-user {{ border-left:4px solid var(--acc); }}
+  .meta {{ font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:6px; font-weight:700; }}
+  .body {{ font-size:0.95rem; word-break:break-word; }}
+  .hidden {{ display:none; }}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>{title}</h1><div class="sub">Exported {ts_str}</div></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter messages..." oninput="filterMsgs(this.value)">
+    <button onclick="document.body.classList.toggle('light')">Theme</button>
+  </div>
+</header>
+<main id="msgs">{"".join(msg_blocks) or "<p>Empty thread.</p>"}</main>
+<script>
+function filterMsgs(v) {{
+  const low = (v || "").toLowerCase();
+  document.querySelectorAll('.msg').forEach(el => {{
+    el.classList.toggle('hidden', low && !el.textContent.toLowerCase().includes(low));
+  }});
+}}
+</script>
+</body>
+</html>"""
+
+
+def _build_feedback_mailto_url(category: str, subject: str, message: str, reply_email: str, diag_text: str) -> str:
+    """Vytvorí bezpečný mailto: odkaz predvyplnený na tomasgrno1@outlook.com."""
+    full_subj = f"[Vesper {category}] {subject or 'Feedback'}"
+    parts = [message.strip()]
+    if reply_email.strip():
+        parts.append(f"\nReply-to: {reply_email.strip()}")
+    if diag_text.strip():
+        parts.append(f"\n--- Diagnostics ---\n{diag_text.strip()}")
+    body = "\n".join(p for p in parts if p)
+    return (
+        f"mailto:{FEEDBACK_TARGET_EMAIL}?"
+        + urllib.parse.urlencode({"subject": full_subj, "body": body}, quote_via=urllib.parse.quote)
+    )
+
+
+def _send_feedback_email(category: str, subject: str, message: str, reply_email: str = "", diag_text: str = "") -> Dict[str, Any]:
+    """Odošle spätnú väzbu na tomasgrno1@outlook.com cez voliteľný SMTP / Web3Forms ak je v secrets, inak bezpečne vráti mailto fallback."""
+    full_subj = f"[Vesper {category}] {subject or 'Feedback'}"
+    body_text = (
+        f"Category: {category}\n"
+        f"From: {reply_email or 'anonymous'}\n\n"
+        f"{message.strip()}\n\n"
+        + (f"--- Diagnostics ---\n{diag_text}" if diag_text else "")
+    )
+    # 1. Skús SMTP zo st.secrets alebo env (žiadne natvrdo uložené heslá)
+    def _cfg(k: str) -> str:
+        try:
+            if hasattr(st, "secrets") and k in st.secrets:
+                return str(st.secrets[k]).strip()
+        except Exception:
+            pass
+        return str(os.environ.get(k, "")).strip()
+
+    smtp_host = _cfg("SMTP_HOST")
+    smtp_user = _cfg("SMTP_USER")
+    smtp_pass = _cfg("SMTP_PASS")
+    if smtp_host and smtp_user and smtp_pass:
+        try:
+            import smtplib
+            from email.message import EmailMessage
+
+            smtp_port = int(_cfg("SMTP_PORT") or "587")
+            em = EmailMessage()
+            em["Subject"] = full_subj
+            em["From"] = smtp_user
+            em["To"] = FEEDBACK_TARGET_EMAIL
+            if reply_email.strip():
+                em["Reply-To"] = reply_email.strip()
+            em.set_content(body_text)
+            with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as srv:
+                srv.starttls()
+                srv.login(smtp_user, smtp_pass)
+                srv.send_message(em)
+            return {"ok": True, "method": "smtp"}
+        except Exception as exc:
+            return {"ok": False, "method": "smtp_err", "error": str(exc)}
+
+    # 2. Voliteľný Web3Forms / Webhook kľúč v secrets
+    w3_key = _cfg("WEB3FORMS_ACCESS_KEY")
+    if w3_key:
+        try:
+            payload = json.dumps(
+                {
+                    "access_key": w3_key,
+                    "subject": full_subj,
+                    "from_name": "Vesper User",
+                    "email": reply_email.strip() or FEEDBACK_TARGET_EMAIL,
+                    "message": body_text,
+                }
+            ).encode("utf-8")
+            req = urllib.request.Request(
+                "https://api.web3forms.com/submit",
+                data=payload,
+                headers={"Content-Type": "application/json", "Accept": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                if 200 <= resp.status < 300:
+                    return {"ok": True, "method": "web3forms"}
+        except Exception as exc:
+            return {"ok": False, "method": "web3forms_err", "error": str(exc)}
+
+    return {"ok": False, "method": "mailto_required"}
+
+
+def _global_search_workspace(query: str) -> List[Dict[str, str]]:
+    """Prehľadá všetky vlákna, záložky, pamäť, úlohy a študijné kartičky."""
+    q = (query or "").strip().lower()
+    if not q:
+        return []
+    hits: List[Dict[str, str]] = []
+    for tid, tdata in st.session_state.get("vesper_threads", {}).items():
+        title = str(tdata.get("title") or "")
+        if q in title.lower():
+            hits.append({"kind": "chat", "id": tid, "title": title, "snippet": "Thread title"})
+        for m in tdata.get("messages", []):
+            mc = str(m.get("content") or "")
+            if q in mc.lower():
+                hits.append({"kind": "chat", "id": tid, "title": title or tid, "snippet": mc[:120]})
+                break
+        for td in tdata.get("todos") or []:
+            tt = str(td.get("text") or "")
+            if q in tt.lower():
+                hits.append({"kind": "chat", "id": tid, "title": f"Task · {title}", "snippet": tt[:120]})
+    for bm in st.session_state.get("vesper_bookmarks", []):
+        snip = str(bm.get("snippet") or "")
+        if q in snip.lower() or q in str(bm.get("thread_title") or "").lower():
+            hits.append({"kind": "memory", "id": str(bm.get("id")), "title": f"★ {bm.get('thread_title', 'Bookmark')}", "snippet": snip[:120]})
+    for kn in st.session_state.get("vesper_knowledge", []):
+        kt = f"{kn.get('title', '')}: {kn.get('content', '')}"
+        if q in kt.lower():
+            hits.append({"kind": "memory", "id": str(kn.get("id")), "title": f"Memory · {kn.get('title', '')}", "snippet": kt[:120]})
+    for deck in st.session_state.get("vesper_flashcards", []):
+        dt = str(deck.get("title") or "")
+        if q in dt.lower() or any(q in (c.get("q", "") + c.get("a", "")).lower() for c in deck.get("cards", [])):
+            hits.append({"kind": "study", "id": str(deck.get("id")), "title": f"Study · {dt}", "snippet": f"{len(deck.get('cards', []))} cards"})
+    return hits[:25]
 
 
 def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -> List[Any]:
@@ -9142,6 +10361,30 @@ def render_sidebar(locale: str) -> Optional[Any]:
             key="sidebar_folder_filter",
         )
 
+        # #12 Globálne vyhľadávanie naprieč vláknami, záložkami, pamäťou, úlohami a kartičkami
+        with st.expander(t["gsearch_lbl"], expanded=False):
+            g_query = st.text_input(
+                t["gsearch_lbl"],
+                placeholder=t["gsearch_ph"],
+                label_visibility="collapsed",
+                key="sidebar_global_search",
+            )
+            if g_query.strip():
+                g_hits = _global_search_workspace(g_query)
+                if not g_hits:
+                    st.caption("0 results")
+                for h_i, hit in enumerate(g_hits[:8]):
+                    lbl = f"{hit['title'][:28]} — {hit['snippet'][:26]}"
+                    if st.button(lbl, key=f"ghit_{h_i}_{hit['id']}", use_container_width=True):
+                        if hit["kind"] == "chat" and hit["id"] in threads:
+                            st.session_state.vesper_active_thread = hit["id"]
+                            st.session_state.vesper_active_view = "chat"
+                        elif hit["kind"] == "study":
+                            st.session_state.vesper_active_view = "prompts"
+                        else:
+                            st.session_state.vesper_active_view = "memory"
+                        st.rerun()
+
         # Zoznam rozhovorov zoradený podľa pripnutia a času
         sorted_threads = sorted(
             threads.values(),
@@ -9353,7 +10596,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -9371,6 +10614,17 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 )
                 if manual_k.strip():
                     st.session_state["session_api_key"] = manual_k.strip()
+
+        st.markdown("---")
+        sb_c1, sb_c2 = st.columns(2, gap="small")
+        with sb_c1:
+            if st.button(t["nav_feedback"], use_container_width=True, key="sb_nav_feedback"):
+                st.session_state.vesper_active_view = "feedback"
+                st.rerun()
+        with sb_c2:
+            if st.button(t["nav_help"], use_container_width=True, key="sb_nav_help"):
+                st.session_state.vesper_active_view = "help"
+                st.rerun()
 
     return uploaded_file
 
@@ -10077,46 +11331,524 @@ def _render_pl_tab_study(t: Dict[str, str], locale: str) -> None:
                         st.rerun()
 
 
+def _pl_run_text(api_keys: List[str], prompt: str, sys_instr: str = "", web_search: bool = False, model_name: Optional[str] = None, files: Optional[Any] = None) -> Dict[str, Any]:
+    """Jednotný pomocník pre nástroje Knižnice promptov."""
+    prefs = st.session_state.vesper_prefs
+    mdl = model_name or prefs.get("model", DEFAULT_MODEL)
+    api_msgs: List[Dict[str, Any]] = [{"role": "user", "content": prompt}]
+    if files is not None:
+        img_b, img_m, pdf_b, x_m, f_txt, _ = _process_uploaded_files(files, locale=prefs.get("locale", "sk"))
+        api_msgs[0].update({
+            "content": f"{prompt}\n\n{f_txt}" if f_txt else prompt,
+            "image_bytes": img_b, "image_mime": img_m, "pdf_bytes": pdf_b, "extra_media": x_m,
+        })
+    return run_single_gemini_reply(
+        api_keys=api_keys,
+        model_name=mdl,
+        api_contents=build_api_contents(api_msgs, fast_mode=False),
+        system_instruction=sys_instr or build_brand_kit_context(),
+        web_search=web_search,
+        temperature=0.45,
+        persona="general",
+        fast_mode=False,
+        dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
+    )
+
+
+def _render_pl_tab_invoice(t: Dict[str, str], locale: str) -> None:
+    ic1, ic2, ic3 = st.columns([1.2, 1.2, 1.0])
+    with ic1:
+        doc_type = st.selectbox("Typ / Type", ["FAKTURA / INVOICE", "CENOVA PONUKA / QUOTE"], key="inv_type_sel")
+        doc_no = st.text_input("Číslo / Number", value=f"{datetime.now().strftime('%Y')}-001", key="inv_no_inp")
+    with ic2:
+        issue_d = st.text_input("Vystavené / Issue", value=datetime.now().strftime("%Y-%m-%d"), key="inv_iss_inp")
+        due_d = st.text_input("Splatnosť / Due", value=(datetime.now() + timedelta(days=14)).strftime("%Y-%m-%d"), key="inv_due_inp")
+    with ic3:
+        cur = st.selectbox("Mena / Currency", ["EUR", "CZK", "USD", "GBP"], key="inv_cur_sel")
+        vat_r = st.number_input("DPH / VAT %", min_value=0.0, max_value=40.0, value=20.0, step=1.0, key="inv_vat_num")
+    ip1, ip2 = st.columns(2)
+    with ip1:
+        sup = st.text_area("Dodávateľ / Supplier", value="Moja firma s.r.o.\nICO: 12345678\nIBAN: SK00...", height=85, key="inv_sup_ta")
+    with ip2:
+        cli = st.text_area("Odberateľ / Client", value="Klient a.s.\nICO: 87654321", height=85, key="inv_cli_ta")
+    raw_items = st.text_area("Položky (Názov | Počet | Cena za ks — každá na nový riadok)", value="AI Konzultácia & Vývoj | 10 | 85\nNasadenie a školenie | 1 | 450", height=100, key="inv_items_ta")
+    inv_notes = st.text_input("Poznámka / Payment note", value="Ďakujeme za spoluprácu. Platba prevodom.", key="inv_notes_inp")
+    if st.button(t["inv_run"], type="primary", key="btn_inv_run"):
+        parsed_items: List[Dict[str, Any]] = []
+        for ln in raw_items.splitlines():
+            parts = [p.strip() for p in ln.split("|")]
+            if not parts or not parts[0]:
+                continue
+            qty_v = float(parts[1].replace(",", ".")) if len(parts) > 1 and re.match(r"^-?\d+(?:[.,]\d+)?$", parts[1]) else 1.0
+            prc_v = float(parts[2].replace(",", ".")) if len(parts) > 2 and re.match(r"^-?\d+(?:[.,]\d+)?$", parts[2]) else 0.0
+            parsed_items.append({"desc": parts[0], "qty": qty_v, "price": prc_v})
+        bk = st.session_state.get("vesper_brand_kit", {})
+        st.session_state["vesper_invoice_pdf"] = _export_invoice_pdf_bytes(
+            doc_type, doc_no, issue_d, due_d, sup, cli, cur, vat_r, parsed_items, inv_notes,
+            primary_hex=str(bk.get("primary") or "#1E293B"),
+            accent_hex=str(bk.get("accent") or "#F59E0B"),
+        )
+    if st.session_state.get("vesper_invoice_pdf"):
+        st.download_button(t["inv_dl"], data=st.session_state["vesper_invoice_pdf"], file_name=f"vesper_{doc_no}.pdf", mime="application/pdf", use_container_width=True, key="dl_inv_pdf")
+
+
+def _render_pl_tab_social(t: Dict[str, str], locale: str) -> None:
+    soc_src = st.text_area("Téma, článok, URL alebo poznámka", height=120, key="soc_src_ta")
+    soc_tone = st.text_input("Cieľové publikum & tón", value="Praktický, moderný, pútavý", key="soc_tone_inp")
+    if st.button(t["soc_run"], type="primary", key="btn_soc_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or not soc_src.strip():
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Create a multi-platform social campaign in {lang_name} ({locale}) for tone '{soc_tone}'. "
+                f"Include: 1) LinkedIn long post, 2) X/Twitter 5-tweet thread, 3) 5-slide Instagram Carousel outline, 4) 30s Reels/TikTok script.\n\nSource:\n{soc_src[:6000]}"
+            )
+            with st.spinner("Social Studio..."):
+                res = _pl_run_text(keys, prompt, sys_instr=build_brand_kit_context(), web_search="http" in soc_src.lower())
+            if res.get("ok"):
+                st.session_state["vesper_social_res"] = res["text"]
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="social")
+            else:
+                st.error(res.get("error", "Social error"))
+    if st.session_state.get("vesper_social_res"):
+        st.markdown(st.session_state["vesper_social_res"])
+
+
+def _render_pl_tab_uiclone(t: Dict[str, str], locale: str) -> None:
+    up_ui = st.file_uploader("Screenshot UI / Webu (.png, .jpg, .webp)", type=["png", "jpg", "jpeg", "webp"], key="uic_img_up")
+    ui_notes = st.text_area("Vlastný text, značka alebo úpravy", height=95, key="uic_notes_ta")
+    if st.button(t["uic_run"], type="primary", key="btn_uic_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or (up_ui is None and not ui_notes.strip()):
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Clone and modernize this interface as a SINGLE self-contained responsive HTML5 file with inline CSS & vanilla JS. "
+                f"Localize visible UI text into {lang_name}. Use user's notes: '{ui_notes}'. "
+                f"Output ONLY raw HTML starting with <!doctype html>."
+            )
+            with st.spinner("UI Cloner..."):
+                res = _pl_run_text(keys, prompt, sys_instr=build_brand_kit_context(), files=up_ui)
+            if res.get("ok"):
+                raw_html = re.sub(r"^```[a-zA-Z]*\n?|```$", "", res["text"].strip()).strip()
+                st.session_state["vesper_uiclone_html"] = raw_html
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="uiclone")
+            else:
+                st.error(res.get("error", "UI Clone error"))
+    if st.session_state.get("vesper_uiclone_html"):
+        components.html(st.session_state["vesper_uiclone_html"], height=440, scrolling=True)
+        st.download_button("⬇️ Download prototype.html", data=st.session_state["vesper_uiclone_html"], file_name="vesper_ui_prototype.html", mime="text/html", use_container_width=True, key="dl_uic_html")
+
+
+def _render_pl_tab_career(t: Dict[str, str], locale: str) -> None:
+    up_cv = st.file_uploader("Tvoje CV (.pdf, .docx, .txt)", type=["pdf", "docx", "txt", "md"], key="car_cv_up")
+    cv_txt = st.text_area("Alebo vlož text svojho CV", height=100, key="car_cv_ta")
+    job_txt = st.text_area("Text pracovnej ponuky (Job Description)", height=110, key="car_job_ta")
+    if st.button(t["car_run"], type="primary", key="btn_car_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or (up_cv is None and not cv_txt.strip()) or not job_txt.strip():
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Act as Senior Tech Recruiter. Reply in {lang_name}. Analyze the candidate CV vs the Job Offer:\n"
+                f"1) ATS Match Score (0-100%) + Missing Keywords\n2) Rewritten 5 impact bullet points for the CV\n"
+                f"3) Tailored Cover Letter\n4) 5 tough interview questions with model answers.\n\n"
+                f"CV TEXT:\n{cv_txt[:6000]}\n\nJOB OFFER:\n{job_txt[:5000]}"
+            )
+            with st.spinner("Career Booster..."):
+                res = _pl_run_text(keys, prompt, files=up_cv)
+            if res.get("ok"):
+                st.session_state["vesper_career_res"] = res["text"]
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="career")
+            else:
+                st.error(res.get("error", "Career error"))
+    if st.session_state.get("vesper_career_res"):
+        st.markdown(st.session_state["vesper_career_res"])
+
+
+def _render_pl_tab_mindmap(t: Dict[str, str], locale: str) -> None:
+    mm_in = st.text_area("Poznámky, text alebo téma pre vizuálnu mapu", height=130, key="mm_src_ta")
+    mm_kind = st.selectbox("Formát", ["SVG Mind-Map", "One-Page Infographic HTML"], key="mm_kind_sel")
+    if st.button(t["mm_run"], type="primary", key="btn_mm_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or not mm_in.strip():
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Create a crisp, well-proportioned, high-contrast {mm_kind} in {lang_name} visualizing:\n{mm_in[:5000]}\n"
+                f"Output ONLY valid self-contained {'<svg viewBox=...>' if 'SVG' in mm_kind else '<!doctype html>'} code."
+            )
+            with st.spinner("Mind-Map Studio..."):
+                res = _pl_run_text(keys, prompt, sys_instr=build_brand_kit_context())
+            if res.get("ok"):
+                raw_v = re.sub(r"^```[a-zA-Z]*\n?|```$", "", res["text"].strip()).strip()
+                st.session_state["vesper_mindmap_code"] = raw_v
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="mindmap")
+            else:
+                st.error(res.get("error", "Mind-Map error"))
+    mm_code = st.session_state.get("vesper_mindmap_code", "")
+    if mm_code:
+        is_svg = mm_code.lstrip().startswith("<svg")
+        view_html = f"<div style='background:#0B0D10;padding:12px;border-radius:12px;text-align:center;'>{mm_code}</div>" if is_svg else mm_code
+        components.html(view_html, height=440, scrolling=True)
+        st.download_button("⬇️ Download Visual", data=mm_code, file_name="vesper_visual.svg" if is_svg else "vesper_infographic.html", mime="image/svg+xml" if is_svg else "text/html", use_container_width=True, key="dl_mm_vis")
+
+
+def _render_pl_tab_receipts(t: Dict[str, str], locale: str) -> None:
+    up_recs = st.file_uploader("Nahraj fotky bločkov alebo PDF faktúry (viacero naraz)", type=["png", "jpg", "jpeg", "webp", "pdf"], accept_multiple_files=True, key="rec_files_up")
+    if st.button(t["rec_run"], type="primary", key="btn_rec_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or not up_recs:
+            st.warning(t["api_err_prefix"])
+        else:
+            with st.spinner("OCR & Extraction..."):
+                st.session_state["vesper_receipts_rows"] = _extract_receipts_data(keys, up_recs)
+    r_rows = st.session_state.get("vesper_receipts_rows") or []
+    if r_rows:
+        tot_sum = sum(float(r.get("total", 0.0) or 0.0) for r in r_rows)
+        st.metric("Total Extracted", f"{tot_sum:,.2f}")
+        if HAS_PANDAS and pd is not None:
+            st.dataframe(pd.DataFrame(r_rows), use_container_width=True, hide_index=True)
+        else:
+            st.table(r_rows)
+        st.download_button("⬇️ Export receipts.xlsx", data=_export_receipts_xlsx_bytes(r_rows), file_name="vesper_receipts.xlsx", mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True, key="dl_rec_xlsx")
+
+
+def _render_pl_tab_research(t: Dict[str, str], locale: str) -> None:
+    res_q = st.text_area("Téma pre hĺbkový výskum (Deep Research Dossier)", height=110, key="res_topic_ta")
+    res_depth = st.slider("Počet výskumných podotázok", 2, 5, 3, key="res_depth_sl")
+    if st.button(t["res_run"], type="primary", key="btn_res_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or not res_q.strip():
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Perform a structured Deep Research investigation in {lang_name} ({locale}) covering {res_depth} distinct analytical angles "
+                f"using Google Search. Deliver an executive dossier with verified facts, comparisons, risks, and cited web sources.\n\nTopic:\n{res_q}"
+            )
+            with st.spinner("Deep Research..."):
+                res = _pl_run_text(keys, prompt, web_search=True, model_name="gemini-4-neon")
+            if res.get("ok"):
+                st.session_state["vesper_research_res"] = res["text"]
+                record_model_usage(res.get("model", "gemini-4-neon"), res.get("latency_sec", 0.5), mode="research")
+            else:
+                st.error(res.get("error", "Research error"))
+    if st.session_state.get("vesper_research_res"):
+        st.markdown(st.session_state["vesper_research_res"])
+        st.download_button("⬇️ Download Dossier (.md)", data=st.session_state["vesper_research_res"], file_name="vesper_research.md", mime="text/markdown", key="dl_res_md")
+
+
+def _render_pl_tab_video(t: Dict[str, str], locale: str) -> None:
+    vid_url = st.text_input("YouTube / Podcast URL (nepovinné)", placeholder="https://www.youtube.com/watch?v=...", key="vid_url_inp")
+    vid_txt = st.text_area("Alebo vlož prepis / poznámky z videa", height=120, key="vid_txt_ta")
+    if st.button(t["vid_run"], type="primary", key="btn_vid_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or (not vid_url.strip() and not vid_txt.strip()):
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            url_ctx, _, _ = enrich_prompt_with_urls(vid_url) if vid_url.strip() else ("", [], [])
+            prompt = (
+                f"Decode this video/podcast into {lang_name} ({locale}):\n"
+                f"1) Executive TL;DR\n2) Chapter Timeline & Core Ideas\n3) Fact-Check of bold claims\n"
+                f"4) Action Checklist (`- [ ] Task`)\n\n{url_ctx}\n\n{vid_txt[:10000]}"
+            )
+            with st.spinner("Video Decoder..."):
+                res = _pl_run_text(keys, prompt, web_search=bool(vid_url.strip()))
+            if res.get("ok"):
+                st.session_state["vesper_video_res"] = res["text"]
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="video")
+            else:
+                st.error(res.get("error", "Video error"))
+    if st.session_state.get("vesper_video_res"):
+        st.markdown(st.session_state["vesper_video_res"])
+
+
+def _render_pl_tab_finlab(t: Dict[str, str], locale: str) -> None:
+    f_mode = st.radio("Model", ["loan", "business"], format_func=lambda m: "🏠 Hypotéka / Úver" if m == "loan" else "💼 Biznis & Break-Even", horizontal=True, key="fin_mode_rad")
+    if f_mode == "loan":
+        fc1, fc2, fc3 = st.columns(3)
+        with fc1:
+            prin = st.slider("Istina / Principal", 10000, 500000, 150000, step=5000, key="fin_prin_sl")
+        with fc2:
+            rate = st.slider("Úrok % p.a.", 0.5, 15.0, 4.2, step=0.1, key="fin_rate_sl")
+        with fc3:
+            yrs = st.slider("Roky / Years", 1, 35, 25, key="fin_yrs_sl")
+        calc = _compute_financial_lab("loan", prin, rate, yrs)
+    else:
+        fc1, fc2, fc3, fc4 = st.columns(4)
+        with fc1:
+            pr_u = st.number_input("Cena/ks", value=49.0, step=1.0, key="fin_pru_inp")
+        with fc2:
+            vc_u = st.number_input("Variab. náklad/ks", value=12.0, step=1.0, key="fin_vcu_inp")
+        with fc3:
+            fx_m = st.number_input("Fixné náklady/mes", value=2500.0, step=100.0, key="fin_fxm_inp")
+        with fc4:
+            mu = st.slider("Predaj ks/mes", 10, 1000, 120, key="fin_mu_sl")
+        calc = _compute_financial_lab("business", 0, 0, 1, pr_u, vc_u, fx_m, mu)
+
+    kc = st.columns(3)
+    for idx_k, (kl, kv) in enumerate(calc["kpis"]):
+        with kc[idx_k]:
+            st.metric(kl, kv)
+    components.html(build_csv_chart_html(calc["chart_labels"], calc["chart_vals"], "bar", calc["chart_title"], "dark"), height=330)
+    if HAS_PANDAS and pd is not None:
+        st.dataframe(pd.DataFrame(calc["table"]), use_container_width=True, hide_index=True)
+    else:
+        st.table(calc["table"])
+    if st.button(t["fin_run"], type="primary", key="btn_fin_ai"):
+        keys = get_all_gemini_api_keys()
+        if keys:
+            lang_name = get_language_name(locale)
+            res = _pl_run_text(keys, f"Analyze these financial numbers in {lang_name} and propose 4 concrete optimization moves:\nKPIs: {calc['kpis']}\nSample: {calc['table'][:5]}")
+            if res.get("ok"):
+                st.session_state["vesper_fin_ai"] = res["text"]
+    if st.session_state.get("vesper_fin_ai"):
+        st.markdown(st.session_state["vesper_fin_ai"])
+
+
+def _render_pl_tab_travel(t: Dict[str, str], locale: str) -> None:
+    tc1, tc2, tc3 = st.columns(3)
+    with tc1:
+        dest = st.text_input("Destinácia alebo typ eventu", value="Rím, Taliansko", key="trv_dest_inp")
+    with tc2:
+        t_days = st.slider("Počet dní", 1, 14, 4, key="trv_days_sl")
+    with tc3:
+        t_start = st.date_input("Dátum odchodu", value=datetime.now().date() + timedelta(days=7), key="trv_start_dt")
+    t_notes = st.text_input("Rozpočet a záujmy", value="Gastro, história, bez davov, stredný rozpočet", key="trv_notes_inp")
+    if st.button(t["trv_run"], type="primary", key="btn_trv_run"):
+        keys = get_all_gemini_api_keys()
+        if keys and dest.strip():
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Create a day-by-day travel/event itinerary for '{dest}' ({t_days} days, prefs: {t_notes}) in {lang_name}. "
+                f"Return ONLY JSON: "
+                f'{{"summary":"markdown guide + budget + packing list","events":[{{"title":"Day 1 highlight","offset_days":0,"duration_days":1,"description":"activities"}}]}}'
+            )
+            with st.spinner("Travel Architect..."):
+                res = _pl_run_text(keys, prompt)
+            if res.get("ok"):
+                parsed = _parse_json_from_llm(res["text"])
+                if isinstance(parsed, dict):
+                    st.session_state["vesper_travel_res"] = {
+                        "dest": dest, "start": t_start,
+                        "summary": str(parsed.get("summary") or res["text"]),
+                        "events": parsed.get("events") or [],
+                    }
+                else:
+                    st.session_state["vesper_travel_res"] = {"dest": dest, "start": t_start, "summary": res["text"], "events": []}
+    tr = st.session_state.get("vesper_travel_res")
+    if isinstance(tr, dict):
+        st.markdown(tr.get("summary", ""))
+        ics_b = _build_ics_calendar_bytes(tr.get("dest", "Trip"), tr.get("start"), tr.get("events", []))
+        st.download_button("⬇️ Download Itinerary (.ics)", data=ics_b, file_name="vesper_trip.ics", mime="text/calendar", use_container_width=True, key="dl_trv_ics")
+
+
+def _render_pl_tab_pipeline(t: Dict[str, str], locale: str) -> None:
+    pipes = st.session_state.setdefault("vesper_pipelines", [])
+    with st.expander("➕ Vytvoriť / Uložiť nový Reťazec Úloh (Pipeline)", expanded=not pipes):
+        p_name = st.text_input("Názov Pipeline", placeholder="Napr. Článok -> Preklad -> Newsletter", key="pip_new_name")
+        p_s1 = st.text_input("Krok 1", value="Zhrň kľúčové body textu", key="pip_new_s1")
+        p_s2 = st.text_input("Krok 2", value="Prelož do plynulej angličtiny", key="pip_new_s2")
+        p_s3 = st.text_input("Krok 3 (nepovinné)", value="Priprav 3 pútavé predmety e-mailu", key="pip_new_s3")
+        if st.button("💾 Uložiť Pipeline", key="btn_pip_save") and p_name.strip():
+            steps_l = [s.strip() for s in (p_s1, p_s2, p_s3) if s.strip()]
+            if steps_l:
+                pipes.append({"id": f"pip_{int(time.time())}", "title": p_name.strip(), "steps": steps_l})
+                save_workspace_to_db()
+                st.rerun()
+    if pipes:
+        p_idx = st.selectbox("Vybrať Pipeline", options=list(range(len(pipes))), format_func=lambda i: f"{pipes[i]['title']} ({len(pipes[i]['steps'])} steps)", key="pip_sel")
+        p_seed = st.text_area("Vstupný text pre Pipeline", height=110, key="pip_seed_ta")
+        c_prun, c_pdel = st.columns([3.5, 1.0])
+        with c_prun:
+            if st.button(t["pip_run"], type="primary", key="btn_pip_run", use_container_width=True) and p_seed.strip():
+                st.session_state["vesper_pending_workflow"] = {"title": pipes[p_idx]["title"], "persona": "general", "steps": pipes[p_idx]["steps"], "seed": p_seed.strip()}
+                st.session_state.vesper_active_view = "chat"
+                st.rerun()
+        with c_pdel:
+            if st.button(t["delete_lbl"], key="btn_pip_del", use_container_width=True):
+                pipes.pop(p_idx)
+                save_workspace_to_db()
+                st.rerun()
+
+
+def _render_pl_tab_coderev(t: Dict[str, str], locale: str) -> None:
+    up_code = st.file_uploader("Nahraj .zip projekt alebo súbory kódu", type=["zip", "py", "ts", "tsx", "js", "sql", "html", "json", "md"], accept_multiple_files=True, key="cr_files_up")
+    cr_paste = st.text_area("Alebo vlož úryvok kódu na audit", height=115, key="cr_paste_ta")
+    if st.button(t["cr_run"], type="primary", key="btn_cr_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys or (not up_code and not cr_paste.strip()):
+            st.warning(t["api_err_prefix"])
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Act as Principal Security & Performance Engineer. Reply in {lang_name}. Audit this code for: "
+                f"1) Critical Security Vulnerabilities (OWASP, injection, secrets)\n2) Performance bottlenecks\n"
+                f"3) Concrete fixed code snippets\n4) Auto-generated unit tests (pytest/jest).\n\n{cr_paste[:9000]}"
+            )
+            with st.spinner("Security & Code Audit..."):
+                res = _pl_run_text(keys, prompt, model_name="gemini-4-neon", files=up_code)
+            if res.get("ok"):
+                st.session_state["vesper_coderev_res"] = res["text"]
+                record_model_usage(res.get("model", "gemini-4-neon"), res.get("latency_sec", 0.5), mode="codereview")
+            else:
+                st.error(res.get("error", "Code review error"))
+    if st.session_state.get("vesper_coderev_res"):
+        st.markdown(st.session_state["vesper_coderev_res"])
+
+
+def _render_pl_tab_digest(t: Dict[str, str], locale: str) -> None:
+    threads = st.session_state.get("vesper_threads", {})
+    now_ts = time.time()
+    week_ago = now_ts - 7 * 86400
+    recent_msgs = sum(1 for th in threads.values() for m in th.get("messages", []) if float(m.get("timestamp", 0)) >= week_ago)
+    todos_all = [td for th in threads.values() for td in (th.get("todos") or [])]
+    todos_done = sum(1 for td in todos_all if td.get("done"))
+    decks = st.session_state.get("vesper_flashcards", [])
+    cards_all = [c for d in decks for c in d.get("cards", [])]
+    cards_ok = sum(1 for c in cards_all if c.get("mastered"))
+
+    d1, d2, d3, d4 = st.columns(4)
+    d1.metric("Správy (7d)", str(recent_msgs))
+    d2.metric("Úlohy splnené", f"{todos_done}/{len(todos_all)}")
+    d3.metric("Kartičky zvládnuté", f"{cards_ok}/{len(cards_all)}")
+    d4.metric("Odhad úspory času", f"~{round(recent_msgs * 0.12, 1)} h")
+
+    if st.button(t["dig_run"], type="primary", key="btn_dig_run"):
+        keys = get_all_gemini_api_keys()
+        if keys:
+            lang_name = get_language_name(locale)
+            topics = [str(th.get("title") or "") for th in list(threads.values())[:12]]
+            res = _pl_run_text(keys, f"Write an encouraging Weekly Executive Productivity Digest in {lang_name} based on these stats: msgs_7d={recent_msgs}, todos={todos_done}/{len(todos_all)}, flashcards={cards_ok}/{len(cards_all)}, active topics={topics}. Give 3 actionable priorities for next week.")
+            if res.get("ok"):
+                st.session_state["vesper_digest_res"] = res["text"]
+    if st.session_state.get("vesper_digest_res"):
+        st.markdown(st.session_state["vesper_digest_res"])
+
+
+def _render_pl_tab_roleplay(t: Dict[str, str], locale: str) -> None:
+    scen = st.selectbox("Scenár / Scenario", ["Vyjednávanie vyššieho platu", "Nespokojný kľúčový klient", "Predajný B2B hovor", "Obhajoba projektu pred vedením"], key="rp_scen_sel")
+    diff = st.selectbox("Náročnosť súpera", ["Stredná", "Tvrdá / Skeptická", "Priateľská"], key="rp_diff_sel")
+    rp_hist = st.session_state.setdefault("vesper_roleplay_hist", [])
+    if st.button("🔄 Nová simulácia", key="btn_rp_reset"):
+        st.session_state["vesper_roleplay_hist"] = []
+        st.rerun()
+    for turn in rp_hist:
+        st.markdown(f"**Ty:** {html_lib.escape(turn['user'])}")
+        st.info(turn["ai"])
+    u_say = st.text_input("Tvoja reakcia v rozhovore", placeholder="Dobrý deň, rád by som prediskutoval...", key="rp_user_inp")
+    if st.button(t["rp_run"], type="primary", key="btn_rp_send") and u_say.strip():
+        keys = get_all_gemini_api_keys()
+        if keys:
+            lang_name = get_language_name(locale)
+            hist_txt = "\n".join(f"User: {h['user']}\nOpponent: {h['ai']}" for h in rp_hist[-4:])
+            prompt = (
+                f"You are roleplaying '{scen}' (difficulty: {diff}) in {lang_name}. Respond naturally in character in 2-4 sentences, "
+                f"then add a concise line `📊 Score: X/10 — Coaching tip: ...`.\n\nHistory:\n{hist_txt}\n\nUser now says:\n{u_say}"
+            )
+            with st.spinner("Roleplay..."):
+                res = _pl_run_text(keys, prompt)
+            if res.get("ok"):
+                rp_hist.append({"user": u_say.strip(), "ai": res["text"]})
+                st.rerun()
+
+
+def _render_pl_tab_snapshot(t: Dict[str, str], locale: str) -> None:
+    threads = st.session_state.get("vesper_threads", {})
+    tids = list(threads.keys())
+    if tids:
+        picked_tid = st.selectbox("Vyber konverzáciu na zdieľanie", options=tids, format_func=lambda k: f"{threads[k].get('title', k)} ({len(threads[k].get('messages', []))} msgs)", key="snap_tid_sel")
+        snap_html = _export_thread_html_snapshot(threads[picked_tid], st.session_state.get("vesper_brand_kit"))
+        st.download_button(t["snap_dl"], data=snap_html, file_name="vesper_shared_snapshot.html", mime="text/html", type="primary", use_container_width=True, key="dl_pl_snap_html")
+        with st.expander("Náhľad HTML stránky", expanded=False):
+            components.html(snap_html, height=400, scrolling=True)
+
+
 def render_prompt_library_view(locale: str) -> None:
-    """Vykreslí organizované pracovné nástroje: Prompty & Tvorba, Dokumenty/Dáta/Web a Stratégia/Učenie."""
+    """Vykreslí organizované pracovné nástroje v 4 prehľadných kategóriách."""
     t = get_i18n(locale)
     st.markdown(f"## {t['tab_prompts']}")
     st.caption(t["prompts_subtitle"])
 
-    cat_create, cat_docs, cat_strategy = st.tabs(
-        [t["pl_cat_create"], t["pl_cat_docs"], t["pl_cat_strategy"]]
+    cat_create, cat_docs, cat_strategy, cat_auto = st.tabs(
+        [t["pl_cat_create"], t["pl_cat_docs"], t["pl_cat_strategy"], t["pl_cat_auto"]]
     )
     with cat_create:
-        tab_tpl, tab_wf, tab_slides, tab_reply = st.tabs(
-            [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_reply"]]
+        tab_tpl, tab_wf, tab_slides, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap = st.tabs(
+            [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_reply"],
+             t["pl_tab_invoice"], t["pl_tab_social"], t["pl_tab_uiclone"], t["pl_tab_mindmap"]]
         )
     with cat_docs:
-        tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch = st.tabs(
-            [t["pl_tab_diff"], t["pl_tab_translate"], t["pl_tab_audit"], t["pl_tab_bi"], t["pl_tab_meeting"], t["pl_tab_watch"]]
+        tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch, tab_receipts, tab_research, tab_video, tab_coderev = st.tabs(
+            [t["pl_tab_diff"], t["pl_tab_translate"], t["pl_tab_audit"], t["pl_tab_bi"],
+             t["pl_tab_meeting"], t["pl_tab_watch"], t["pl_tab_receipts"], t["pl_tab_research"],
+             t["pl_tab_video"], t["pl_tab_coderev"]]
         )
     with cat_strategy:
-        tab_roundtable, tab_planner, tab_decision, tab_study, tab_brief = st.tabs(
-            [t["pl_tab_roundtable"], t["pl_tab_planner"], t["pl_tab_decision"], t["pl_tab_study"], t["pl_tab_briefing"]]
+        tab_roundtable, tab_planner, tab_decision, tab_brief, tab_finlab, tab_travel, tab_career = st.tabs(
+            [t["pl_tab_roundtable"], t["pl_tab_planner"], t["pl_tab_decision"], t["pl_tab_briefing"],
+             t["pl_tab_finlab"], t["pl_tab_travel"], t["pl_tab_career"]]
+        )
+    with cat_auto:
+        tab_study, tab_pipeline, tab_digest, tab_roleplay, tab_snapshot = st.tabs(
+            [t["pl_tab_study"], t["pl_tab_pipeline"], t["pl_tab_digest"], t["pl_tab_roleplay"], t["pl_tab_snapshot"]]
         )
 
     with tab_slides:
         _render_pl_tab_slides(t, locale)
     with tab_reply:
         _render_pl_tab_reply(t, locale)
+    with tab_invoice:
+        _render_pl_tab_invoice(t, locale)
+    with tab_social:
+        _render_pl_tab_social(t, locale)
+    with tab_uiclone:
+        _render_pl_tab_uiclone(t, locale)
+    with tab_mindmap:
+        _render_pl_tab_mindmap(t, locale)
     with tab_bi:
         _render_pl_tab_bi(t, locale)
     with tab_meeting:
         _render_pl_tab_meeting(t, locale)
     with tab_watch:
         _render_pl_tab_watch(t, locale)
+    with tab_receipts:
+        _render_pl_tab_receipts(t, locale)
+    with tab_research:
+        _render_pl_tab_research(t, locale)
+    with tab_video:
+        _render_pl_tab_video(t, locale)
+    with tab_coderev:
+        _render_pl_tab_coderev(t, locale)
     with tab_roundtable:
         _render_pl_tab_roundtable(t, locale)
     with tab_planner:
         _render_pl_tab_planner(t, locale)
     with tab_decision:
         _render_pl_tab_decision(t, locale)
+    with tab_finlab:
+        _render_pl_tab_finlab(t, locale)
+    with tab_travel:
+        _render_pl_tab_travel(t, locale)
+    with tab_career:
+        _render_pl_tab_career(t, locale)
     with tab_study:
         _render_pl_tab_study(t, locale)
+    with tab_pipeline:
+        _render_pl_tab_pipeline(t, locale)
+    with tab_digest:
+        _render_pl_tab_digest(t, locale)
+    with tab_roleplay:
+        _render_pl_tab_roleplay(t, locale)
+    with tab_snapshot:
+        _render_pl_tab_snapshot(t, locale)
 
     lang_key = "sk" if locale == "sk" else "en"
 
@@ -11071,6 +12803,155 @@ def render_memory_and_data_view(locale: str) -> None:
             st.table(recent_rows)
 
 
+def render_feedback_view(locale: str) -> None:
+    """Pohľad Spätnej väzby s odoslaním na tomasgrno1@outlook.com a zálohou mailto/txt."""
+    t = get_i18n(locale)
+    st.markdown(f"<h2 class='vesper-display'>{t['fb_title']}</h2>", unsafe_allow_html=True)
+    st.caption(t["fb_desc"])
+
+    with st.container(border=True):
+        fb_cat = st.selectbox(
+            t["fb_cat_lbl"],
+            options=["Bug / Chyba", "Nápad / Feature", "Výkon / Audio TTS", "UI / Dizajn", "Iné / Other"],
+            key="fb_cat_sel",
+        )
+        fb_subj = st.text_input(t["fb_subj_lbl"], key="fb_subj_inp")
+        fb_msg = st.text_area(t["fb_msg_lbl"], height=160, key="fb_msg_ta")
+        fb_email = st.text_input(t["fb_email_lbl"], placeholder="name@example.com", key="fb_email_inp")
+        fb_diag = st.checkbox(t["fb_diag_chk"], value=True, key="fb_diag_chk_box")
+
+        diag_text = ""
+        if fb_diag:
+            diag = inspect_secrets_diagnostics()
+            prefs = st.session_state.get("vesper_prefs", {})
+            diag_text = (
+                f"model={prefs.get('model', DEFAULT_MODEL)} | fast={prefs.get('fast_mode', True)} | "
+                f"locale={locale} | keys={diag.get('total_keys', 0)} | "
+                f"tts_err={st.session_state.get('vesper_last_tts_error', 'none')}"
+            )
+
+        if st.button(t["fb_send_btn"], type="primary", use_container_width=True, key="btn_fb_send"):
+            if not fb_msg.strip():
+                st.warning(t["fb_msg_lbl"])
+            else:
+                res = _send_feedback_email(fb_cat, fb_subj, fb_msg, fb_email, diag_text)
+                log_list = st.session_state.setdefault("vesper_feedback_log", [])
+                log_list.insert(
+                    0,
+                    {
+                        "ts": time.time(),
+                        "category": fb_cat,
+                        "subject": fb_subj.strip() or "Feedback",
+                        "message": fb_msg.strip()[:1200],
+                        "method": res.get("method", "mailto"),
+                        "target": FEEDBACK_TARGET_EMAIL,
+                    },
+                )
+                st.session_state["vesper_feedback_log"] = log_list[:30]
+                save_workspace_to_db()
+                if res.get("ok"):
+                    st.success(t["fb_sent_ok"])
+                else:
+                    st.info(t["fb_mailto_note"])
+
+        st.markdown("---")
+        mailto_url = _build_feedback_mailto_url(fb_cat, fb_subj, fb_msg, fb_email, diag_text)
+        fc1, fc2 = st.columns([2.2, 1.0])
+        with fc1:
+            if hasattr(st, "link_button"):
+                st.link_button(t["fb_mailto_btn"], url=mailto_url, use_container_width=True)
+            else:
+                st.markdown(f"[{t['fb_mailto_btn']}]({mailto_url})")
+        with fc2:
+            txt_backup = (
+                f"To: {FEEDBACK_TARGET_EMAIL}\n"
+                f"Category: {fb_cat}\nSubject: {fb_subj}\nFrom: {fb_email}\n\n"
+                f"{fb_msg}\n\n{diag_text}"
+            ).encode("utf-8")
+            st.download_button(
+                label="⬇️ .txt",
+                data=txt_backup,
+                file_name="vesper_feedback.txt",
+                mime="text/plain",
+                use_container_width=True,
+                key="dl_fb_txt",
+            )
+
+    fb_history = st.session_state.get("vesper_feedback_log") or []
+    if fb_history:
+        st.markdown("---")
+        with st.expander(f"📋 Sent log ({len(fb_history)})", expanded=False):
+            for item in fb_history[:10]:
+                ts_lbl = datetime.fromtimestamp(float(item.get("ts", time.time()))).strftime("%Y-%m-%d %H:%M")
+                st.markdown(
+                    f"**[{item.get('category', '')}] {item.get('subject', '')}** · `{ts_lbl}` · `{item.get('method', '')}`\n\n"
+                    f"{str(item.get('message', ''))[:260]}"
+                )
+                st.markdown("---")
+
+
+def render_help_view(locale: str) -> None:
+    """Pohľad Get Help s prípadmi riešenia problémov a preklikom na Spätnú väzbu."""
+    t = get_i18n(locale)
+    st.markdown(f"<h2 class='vesper-display'>{t['help_title']}</h2>", unsafe_allow_html=True)
+    st.caption(t["help_desc"])
+
+    if st.button(t["help_go_fb"], type="primary", use_container_width=True, key="btn_help_to_fb_top"):
+        st.session_state.vesper_active_view = "feedback"
+        st.rerun()
+
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
+
+    help_cases = [
+        (
+            "🔑 Chýba API kľúč / Chyba kvóty (429) alebo preťaženie (503)",
+            "1. Skontrolujte v bočnom paneli sekciu **Nástroje**, či je aktívny aspoň 1 kľúč (`AIzaSy...`).\n"
+            "2. V Streamlit Secrets odporúčame nastaviť `GEMINI_API_KEYS` s 2–3 záložnými kľúčmi (oddelené čiarkou) — Vesper sa pri 429/503 automaticky prepne.\n"
+            "3. Pri dočasnom preťažení zvoľte rýchlejší model (**Gemini Flash**) alebo zapnite **Rýchlu odpoveď (< 5s)**.",
+        ),
+        (
+            "🔊 Chyba hlasu: \"Nepodarilo sa vytvoriť hlasovú nahrávku\"",
+            "1. Hlasové čítanie používa Gemini Audio TTS model, ktorý má prísnejší denný limit.\n"
+            "2. Skúste najprv kratšiu odpoveď alebo prepnite hlas v sekcii **🎙 Live**.\n"
+            "3. Ak tlačidlo **Prečítať** hlási túto chybu opakovane aj na inom kľúči, odošlite nám detail cez **Spätnú väzbu** (diagnostika automaticky priloží presný kód TTS chyby).",
+        ),
+        (
+            "📎 Nahraný súbor (.pdf, .docx, .xlsx, .zip, obrázok) sa nespracoval",
+            "1. Skenované PDF bez textovej vrstvy nahrajte buď priamo ako obrázok (`.png`/`.jpg`), alebo cez nástroj **Bločky → Excel** / **Audit zmlúv**.\n"
+            "2. Veľké `.zip` archívy spracúvajú textové a kódové súbory po častiach — rozbaľte ich alebo nahrajte len kľúčové súbory.\n"
+            "3. Pri Excel/CSV analytike používajte štandardné tabuľky s hlavičkou v prvom riadku.",
+        ),
+        (
+            "💾 Stratila sa história rozhovorov alebo pracujem na inom zariadení",
+            "1. Vlákna sa ukladajú podľa názvu pracovného priestoru (`?ws=...` v URL adrese).\n"
+            "2. Režim **Inkognito** sa zámerne nikdy neukladá do databázy — po zatvorení karty zmizne.\n"
+            "3. Pre istotu si v pohľade **Pamäť & Dáta** raz týždenne stiahnite zálohu celého priestoru (`.json`).",
+        ),
+        (
+            "⚡ Pomalá odpoveď alebo sa neotvorilo Štúdio Artefaktov",
+            "1. Zapnite prepínač **Rýchla odpoveď (< 5s)** v bočnom paneli a vypnite **Webové vyhľadávanie**, ak nepotrebujete čerstvé dáta z internetu.\n"
+            "2. Ak chcete vidieť HTML/SVG/kód vedľa chatu, kliknite na tlačidlo **Štúdio** v hornej lište.\n"
+            "3. Pri tvorbe dlhého kódu alebo webu použite v chate príkaz `/ui` alebo `/kod`.",
+        ),
+        (
+            "📥 Export do .pptx, .xlsx, .pdf, .ics alebo HTML Snapshotu nefunguje",
+            "1. Skontrolujte, či prehliadač neblokuje automatické sťahovanie súborov z vloženého okna.\n"
+            "2. Pre zdieľanie celého rozhovoru bez špeciálnych programov použite **🌐 HTML Snapshot** — otvorí sa offline v každom prehliadači.\n"
+            "3. Ak konkrétny export spadne, pošlite nám typ súboru a prehliadač cez **Spätnú väzbu**.",
+        ),
+    ]
+
+    for title_h, body_h in help_cases:
+        with st.expander(title_h, expanded=False):
+            st.markdown(body_h)
+
+    st.markdown("---")
+    st.info(f"📬 {t['fb_desc']}")
+    if st.button(t["help_go_fb"], use_container_width=True, key="btn_help_to_fb_bot"):
+        st.session_state.vesper_active_view = "feedback"
+        st.rerun()
+
+
 # ==============================================================================
 # 14. HLAVNÝ PRACOVNÝ PRIESTOR (KONVERZÁCIA + SPLIT-SCREEN ŠTÚDIO)
 # ==============================================================================
@@ -11080,7 +12961,7 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
     active_view = st.session_state.vesper_active_view
     artifacts = collect_thread_artifacts(active_thread)
 
-    c_nav1, c_nav2, c_nav3, c_spacer, c_exp, c_studio = st.columns([1.25, 1.35, 1.25, 1.55, 0.95, 1.25])
+    c_nav1, c_nav2, c_nav3, c_help, c_fb, c_exp, c_studio = st.columns([1.15, 1.25, 1.15, 0.95, 1.15, 0.9, 1.15])
     with c_nav1:
         if st.button(
             t["tab_chat"],
@@ -11108,8 +12989,27 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
         ):
             st.session_state.vesper_active_view = "memory"
             st.rerun()
+    with c_help:
+        if st.button(
+            t["nav_help"],
+            type="primary" if active_view == "help" else "secondary",
+            use_container_width=True,
+            key="nav_help",
+        ):
+            st.session_state.vesper_active_view = "help"
+            st.rerun()
+    with c_fb:
+        if st.button(
+            t["nav_feedback"],
+            type="primary" if active_view == "feedback" else "secondary",
+            use_container_width=True,
+            key="nav_feedback",
+        ):
+            st.session_state.vesper_active_view = "feedback"
+            st.rerun()
     with c_exp:
         if active_thread.get("messages"):
+            snap_html = _export_thread_html_snapshot(active_thread, st.session_state.get("vesper_brand_kit"))
             if hasattr(st, "popover"):
                 with st.popover(t["export_menu"], use_container_width=True):
                     st.download_button(
@@ -11143,6 +13043,14 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
                         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                         use_container_width=True,
                         key="btn_export_thread_xlsx",
+                    )
+                    st.download_button(
+                        label=t["export_html_snap"],
+                        data=snap_html,
+                        file_name="vesper_snapshot.html",
+                        mime="text/html",
+                        use_container_width=True,
+                        key="btn_export_thread_snap_html",
                     )
             else:
                 st.download_button(
@@ -11553,6 +13461,12 @@ def main() -> None:
     if active_view == "memory":
         render_memory_and_data_view(locale)
         return
+    if active_view == "feedback":
+        render_feedback_view(locale)
+        return
+    if active_view == "help":
+        render_help_view(locale)
+        return
 
     # Rozloženie: Konverzácia (vľavo) + voliteľné Štúdio Artefaktov (vpravo)
     thread_artifacts = collect_thread_artifacts(current_thread)
@@ -11641,6 +13555,34 @@ def main() -> None:
                                         ),
                                         key="vesper_hero_ab_model_b",
                                     )
+                                    pb_opts = ["__same__"] + get_all_persona_keys()
+                                    cur_pb = st.session_state.get("vesper_ab_persona_b", "__same__")
+                                    if cur_pb not in pb_opts:
+                                        cur_pb = "__same__"
+                                    st.session_state["vesper_ab_persona_b"] = st.selectbox(
+                                        t["ab_persona_b_lbl"],
+                                        options=pb_opts,
+                                        index=pb_opts.index(cur_pb),
+                                        format_func=lambda pk: "Same" if pk == "__same__" else get_persona_label(pk, locale),
+                                        key="vesper_hero_ab_persona_b",
+                                    )
+                                pii_h = st.checkbox(
+                                    t["pii_toggle"],
+                                    value=bool(st.session_state.get("vesper_pii_shield", False)),
+                                    help=t["pii_help"],
+                                    key="vesper_hero_pii_chk",
+                                )
+                                st.session_state["vesper_pii_shield"] = pii_h
+                                h_opt_in = st.text_input(
+                                    t["opt_prompt_btn"],
+                                    placeholder=t["opt_prompt_ph"],
+                                    key="hero_opt_draft",
+                                )
+                                if st.button(t["opt_apply_btn"], use_container_width=True, key="btn_hero_opt_go") and h_opt_in.strip():
+                                    o_keys = get_all_gemini_api_keys()
+                                    expanded_o = _optimize_prompt_with_gemini(o_keys, h_opt_in.strip(), locale=locale) if o_keys else h_opt_in.strip()
+                                    st.session_state["auto_prompt"] = expanded_o or h_opt_in.strip()
+                                    st.rerun()
                                 if hasattr(st, "audio_input"):
                                     dictated_audio_clip = st.audio_input(
                                         t["dictate_lbl"],
@@ -11782,6 +13724,16 @@ def main() -> None:
                                         save_workspace_to_db()
                                     st.session_state["auto_prompt"] = clean_edited
                                     st.rerun()
+                            if st.button(
+                                f"{t['timetravel_btn']} ({m_idx + 1}/{len(messages)})",
+                                key=f"tt_u_{active_id}_{m_idx}",
+                            ):
+                                current_thread["messages"] = messages[: m_idx + 1]
+                                current_thread["updated_at"] = time.time()
+                                st.session_state[f"ued_open_{active_id}_{msg_uid}"] = False
+                                if not is_incognito:
+                                    save_workspace_to_db()
+                                st.rerun()
                 else:
                     p_key = msg.get("persona", "general")
                     p_label = get_persona_label(p_key, locale)
@@ -11818,8 +13770,10 @@ def main() -> None:
                                     cand_model = cand.get("model", f"Model {c_i + 1}")
                                     cand_lat = cand.get("latency_sec", 0.0)
                                     cand_txt = cand.get("content", "")
+                                    cand_p = cand.get("persona")
+                                    p_tag = f" · {get_persona_label(cand_p, locale)}" if cand_p and cand_p != p_key else ""
                                     with st.container(border=True):
-                                        st.caption(f"**{'A' if c_i == 0 else 'B'} · {cand_model}** · {cand_lat:.1f}s")
+                                        st.caption(f"**{'A' if c_i == 0 else 'B'} · {cand_model}{p_tag}** · {cand_lat:.1f}s")
                                         st.markdown(cand_txt or "-")
                                         if st.button(
                                             t["ab_choose_btn"],
@@ -11830,6 +13784,8 @@ def main() -> None:
                                             msg["content"] = cand_txt
                                             msg["used_model"] = cand_model
                                             msg["latency_sec"] = cand_lat
+                                            if cand_p:
+                                                msg["persona"] = cand_p
                                             msg.pop("ab_candidates", None)
                                             current_thread["updated_at"] = time.time()
                                             if not is_incognito:
@@ -11966,6 +13922,17 @@ def main() -> None:
                                                 target_name = get_language_name(target_tr)
                                                 st.session_state.auto_prompt = f"{scope_note}Translate accurately into {target_name}."
                                                 st.session_state["force_reply_locale"] = target_tr
+                                                st.rerun()
+                                            st.markdown("---")
+                                            if st.button(
+                                                f"{t['timetravel_btn']} ({m_idx + 1}/{len(messages)})",
+                                                use_container_width=True,
+                                                key=f"tt_a_{active_id}_{m_idx}",
+                                            ):
+                                                current_thread["messages"] = messages[: m_idx + 1]
+                                                current_thread["updated_at"] = time.time()
+                                                if not is_incognito:
+                                                    save_workspace_to_db()
                                                 st.rerun()
                                 with b2:
                                     prev_u_idx = None
@@ -12129,8 +14096,8 @@ def main() -> None:
                                 save_workspace_to_db()
                             st.rerun()
 
-            # Lišta rýchlych nástrojov tesne nad písacím poľom: A/B porovnanie + Obrázok + Diktovanie + Live
-            c_chat_ab, c_chat_ab_b, c_chat_img, c_chat_dict, c_chat_live = st.columns([1.15, 1.55, 1.35, 1.0, 1.0])
+            # Lišta rýchlych nástrojov tesne nad písacím poľom: A/B duel + Obrázok + Anonymizér + Optimizer + Diktovanie + Live
+            c_chat_ab, c_chat_ab_b, c_chat_img, c_chat_pii, c_chat_opt, c_chat_dict, c_chat_live = st.columns([0.95, 1.35, 1.05, 1.15, 0.95, 0.9, 0.95])
             with c_chat_ab:
                 ab_on_chat = st.checkbox(
                     t["ab_toggle"],
@@ -12154,12 +14121,61 @@ def main() -> None:
                         label_visibility="collapsed",
                         key="vesper_chat_ab_model_b",
                     )
+                    pb_opts_c = ["__same__"] + get_all_persona_keys()
+                    cur_pb_c = st.session_state.get("vesper_ab_persona_b", "__same__")
+                    if cur_pb_c not in pb_opts_c:
+                        cur_pb_c = "__same__"
+                    st.session_state["vesper_ab_persona_b"] = st.selectbox(
+                        t["ab_persona_b_lbl"],
+                        options=pb_opts_c,
+                        index=pb_opts_c.index(cur_pb_c),
+                        format_func=lambda pk: f"B: Same" if pk == "__same__" else f"B: {get_persona_label(pk, locale)}",
+                        label_visibility="collapsed",
+                        key="vesper_chat_ab_persona_b",
+                    )
             with c_chat_img:
                 st.checkbox(
                     t["img_mode_toggle"],
                     value=bool(st.session_state.get("vesper_force_image_mode", False)),
                     key="vesper_force_image_mode",
                 )
+            with c_chat_pii:
+                pii_chat = st.checkbox(
+                    t["pii_toggle"],
+                    value=bool(st.session_state.get("vesper_pii_shield", False)),
+                    help=t["pii_help"],
+                    key="vesper_chat_pii_chk",
+                )
+                st.session_state["vesper_pii_shield"] = pii_chat
+            with c_chat_opt:
+                if hasattr(st, "popover"):
+                    with st.popover(t["opt_prompt_btn"], use_container_width=True):
+                        c_opt_draft = st.text_area(
+                            t["opt_prompt_ph"],
+                            height=85,
+                            key="chat_opt_draft",
+                            label_visibility="collapsed",
+                        )
+                        if st.button(t["opt_prompt_btn"], use_container_width=True, key="btn_chat_opt_expand") and c_opt_draft.strip():
+                            o_keys_c = get_all_gemini_api_keys()
+                            st.session_state["vesper_opt_preview"] = (
+                                _optimize_prompt_with_gemini(o_keys_c, c_opt_draft.strip(), locale=locale)
+                                if o_keys_c
+                                else c_opt_draft.strip()
+                            )
+                        opt_prev = st.session_state.get("vesper_opt_preview", "")
+                        if opt_prev:
+                            opt_edited = st.text_area(
+                                "Optimized",
+                                value=opt_prev,
+                                height=110,
+                                key="chat_opt_preview_ta",
+                                label_visibility="collapsed",
+                            )
+                            if st.button(t["opt_apply_btn"], type="primary", use_container_width=True, key="btn_chat_opt_send"):
+                                st.session_state["auto_prompt"] = opt_edited.strip() or opt_prev
+                                st.session_state.pop("vesper_opt_preview", None)
+                                st.rerun()
             with c_chat_dict:
                 if hasattr(st, "popover") and hasattr(st, "audio_input"):
                     with st.popover(f"🎙 {t['dictate_btn']}", use_container_width=True):
@@ -12414,6 +14430,9 @@ def main() -> None:
             if extra_blocks
             else final_user_prompt
         )
+        pii_map: Dict[str, str] = {}
+        if st.session_state.get("vesper_pii_shield", False):
+            model_user_prompt, pii_map = _anonymize_pii_text(model_user_prompt)
 
         user_msg = {
             "id": f"u_{int(time.time() * 1000)}",
@@ -12454,6 +14473,8 @@ def main() -> None:
                 if url_loaded_sources:
                     loaded_titles = ", ".join(s.get("title", s.get("url", ""))[:32] for s in url_loaded_sources)
                     st.caption(f"🌐 {t['url_loaded_lbl']}: {loaded_titles}")
+                if pii_map:
+                    st.caption(f"🛡️ PII Shield: {', '.join(pii_map.keys())}")
 
             # Vetva A: Generovanie / úprava obrázka priamo v chate
             if is_image_req:
@@ -12526,10 +14547,19 @@ def main() -> None:
             full_instruction = "\n\n".join(instr_parts)
             temp_val = float(prefs.get("temperature", target_pmeta["temperature"]))
 
-            # Vetva B1: Paralelné porovnanie dvoch modelov A/B vedľa seba
+            # Vetva B1: Paralelné porovnanie dvoch modelov / persón A/B vedľa seba
             if st.session_state.get("vesper_ab_mode", False) and not is_audit_turn:
                 model_a = prefs.get("model", DEFAULT_MODEL)
                 model_b = st.session_state.get("vesper_ab_model_b", "gemini-4-neon")
+                pb_pick = st.session_state.get("vesper_ab_persona_b", "__same__")
+                persona_b = pb_pick if pb_pick and pb_pick != "__same__" and pb_pick in get_all_persona_keys() else target_persona
+                if persona_b != target_persona:
+                    pb_meta = get_persona_meta(persona_b)
+                    instr_b = "\n\n".join(p for p in (pb_meta["prompt"], lang_directive, memory_ctx) if p)
+                    temp_b = float(prefs.get("temperature", pb_meta["temperature"]))
+                else:
+                    instr_b = full_instruction
+                    temp_b = temp_val
                 dead_snap = list(st.session_state.get("vesper_dead_models", []))
                 with st.chat_message("assistant"):
                     with st.spinner(f"⚖️ {model_a} vs {model_b}..."):
@@ -12551,10 +14581,10 @@ def main() -> None:
                                 available_keys,
                                 model_b,
                                 api_contents,
-                                full_instruction,
+                                instr_b,
                                 web_enabled,
-                                temp_val,
-                                target_persona,
+                                temp_b,
+                                persona_b,
                                 False,
                                 dead_snap,
                             )
@@ -12562,13 +14592,15 @@ def main() -> None:
                             res_b = fut_b.result()
 
                     ok_cands: List[Dict[str, Any]] = []
-                    for r_item, m_def in ((res_a, model_a), (res_b, model_b)):
+                    for r_item, m_def, p_def in ((res_a, model_a, target_persona), (res_b, model_b, persona_b)):
                         if r_item.get("ok") and r_item.get("text"):
+                            restored_ab = _restore_pii_text(r_item["text"], pii_map) if pii_map else r_item["text"]
                             ok_cands.append(
                                 {
                                     "model": r_item.get("model", m_def),
-                                    "content": r_item["text"],
+                                    "content": restored_ab,
                                     "latency_sec": r_item.get("latency_sec", 0.0),
+                                    "persona": p_def,
                                 }
                             )
                     if ok_cands:
@@ -12578,7 +14610,7 @@ def main() -> None:
                                 "role": "assistant",
                                 "content": ok_cands[0]["content"],
                                 "timestamp": time.time(),
-                                "persona": target_persona,
+                                "persona": ok_cands[0].get("persona", target_persona),
                                 "used_model": ok_cands[0]["model"],
                                 "latency_sec": ok_cands[0]["latency_sec"],
                                 "sources": list(url_loaded_sources),
@@ -12687,10 +14719,11 @@ def main() -> None:
                             seen_urls.add(u)
                             dedup_sources.append(s_item)
 
+                    final_acc = _restore_pii_text(accumulated, pii_map) if pii_map else accumulated
                     bot_msg = {
                         "id": f"a_{int(time.time() * 1000)}",
                         "role": "assistant",
-                        "content": accumulated,
+                        "content": final_acc,
                         "timestamp": time.time(),
                         "persona": target_persona,
                         "used_model": used_model_name,
