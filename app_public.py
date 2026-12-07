@@ -6054,51 +6054,87 @@ def inject_vesper_theme_css(theme: str) -> None:
             color: var(--v-text);
         }}
 
-        /* Primárne a sekundárne tlačidlá */
-        .stButton > button {{
+        /* Primárne a sekundárne tlačidlá — presné horizontálne aj vertikálne centrovanie */
+        .stButton > button,
+        .stDownloadButton > button,
+        .stLinkButton > a,
+        button[data-testid="stPopoverButton"] {{
             background-color: var(--v-surface) !important;
             color: var(--v-text) !important;
             border: 1px solid var(--v-border) !important;
             border-radius: 10px !important;
             font-weight: 500 !important;
             font-size: 0.84rem !important;
+            line-height: 1.15 !important;
+            padding: 0.42rem 0.75rem !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
             transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease !important;
             box-shadow: none !important;
         }}
+        .stButton > button > div,
+        .stDownloadButton > button > div,
+        .stLinkButton > a > div {{
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }}
+        button[data-testid="stPopoverButton"] > div {{
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: auto !important;
+        }}
+        .stButton > button p,
+        .stDownloadButton > button p,
+        .stLinkButton > a p,
+        button[data-testid="stPopoverButton"] p {{
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.2 !important;
+            text-align: center !important;
+            width: 100% !important;
+        }}
 
-        /* Čisté neorezané ikony v riadkoch bočného panela (★ / ✕) */
+        /* Riadky bočného panela (vlákna aj pätička Spätná väzba / Get Help) */
         section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] {{
             gap: 0.28rem !important;
             align-items: center !important;
         }}
         section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] .stButton > button {{
-            padding: 0.34rem 0.25rem !important;
+            padding: 0.4rem 0.45rem !important;
             min-width: 0 !important;
-            min-height: 2.25rem !important;
+            min-height: 2.35rem !important;
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
         }}
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:first-child .stButton > button {{
-            padding: 0.34rem 0.6rem !important;
-            justify-content: flex-start !important;
-        }}
         section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] .stButton > button p {{
             margin: 0 !important;
-            line-height: 1.15 !important;
+            padding: 0 !important;
+            line-height: 1.2 !important;
             white-space: nowrap !important;
             overflow: hidden !important;
             text-overflow: ellipsis !important;
+            text-align: center !important;
         }}
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) .stButton > button,
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(3) .stButton > button {{
+        /* Ikony pripnutia a zmazania (★ / ✕) len v 3-stĺpcových riadkoch vlákien */
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:has(> div:nth-child(3)) > div:nth-child(2) .stButton > button,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:has(> div:nth-child(3)) > div:nth-child(3) .stButton > button {{
             font-size: 0.96rem !important;
-            padding: 0.3rem 0.08rem !important;
+            padding: 0.4rem 0.08rem !important;
         }}
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) .stButton > button div,
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(3) .stButton > button div,
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(2) .stButton > button p,
-        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"] > div:nth-child(3) .stButton > button p {{
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:has(> div:nth-child(3)) > div:nth-child(2) .stButton > button div,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:has(> div:nth-child(3)) > div:nth-child(3) .stButton > button div,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:has(> div:nth-child(3)) > div:nth-child(2) .stButton > button p,
+        section[data-testid="stSidebar"] div[data-testid="stHorizontalBlock"]:has(> div:nth-child(3)) > div:nth-child(3) .stButton > button p {{
             overflow: visible !important;
             text-overflow: clip !important;
             width: auto !important;
