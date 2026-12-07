@@ -6469,7 +6469,7 @@ def inject_vesper_theme_css(theme: str) -> None:
             width: auto !important;
         }}
 
-        /* Horná lišta: kompaktné tlačidlá Get Help a Spätná väzba úplne na pravom okraji */
+        /* Horná lišta: všetko v jednom riadku, kompaktné Get Help a Spätná väzba úplne vpravo */
         div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) {{
             align-items: center !important;
         }}
@@ -6477,19 +6477,36 @@ def inject_vesper_theme_css(theme: str) -> None:
         div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) div.element-container:has(.vesper-topnav-hook) {{
             display: none !important;
         }}
-        @media (min-width: 640px) {{
+        @media (min-width: 768px) {{
+            div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) {{
+                flex-wrap: nowrap !important;
+                gap: 0.42rem !important;
+                width: 100% !important;
+            }}
+            div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div {{
+                flex: 0 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+            }}
             div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(3) {{
-                flex: 1 1 auto !important;
-                min-width: 0.5rem !important;
+                flex: 1 1 0 !important;
+                width: 0 !important;
+                min-width: 0.25rem !important;
             }}
             div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1),
             div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) {{
                 flex: 0 0 auto !important;
                 width: auto !important;
-                min-width: 0 !important;
+                min-width: max-content !important;
                 display: flex !important;
                 justify-content: flex-end !important;
             }}
+        }}
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:not(:nth-last-child(1)):not(:nth-last-child(2)):not(:nth-last-child(3)) .stButton > button,
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:not(:nth-last-child(1)):not(:nth-last-child(2)):not(:nth-last-child(3)) button[data-testid="stPopoverButton"] {{
+            padding: 0.42rem 0.95rem !important;
+            white-space: nowrap !important;
+            width: auto !important;
         }}
         div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1) .stButton,
         div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) .stButton {{
