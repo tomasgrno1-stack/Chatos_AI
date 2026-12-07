@@ -1081,6 +1081,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Vyhodnotiť týždenný digest",
         "rp_run": "🎭 Odoslať odpoveď v simulácii",
         "snap_dl": "⬇️ Stiahnuť zdieľateľnú .html stránku",
+        "pl_tab_podcast": "🎙️ AI Podcast",
+        "pod_run": "🎙️ Vytvoriť 2-hlasový Podcast",
+        "pl_tab_scam": "🔐 Detektor podvodov",
+        "scam_run": "🔐 Vyhodnotiť riziko podvodu",
+        "pl_tab_shop": "🛍️ Rádca nákupov",
+        "shop_run": "🛍️ Porovnať a vybrať víťaza",
+        "pl_tab_legal": "🧾 Zmluvy & GDPR",
+        "leg_run": "🧾 Vygenerovať právny dokument",
+        "pl_tab_langsim": "🌍 Jazykový tréner",
+        "ls_run": "🌍 Odoslať repliku v jazyku",
+        "pl_tab_markets": "📈 Kurzy & Portfólio",
+        "mkt_run": "📈 Načítať kurzy a vyhodnotiť",
+        "pl_tab_tax2026": "🧮 TPP vs Živnosť vs s.r.o.",
+        "tax_run": "🧮 Vypočítať odvody a AI tipy",
+        "pl_tab_academic": "🔬 Akademické PDF",
+        "aca_run": "🔬 Analyzovať s citáciou strán",
+        "pl_tab_moodboard": "🖼️ Moodboard & Logo",
+        "mb_run": "🖼️ Vygenerovať sériu konceptov",
+        "pl_tab_games": "🎮 Hry & Kvízy",
+        "gam_run": "🎮 Vytvoriť hrateľnú HTML hru",
+        "pl_tab_coldseq": "📧 Cold-Email Sekvencer",
+        "csq_run": "📧 Pripraviť 4-krokovú kampaň",
+        "studio_zip_dl": "📦 Stiahnuť web (.zip)",
+        "kg_title": "🗂️ Smart Knowledge Graph (Mapa prepojení)",
+        "kg_desc": "Vizuálna sieť prepojených vlákien, poznámok pamäte, záložiek a úloh podľa tém.",
+        "slash_title": "⚡ Vlastné Slash skratky (/prikaz)",
+        "slash_add_btn": "Uložiť skratku",
+        "pom_toggle": "🍅 Fokus",
+        "pom_title": "🍅 Fokus Timer (Pomodoro)",
     },
     "en": {
         "new_chat": "New thread",
@@ -1484,6 +1513,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Generate Weekly Digest",
         "rp_run": "🎭 Send Roleplay Turn",
         "snap_dl": "⬇️ Download Shareable .html Page",
+        "pl_tab_podcast": "🎙️ AI Podcast",
+        "pod_run": "🎙️ Generate Dual-Voice Podcast",
+        "pl_tab_scam": "🔐 Scam Detector",
+        "scam_run": "🔐 Analyze Phishing & Risk",
+        "pl_tab_shop": "🛍️ Shopping Advisor",
+        "shop_run": "🛍️ Compare & Pick Winner",
+        "pl_tab_legal": "🧾 Contracts & GDPR",
+        "leg_run": "🧾 Generate Legal Document",
+        "pl_tab_langsim": "🌍 Language Tutor",
+        "ls_run": "🌍 Send Practice Reply",
+        "pl_tab_markets": "📈 FX, Crypto & ETF",
+        "mkt_run": "📈 Fetch Rates & Analyze",
+        "pl_tab_tax2026": "🧮 Tax & Salary 2026",
+        "tax_run": "🧮 Compare Net Income & Tips",
+        "pl_tab_academic": "🔬 Academic PDF",
+        "aca_run": "🔬 Analyze with Page Citations",
+        "pl_tab_moodboard": "🖼️ Moodboard Studio",
+        "mb_run": "🖼️ Generate Visual Variants",
+        "pl_tab_games": "🎮 Games & Quizzes",
+        "gam_run": "🎮 Build Playable HTML Game",
+        "pl_tab_coldseq": "📧 Cold-Email Sequencer",
+        "csq_run": "📧 Generate 4-Step Campaign",
+        "studio_zip_dl": "📦 Download Web (.zip)",
+        "kg_title": "🗂️ Smart Knowledge Graph",
+        "kg_desc": "Interactive visual network connecting threads, memory rules, bookmarks, and tasks.",
+        "slash_title": "⚡ Custom Slash Shortcuts (/cmd)",
+        "slash_add_btn": "Save Shortcut",
+        "pom_toggle": "🍅 Focus",
+        "pom_title": "🍅 Focus Timer (Pomodoro)",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1887,6 +1945,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Vyhodnotit týdenní digest",
         "rp_run": "🎭 Odeslat tah v simulaci",
         "snap_dl": "⬇️ Stáhnout sdílenou .html stránku",
+        "pl_tab_podcast": "🎙️ AI Podcast",
+        "pod_run": "🎙️ Vytvořit 2-hlasý Podcast",
+        "pl_tab_scam": "🔐 Detektor podvodů",
+        "scam_run": "🔐 Vyhodnotit riziko podvodu",
+        "pl_tab_shop": "🛍️ Rádce nákupů",
+        "shop_run": "🛍️ Porovnat a vybrat vítěze",
+        "pl_tab_legal": "🧾 Smlouvy & GDPR",
+        "leg_run": "🧾 Vygenerovat dokument",
+        "pl_tab_langsim": "🌍 Jazykový trenér",
+        "ls_run": "🌍 Odeslat odpověď",
+        "pl_tab_markets": "📈 Kurzy & Portfolio",
+        "mkt_run": "📈 Načíst kurzy a vyhodnotit",
+        "pl_tab_tax2026": "🧮 HPP vs OSVČ vs s.r.o.",
+        "tax_run": "🧮 Spočítat odvody a AI tipy",
+        "pl_tab_academic": "🔬 Akademické PDF",
+        "aca_run": "🔬 Analyzovat s citací stran",
+        "pl_tab_moodboard": "🖼️ Moodboard & Logo",
+        "mb_run": "🖼️ Vygenerovat varianty",
+        "pl_tab_games": "🎮 Hry & Kvízy",
+        "gam_run": "🎮 Vytvořit hratelnou hru",
+        "pl_tab_coldseq": "📧 Cold-Email Sekvence",
+        "csq_run": "📧 Připravit 4-krokovou kampaň",
+        "studio_zip_dl": "📦 Stáhnout web (.zip)",
+        "kg_title": "🗂️ Smart Knowledge Graph",
+        "kg_desc": "Vizuální síť propojených vláken, paměti, záložek a úkolů podle témat.",
+        "slash_title": "⚡ Vlastní Slash zkratky (/prikaz)",
+        "slash_add_btn": "Uložit zkratku",
+        "pom_toggle": "🍅 Fokus",
+        "pom_title": "🍅 Fokus Timer (Pomodoro)",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2290,6 +2377,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Wochen-Digest erstellen",
         "rp_run": "🎭 Antwort im Rollenspiel senden",
         "snap_dl": "⬇️ Teilbare .html-Seite laden",
+        "pl_tab_podcast": "🎙️ KI-Podcast",
+        "pod_run": "🎙️ Podcast erzeugen",
+        "pl_tab_scam": "🔐 Betrugs-Detektor",
+        "scam_run": "🔐 Risiko prüfen",
+        "pl_tab_shop": "🛍️ Kaufberater",
+        "shop_run": "🛍️ Vergleichen & Sieger wählen",
+        "pl_tab_legal": "🧾 Verträge & DSGVO",
+        "leg_run": "🧾 Dokument erstellen",
+        "pl_tab_langsim": "🌍 Sprachtrainer",
+        "ls_run": "🌍 Antwort senden",
+        "pl_tab_markets": "📈 Kurse & Portfolio",
+        "mkt_run": "📈 Kurse laden & analysieren",
+        "pl_tab_tax2026": "🧮 Steuer-Vergleich 2026",
+        "tax_run": "🧮 Netto & KI-Tipps berechnen",
+        "pl_tab_academic": "🔬 Akademisches PDF",
+        "aca_run": "🔬 Mit Seitenzahlen prüfen",
+        "pl_tab_moodboard": "🖼️ Moodboard Studio",
+        "mb_run": "🖼️ Konzepte generieren",
+        "pl_tab_games": "🎮 Spiele & Quiz",
+        "gam_run": "🎮 Spielbares HTML erstellen",
+        "pl_tab_coldseq": "📧 Cold-Email Sequenz",
+        "csq_run": "📧 4-Schritt-Kampagne bauen",
+        "studio_zip_dl": "📦 Web laden (.zip)",
+        "kg_title": "🗂️ Smart Knowledge Graph",
+        "kg_desc": "Interaktives Netzwerk deiner Threads, Regeln, Lesezeichen und Aufgaben.",
+        "slash_title": "⚡ Eigene Slash-Kürzel (/cmd)",
+        "slash_add_btn": "Kürzel speichern",
+        "pom_toggle": "🍅 Fokus",
+        "pom_title": "🍅 Fokus-Timer (Pomodoro)",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -2693,6 +2809,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Generar Resumen Semanal",
         "rp_run": "🎭 Enviar Turno",
         "snap_dl": "⬇️ Descargar Página .html",
+        "pl_tab_podcast": "🎙️ Podcast IA",
+        "pod_run": "🎙️ Generar Podcast dual",
+        "pl_tab_scam": "🔐 Detector Estafas",
+        "scam_run": "🔐 Analizar riesgo phishing",
+        "pl_tab_shop": "🛍️ Asesor Compras",
+        "shop_run": "🛍️ Comparar y elegir ganador",
+        "pl_tab_legal": "🧾 Contratos y RGPD",
+        "leg_run": "🧾 Generar documento legal",
+        "pl_tab_langsim": "🌍 Tutor Idiomas",
+        "ls_run": "🌍 Enviar práctica",
+        "pl_tab_markets": "📈 Divisas y Cripto",
+        "mkt_run": "📈 Cargar tasas y analizar",
+        "pl_tab_tax2026": "🧮 Fiscalidad 2026",
+        "tax_run": "🧮 Calcular neto y consejos",
+        "pl_tab_academic": "🔬 PDF Académico",
+        "aca_run": "🔬 Analizar con citas de página",
+        "pl_tab_moodboard": "🖼️ Moodboard Estudio",
+        "mb_run": "🖼️ Generar variantes",
+        "pl_tab_games": "🎮 Juegos y Quiz",
+        "gam_run": "🎮 Crear juego HTML",
+        "pl_tab_coldseq": "📧 Secuencia Cold-Email",
+        "csq_run": "📧 Crear campaña 4 pasos",
+        "studio_zip_dl": "📦 Descargar Web (.zip)",
+        "kg_title": "🗂️ Grafo de Conocimiento",
+        "kg_desc": "Red visual que conecta hilos, reglas, favoritos y tareas.",
+        "slash_title": "⚡ Atajos Slash (/cmd)",
+        "slash_add_btn": "Guardar atajo",
+        "pom_toggle": "🍅 Foco",
+        "pom_title": "🍅 Temporizador Pomodoro",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -3096,6 +3241,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Générer Bilan Hebdo",
         "rp_run": "🎭 Envoyer Réponse",
         "snap_dl": "⬇️ Télécharger Page .html",
+        "pl_tab_podcast": "🎙️ Podcast IA",
+        "pod_run": "🎙️ Générer Podcast duo",
+        "pl_tab_scam": "🔐 Anti-Arnaques",
+        "scam_run": "🔐 Analyser risque phishing",
+        "pl_tab_shop": "🛍️ Guide Achat",
+        "shop_run": "🛍️ Comparer et choisir",
+        "pl_tab_legal": "🧾 Contrats & RGPD",
+        "leg_run": "🧾 Générer document légal",
+        "pl_tab_langsim": "🌍 Coach Langues",
+        "ls_run": "🌍 Envoyer réplique",
+        "pl_tab_markets": "📈 Devises & Crypto",
+        "mkt_run": "📈 Charger taux & analyser",
+        "pl_tab_tax2026": "🧮 Fiscalité 2026",
+        "tax_run": "🧮 Calculer net & conseils",
+        "pl_tab_academic": "🔬 PDF Académique",
+        "aca_run": "🔬 Citer par numéro de page",
+        "pl_tab_moodboard": "🖼️ Moodboard Studio",
+        "mb_run": "🖼️ Générer variantes",
+        "pl_tab_games": "🎮 Jeux & Quiz",
+        "gam_run": "🎮 Créer jeu HTML jouable",
+        "pl_tab_coldseq": "📧 Séquence Cold-Email",
+        "csq_run": "📧 Créer séquence 4 étapes",
+        "studio_zip_dl": "📦 Télécharger Web (.zip)",
+        "kg_title": "🗂️ Graphe de Connaissances",
+        "kg_desc": "Réseau visuel reliant discussions, mémoire, favoris et tâches.",
+        "slash_title": "⚡ Raccourcis Slash (/cmd)",
+        "slash_add_btn": "Enregistrer",
+        "pom_toggle": "🍅 Focus",
+        "pom_title": "🍅 Minuteur Pomodoro",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -3499,6 +3673,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Generuj Raport Tygodnia",
         "rp_run": "🎭 Wyślij Odpowiedź",
         "snap_dl": "⬇️ Pobierz Stronę .html",
+        "pl_tab_podcast": "🎙️ AI Podcast",
+        "pod_run": "🎙️ Generuj Podcast 2 głosy",
+        "pl_tab_scam": "🔐 Detektor Oszustw",
+        "scam_run": "🔐 Oceń ryzyko phishingu",
+        "pl_tab_shop": "🛍️ Doradca Zakupów",
+        "shop_run": "🛍️ Porównaj i wybierz",
+        "pl_tab_legal": "🧾 Umowy & RODO",
+        "leg_run": "🧾 Generuj dokument",
+        "pl_tab_langsim": "🌍 Trener Języków",
+        "ls_run": "🌍 Wyślij odpowiedź",
+        "pl_tab_markets": "📈 Kursy & Krypto",
+        "mkt_run": "📈 Pobierz kursy i oceń",
+        "pl_tab_tax2026": "🧮 Podatki 2026",
+        "tax_run": "🧮 Oblicz netto i porady",
+        "pl_tab_academic": "🔬 PDF Naukowe",
+        "aca_run": "🔬 Analizuj z numerami stron",
+        "pl_tab_moodboard": "🖼️ Moodboard Studio",
+        "mb_run": "🖼️ Generuj warianty",
+        "pl_tab_games": "🎮 Gry & Quizy",
+        "gam_run": "🎮 Stwórz grę HTML",
+        "pl_tab_coldseq": "📧 Cold-Email Sekwencja",
+        "csq_run": "📧 Stwórz kampanię 4 kroki",
+        "studio_zip_dl": "📦 Pobierz Web (.zip)",
+        "kg_title": "🗂️ Graf Wiedzy",
+        "kg_desc": "Wizualna sieć łącząca wątki, pamięć, zakładki i zadania.",
+        "slash_title": "⚡ Własne skróty Slash (/cmd)",
+        "slash_add_btn": "Zapisz skrót",
+        "pom_toggle": "🍅 Fokus",
+        "pom_title": "🍅 Timer Pomodoro",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -3902,6 +4105,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Heti összesítő készítése",
         "rp_run": "🎭 Válasz küldése",
         "snap_dl": "⬇️ Megosztható .html letöltése",
+        "pl_tab_podcast": "🎙️ AI Podcast",
+        "pod_run": "🎙️ Kéthangú Podcast",
+        "pl_tab_scam": "🔐 Csalás-detektor",
+        "scam_run": "🔐 Kockázat elemzése",
+        "pl_tab_shop": "🛍️ Vásárlási tanácsadó",
+        "shop_run": "🛍️ Összehasonlítás",
+        "pl_tab_legal": "🧾 Szerződés & GDPR",
+        "leg_run": "🧾 Dokumentum készítése",
+        "pl_tab_langsim": "🌍 Nyelvgyakorló",
+        "ls_run": "🌍 Válasz küldése",
+        "pl_tab_markets": "📈 Árfolyam & Kriptó",
+        "mkt_run": "📈 Árfolyamok & elemzés",
+        "pl_tab_tax2026": "🧮 Adó kalkulátor 2026",
+        "tax_run": "🧮 Nettó & tippek számítása",
+        "pl_tab_academic": "🔬 Tudományos PDF",
+        "aca_run": "🔬 Oldalszámos hivatkozás",
+        "pl_tab_moodboard": "🖼️ Moodboard Stúdió",
+        "mb_run": "🖼️ Változatok generálása",
+        "pl_tab_games": "🎮 Játék & Kvíz",
+        "gam_run": "🎮 Játszható HTML játék",
+        "pl_tab_coldseq": "📧 Cold-Email sorozat",
+        "csq_run": "📧 4 lépéses kampány",
+        "studio_zip_dl": "📦 Web letöltés (.zip)",
+        "kg_title": "🗂️ Tudásgráf",
+        "kg_desc": "Vizuális hálózat a szálak, szabályok, könyvjelzők és feladatok között.",
+        "slash_title": "⚡ Egyéni Slash parancsok",
+        "slash_add_btn": "Parancs mentése",
+        "pom_toggle": "🍅 Fókusz",
+        "pom_title": "🍅 Pomodoro időzítő",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -4305,6 +4537,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Genera Digest Settimanale",
         "rp_run": "🎭 Invia Risposta",
         "snap_dl": "⬇️ Scarica Pagina .html",
+        "pl_tab_podcast": "🎙️ Podcast IA",
+        "pod_run": "🎙️ Genera Podcast duale",
+        "pl_tab_scam": "🔐 Anti-Truffa",
+        "scam_run": "🔐 Analizza rischio phishing",
+        "pl_tab_shop": "🛍️ Guida Acquisti",
+        "shop_run": "🛍️ Confronta e scegli",
+        "pl_tab_legal": "🧾 Contratti & GDPR",
+        "leg_run": "🧾 Genera documento",
+        "pl_tab_langsim": "🌍 Coach Lingue",
+        "ls_run": "🌍 Invia risposta",
+        "pl_tab_markets": "📈 Valute & Crypto",
+        "mkt_run": "📈 Carica tassi & analizza",
+        "pl_tab_tax2026": "🧮 Fiscale 2026",
+        "tax_run": "🧮 Calcola netto & consigli",
+        "pl_tab_academic": "🔬 PDF Accademico",
+        "aca_run": "🔬 Cita per numero pagina",
+        "pl_tab_moodboard": "🖼️ Moodboard Studio",
+        "mb_run": "🖼️ Genera varianti",
+        "pl_tab_games": "🎮 Giochi & Quiz",
+        "gam_run": "🎮 Crea gioco HTML",
+        "pl_tab_coldseq": "📧 Sequenza Cold-Email",
+        "csq_run": "📧 Crea sequenza 4 step",
+        "studio_zip_dl": "📦 Scarica Web (.zip)",
+        "kg_title": "🗂️ Knowledge Graph",
+        "kg_desc": "Rete visiva tra chat, memoria, preferiti e attività.",
+        "slash_title": "⚡ Comandi Slash (/cmd)",
+        "slash_add_btn": "Salva comando",
+        "pom_toggle": "🍅 Focus",
+        "pom_title": "🍅 Timer Pomodoro",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -4708,6 +4969,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Зібрати тижневий дайджест",
         "rp_run": "🎭 Надіслати репліку",
         "snap_dl": "⬇️ Завантажити .html сторінку",
+        "pl_tab_podcast": "🎙️ AI Подкаст",
+        "pod_run": "🎙️ Створити подкаст",
+        "pl_tab_scam": "🔐 Детектор шахрайства",
+        "scam_run": "🔐 Перевірити ризик",
+        "pl_tab_shop": "🛍️ Порадник покупок",
+        "shop_run": "🛍️ Порівняти товари",
+        "pl_tab_legal": "🧾 Договори & GDPR",
+        "leg_run": "🧾 Створити документ",
+        "pl_tab_langsim": "🌍 Мовний тренер",
+        "ls_run": "🌍 Надіслати репліку",
+        "pl_tab_markets": "📈 Курси & Крипто",
+        "mkt_run": "📈 Завантажити курси",
+        "pl_tab_tax2026": "🧮 Податки 2026",
+        "tax_run": "🧮 Розрахувати дохід",
+        "pl_tab_academic": "🔬 Науковий PDF",
+        "aca_run": "🔬 Аналіз з номерами сторінок",
+        "pl_tab_moodboard": "🖼️ Moodboard Студія",
+        "mb_run": "🖼️ Згенерувати варіанти",
+        "pl_tab_games": "🎮 Ігри & Квізи",
+        "gam_run": "🎮 Створити HTML гру",
+        "pl_tab_coldseq": "📧 Cold-Email Серія",
+        "csq_run": "📧 Створити 4 листи",
+        "studio_zip_dl": "📦 Завантажити (.zip)",
+        "kg_title": "🗂️ Граф знань",
+        "kg_desc": "Візуальна мережа чатів, пам'яті, закладок та завдань.",
+        "slash_title": "⚡ Власні Slash команди",
+        "slash_add_btn": "Зберегти команду",
+        "pom_toggle": "🍅 Фокус",
+        "pom_title": "🍅 Таймер Pomodoro",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -5111,6 +5401,35 @@ I18N: Dict[str, Dict[str, str]] = {
         "dig_run": "📊 Собрать недельный дайджест",
         "rp_run": "🎭 Отправить реплику",
         "snap_dl": "⬇️ Скачать .html страницу",
+        "pl_tab_podcast": "🎙️ AI Подкаст",
+        "pod_run": "🎙️ Создать подкаст",
+        "pl_tab_scam": "🔐 Анти-Скам",
+        "scam_run": "🔐 Проверить риск",
+        "pl_tab_shop": "🛍️ Гид по покупкам",
+        "shop_run": "🛍️ Сравнить товары",
+        "pl_tab_legal": "🧾 Договоры & GDPR",
+        "leg_run": "🧾 Создать документ",
+        "pl_tab_langsim": "🌍 Языковой тренер",
+        "ls_run": "🌍 Отправить реплику",
+        "pl_tab_markets": "📈 Курсы & Крипто",
+        "mkt_run": "📈 Загрузить курсы",
+        "pl_tab_tax2026": "🧮 Налоги 2026",
+        "tax_run": "🧮 Рассчитать доход",
+        "pl_tab_academic": "🔬 Научный PDF",
+        "aca_run": "🔬 Анализ со страницами",
+        "pl_tab_moodboard": "🖼️ Moodboard Студия",
+        "mb_run": "🖼️ Сгенерировать варианты",
+        "pl_tab_games": "🎮 Игры и Квизы",
+        "gam_run": "🎮 Создать HTML игру",
+        "pl_tab_coldseq": "📧 Cold-Email Серия",
+        "csq_run": "📧 Создать 4 письма",
+        "studio_zip_dl": "📦 Скачать (.zip)",
+        "kg_title": "🗂️ Граф знаний",
+        "kg_desc": "Визуальная сеть чатов, памяти, закладок и задач.",
+        "slash_title": "⚡ Свои Slash команды",
+        "slash_add_btn": "Сохранить команду",
+        "pom_toggle": "🍅 Фокус",
+        "pom_title": "🍅 Таймер Pomodoro",
     },
 }
 
@@ -5685,6 +6004,7 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "web_watches": st.session_state.get("vesper_web_watches", [])[:40],
             "flashcards": st.session_state.get("vesper_flashcards", [])[:200],
             "pipelines": st.session_state.get("vesper_pipelines", [])[:40],
+            "slash_packs": st.session_state.get("vesper_slash_packs", [])[:60],
             "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
             "briefing_items": st.session_state.get("vesper_briefing_items", []),
             "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
@@ -5838,6 +6158,8 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_flashcards"] = saved_doc["flashcards"]
             if isinstance(saved_doc.get("pipelines"), list):
                 st.session_state["vesper_pipelines"] = saved_doc["pipelines"]
+            if isinstance(saved_doc.get("slash_packs"), list):
+                st.session_state["vesper_slash_packs"] = saved_doc["slash_packs"]
             if isinstance(saved_doc.get("feedback_log"), list):
                 st.session_state["vesper_feedback_log"] = saved_doc["feedback_log"]
             if isinstance(saved_doc.get("briefing_items"), list):
@@ -5880,6 +6202,13 @@ def init_workspace_state() -> None:
 
     if "vesper_pipelines" not in st.session_state or not isinstance(st.session_state.vesper_pipelines, list):
         st.session_state.vesper_pipelines = []
+
+    if "vesper_slash_packs" not in st.session_state or not isinstance(st.session_state.vesper_slash_packs, list):
+        st.session_state.vesper_slash_packs = [
+            {"id": "sp_bug", "cmd": "/bug", "persona": "architect", "template": "Analyze this bug, identify root cause, and provide a minimal clean fix:\n"},
+            {"id": "sp_rekl", "cmd": "/reklamacia", "persona": "writer", "template": "Draft a polite, legally strong consumer complaint / refund request:\n"},
+            {"id": "sp_3pts", "cmd": "/zhrn3", "persona": "analyst", "template": "Summarize into 3 executive bullet points and 1 recommended next step:\n"},
+        ]
 
     if "vesper_feedback_log" not in st.session_state or not isinstance(st.session_state.vesper_feedback_log, list):
         st.session_state.vesper_feedback_log = []
@@ -7405,6 +7734,7 @@ def build_workspace_backup_json() -> str:
         "web_watches": st.session_state.get("vesper_web_watches", [])[:40],
         "flashcards": st.session_state.get("vesper_flashcards", [])[:200],
         "pipelines": st.session_state.get("vesper_pipelines", [])[:40],
+        "slash_packs": st.session_state.get("vesper_slash_packs", [])[:60],
         "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
         "briefing_items": st.session_state.get("vesper_briefing_items", []),
         "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
@@ -7440,6 +7770,8 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_flashcards = data["flashcards"]
         if isinstance(data.get("pipelines"), list):
             st.session_state.vesper_pipelines = data["pipelines"]
+        if isinstance(data.get("slash_packs"), list):
+            st.session_state.vesper_slash_packs = data["slash_packs"]
         if isinstance(data.get("feedback_log"), list):
             st.session_state.vesper_feedback_log = data["feedback_log"]
         if isinstance(data.get("briefing_items"), list):
@@ -7460,12 +7792,23 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
 # 10. GEMINI API STREAMING ENGINE (MULTI-KEY ROTÁCIA & FALLBACK)
 # ==============================================================================
 def expand_slash_command(prompt_text: str, active_persona: str) -> Tuple[str, str]:
-    """Ak správa začína slash príkazom (/ui, /svg, /kod...), rozbalí ho a prepne režim."""
+    """Ak správa začína slash príkazom (/ui, /svg, /kod alebo vlastná skratka), rozbalí ho a prepne režim."""
     stripped = prompt_text.strip()
+    low_s = stripped.lower()
+    for sp in st.session_state.get("vesper_slash_packs", []):
+        cmd = str(sp.get("cmd") or "").strip().lower()
+        if not cmd.startswith("/"):
+            continue
+        if low_s == cmd or low_s.startswith(cmd + " "):
+            rest = stripped[len(cmd):].strip()
+            tpl = str(sp.get("template") or "").strip()
+            expanded = f"{tpl}\n{rest}".strip() if (tpl and rest) else (tpl or rest)
+            p_target = str(sp.get("persona") or active_persona)
+            return expanded, (p_target if p_target in get_all_persona_keys() else active_persona)
     locale = st.session_state.vesper_prefs.get("locale", "sk")
     for cmd_def in SLASH_COMMANDS:
         cmd = cmd_def["cmd"]
-        if stripped.lower() == cmd or stripped.lower().startswith(cmd + " "):
+        if low_s == cmd or low_s.startswith(cmd + " "):
             rest = stripped[len(cmd):].strip()
             detected = detect_language_from_text(rest, fallback_locale=locale) if rest else locale
             prefix = cmd_def["prefix_sk"] if detected == "sk" else cmd_def["prefix_en"]
@@ -8855,6 +9198,426 @@ def _global_search_workspace(query: str) -> List[Dict[str, str]]:
     return hits[:25]
 
 
+def _concat_wav_segments(wav_list: List[bytes], pause_ms: int = 240) -> Optional[bytes]:
+    """Spojí viacero WAV segmentov (16-bit PCM) s krátkou pauzou do jedného WAV súboru."""
+    import wave
+
+    valid_chunks: List[Tuple[int, int, int, bytes]] = []
+    for raw in wav_list:
+        if not raw:
+            continue
+        try:
+            with wave.open(io.BytesIO(raw), "rb") as wr:
+                nch = wr.getnchannels()
+                sw = wr.getsampwidth()
+                sr = wr.getframerate()
+                frames = wr.readframes(wr.getnframes())
+                if frames:
+                    valid_chunks.append((nch, sw, sr, frames))
+        except Exception:
+            continue
+    if not valid_chunks:
+        return None
+    base_nch, base_sw, base_sr, _ = valid_chunks[0]
+    silence_frames = b"\x00" * int(base_sr * (pause_ms / 1000.0)) * base_nch * base_sw
+    out_buf = io.BytesIO()
+    with wave.open(out_buf, "wb") as ww:
+        ww.setnchannels(base_nch)
+        ww.setsampwidth(base_sw)
+        ww.setframerate(base_sr)
+        for idx, (nch, sw, sr, frames) in enumerate(valid_chunks):
+            if nch == base_nch and sw == base_sw and sr == base_sr:
+                ww.writeframes(frames)
+                if idx < len(valid_chunks) - 1:
+                    ww.writeframes(silence_frames)
+    return out_buf.getvalue()
+
+
+def _generate_podcast_audio_wav(
+    api_keys: List[str],
+    turns: List[Dict[str, Any]],
+    voice_a: str = "Zephyr",
+    voice_b: str = "Puck",
+) -> Optional[bytes]:
+    """Vygeneruje 2-hlasový podcast (Host + Expert) do jedného WAV súboru."""
+    segments: List[bytes] = []
+    for t_item in turns[:14]:
+        line_txt = str(t_item.get("text") or "").strip()
+        if not line_txt:
+            continue
+        spk = str(t_item.get("speaker") or "Host").lower()
+        voice = voice_b if ("expert" in spk or "guest" in spk or "b" == spk) else voice_a
+        wav_part = synthesize_reply_tts_across_keys(api_keys, line_txt[:900], voice)
+        if wav_part:
+            segments.append(wav_part)
+    return _concat_wav_segments(segments)
+
+
+def _export_artifact_zip_bytes(code_text: str, lang: str = "html", title: str = "Vesper Web App") -> bytes:
+    """Zabalí vygenerovaný artefakt (HTML/SVG/kód) ako samostatný projekt do .zip archívu."""
+    buf = io.BytesIO()
+    clean_lang = (lang or "html").lower()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        if clean_lang in ("html", "htm"):
+            body = code_text
+            if "<html" not in body.lower():
+                body = f"<!doctype html>\n<html lang='en'>\n<head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>{html_lib.escape(title)}</title></head>\n<body>\n{body}\n</body>\n</html>"
+            zf.writestr("index.html", body.encode("utf-8"))
+        elif clean_lang == "svg":
+            zf.writestr("graphic.svg", code_text.encode("utf-8"))
+            html_wrap = f"<!doctype html><html><body style='margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;background:#0b0d10;'>{code_text}</body></html>"
+            zf.writestr("index.html", html_wrap.encode("utf-8"))
+        else:
+            ext = file_extension_for_lang(clean_lang)
+            zf.writestr(f"main.{ext}", code_text.encode("utf-8"))
+        zf.writestr("README.md", f"# {title}\n\nExported from Vesper Artifact Studio.\n".encode("utf-8"))
+    return buf.getvalue()
+
+
+def _export_moodboard_zip_bytes(items: List[Dict[str, Any]]) -> bytes:
+    """Zabalí vygenerované obrázky z Moodboard štúdia do jedného .zip balíka."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for idx, it in enumerate(items, start=1):
+            raw = it.get("bytes")
+            if raw:
+                zf.writestr(f"concept_{idx}.png", raw)
+    return buf.getvalue()
+
+
+def _fetch_live_fx_crypto() -> Dict[str, Any]:
+    """Načíta aktuálne kurzy mien (EUR základ) a vybraných kryptomien s bezpečným fallbackom."""
+    fx_rates: Dict[str, float] = {"EUR": 1.0, "USD": 1.08, "CZK": 25.1, "GBP": 0.85, "CHF": 0.96, "PLN": 4.28, "HUF": 398.0}
+    crypto_eur: Dict[str, float] = {"BTC": 88500.0, "ETH": 3100.0, "SOL": 185.0}
+    is_live = False
+    try:
+        req = urllib.request.Request("https://open.er-api.com/v6/latest/EUR", headers={"User-Agent": "VesperApp/1.0"})
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            if isinstance(data.get("rates"), dict):
+                for cur in ("EUR", "USD", "CZK", "GBP", "CHF", "PLN", "HUF", "JPY", "CAD", "AUD"):
+                    if cur in data["rates"]:
+                        fx_rates[cur] = float(data["rates"][cur])
+                is_live = True
+    except Exception:
+        pass
+    try:
+        req_c = urllib.request.Request(
+            "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=eur",
+            headers={"User-Agent": "VesperApp/1.0"},
+        )
+        with urllib.request.urlopen(req_c, timeout=5) as resp_c:
+            dc = json.loads(resp_c.read().decode("utf-8", errors="ignore"))
+            if isinstance(dc.get("bitcoin"), dict) and "eur" in dc["bitcoin"]:
+                crypto_eur["BTC"] = float(dc["bitcoin"]["eur"])
+                is_live = True
+            if isinstance(dc.get("ethereum"), dict) and "eur" in dc["ethereum"]:
+                crypto_eur["ETH"] = float(dc["ethereum"]["eur"])
+            if isinstance(dc.get("solana"), dict) and "eur" in dc["solana"]:
+                crypto_eur["SOL"] = float(dc["solana"]["eur"])
+    except Exception:
+        pass
+    return {
+        "fx": fx_rates,
+        "crypto_eur": crypto_eur,
+        "live": is_live,
+        "updated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    }
+
+
+def _compute_tax_comparison_2026(
+    monthly_invoice: float,
+    monthly_costs: float = 150.0,
+    country: str = "SK",
+    dependents: int = 0,
+    pausal_mode: bool = True,
+) -> Dict[str, Any]:
+    """Orientačné porovnanie čistého mesačného príjmu 2026: TPP vs. Živnosť vs. s.r.o. (SK / CZ)."""
+    rev_m = max(0.0, float(monthly_invoice or 0.0))
+    cost_m = max(0.0, float(monthly_costs or 0.0))
+    rev_y = rev_m * 12.0
+    cost_y = cost_m * 12.0
+    bonus_y = max(0, int(dependents)) * (1200.0 if country == "SK" else 630.0)
+
+    if country == "CZ":
+        # CZ orientačný model (v Kč alebo ekvivalentných jednotkách)
+        tpp_gross = rev_m / 1.338
+        tpp_net = max(0.0, tpp_gross * 0.745 - cost_m) + (bonus_y / 12.0)
+        szco_exp = min(rev_y * 0.60, rev_y) if pausal_mode else cost_y
+        szco_base = max(0.0, rev_y - szco_exp)
+        szco_levies = max(szco_base * 0.50 * 0.427, 8500.0 * 12.0 if rev_y > 0 else 0.0)
+        szco_tax = max(0.0, (szco_base - szco_levies) * 0.15 - 30840.0 - bonus_y)
+        szco_net = max(0.0, (rev_y - cost_y - szco_levies - szco_tax) / 12.0)
+        sro_profit = max(0.0, rev_y - cost_y)
+        sro_cit = sro_profit * 0.21
+        sro_div = (sro_profit - sro_cit) * 0.15
+        sro_net = max(0.0, (sro_profit - sro_cit - sro_div) / 12.0)
+    else:
+        # SK 2026 orientačný model (EUR): superhrubá = hrubá * 1.362
+        tpp_gross = rev_m / 1.362
+        tpp_emp_levies = tpp_gross * 0.134
+        tpp_nczd = 497.0
+        tpp_tax_base = max(0.0, tpp_gross - tpp_emp_levies - tpp_nczd)
+        tpp_tax = tpp_tax_base * 0.19
+        tpp_net = max(0.0, tpp_gross - tpp_emp_levies - tpp_tax - cost_m) + (bonus_y / 12.0)
+
+        # Živnosť (SK): 60% paušál max 20 000 EUR/rok alebo reálne náklady + odvody + daň 15%/19%
+        szco_exp = min(rev_y * 0.60, 20000.0) if pausal_mode else cost_y
+        szco_profit_before = max(0.0, rev_y - szco_exp)
+        szco_levies = max((szco_profit_before / 1.486) * 0.4715, 420.0 * 12.0 if rev_y > 0 else 0.0)
+        szco_tax_rate = 0.15 if rev_y <= 100000.0 else 0.19
+        szco_tax_base = max(0.0, szco_profit_before - szco_levies - 5964.0)
+        szco_tax = max(0.0, szco_tax_base * szco_tax_rate - bonus_y)
+        szco_net = max(0.0, (rev_y - cost_y - szco_levies - szco_tax) / 12.0)
+
+        # 1-osobová s.r.o. (SK 2026): daň PO 10% do 100k (21% nad) + daň z dividend 7%
+        sro_profit = max(0.0, rev_y - cost_y - 1200.0)  # min. náklad na účtovníctvo/odvody konateľa
+        cit_rate = 0.10 if rev_y <= 100000.0 else 0.21
+        sro_cit = sro_profit * cit_rate
+        sro_div_tax = max(0.0, (sro_profit - sro_cit) * 0.07)
+        sro_net = max(0.0, (sro_profit - sro_cit - sro_div_tax) / 12.0)
+
+    best_mode = max(
+        [("TPP / Zamestnanec", tpp_net), ("Živnosť / SZČO", szco_net), ("1-osobová s.r.o.", sro_net)],
+        key=lambda x: x[1],
+    )[0]
+    rows = [
+        {"Režim": "TPP / Zamestnanec", "Čistý príjem / mes.": round(tpp_net, 2), "Ročne v čistom": round(tpp_net * 12.0, 2)},
+        {"Režim": "Živnosť / SZČO", "Čistý príjem / mes.": round(szco_net, 2), "Ročne v čistom": round(szco_net * 12.0, 2)},
+        {"Režim": "1-osobová s.r.o.", "Čistý príjem / mes.": round(sro_net, 2), "Ročne v čistom": round(sro_net * 12.0, 2)},
+    ]
+    return {
+        "best_mode": best_mode,
+        "tpp_net": round(tpp_net, 2),
+        "szco_net": round(szco_net, 2),
+        "sro_net": round(sro_net, 2),
+        "chart_labels": ["TPP", "Živnosť", "s.r.o."],
+        "chart_vals": [round(tpp_net, 2), round(szco_net, 2), round(sro_net, 2)],
+        "table": rows,
+    }
+
+
+def _extract_pdf_pages_numbered(pdf_bytes: bytes, max_chars: int = 28000) -> str:
+    """Vyťaží text z PDF súboru po stranách so značkami [Page N] na presné citovanie."""
+    if not pdf_bytes:
+        return ""
+    pages_txt: List[str] = []
+    try:
+        import pypdf
+
+        reader = pypdf.PdfReader(io.BytesIO(pdf_bytes))
+        for p_idx, page in enumerate(reader.pages[:80], start=1):
+            txt = (page.extract_text() or "").strip()
+            if txt:
+                pages_txt.append(f"[Page {p_idx}]\n{txt}")
+    except Exception:
+        try:
+            import fitz
+
+            doc = fitz.open(stream=pdf_bytes, filetype="pdf")
+            for p_idx, page in enumerate(doc[:80], start=1):
+                txt = (page.get_text() or "").strip()
+                if txt:
+                    pages_txt.append(f"[Page {p_idx}]\n{txt}")
+        except Exception:
+            pass
+    joined = "\n\n".join(pages_txt)
+    return joined[:max_chars]
+
+
+def _inspect_scam_heuristics(text: str) -> Dict[str, Any]:
+    """Deterministicky nájde typické technické znaky phishingu a scamu."""
+    src = text or ""
+    low = src.lower()
+    flags: List[str] = []
+    score = 0
+    urls = re.findall(r"https?://[^\s<>\"']+", src, flags=re.IGNORECASE)
+    shorteners = ("bit.ly", "tinyurl.com", "t.co", "rb.gy", "cutt.ly", "is.gd", "shorturl")
+    for u in urls:
+        u_low = u.lower()
+        if any(sh in u_low for sh in shorteners):
+            flags.append(f"URL shortener detected: {u[:48]}")
+            score += 22
+        if "xn--" in u_low:
+            flags.append(f"Punycode / lookalike domain: {u[:48]}")
+            score += 30
+        if re.search(r"https?://\d{1,3}(?:\.\d{1,3}){3}", u_low):
+            flags.append(f"Direct IP URL: {u[:48]}")
+            score += 28
+        if u_low.startswith("http://"):
+            flags.append(f"Unencrypted HTTP link: {u[:48]}")
+            score += 12
+    urgency_words = ("urgent", "okamžite", "suspended", "zablokovan", "24 hod", "verify your account", "heslo", "pin", "otp", "cvv", "výhra", "prize", "dhl", "packeta", "colné")
+    matched_urg = [w for w in urgency_words if w in low]
+    if matched_urg:
+        flags.append(f"Urgency / bait keywords: {', '.join(matched_urg[:5])}")
+        score += min(35, len(matched_urg) * 10)
+    return {"urls": urls[:10], "flags": flags, "heuristic_score": min(100, score)}
+
+
+def _build_knowledge_graph_html(
+    threads: Dict[str, Any],
+    knowledge: List[Dict[str, Any]],
+    bookmarks: List[Dict[str, Any]],
+) -> str:
+    """Vytvorí interaktívny SVG/Canvas Knowledge Graph prepájajúci vlákna, pamäť a záložky."""
+    nodes: List[Dict[str, Any]] = []
+    edges: List[Tuple[int, int]] = []
+    node_words: List[set] = []
+
+    def _toks(txt: str) -> set:
+        return {w for w in re.findall(r"[a-záčďéíĺľňóôŕšťúýž0-9]{4,}", (txt or "").lower()) if w not in ("vesper", "nový", "rozhovor", "thread", "https")}
+
+    for tid, tdata in list(threads.items())[:18]:
+        if not isinstance(tdata, dict) or tdata.get("incognito"):
+            continue
+        lbl = str(tdata.get("title") or tid)[:28]
+        snip = " ".join(str(m.get("content") or "")[:120] for m in tdata.get("messages", [])[:3])
+        nodes.append({"id": len(nodes), "label": lbl, "kind": "chat", "color": "#2DD4BF"})
+        node_words.append(_toks(f"{lbl} {tdata.get('folder', '')} {snip}"))
+
+    for kn in knowledge[:12]:
+        lbl = str(kn.get("title") or "Rule")[:28]
+        nodes.append({"id": len(nodes), "label": f"🧠 {lbl}", "kind": "memory", "color": "#F59E0B"})
+        node_words.append(_toks(f"{lbl} {kn.get('category', '')} {kn.get('content', '')}"))
+
+    for bm in bookmarks[:10]:
+        lbl = str(bm.get("thread_title") or "Bookmark")[:24]
+        nodes.append({"id": len(nodes), "label": f"★ {lbl}", "kind": "bookmark", "color": "#818CF8"})
+        node_words.append(_toks(f"{lbl} {bm.get('snippet', '')}"))
+
+    for i in range(len(nodes)):
+        for j in range(i + 1, len(nodes)):
+            if len(node_words[i] & node_words[j]) >= 1:
+                edges.append((i, j))
+
+    nodes_json = json.dumps(nodes, ensure_ascii=False)
+    edges_json = json.dumps(edges)
+    return f"""<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body {{ margin:0; background:#0B0D10; color:#E5E7EB; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; overflow:hidden; }}
+#bar {{ padding:8px 12px; display:flex; gap:10px; align-items:center; background:#14171D; border-bottom:1px solid #262B35; font-size:12px; }}
+.dot {{ width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:4px; }}
+#tip {{ position:fixed; bottom:10px; left:12px; background:rgba(20,23,29,0.92); border:1px solid #2D3340; padding:6px 10px; border-radius:8px; font-size:12px; pointer-events:none; }}
+canvas {{ display:block; width:100%; height:360px; cursor:grab; }}
+</style></head><body>
+<div id="bar">
+  <span><span class="dot" style="background:#2DD4BF"></span>Chats</span>
+  <span><span class="dot" style="background:#F59E0B"></span>Memory</span>
+  <span><span class="dot" style="background:#818CF8"></span>Bookmarks</span>
+  <span style="margin-left:auto;color:#9CA3AF;">{len(nodes)} nodes · {len(edges)} links</span>
+</div>
+<canvas id="c" width="900" height="360"></canvas>
+<div id="tip">Hover a node to inspect connections</div>
+<script>
+const nodes = {nodes_json};
+const edges = {edges_json};
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const tip = document.getElementById('tip');
+const W = cv.width, H = cv.height;
+nodes.forEach((n, i) => {{
+  const a = (i / Math.max(1, nodes.length)) * Math.PI * 2;
+  const r = 105 + (i % 3) * 32;
+  n.x = W/2 + Math.cos(a) * r;
+  n.y = H/2 + Math.sin(a) * (r * 0.72);
+}});
+let hov = -1;
+function draw() {{
+  ctx.clearRect(0, 0, W, H);
+  edges.forEach(([a, b]) => {{
+    const na = nodes[a], nb = nodes[b];
+    if (!na || !nb) return;
+    const hi = (hov === a || hov === b);
+    ctx.strokeStyle = hi ? 'rgba(45,212,191,0.85)' : 'rgba(148,163,184,0.22)';
+    ctx.lineWidth = hi ? 1.8 : 1;
+    ctx.beginPath(); ctx.moveTo(na.x, na.y); ctx.lineTo(nb.x, nb.y); ctx.stroke();
+  }});
+  nodes.forEach((n, idx) => {{
+    const hi = hov === idx;
+    ctx.fillStyle = n.color;
+    ctx.beginPath(); ctx.arc(n.x, n.y, hi ? 8 : 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hi ? '#FFFFFF' : '#CBD5E1';
+    ctx.font = hi ? '600 11px sans-serif' : '10px sans-serif';
+    ctx.fillText(n.label, n.x + 9, n.y + 3);
+  }});
+}}
+cv.addEventListener('mousemove', (e) => {{
+  const r = cv.getBoundingClientRect();
+  const mx = (e.clientX - r.left) * (W / r.width);
+  const my = (e.clientY - r.top) * (H / r.height);
+  hov = -1;
+  for (let i = 0; i < nodes.length; i++) {{
+    if (Math.hypot(nodes[i].x - mx, nodes[i].y - my) < 16) {{ hov = i; break; }}
+  }}
+  if (hov >= 0) {{
+    const deg = edges.filter(([a,b]) => a === hov || b === hov).length;
+    tip.textContent = nodes[hov].label + ' (' + deg + ' connections)';
+  }} else {{
+    tip.textContent = 'Hover a node to inspect connections';
+  }}
+  draw();
+}});
+draw();
+</script></body></html>"""
+
+
+def _build_pomodoro_widget_html(todos: List[Dict[str, Any]], title: str = "Focus Sprint") -> str:
+    """Vytvorí čistý interaktívny Pomodoro časovač (25/5/15) napojený na aktívne úlohy."""
+    open_tasks = [str(td.get("text") or "")[:58] for td in (todos or []) if not td.get("done")][:4]
+    task_items = "".join(f"<li>{html_lib.escape(t_txt)}</li>" for t_txt in open_tasks) or "<li>Deep Work Session</li>"
+    safe_title = html_lib.escape(title)
+    return f"""<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body {{ margin:0; background:#14171D; color:#F3F4F6; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; padding:12px 14px; }}
+.row {{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }}
+.clock {{ font-size:2rem; font-weight:800; font-variant-numeric:tabular-nums; color:#2DD4BF; letter-spacing:0.03em; }}
+.btns {{ display:flex; gap:6px; flex-wrap:wrap; }}
+button {{ background:#1F242D; color:#F3F4F6; border:1px solid #303744; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; cursor:pointer; }}
+button.prim {{ background:#0F766E; border-color:#0F766E; color:#fff; }}
+ul {{ margin:8px 0 0 18px; padding:0; font-size:12px; color:#A1A1AA; }}
+</style></head><body>
+<div class="row">
+  <div>
+    <div style="font-size:11px;color:#9CA3AF;font-weight:600;text-transform:uppercase;">{safe_title}</div>
+    <div id="tm" class="clock">25:00</div>
+  </div>
+  <div class="btns">
+    <button class="prim" onclick="toggle()" id="btnPlay">▶ Start</button>
+    <button onclick="setMode(25)">25m</button>
+    <button onclick="setMode(5)">5m</button>
+    <button onclick="setMode(15)">15m</button>
+    <button onclick="reset()">↺</button>
+  </div>
+</div>
+<ul>{task_items}</ul>
+<script>
+let secs = 25 * 60, initSecs = 25 * 60, timer = null;
+function fmt(s) {{ return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }}
+function paint() {{ document.getElementById('tm').textContent = fmt(secs); }}
+function chime() {{
+  try {{
+    const a = new (window.AudioContext || window.webkitAudioContext)();
+    const o = a.createOscillator(), g = a.createGain();
+    o.connect(g); g.connect(a.destination); o.frequency.value = 660;
+    g.gain.setValueAtTime(0.15, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.6);
+    o.start(); o.stop(a.currentTime + 0.6);
+  }} catch(e) {{}}
+}}
+function toggle() {{
+  if (timer) {{ clearInterval(timer); timer = null; document.getElementById('btnPlay').textContent = '▶ Start'; return; }}
+  document.getElementById('btnPlay').textContent = '⏸ Pause';
+  timer = setInterval(() => {{
+    if (secs > 0) {{ secs--; paint(); }}
+    else {{ clearInterval(timer); timer = null; document.getElementById('btnPlay').textContent = '▶ Start'; chime(); }}
+  }}, 1000);
+}}
+function setMode(m) {{ if (timer) {{ clearInterval(timer); timer = null; document.getElementById('btnPlay').textContent = '▶ Start'; }} initSecs = m * 60; secs = initSecs; paint(); }}
+function reset() {{ setMode(initSecs / 60); }}
+</script></body></html>"""
+
+
 def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -> List[Any]:
     """Zostaví zoznam types.Content z posledných správ vrátane viacerých príloh (optimalizované pre latenciu)."""
     window = 8 if fast_mode else 14
@@ -10173,6 +10936,8 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                     label_visibility="collapsed",
                 )
                 st.session_state[editor_state_key] = updated_code
+                if st.button("⚡ Live Preview", key=f"live_ref_{art_key}"):
+                    st.rerun()
 
         elif kind == "csv":
             tab_table, tab_chart, tab_editor = st.tabs([t["studio_data"], t["studio_chart_tab"], t["studio_editor"]])
@@ -10303,9 +11068,9 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                 )
                 st.session_state[editor_state_key] = updated_code
 
-        # Akčná lišta pod štúdiom (Stiahnuť + XLSX pre CSV + Obnoviť)
+        # Akčná lišta pod štúdiom (Stiahnuť + ZIP + XLSX pre CSV + Obnoviť)
         if kind == "csv":
-            col_dl, col_xlsx, col_reset = st.columns([1.45, 1.35, 1])
+            col_dl, col_xlsx, col_zip, col_reset = st.columns([1.2, 1.15, 1.15, 0.9])
             with col_xlsx:
                 st.download_button(
                     label="Excel (.xlsx)",
@@ -10316,7 +11081,7 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                     key=f"dl_xlsx_{art_key}",
                 )
         else:
-            col_dl, col_reset = st.columns([2, 1])
+            col_dl, col_zip, col_reset = st.columns([1.45, 1.35, 0.9])
         ext = file_extension_for_lang(art["language"])
         with col_dl:
             st.download_button(
@@ -10326,6 +11091,15 @@ def render_artifact_studio(column_container: Any, thread: Dict[str, Any], locale
                 mime="text/plain",
                 use_container_width=True,
                 key=f"dl_{art_key}",
+            )
+        with col_zip:
+            st.download_button(
+                label=t["studio_zip_dl"],
+                data=_export_artifact_zip_bytes(st.session_state[editor_state_key], art["language"], art["title"]),
+                file_name=f"vesper_web_{current_idx + 1}.zip",
+                mime="application/zip",
+                use_container_width=True,
+                key=f"dl_zip_{art_key}",
             )
         with col_reset:
             if st.session_state[editor_state_key] != art["code"]:
@@ -10632,7 +11406,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -11807,6 +12581,442 @@ def _render_pl_tab_snapshot(t: Dict[str, str], locale: str) -> None:
             components.html(snap_html, height=400, scrolling=True)
 
 
+def _render_pl_tab_podcast(t: Dict[str, str], locale: str) -> None:
+    st.caption("Z PDF, článku alebo poznámok vytvorí 2-hlasovú audio epizódu (Moderátor + Expert) so stiahnutím .wav.")
+    pod_up = st.file_uploader("Dokument / PDF / TXT (voliteľné)", type=["pdf", "docx", "txt", "md"], key="pod_up_file")
+    if pod_up is not None:
+        raw_p = pod_up.getvalue()
+        h_p = hashlib.sha256(raw_p).hexdigest()
+        if h_p != st.session_state.get("vesper_pod_hash"):
+            st.session_state["vesper_pod_hash"] = h_p
+            st.session_state["pod_src_ta"] = _extract_document_text_for_tool(pod_up)
+    pod_src = st.text_area("Téma, článok alebo URL na spracovanie", height=130, key="pod_src_ta")
+    pc1, pc2 = st.columns(2)
+    with pc1:
+        pod_style = st.selectbox("Štýl relácie", options=["Deep Dive", "Ranný prehľad", "Debata pro/proti", "Študijné opakovanie"], key="pod_style_sel")
+    with pc2:
+        pod_voice_a = st.selectbox("Hlas A / B", options=["Zephyr + Puck", "Aoede + Charon", "Kore + Fenrir"], key="pod_voices_sel")
+    if st.button(t["pod_run"], type="primary", key="btn_pod_run") and pod_src.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            url_ctx, _, _ = enrich_prompt_with_urls(pod_src)
+            full_src = f"{pod_src[:14000]}\n\n{url_ctx}".strip()
+            prompt = (
+                f"Write a natural 8-turn 2-speaker podcast script ({pod_style}) in {lang_name} about:\n{full_src}\n\n"
+                f"Return ONLY valid JSON: {{\"title\":\"...\",\"turns\":[{{\"speaker\":\"Host\",\"text\":\"...\"}},{{\"speaker\":\"Expert\",\"text\":\"...\"}}]}}. "
+                f"Keep each turn 1-3 crisp spoken sentences without stage directions."
+            )
+            with st.spinner("Writing script & synthesizing voices..."):
+                res = _pl_run_text(keys, prompt, persona="writer")
+            if res.get("ok"):
+                parsed = _parse_json_from_llm(res["text"])
+                turns = parsed.get("turns") if isinstance(parsed, dict) and isinstance(parsed.get("turns"), list) else []
+                if turns:
+                    va, vb = [v.strip() for v in pod_voice_a.split("+")]
+                    wav_bytes = _generate_podcast_audio_wav(keys, turns, voice_a=va, voice_b=vb)
+                    st.session_state["vesper_podcast_out"] = {"title": parsed.get("title", "Vesper Podcast"), "turns": turns, "wav": wav_bytes}
+                else:
+                    st.session_state["vesper_podcast_out"] = {"title": "Vesper Podcast", "turns": [{"speaker": "Host", "text": res["text"]}], "wav": None}
+            else:
+                st.error(res.get("error", "Error"))
+    pod_out = st.session_state.get("vesper_podcast_out")
+    if isinstance(pod_out, dict):
+        st.markdown(f"### 🎙️ {pod_out.get('title', 'Vesper Podcast')}")
+        if pod_out.get("wav"):
+            st.audio(pod_out["wav"], format="audio/wav")
+            st.download_button("⬇️ Stiahnuť Podcast (.wav)", data=pod_out["wav"], file_name="vesper_podcast.wav", mime="audio/wav", use_container_width=True, key="dl_pod_wav")
+        else:
+            st.info("Scenár je hotový nižšie (syntéza hlasu nevrátila WAV — skontrolujte TTS kvótu alebo skúste kratší text).")
+        for tr in pod_out.get("turns") or []:
+            st.markdown(f"**{html_lib.escape(str(tr.get('speaker', 'Host')))}:** {html_lib.escape(str(tr.get('text', '')))}")
+
+
+def _render_pl_tab_scam(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vložte podozrivú SMS, e-mail, odkaz alebo nahrajte screenshot — Vesper vypočíta skóre rizika a odhalí triky.")
+    sc_img = st.file_uploader("Screenshot podozrivej správy (voliteľné)", type=["png", "jpg", "jpeg", "webp"], key="scam_img_up")
+    sc_txt = st.text_area("Text SMS / e-mailu / URL adresy", height=130, key="scam_inp_ta")
+    if st.button(t["scam_run"], type="primary", key="btn_scam_run") and (sc_txt.strip() or sc_img is not None):
+        heur = _inspect_scam_heuristics(sc_txt)
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"You are a cybersecurity phishing & scam analyst. Respond exclusively in {lang_name}.\n"
+                f"Heuristic pre-scan flags: {heur['flags']} (base heuristic score {heur['heuristic_score']}/100).\n"
+                f"Provide:\n1. **Risk Score (0-100%)** and Verdict (Safe / Suspicious / High-Risk Scam).\n"
+                f"2. **Manipulative Tactics & Technical Red Flags** (spoofed domain, urgency, credential bait).\n"
+                f"3. **Immediate Safe Steps** (what to do / NOT click).\n\nMessage:\n{sc_txt[:10000]}"
+            )
+            with st.spinner("Analyzing threat indicators..."):
+                res = _pl_run_text(
+                    keys,
+                    prompt,
+                    persona="analyst",
+                    img_bytes=sc_img.getvalue() if sc_img is not None else None,
+                    img_mime=(sc_img.type or "image/png") if sc_img is not None else None,
+                )
+            if res.get("ok"):
+                st.session_state["vesper_scam_out"] = {"heur": heur, "text": res["text"]}
+            else:
+                st.error(res.get("error", "Error"))
+    sc_out = st.session_state.get("vesper_scam_out")
+    if isinstance(sc_out, dict):
+        heur_d = sc_out.get("heur", {})
+        if heur_d.get("flags"):
+            st.warning("⚠️ Technical triggers: " + " · ".join(heur_d["flags"]))
+        st.markdown(sc_out.get("text", ""))
+
+
+def _render_pl_tab_shop(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vložte odkazy alebo názvy 2–5 produktov — AI porovná parametre, skryté nevýhody a vyberie jasného víťaza.")
+    sh_items = st.text_area("Produkty / URL odkazy (po riadkoch)", height=130, placeholder="1. iPhone 16 Pro\n2. Samsung S25 Ultra\n3. Pixel 10 Pro", key="shop_items_ta")
+    sh_c1, sh_c2 = st.columns(2)
+    with sh_c1:
+        sh_prio = st.text_input("Priorita (napr. kamera, batéria, pomer cena/výkon)", value="Pomer cena/výkon a spoľahlivosť", key="shop_prio_inp")
+    with sh_c2:
+        sh_web = st.checkbox("Overiť aktuálne ceny cez Google Search", value=True, key="shop_web_chk")
+    if st.button(t["shop_run"], type="primary", key="btn_shop_run") and sh_items.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            url_ctx, _, _ = enrich_prompt_with_urls(sh_items)
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Compare these products objectively in {lang_name} prioritizing '{sh_prio}':\n{sh_items}\n\n{url_ctx}\n\n"
+                f"Output:\n1. Markdown pipe table (`| Product | Price Est. | Key Strengths | Hidden Weaknesses | Score /10 |`).\n"
+                f"2. **🏆 Overall Winner** & **💰 Best Value Pick** with clear reasoning."
+            )
+            with st.spinner("Comparing products..."):
+                res = _pl_run_text(keys, prompt, web=sh_web, persona="analyst")
+            if res.get("ok"):
+                st.session_state["vesper_shop_out"] = res["text"]
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_shop_out"):
+        st.markdown(st.session_state["vesper_shop_out"])
+
+
+def _render_pl_tab_legal(t: Dict[str, str], locale: str) -> None:
+    st.caption("Sprievodca pre NDA, Zmluvu o dielo, Nájomnú zmluvu či GDPR pre e-shop s exportom do .docx a .pdf.")
+    lc1, lc2, lc3 = st.columns(3)
+    with lc1:
+        leg_type = st.selectbox("Typ dokumentu", options=["NDA (Mlčanlivosť)", "Zmluva o dielo", "Nájomná zmluva", "GDPR & Cookies pre web", "VOP (Obchodné podmienky)"], key="leg_type_sel")
+    with lc2:
+        leg_jur = st.selectbox("Právny poriadok", options=["Slovensko (SK)", "Česko (CZ)", "EU / General"], key="leg_jur_sel")
+    with lc3:
+        leg_val = st.text_input("Odmena / Cena / Doba", value="12 mesiacov / 1 500 EUR", key="leg_val_inp")
+    lp1, lp2 = st.columns(2)
+    with lp1:
+        leg_a = st.text_area("Strana A (Poskytovateľ / Prenajímateľ)", height=70, value="Moja firma s.r.o., IČO: ...", key="leg_a_ta")
+    with lp2:
+        leg_b = st.text_area("Strana B (Klient / Nájomca)", height=70, value="Klient a.s., IČO: ...", key="leg_b_ta")
+    leg_notes = st.text_input("Špeciálne požiadavky (zmluvné pokuty, splatnosť, licencia)", key="leg_notes_inp")
+    if st.button(t["leg_run"], type="primary", key="btn_leg_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Draft a complete, well-structured '{leg_type}' under jurisdiction '{leg_jur}' in {lang_name}.\n"
+                f"Party A: {leg_a}\nParty B: {leg_b}\nCommercial terms: {leg_val}\nCustom clauses: {leg_notes or 'Standard protective clauses'}\n"
+                f"Use clean numbered legal articles in Markdown and add a short bracketed `[POZNÁMKA PRE PRÁVNIKA]` checklist at the end."
+            )
+            with st.spinner("Drafting legal document..."):
+                res = _pl_run_text(keys, prompt, persona="writer")
+            if res.get("ok"):
+                st.session_state["vesper_legal_out"] = res["text"]
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_legal_out"):
+        leg_md = st.session_state["vesper_legal_out"]
+        st.markdown(leg_md)
+        dl1, dl2 = st.columns(2)
+        with dl1:
+            st.download_button("⬇️ Stiahnuť (.docx)", data=_markdown_to_docx_bytes(leg_type, leg_md), file_name="vesper_contract.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True, key="dl_leg_docx")
+        with dl2:
+            v_th = {"title": leg_type, "messages": [{"role": "assistant", "content": leg_md, "timestamp": time.time()}]}
+            st.download_button("⬇️ Stiahnuť (.pdf)", data=export_thread_pdf(v_th), file_name="vesper_contract.pdf", mime="application/pdf", use_container_width=True, key="dl_leg_pdf")
+
+
+def _render_pl_tab_langsim(t: Dict[str, str], locale: str) -> None:
+    st.caption("Trénujte cudzí jazyk v reálnych situáciách — AI odpovedá v cieľovom jazyku a hneď opraví gramatiku.")
+    ls1, ls2, ls3 = st.columns(3)
+    with ls1:
+        ls_lang = st.selectbox("Cieľový jazyk", options=["English", "Deutsch", "Español", "Français", "Italiano", "Polski"], key="ls_lang_sel")
+    with ls2:
+        ls_lvl = st.selectbox("Úroveň", options=["A2 (Začiatočník)", "B1/B2 (Stredná)", "C1 (Pokročilý)"], key="ls_lvl_sel")
+    with ls3:
+        ls_scen = st.selectbox("Scénka", options=["Kaviareň & Reštaurácia", "Pracovný pohovor", "Letisko & Hotel", "Obchodné stretnutie", "U lekára"], key="ls_scen_sel")
+    ls_hist = st.session_state.setdefault("vesper_langsim_history", [])
+    if st.button("🔄 Resetovať rozhovor", key="btn_ls_reset"):
+        st.session_state["vesper_langsim_history"] = []
+        st.session_state.pop("vesper_langsim_wav", None)
+        st.rerun()
+    for h_i, turn in enumerate(ls_hist[-8:]):
+        st.markdown(f"**You:** {html_lib.escape(turn['user'])}")
+        st.info(turn["ai"])
+    ls_inp = st.text_input(f"Napíšte svoju vetu v jazyku ({ls_lang})", placeholder="Hello, could I have a table for two?", key="ls_user_inp")
+    if st.button(t["ls_run"], type="primary", key="btn_ls_run") and ls_inp.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            hist_s = "\n".join(f"User: {h['user']}\nTutor: {h['ai']}" for h in ls_hist[-4:])
+            prompt = (
+                f"Act as a native {ls_lang} conversation partner in scenario '{ls_scen}' at CEFR level {ls_lvl}.\n"
+                f"1. Reply naturally in {ls_lang} (2-3 sentences + a follow-up question).\n"
+                f"2. Below `---`, add `✏️ Feedback ({get_language_name(locale)})`: gently fix any grammar/vocabulary mistakes in the user's sentence and give 1 more natural native phrase.\n\n"
+                f"History:\n{hist_s}\nUser says: {ls_inp}"
+            )
+            with st.spinner("Tutor replying..."):
+                res = _pl_run_text(keys, prompt, persona="writer")
+            if res.get("ok"):
+                ls_hist.append({"user": ls_inp.strip(), "ai": res["text"]})
+                main_reply = res["text"].split("---")[0].strip()
+                wav_ls = synthesize_reply_tts_across_keys(keys, main_reply[:500], "Zephyr")
+                if wav_ls:
+                    st.session_state["vesper_langsim_wav"] = wav_ls
+                st.rerun()
+    if st.session_state.get("vesper_langsim_wav"):
+        st.audio(st.session_state["vesper_langsim_wav"], format="audio/wav")
+
+
+def _render_pl_tab_markets(t: Dict[str, str], locale: str) -> None:
+    st.caption("Aktuálne kurzy mien a kryptomien + rýchly prevodník a AI vyhodnotenie rizika vášho portfólia.")
+    if st.button("🔄 Načítať aktuálne kurzy teraz", key="btn_mkt_refresh") or "vesper_markets_data" not in st.session_state:
+        st.session_state["vesper_markets_data"] = _fetch_live_fx_crypto()
+    mkt = st.session_state["vesper_markets_data"]
+    fx = mkt.get("fx", {"EUR": 1.0})
+    cr = mkt.get("crypto_eur", {"BTC": 88500.0})
+    st.caption(f"{'🟢 Live API' if mkt.get('live') else '🟡 Cached'} · {mkt.get('updated', '')}")
+    mk1, mk2, mk3, mk4 = st.columns(4)
+    with mk1:
+        st.metric("EUR → USD", f"{fx.get('USD', 1.08):.4f}")
+    with mk2:
+        st.metric("EUR → CZK", f"{fx.get('CZK', 25.1):.2f}")
+    with mk3:
+        st.metric("BTC / EUR", f"{cr.get('BTC', 0):,.0f} €")
+    with mk4:
+        st.metric("ETH / EUR", f"{cr.get('ETH', 0):,.0f} €")
+    cv1, cv2, cv3 = st.columns(3)
+    with cv1:
+        amt = st.number_input("Suma", min_value=0.0, value=1000.0, step=50.0, key="mkt_amt_num")
+    with cv2:
+        c_from = st.selectbox("Z meny", options=list(fx.keys()), index=0, key="mkt_from_sel")
+    with cv3:
+        c_to = st.selectbox("Do meny", options=list(fx.keys()), index=min(1, len(fx) - 1), key="mkt_to_sel")
+    conv_val = (amt / max(1e-9, fx.get(c_from, 1.0))) * fx.get(c_to, 1.0)
+    st.success(f"**{amt:,.2f} {c_from} = {conv_val:,.2f} {c_to}**")
+    port_txt = st.text_area("Vaše portfólio (ETF, akcie, krypto, hotovosť) na AI posúdenie", height=95, placeholder="60% VWCE ETF, 20% hotovosť EUR, 10% BTC, 10% Zlato", key="mkt_port_ta")
+    if st.button(t["mkt_run"], type="primary", key="btn_mkt_run") and port_txt.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            prompt = (
+                f"Evaluate this portfolio in {get_language_name(locale)} using current FX (EUR/USD={fx.get('USD')}, BTC={cr.get('BTC')} EUR):\n{port_txt}\n"
+                f"Assess currency exposure, concentration risk, inflation protection, and 3 practical diversification tweaks (educational, not financial advice)."
+            )
+            with st.spinner("Analyzing portfolio..."):
+                res = _pl_run_text(keys, prompt, persona="analyst")
+            if res.get("ok"):
+                st.session_state["vesper_markets_ai"] = res["text"]
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_markets_ai"):
+        st.markdown(st.session_state["vesper_markets_ai"])
+
+
+def _render_pl_tab_tax2026(t: Dict[str, str], locale: str) -> None:
+    st.caption("Orientačný prepočet čistého príjmu 2026: Zamestnanec (TPP) vs. Živnosť vs. 1-osobová s.r.o.")
+    tc1, tc2, tc3, tc4 = st.columns(4)
+    with tc1:
+        tx_rev = st.number_input("Mesačná fakturácia / rozpočet", min_value=500.0, value=3500.0, step=100.0, key="tx_rev_num")
+    with tc2:
+        tx_cost = st.number_input("Reálne mesačné náklady", min_value=0.0, value=250.0, step=50.0, key="tx_cost_num")
+    with tc3:
+        tx_ctry = st.selectbox("Krajina", options=["SK", "CZ"], key="tx_ctry_sel")
+    with tc4:
+        tx_dep = st.number_input("Počet detí (bonus)", min_value=0, max_value=8, value=0, step=1, key="tx_dep_num")
+    tx_pausal = st.checkbox("Pri živnosti použiť 60 % paušálne výdavky", value=True, key="tx_pausal_chk")
+    calc = _compute_tax_comparison_2026(tx_rev, tx_cost, country=tx_ctry, dependents=int(tx_dep), pausal_mode=tx_pausal)
+    k1, k2, k3 = st.columns(3)
+    with k1:
+        st.metric("TPP čistý / mes.", f"{calc['tpp_net']:,.2f}")
+    with k2:
+        st.metric("Živnosť čistý / mes.", f"{calc['szco_net']:,.2f}")
+    with k3:
+        st.metric("s.r.o. čistý / mes.", f"{calc['sro_net']:,.2f}")
+    st.info(f"🏆 Najvyšší čistý príjem v tomto scenári: **{calc['best_mode']}**")
+    components.html(build_csv_chart_html(calc["chart_labels"], calc["chart_vals"], "bar", "Net Monthly", "dark"), height=280)
+    if HAS_PANDAS and pd is not None:
+        st.dataframe(pd.DataFrame(calc["table"]), use_container_width=True, hide_index=True)
+    if st.button(t["tax_run"], type="primary", key="btn_tax_run"):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            prompt = (
+                f"In {get_language_name(locale)}, explain the pros, cons, social security/pension impact, VAT thresholds, "
+                f"and practical optimization tips for {tx_ctry} 2026 given: Monthly billing={tx_rev}, Costs={tx_cost}, "
+                f"TPP Net={calc['tpp_net']}, SZČO Net={calc['szco_net']}, s.r.o. Net={calc['sro_net']}."
+            )
+            with st.spinner("Generating tax tips..."):
+                res = _pl_run_text(keys, prompt, persona="analyst")
+            if res.get("ok"):
+                st.session_state["vesper_tax_ai"] = res["text"]
+    if st.session_state.get("vesper_tax_ai"):
+        st.markdown(st.session_state["vesper_tax_ai"])
+
+
+def _render_pl_tab_academic(t: Dict[str, str], locale: str) -> None:
+    st.caption("Nahrajte diplomovku, štúdiu alebo PDF — Vesper cituje presné čísla strán [Page N] a pripraví bibliografiu (APA / ISO 690 / BibTeX).")
+    ac_up = st.file_uploader("Akademické PDF", type=["pdf"], key="aca_pdf_up")
+    if ac_up is not None:
+        raw_ac = ac_up.getvalue()
+        h_ac = hashlib.sha256(raw_ac).hexdigest()
+        if h_ac != st.session_state.get("vesper_aca_hash"):
+            st.session_state["vesper_aca_hash"] = h_ac
+            st.session_state["vesper_aca_bytes"] = raw_ac
+            extracted_pages = _extract_pdf_pages_numbered(raw_ac)
+            st.session_state["aca_pages_txt"] = extracted_pages
+    ac_src = st.text_area("Extrahovaný text po stranách [Page N] alebo vložte citované zdroje / DOI", height=130, key="aca_pages_txt")
+    ac1, ac2 = st.columns([2, 1])
+    with ac1:
+        ac_q = st.text_input("Výskumná otázka alebo požiadavka", value="Zhrň hlavnú hypotézu, metodiku a kľúčové zistenia s presným číslom strany.", key="aca_q_inp")
+    with ac2:
+        ac_cit = st.selectbox("Štýl citácie", options=["ISO 690", "APA 7", "BibTeX", "IEEE"], key="aca_cit_sel")
+    if st.button(t["aca_run"], type="primary", key="btn_aca_run") and (ac_src.strip() or st.session_state.get("vesper_aca_bytes")):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"You are an academic research assistant. Answer in {lang_name}.\n"
+                f"Question: {ac_q}\nALWAYS cite exact page markers `[str. X]` / `[Page X]` when referencing claims.\n"
+                f"At the end, generate a formatted **Bibliography ({ac_cit})** section.\n\nDocument text:\n{ac_src[:22000]}"
+            )
+            pdf_raw = st.session_state.get("vesper_aca_bytes") if not ac_src.strip() else None
+            with st.spinner("Analyzing academic document..."):
+                res = _pl_run_text(keys, prompt, persona="analyst", pdf_bytes=pdf_raw)
+            if res.get("ok"):
+                st.session_state["vesper_aca_out"] = res["text"]
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_aca_out"):
+        st.markdown(st.session_state["vesper_aca_out"])
+
+
+def _render_pl_tab_moodboard(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vygeneruje 2 až 4 vizuálne koncepty (logo, obal, plagát, UI moodboard) vo farbách Brand Kitu naraz.")
+    mb_brief = st.text_area("Čo chcete navrhnúť (logo, obal produktu, plagát, kampaň)?", height=100, key="mb_brief_ta")
+    mc1, mc2 = st.columns(2)
+    with mc1:
+        mb_style = st.selectbox("Vizuálny smer", options=["Minimalist & Swiss", "Luxury Editorial", "Bold 3D & Neon", "Organic Eco Craft"], key="mb_style_sel")
+    with mc2:
+        mb_cnt = st.slider("Počet variantov", min_value=2, max_value=4, value=3, key="mb_cnt_sl")
+    if st.button(t["mb_run"], type="primary", key="btn_mb_run") and mb_brief.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            brand_ctx = build_brand_kit_context()
+            angles = ["clean geometric composition", "bold typographic poster focus", "editorial lifestyle presentation", "modern isometric studio angle"]
+            results_mb: List[Dict[str, Any]] = []
+            with st.spinner(f"Generating {mb_cnt} visual concepts..."):
+                for i in range(mb_cnt):
+                    p_var = f"{mb_brief.strip()}. Style: {mb_style}, {angles[i % len(angles)]}. {brand_ctx}".strip()
+                    img_res = generate_or_edit_vesper_image(api_keys=keys, prompt=p_var, locale=locale)
+                    if img_res.get("ok") and img_res.get("image_bytes"):
+                        results_mb.append({"idx": i + 1, "angle": angles[i % len(angles)], "bytes": img_res["image_bytes"], "mime": img_res.get("image_mime", "image/png")})
+            if results_mb:
+                st.session_state["vesper_moodboard_items"] = results_mb
+            else:
+                st.error("Nepodarilo sa vygenerovať koncepty — overte kľúč a kvótu pre generovanie obrázkov.")
+    mb_items = st.session_state.get("vesper_moodboard_items") or []
+    if mb_items:
+        mb_cols = st.columns(len(mb_items))
+        for i_m, m_it in enumerate(mb_items):
+            with mb_cols[i_m]:
+                st.image(m_it["bytes"], use_container_width=True)
+                st.caption(f"#{m_it['idx']} · {m_it['angle']}")
+                st.download_button(f"⬇️ PNG #{m_it['idx']}", data=m_it["bytes"], file_name=f"vesper_concept_{m_it['idx']}.png", mime=m_it["mime"], use_container_width=True, key=f"dl_mb_png_{i_m}")
+        st.download_button("📦 Stiahnuť všetky koncepty (.zip)", data=_export_moodboard_zip_bytes(mb_items), file_name="vesper_moodboard.zip", mime="application/zip", use_container_width=True, key="dl_mb_zip")
+
+
+def _render_pl_tab_games(t: Dict[str, str], locale: str) -> None:
+    st.caption("Okamžite vytvorí hrateľnú HTML5 mini-hru alebo Kahoot-štýl kvíz s bodovaním priamo v okne.")
+    gm1, gm2 = st.columns(2)
+    with gm1:
+        gm_mode = st.selectbox("Typ hry", options=["Interaktívny Kvíz (Kahoot štýl)", "Pexeso / Pamäťová hra", "Arkádová mini-hra (Canvas)", "Kartičková slovná hra"], key="gam_mode_sel")
+    with gm2:
+        gm_aud = st.selectbox("Cieľovka", options=["Deti / Škola", "Dospelí / Teambuilding", "Jazykové precvičovanie"], key="gam_aud_sel")
+    gm_topic = st.text_input("Téma a pravidlá hry", placeholder="Slnečná sústava (8 otázok) alebo Anglické nepravidelné slovesá", key="gam_topic_inp")
+    if st.button(t["gam_run"], type="primary", key="btn_gam_run") and gm_topic.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Create a complete, polished, self-contained single-file HTML5/CSS/JS '{gm_mode}' for '{gm_aud}' in {lang_name} on topic:\n{gm_topic}\n"
+                f"Include score tracking, restart button, dark neon-teal aesthetic (#0B0D10 background, #2DD4BF accent), responsive layout, zero external CDN dependencies. "
+                f"Return ONLY raw HTML inside a ```html ... ``` code block."
+            )
+            with st.spinner("Building playable HTML5 game..."):
+                res = _pl_run_text(keys, prompt, persona="ui")
+            if res.get("ok"):
+                arts = extract_artifacts_from_text(res["text"])
+                code_html = arts[0]["code"] if arts else res["text"]
+                st.session_state["vesper_game_html"] = code_html
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_game_html"):
+        g_html = st.session_state["vesper_game_html"]
+        components.html(build_sandbox_html("html", g_html, "dark"), height=520, scrolling=True)
+        st.download_button("⬇️ Stiahnuť hru (.html)", data=g_html, file_name="vesper_game.html", mime="text/html", use_container_width=True, key="dl_game_html")
+
+
+def _render_pl_tab_coldseq(t: Dict[str, str], locale: str) -> None:
+    st.caption("Pripraví kompletnú 4-krokovú B2B/B2C oslovovaciu kampaň (úvod, follow-up, námietka, posledný dotyk).")
+    cs1, cs2 = st.columns(2)
+    with cs1:
+        cs_offer = st.text_area("Vaša ponuka / produkt", height=100, key="csq_offer_ta")
+    with cs2:
+        cs_icp = st.text_area("Cieľový klient a jeho problém", height=100, key="csq_icp_ta")
+    cs_tone = st.selectbox("Tón komunikácie", options=["Krátky a vecný (Exec)", "Priateľský a osobný", "Konzultatívny B2B"], key="csq_tone_sel")
+    if st.button(t["csq_run"], type="primary", key="btn_csq_run") and cs_offer.strip() and cs_icp.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Write a high-converting 4-step Cold-Email & CRM Follow-up Sequence in {lang_name} (tone: {cs_tone}).\n"
+                f"Offer: {cs_offer}\nTarget ICP & Pain Point: {cs_icp}\n\n"
+                f"For each step (Day 1 Hook, Day 4 Value Follow-up, Day 9 Objection Handler, Day 14 Polite Break-up) provide:\n"
+                f"- 2 A/B Subject lines\n- Concise body (<120 words) with `[FirstName]`/`[Company]` placeholders\n- Clear low-friction CTA."
+            )
+            with st.spinner("Writing 4-step campaign..."):
+                res = _pl_run_text(keys, prompt, persona="writer")
+            if res.get("ok"):
+                st.session_state["vesper_coldseq_out"] = res["text"]
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_coldseq_out"):
+        cs_md = st.session_state["vesper_coldseq_out"]
+        st.markdown(cs_md)
+        st.download_button("⬇️ Stiahnuť kampaň (.docx)", data=_markdown_to_docx_bytes("Cold-Email Sequence", cs_md), file_name="vesper_cold_sequence.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True, key="dl_csq_docx")
+
+
 def render_prompt_library_view(locale: str) -> None:
     """Vykreslí organizované pracovné nástroje v 4 prehľadných kategóriách."""
     t = get_i18n(locale)
@@ -11817,24 +13027,27 @@ def render_prompt_library_view(locale: str) -> None:
         [t["pl_cat_create"], t["pl_cat_docs"], t["pl_cat_strategy"], t["pl_cat_auto"]]
     )
     with cat_create:
-        tab_tpl, tab_wf, tab_slides, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap = st.tabs(
+        tab_tpl, tab_wf, tab_slides, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap, tab_moodboard, tab_games, tab_coldseq = st.tabs(
             [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_reply"],
-             t["pl_tab_invoice"], t["pl_tab_social"], t["pl_tab_uiclone"], t["pl_tab_mindmap"]]
+             t["pl_tab_invoice"], t["pl_tab_social"], t["pl_tab_uiclone"], t["pl_tab_mindmap"],
+             t["pl_tab_moodboard"], t["pl_tab_games"], t["pl_tab_coldseq"]]
         )
     with cat_docs:
-        tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch, tab_receipts, tab_research, tab_video, tab_coderev = st.tabs(
+        tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch, tab_receipts, tab_research, tab_video, tab_coderev, tab_scam, tab_academic = st.tabs(
             [t["pl_tab_diff"], t["pl_tab_translate"], t["pl_tab_audit"], t["pl_tab_bi"],
              t["pl_tab_meeting"], t["pl_tab_watch"], t["pl_tab_receipts"], t["pl_tab_research"],
-             t["pl_tab_video"], t["pl_tab_coderev"]]
+             t["pl_tab_video"], t["pl_tab_coderev"], t["pl_tab_scam"], t["pl_tab_academic"]]
         )
     with cat_strategy:
-        tab_roundtable, tab_planner, tab_decision, tab_brief, tab_finlab, tab_travel, tab_career = st.tabs(
+        tab_roundtable, tab_planner, tab_decision, tab_brief, tab_finlab, tab_travel, tab_career, tab_shop, tab_legal, tab_markets, tab_tax2026 = st.tabs(
             [t["pl_tab_roundtable"], t["pl_tab_planner"], t["pl_tab_decision"], t["pl_tab_briefing"],
-             t["pl_tab_finlab"], t["pl_tab_travel"], t["pl_tab_career"]]
+             t["pl_tab_finlab"], t["pl_tab_travel"], t["pl_tab_career"], t["pl_tab_shop"],
+             t["pl_tab_legal"], t["pl_tab_markets"], t["pl_tab_tax2026"]]
         )
     with cat_auto:
-        tab_study, tab_pipeline, tab_digest, tab_roleplay, tab_snapshot = st.tabs(
-            [t["pl_tab_study"], t["pl_tab_pipeline"], t["pl_tab_digest"], t["pl_tab_roleplay"], t["pl_tab_snapshot"]]
+        tab_study, tab_pipeline, tab_digest, tab_roleplay, tab_langsim, tab_podcast, tab_snapshot = st.tabs(
+            [t["pl_tab_study"], t["pl_tab_pipeline"], t["pl_tab_digest"], t["pl_tab_roleplay"],
+             t["pl_tab_langsim"], t["pl_tab_podcast"], t["pl_tab_snapshot"]]
         )
 
     with tab_slides:
@@ -11849,6 +13062,12 @@ def render_prompt_library_view(locale: str) -> None:
         _render_pl_tab_uiclone(t, locale)
     with tab_mindmap:
         _render_pl_tab_mindmap(t, locale)
+    with tab_moodboard:
+        _render_pl_tab_moodboard(t, locale)
+    with tab_games:
+        _render_pl_tab_games(t, locale)
+    with tab_coldseq:
+        _render_pl_tab_coldseq(t, locale)
     with tab_bi:
         _render_pl_tab_bi(t, locale)
     with tab_meeting:
@@ -11863,6 +13082,10 @@ def render_prompt_library_view(locale: str) -> None:
         _render_pl_tab_video(t, locale)
     with tab_coderev:
         _render_pl_tab_coderev(t, locale)
+    with tab_scam:
+        _render_pl_tab_scam(t, locale)
+    with tab_academic:
+        _render_pl_tab_academic(t, locale)
     with tab_roundtable:
         _render_pl_tab_roundtable(t, locale)
     with tab_planner:
@@ -11875,6 +13098,14 @@ def render_prompt_library_view(locale: str) -> None:
         _render_pl_tab_travel(t, locale)
     with tab_career:
         _render_pl_tab_career(t, locale)
+    with tab_shop:
+        _render_pl_tab_shop(t, locale)
+    with tab_legal:
+        _render_pl_tab_legal(t, locale)
+    with tab_markets:
+        _render_pl_tab_markets(t, locale)
+    with tab_tax2026:
+        _render_pl_tab_tax2026(t, locale)
     with tab_study:
         _render_pl_tab_study(t, locale)
     with tab_pipeline:
@@ -11883,6 +13114,10 @@ def render_prompt_library_view(locale: str) -> None:
         _render_pl_tab_digest(t, locale)
     with tab_roleplay:
         _render_pl_tab_roleplay(t, locale)
+    with tab_langsim:
+        _render_pl_tab_langsim(t, locale)
+    with tab_podcast:
+        _render_pl_tab_podcast(t, locale)
     with tab_snapshot:
         _render_pl_tab_snapshot(t, locale)
 
@@ -12561,6 +13796,51 @@ def render_memory_and_data_view(locale: str) -> None:
                         st.rerun()
 
         st.markdown("---")
+        st.markdown(f"### {t['slash_title']}")
+        slash_packs = st.session_state.setdefault("vesper_slash_packs", [])
+        with st.form("form_add_slash_pack", clear_on_submit=True):
+            sp_c1, sp_c2 = st.columns([1.0, 1.3])
+            with sp_c1:
+                sp_cmd = st.text_input("/cmd", placeholder="/bug /invoice", key="sp_cmd_inp")
+            with sp_c2:
+                sp_persona = st.selectbox(
+                    t["persona_label"],
+                    options=get_all_persona_keys(),
+                    format_func=lambda pk: get_persona_label(pk, locale),
+                    key="sp_persona_sel",
+                )
+            sp_tpl = st.text_area(t["persona_prompt_lbl"], placeholder="...", height=68, key="sp_tpl_ta")
+            if st.form_submit_button(t["slash_add_btn"], use_container_width=True) and sp_cmd.strip() and sp_tpl.strip():
+                norm_cmd = sp_cmd.strip().lower().split()[0]
+                if not norm_cmd.startswith("/"):
+                    norm_cmd = f"/{norm_cmd}"
+                slash_packs.insert(
+                    0,
+                    {
+                        "id": f"sp_{int(time.time() * 1000)}",
+                        "cmd": norm_cmd,
+                        "persona": sp_persona,
+                        "template": sp_tpl.strip(),
+                    },
+                )
+                save_workspace_to_db()
+                st.rerun()
+
+        if slash_packs:
+            for sp_idx, sp in enumerate(list(slash_packs)):
+                sp_id = str(sp.get("id") or f"sp_{sp_idx}")
+                s_c1, s_c2 = st.columns([3.2, 1])
+                with s_c1:
+                    st.caption(
+                        f"⚡ `{html_lib.escape(str(sp.get('cmd', '/cmd')))}` ({get_persona_label(str(sp.get('persona', 'general')), locale)}) — {html_lib.escape(str(sp.get('template', ''))[:85])}"
+                    )
+                with s_c2:
+                    if st.button(t["delete_lbl"], key=f"del_sp_{sp_id}_{sp_idx}", use_container_width=True):
+                        slash_packs.pop(sp_idx)
+                        save_workspace_to_db()
+                        st.rerun()
+
+        st.markdown("---")
         st.markdown(f"### {t['memory_title']}")
         st.caption(t["memory_desc"])
 
@@ -12778,6 +14058,15 @@ def render_memory_and_data_view(locale: str) -> None:
                     bookmarks.pop(bm_idx)
                     save_workspace_to_db()
                     st.rerun()
+
+    # Smart Knowledge Graph (#13)
+    st.markdown("---")
+    st.markdown(f"### {t['kg_title']}")
+    st.caption(t["kg_desc"])
+    components.html(
+        _build_knowledge_graph_html(persist_threads, knowledge, bookmarks),
+        height=415,
+    )
 
     # Analytika rýchlosti a používania modelov
     st.markdown("---")
@@ -13624,6 +14913,14 @@ def main() -> None:
                                         t["dictate_lbl"],
                                         key="vesper_hero_dictate_mic",
                                     )
+                                if st.checkbox(t["pom_title"], value=False, key="hero_pom_chk"):
+                                    components.html(
+                                        _build_pomodoro_widget_html(
+                                            current_thread.get("todos") or [],
+                                            str(current_thread.get("title") or "Focus Sprint"),
+                                        ),
+                                        height=195,
+                                    )
                         else:
                             if st.button("＋", key="hero_attach_fallback", use_container_width=True):
                                 st.session_state["hero_show_attach"] = not st.session_state.get("hero_show_attach", False)
@@ -14131,9 +15428,17 @@ def main() -> None:
                             if not is_incognito:
                                 save_workspace_to_db()
                             st.rerun()
+                    if st.checkbox(t["pom_title"], value=False, key=f"td_pom_chk_{active_id}"):
+                        components.html(
+                            _build_pomodoro_widget_html(
+                                thread_todos,
+                                str(current_thread.get("title") or "Focus Sprint"),
+                            ),
+                            height=195,
+                        )
 
-            # Lišta rýchlych nástrojov tesne nad písacím poľom: A/B duel + Obrázok + Anonymizér + Optimizer + Diktovanie + Live
-            c_chat_ab, c_chat_ab_b, c_chat_img, c_chat_pii, c_chat_opt, c_chat_dict, c_chat_live = st.columns([0.95, 1.35, 1.05, 1.15, 0.95, 0.9, 0.95])
+            # Lišta rýchlych nástrojov tesne nad písacím poľom: A/B duel + Obrázok + Anonymizér + Optimizer + Pomodoro + Diktovanie + Live
+            c_chat_ab, c_chat_ab_b, c_chat_img, c_chat_pii, c_chat_opt, c_chat_pom, c_chat_dict, c_chat_live = st.columns([0.9, 1.25, 1.0, 1.1, 0.9, 0.85, 0.85, 0.9])
             with c_chat_ab:
                 ab_on_chat = st.checkbox(
                     t["ab_toggle"],
@@ -14212,6 +15517,17 @@ def main() -> None:
                                 st.session_state["auto_prompt"] = opt_edited.strip() or opt_prev
                                 st.session_state.pop("vesper_opt_preview", None)
                                 st.rerun()
+            with c_chat_pom:
+                if hasattr(st, "popover"):
+                    with st.popover(t["pom_toggle"], use_container_width=True):
+                        st.caption(t["pom_title"])
+                        components.html(
+                            _build_pomodoro_widget_html(
+                                thread_todos,
+                                str(current_thread.get("title") or "Focus Sprint"),
+                            ),
+                            height=195,
+                        )
             with c_chat_dict:
                 if hasattr(st, "popover") and hasattr(st, "audio_input"):
                     with st.popover(f"🎙 {t['dictate_btn']}", use_container_width=True):
