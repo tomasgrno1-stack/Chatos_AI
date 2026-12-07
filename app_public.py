@@ -6469,6 +6469,54 @@ def inject_vesper_theme_css(theme: str) -> None:
             width: auto !important;
         }}
 
+        /* Horná lišta: kompaktné tlačidlá Get Help a Spätná väzba úplne na pravom okraji */
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) {{
+            align-items: center !important;
+        }}
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) div[data-testid="stElementContainer"]:has(.vesper-topnav-hook),
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) div.element-container:has(.vesper-topnav-hook) {{
+            display: none !important;
+        }}
+        @media (min-width: 640px) {{
+            div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(3) {{
+                flex: 1 1 auto !important;
+                min-width: 0.5rem !important;
+            }}
+            div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1),
+            div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) {{
+                flex: 0 0 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+                display: flex !important;
+                justify-content: flex-end !important;
+            }}
+        }}
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1) .stButton,
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) .stButton {{
+            display: flex !important;
+            justify-content: flex-end !important;
+            width: auto !important;
+        }}
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1) .stButton > button,
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) .stButton > button {{
+            font-size: 0.73rem !important;
+            padding: 0.22rem 0.52rem !important;
+            min-height: 1.85rem !important;
+            height: 1.85rem !important;
+            border-radius: 8px !important;
+            width: auto !important;
+            min-width: 0 !important;
+            white-space: nowrap !important;
+        }}
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1) .stButton > button > div,
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) .stButton > button > div,
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(1) .stButton > button p,
+        div[data-testid="stHorizontalBlock"]:has(.vesper-topnav-hook) > div:nth-last-child(2) .stButton > button p {{
+            width: auto !important;
+            font-size: 0.73rem !important;
+            white-space: nowrap !important;
+        }}
+
         .stButton > button:hover {{
             border-color: var(--v-border-strong) !important;
             background-color: var(--v-surface-alt) !important;
@@ -11425,17 +11473,6 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 if manual_k.strip():
                     st.session_state["session_api_key"] = manual_k.strip()
 
-        st.markdown("---")
-        sb_c1, sb_c2 = st.columns(2, gap="small")
-        with sb_c1:
-            if st.button(t["nav_feedback"], use_container_width=True, key="sb_nav_feedback"):
-                st.session_state.vesper_active_view = "feedback"
-                st.rerun()
-        with sb_c2:
-            if st.button(t["nav_help"], use_container_width=True, key="sb_nav_help"):
-                st.session_state.vesper_active_view = "help"
-                st.rerun()
-
     return uploaded_file
 
 
@@ -14285,8 +14322,29 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
     t = get_i18n(locale)
     active_view = st.session_state.vesper_active_view
     artifacts = collect_thread_artifacts(active_thread)
+    has_msgs = bool(active_thread.get("messages"))
+    has_studio = active_view == "chat" and (has_msgs or bool(artifacts))
 
-    c_nav1, c_nav2, c_nav3, c_help, c_fb, c_exp, c_studio = st.columns([1.15, 1.25, 1.15, 0.95, 1.15, 0.9, 1.15])
+    col_weights: List[float] = [1.05, 1.15, 1.05]
+    if has_msgs:
+        col_weights.append(0.82)
+    if has_studio:
+        col_weights.append(1.02)
+    spacer_w = max(0.55, 7.6 - sum(col_weights) - 1.1)
+    col_weights.extend([spacer_w, 0.52, 0.62])
+
+    nav_cols = st.columns(col_weights, gap="small")
+    idx_c = 0
+    c_nav1, c_nav2, c_nav3 = nav_cols[0], nav_cols[1], nav_cols[2]
+    idx_c = 3
+    c_exp = nav_cols[idx_c] if has_msgs else None
+    if has_msgs:
+        idx_c += 1
+    c_studio = nav_cols[idx_c] if has_studio else None
+    if has_studio:
+        idx_c += 1
+    c_spacer, c_help, c_fb = nav_cols[idx_c], nav_cols[idx_c + 1], nav_cols[idx_c + 2]
+
     with c_nav1:
         if st.button(
             t["tab_chat"],
@@ -14314,26 +14372,8 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
         ):
             st.session_state.vesper_active_view = "memory"
             st.rerun()
-    with c_help:
-        if st.button(
-            t["nav_help"],
-            type="primary" if active_view == "help" else "secondary",
-            use_container_width=True,
-            key="nav_help",
-        ):
-            st.session_state.vesper_active_view = "help"
-            st.rerun()
-    with c_fb:
-        if st.button(
-            t["nav_feedback"],
-            type="primary" if active_view == "feedback" else "secondary",
-            use_container_width=True,
-            key="nav_feedback",
-        ):
-            st.session_state.vesper_active_view = "feedback"
-            st.rerun()
-    with c_exp:
-        if active_thread.get("messages"):
+    if c_exp is not None:
+        with c_exp:
             snap_html = _export_thread_html_snapshot(active_thread, st.session_state.get("vesper_brand_kit"))
             if hasattr(st, "popover"):
                 with st.popover(t["export_menu"], use_container_width=True):
@@ -14386,8 +14426,8 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
                     use_container_width=True,
                     key="btn_export_thread_md",
                 )
-    with c_studio:
-        if active_view == "chat" and (active_thread.get("messages") or artifacts):
+    if c_studio is not None:
+        with c_studio:
             is_open = st.session_state.vesper_show_studio
             studio_lbl = (
                 t["hide_studio"]
@@ -14402,6 +14442,26 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
             ):
                 st.session_state.vesper_show_studio = not is_open
                 st.rerun()
+    with c_spacer:
+        st.markdown("<span class='vesper-topnav-hook' style='display:none;'></span>", unsafe_allow_html=True)
+    with c_help:
+        if st.button(
+            t["nav_help"],
+            type="primary" if active_view == "help" else "secondary",
+            use_container_width=False,
+            key="nav_help",
+        ):
+            st.session_state.vesper_active_view = "help"
+            st.rerun()
+    with c_fb:
+        if st.button(
+            t["nav_feedback"],
+            type="primary" if active_view == "feedback" else "secondary",
+            use_container_width=False,
+            key="nav_feedback",
+        ):
+            st.session_state.vesper_active_view = "feedback"
+            st.rerun()
 
     st.markdown("<hr style='margin: 8px 0 16px 0;'>", unsafe_allow_html=True)
 
