@@ -166,6 +166,12 @@ IMAGE_MODELS: List[str] = [
     "gemini-3.1-flash-image-preview",
 ]
 
+VIDEO_MODELS: List[str] = [
+    "gemini-omni-1.2-flash",
+    "veo-3.0-generate-001",
+    "veo-2.0-generate-001",
+]
+
 TTS_MODELS: List[str] = [
     "gemini-3.8-flash-lite-tts",
     "gemini-3.8-flash-tts",
@@ -1110,6 +1116,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Uložiť skratku",
         "pom_toggle": "🍅 Fokus",
         "pom_title": "🍅 Fokus Timer (Pomodoro)",
+        "pl_tab_vidgen": "🎥 AI Video Štúdio",
+        "vidgen_run": "🎥 Vygenerovať video",
+        "vidgen_dl": "⬇️ Stiahnuť video (.mp4)",
     },
     "en": {
         "new_chat": "New thread",
@@ -1542,6 +1551,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Save Shortcut",
         "pom_toggle": "🍅 Focus",
         "pom_title": "🍅 Focus Timer (Pomodoro)",
+        "pl_tab_vidgen": "🎥 AI Video Studio",
+        "vidgen_run": "🎥 Generate Video",
+        "vidgen_dl": "⬇️ Download Video (.mp4)",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1974,6 +1986,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Uložit zkratku",
         "pom_toggle": "🍅 Fokus",
         "pom_title": "🍅 Fokus Timer (Pomodoro)",
+        "pl_tab_vidgen": "🎥 AI Video Studio",
+        "vidgen_run": "🎥 Vygenerovat video",
+        "vidgen_dl": "⬇️ Stáhnout video (.mp4)",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2406,6 +2421,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Kürzel speichern",
         "pom_toggle": "🍅 Fokus",
         "pom_title": "🍅 Fokus-Timer (Pomodoro)",
+        "pl_tab_vidgen": "🎥 KI-Video-Studio",
+        "vidgen_run": "🎥 Video generieren",
+        "vidgen_dl": "⬇️ Video herunterladen (.mp4)",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -2838,6 +2856,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Guardar atajo",
         "pom_toggle": "🍅 Foco",
         "pom_title": "🍅 Temporizador Pomodoro",
+        "pl_tab_vidgen": "🎥 Estudio Video IA",
+        "vidgen_run": "🎥 Generar vídeo",
+        "vidgen_dl": "⬇️ Descargar vídeo (.mp4)",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -3270,6 +3291,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Enregistrer",
         "pom_toggle": "🍅 Focus",
         "pom_title": "🍅 Minuteur Pomodoro",
+        "pl_tab_vidgen": "🎥 Studio Vidéo IA",
+        "vidgen_run": "🎥 Générer la vidéo",
+        "vidgen_dl": "⬇️ Télécharger (.mp4)",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -3702,6 +3726,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Zapisz skrót",
         "pom_toggle": "🍅 Fokus",
         "pom_title": "🍅 Timer Pomodoro",
+        "pl_tab_vidgen": "🎥 Studio Wideo AI",
+        "vidgen_run": "🎥 Wygeneruj wideo",
+        "vidgen_dl": "⬇️ Pobierz wideo (.mp4)",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -4134,6 +4161,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Parancs mentése",
         "pom_toggle": "🍅 Fókusz",
         "pom_title": "🍅 Pomodoro időzítő",
+        "pl_tab_vidgen": "🎥 AI Videó Stúdió",
+        "vidgen_run": "🎥 Videó generálása",
+        "vidgen_dl": "⬇️ Videó letöltése (.mp4)",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -4566,6 +4596,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Salva comando",
         "pom_toggle": "🍅 Focus",
         "pom_title": "🍅 Timer Pomodoro",
+        "pl_tab_vidgen": "🎥 Studio Video IA",
+        "vidgen_run": "🎥 Genera video",
+        "vidgen_dl": "⬇️ Scarica video (.mp4)",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -4998,6 +5031,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Зберегти команду",
         "pom_toggle": "🍅 Фокус",
         "pom_title": "🍅 Таймер Pomodoro",
+        "pl_tab_vidgen": "🎥 AI Відео Студія",
+        "vidgen_run": "🎥 Згенерувати відео",
+        "vidgen_dl": "⬇️ Завантажити відео (.mp4)",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -5430,6 +5466,9 @@ I18N: Dict[str, Dict[str, str]] = {
         "slash_add_btn": "Сохранить команду",
         "pom_toggle": "🍅 Фокус",
         "pom_title": "🍅 Таймер Pomodoro",
+        "pl_tab_vidgen": "🎥 AI Видео Студия",
+        "vidgen_run": "🎥 Создать видео",
+        "vidgen_dl": "⬇️ Скачать видео (.mp4)",
     },
 }
 
@@ -5913,12 +5952,18 @@ def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
                 "used_model": m.get("used_model"),
                 "latency_sec": m.get("latency_sec"),
                 "image_mime": m.get("image_mime"),
+                "video_mime": m.get("video_mime"),
             }
             img_b = m.get("image_bytes")
             if isinstance(img_b, (bytes, bytearray)) and 0 < len(img_b) <= 1_800_000:
                 entry["image_b64"] = base64.b64encode(bytes(img_b)).decode("ascii")
             elif isinstance(m.get("image_b64"), str):
                 entry["image_b64"] = m["image_b64"]
+            vid_b = m.get("video_bytes")
+            if isinstance(vid_b, (bytes, bytearray)) and 0 < len(vid_b) <= 6_000_000:
+                entry["video_b64"] = base64.b64encode(bytes(vid_b)).decode("ascii")
+            elif isinstance(m.get("video_b64"), str):
+                entry["video_b64"] = m["video_b64"]
             if m.get("ab_candidates"):
                 entry["ab_candidates"] = m["ab_candidates"]
             clean_msgs.append(entry)
@@ -5939,7 +5984,7 @@ def _serialize_threads_for_db(threads: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def _deserialize_threads_from_db(raw_threads: Any) -> Dict[str, Any]:
-    """Obnoví vlákna zo SQLite JSON záznamu vrátane náhľadových obrázkov."""
+    """Obnoví vlákna zo SQLite JSON záznamu vrátane náhľadových obrázkov a videí."""
     restored: Dict[str, Any] = {}
     if not isinstance(raw_threads, dict):
         return restored
@@ -5955,6 +6000,12 @@ def _deserialize_threads_from_db(raw_threads: Any) -> Dict[str, Any]:
             if isinstance(b64_val, str) and b64_val:
                 try:
                     item["image_bytes"] = base64.b64decode(b64_val.encode("ascii"))
+                except Exception:
+                    pass
+            vb64_val = item.pop("video_b64", None)
+            if isinstance(vb64_val, str) and vb64_val:
+                try:
+                    item["video_bytes"] = base64.b64decode(vb64_val.encode("ascii"))
                 except Exception:
                     pass
             msgs_out.append(item)
@@ -7719,6 +7770,487 @@ def generate_or_edit_vesper_image(
                 break
 
     return {"ok": False, "error": "\n".join(errors[:4]) or "Image generation error."}
+
+
+def should_handle_as_video_request(prompt_text: str) -> bool:
+    """Rozpozná explicitnú požiadavku na vygenerovanie videa (/video alebo príkaz na tvorbu klipu)."""
+    low = (prompt_text or "").strip().lower()
+    if not low:
+        return False
+    if re.match(r"^/(?:video|mp4|klip|animacia)\b", low):
+        return True
+    patterns = (
+        r"\b(vytvor|vygeneruj|natoc|natoč|sprav|urob)\b.{0,24}\b(video|videoklip|animaciu|animáciu|reels|klip)\b",
+        r"\b(create|generate|make|render)\b.{0,24}\b(video|video clip|animation|reel)\b",
+        r"\b(vytvoř|vygeneruj|udělej)\b.{0,24}\b(video|videoklip|animaci)\b",
+    )
+    return any(re.search(pat, low) for pat in patterns)
+
+
+def _extract_video_from_interaction_payload(payload: Dict[str, Any]) -> Tuple[Optional[bytes], str]:
+    """Vytiahne binárne MP4 video a MIME typ z JSON odpovede Interactions API."""
+    if not isinstance(payload, dict):
+        return None, "video/mp4"
+    cand_objs: List[Dict[str, Any]] = []
+    if isinstance(payload.get("output_video"), dict):
+        cand_objs.append(payload["output_video"])
+    for key_arr in ("outputs", "steps", "content"):
+        items = payload.get(key_arr)
+        if isinstance(items, list):
+            for it in items:
+                if isinstance(it, dict):
+                    cand_objs.append(it)
+                    sub = it.get("content")
+                    if isinstance(sub, list):
+                        cand_objs.extend(s for s in sub if isinstance(s, dict))
+    for obj in cand_objs:
+        otype = str(obj.get("type") or "").lower()
+        omime = str(obj.get("mime_type") or obj.get("mimeType") or "video/mp4")
+        if otype == "video" or omime.startswith("video/"):
+            b64_data = obj.get("data")
+            if isinstance(b64_data, str) and b64_data.strip():
+                try:
+                    return base64.b64decode(b64_data), omime
+                except Exception:
+                    pass
+            vid_uri = obj.get("uri")
+            if isinstance(vid_uri, str) and vid_uri.startswith("http"):
+                try:
+                    req = urllib.request.Request(vid_uri, headers={"User-Agent": "VesperApp/1.0"})
+                    with urllib.request.urlopen(req, timeout=30) as r:
+                        return r.read(), omime
+                except Exception:
+                    pass
+    return None, "video/mp4"
+
+
+def generate_vesper_video(
+    api_keys: List[str],
+    prompt: str,
+    source_image_bytes: Optional[bytes] = None,
+    source_image_mime: Optional[str] = None,
+    aspect_ratio: str = "16:9",
+    duration_sec: int = 8,
+    resolution: str = "720p",
+    locale: str = "sk",
+) -> Dict[str, Any]:
+    """Vygeneruje MP4 video pomocou Gemini Interactions API (gemini-omni-1.2-flash) alebo Veo."""
+    if not api_keys:
+        return {"ok": False, "error": "Chýba platný API kľúč Gemini.", "needs_paid_key": False}
+
+    clean_prompt = re.sub(r"^/(?:video|mp4|klip|animacia)\s*", "", prompt.strip(), flags=re.I).strip() or prompt.strip()
+    dur_clamped = max(3, min(15, int(duration_sec or 8)))
+    dur_str = f"{dur_clamped}s"
+    ratio = aspect_ratio if aspect_ratio in ("16:9", "9:16") else "16:9"
+    res_val = resolution if resolution in ("360p", "720p", "1080p") else "720p"
+    errors: List[str] = []
+    needs_paid = False
+    t_start = time.perf_counter()
+
+    # 1. Interactions API (gemini-omni-1.2-flash) cez v1beta REST endpoint
+    if source_image_bytes:
+        input_payload: Any = [
+            {
+                "type": "image",
+                "mime_type": source_image_mime or "image/png",
+                "data": base64.b64encode(source_image_bytes).decode("ascii"),
+            },
+            {"type": "text", "text": clean_prompt},
+        ]
+    else:
+        input_payload = clean_prompt
+
+    inter_body = json.dumps(
+        {
+            "model": "gemini-omni-1.2-flash",
+            "input": input_payload,
+            "background": False,
+            "store": False,
+            "stream": False,
+            "response_format": {
+                "type": "video",
+                "aspect_ratio": ratio,
+                "duration": dur_str,
+                "resolution": res_val,
+            },
+        }
+    ).encode("utf-8")
+
+    for key in api_keys:
+        try:
+            req = urllib.request.Request(
+                "https://generativelanguage.googleapis.com/v1beta/interactions",
+                data=inter_body,
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": key,
+                    "User-Agent": "aistudio-build",
+                },
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=240) as resp:
+                data = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            # Ak odpoveď beží asynchrónne, krátko dopollujeme stav
+            inter_id = data.get("id")
+            status = str(data.get("status") or "").lower()
+            poll_tries = 0
+            while inter_id and status in ("in_progress", "pending", "queued") and poll_tries < 24:
+                time.sleep(5)
+                poll_tries += 1
+                p_req = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/interactions/{urllib.parse.quote(str(inter_id))}",
+                    headers={"x-goog-api-key": key, "User-Agent": "aistudio-build"},
+                )
+                with urllib.request.urlopen(p_req, timeout=30) as p_resp:
+                    data = json.loads(p_resp.read().decode("utf-8", errors="ignore"))
+                status = str(data.get("status") or "").lower()
+            vid_bytes, vid_mime = _extract_video_from_interaction_payload(data)
+            if vid_bytes:
+                return {
+                    "ok": True,
+                    "video_bytes": vid_bytes,
+                    "video_mime": vid_mime,
+                    "model": "gemini-omni-1.2-flash",
+                    "latency_sec": round(max(0.1, time.perf_counter() - t_start), 2),
+                }
+            if status == "failed":
+                errors.append(f"gemini-omni-1.2-flash: {data.get('error') or 'Video generation failed'}")
+        except urllib.error.HTTPError as http_exc:
+            err_body = ""
+            try:
+                err_body = http_exc.read().decode("utf-8", errors="ignore")[:320]
+            except Exception:
+                err_body = str(http_exc)
+            low_e = err_body.lower()
+            if http_exc.code in (402, 403, 429) or "billing" in low_e or "paid" in low_e or "quota" in low_e:
+                needs_paid = True
+            errors.append(f"gemini-omni-1.2-flash (HTTP {http_exc.code}): {err_body}")
+        except Exception as exc:
+            errors.append(f"gemini-omni-1.2-flash: {exc}")
+
+    # 2. Záložná cesta cez Veo SDK (`client.models.generate_videos`), ak ju SDK podporuje
+    if HAS_GENAI and genai is not None and types is not None:
+        for veo_model in ("veo-3.0-generate-001", "veo-2.0-generate-001"):
+            for key in api_keys:
+                try:
+                    client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                    if not hasattr(client.models, "generate_videos"):
+                        break
+                    gv_kwargs: Dict[str, Any] = {"model": veo_model, "prompt": clean_prompt}
+                    if source_image_bytes and hasattr(types, "Image"):
+                        gv_kwargs["image"] = types.Image(
+                            image_bytes=source_image_bytes,
+                            mime_type=source_image_mime or "image/png",
+                        )
+                    if hasattr(types, "GenerateVideosConfig"):
+                        gv_kwargs["config"] = types.GenerateVideosConfig(
+                            aspect_ratio=ratio,
+                            number_of_videos=1,
+                        )
+                    op = client.models.generate_videos(**gv_kwargs)
+                    polls = 0
+                    while not getattr(op, "done", False) and polls < 30:
+                        time.sleep(5)
+                        polls += 1
+                        op = client.operations.get(op)
+                    op_res = getattr(op, "response", None) or getattr(op, "result", None)
+                    gen_vids = getattr(op_res, "generated_videos", None) or []
+                    if gen_vids:
+                        v_obj = getattr(gen_vids[0], "video", None)
+                        v_bytes = getattr(v_obj, "video_bytes", None)
+                        if not v_bytes and v_obj is not None and hasattr(client, "files"):
+                            v_bytes = client.files.download(file=v_obj)
+                        if v_bytes:
+                            return {
+                                "ok": True,
+                                "video_bytes": bytes(v_bytes),
+                                "video_mime": "video/mp4",
+                                "model": veo_model,
+                                "latency_sec": round(max(0.1, time.perf_counter() - t_start), 2),
+                            }
+                except Exception as exc:
+                    err_s = str(exc)
+                    low_s = err_s.lower()
+                    if "billing" in low_s or "403" in low_s or "429" in low_s or "quota" in low_s:
+                        needs_paid = True
+                    errors.append(f"{veo_model}: {err_s[:260]}")
+                    if "404" in low_s or "not found" in low_s or "not supported" in low_s:
+                        break
+
+    return {
+        "ok": False,
+        "error": "\n".join(errors[:4]) or "Video generation failed.",
+        "needs_paid_key": needs_paid,
+    }
+
+
+def _build_html5_video_studio_player(scene_spec: Dict[str, Any], aspect_ratio: str = "16:9") -> str:
+    """Vytvorí plynulý 60fps HTML5 Canvas video prehrávač s časovou osou a exportom do .webm."""
+    title = html_lib.escape(str(scene_spec.get("title") or "Vesper Motion Studio"))
+    bg_hex = "#" + _norm_hex_no_hash(str(scene_spec.get("bg_hex") or "#090D16"), "090D16")
+    accent_hex = "#" + _norm_hex_no_hash(str(scene_spec.get("accent_hex") or "#14B8A6"), "14B8A6")
+    sec_hex = "#" + _norm_hex_no_hash(str(scene_spec.get("secondary_hex") or "#6366F1"), "6366F1")
+    raw_scenes = scene_spec.get("scenes") if isinstance(scene_spec.get("scenes"), list) else []
+    clean_scenes: List[Dict[str, Any]] = []
+    for idx, sc in enumerate(raw_scenes[:8]):
+        if not isinstance(sc, dict):
+            continue
+        clean_scenes.append(
+            {
+                "headline": str(sc.get("headline") or f"Scene {idx + 1}")[:70],
+                "caption": str(sc.get("caption") or "")[:150],
+                "motif": str(sc.get("motif") or ("orbit" if idx % 2 == 0 else "waves")).lower(),
+                "duration_s": max(2.0, min(8.0, float(sc.get("duration_s") or 3.0))),
+            }
+        )
+    if not clean_scenes:
+        clean_scenes = [
+            {"headline": str(scene_spec.get("title") or "Vesper Motion"), "caption": "Cinematic Storyboard", "motif": "orbit", "duration_s": 3.5},
+            {"headline": "Dynamic Visual Flow", "caption": "Generated in HTML5 Canvas Studio", "motif": "waves", "duration_s": 3.5},
+        ]
+
+    is_vertical = aspect_ratio == "9:16"
+    cw, ch = (540, 960) if is_vertical else (960, 540)
+    scenes_json = json.dumps(clean_scenes, ensure_ascii=False)
+
+    return f"""<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<style>
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:#07090E; color:#F4F4F5; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; padding:12px; display:flex; flex-direction:column; align-items:center; }}
+  .wrap {{ width:100%; max-width:{'420px' if is_vertical else '880px'}; background:#11151E; border:1px solid #262C3A; border-radius:14px; overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,0.45); }}
+  canvas {{ display:block; width:100%; height:auto; background:{bg_hex}; }}
+  .ctrl {{ display:flex; align-items:center; gap:8px; padding:10px 12px; background:#141923; border-top:1px solid #262C3A; flex-wrap:wrap; }}
+  button {{ background:#1E2533; color:#F4F4F5; border:1px solid #323B4E; border-radius:8px; padding:6px 11px; font-size:12px; font-weight:600; cursor:pointer; }}
+  button.prim {{ background:{accent_hex}; border-color:{accent_hex}; color:#071014; }}
+  button.rec {{ background:#DC2626; border-color:#DC2626; color:#FFFFFF; }}
+  input[type=range] {{ flex:1; min-width:110px; accent-color:{accent_hex}; }}
+  .tc {{ font-family:ui-monospace,monospace; font-size:12px; color:#A1A1AA; }}
+</style></head><body>
+<div class="wrap">
+  <canvas id="cv" width="{cw}" height="{ch}"></canvas>
+  <div class="ctrl">
+    <button class="prim" id="btnPlay">⏸ Pause</button>
+    <button id="btnRestart">↺ Restart</button>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <span class="tc" id="tc">00:00 / 00:00</span>
+    <button id="btnRec">⏺️ Export .webm</button>
+  </div>
+</div>
+<script>
+const scenes = {scenes_json};
+const BG = {json.dumps(bg_hex)};
+const ACC = {json.dumps(accent_hex)};
+const SEC = {json.dumps(sec_hex)};
+const W = {cw}, H = {ch};
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+const btnPlay = document.getElementById('btnPlay');
+const btnRestart = document.getElementById('btnRestart');
+const btnRec = document.getElementById('btnRec');
+const scrub = document.getElementById('scrub');
+const tcEl = document.getElementById('tc');
+
+let accTimes = [], totalDur = 0;
+scenes.forEach(s => {{ accTimes.push(totalDur); totalDur += s.duration_s; }});
+const particles = Array.from({{length: 36}}, (_, i) => ({{
+  x: (i * 97) % W, y: (i * 61) % H, r: 1.5 + (i % 4), sp: 0.4 + (i % 5) * 0.25
+}}));
+
+let t = 0, playing = true, lastTs = performance.now();
+function fmt(s) {{
+  const m = Math.floor(s / 60), sec = Math.floor(s % 60);
+  return String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}}
+function wrapLines(text, maxW) {{
+  const words = (text || '').split(/\\s+/).filter(Boolean);
+  const lines = []; let cur = '';
+  for (const w of words) {{
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width > maxW && cur) {{ lines.push(cur); cur = w; }}
+    else cur = test;
+  }}
+  if (cur) lines.push(cur);
+  return lines.slice(0, 4);
+}}
+function drawScene(nowT) {{
+  let sIdx = 0;
+  for (let i = scenes.length - 1; i >= 0; i--) {{
+    if (nowT >= accTimes[i]) {{ sIdx = i; break; }}
+  }}
+  const sc = scenes[sIdx];
+  const localT = nowT - accTimes[sIdx];
+  const p = Math.min(1, localT / Math.max(0.1, sc.duration_s));
+  const fade = Math.min(1, p * 4.5) * Math.min(1, (1 - p) * 5.0 + 0.15);
+
+  ctx.fillStyle = BG;
+  ctx.fillRect(0, 0, W, H);
+
+  // Ambient glow gradient with gentle Ken-Burns drift
+  const gx = W * (0.35 + 0.3 * Math.sin(nowT * 0.55));
+  const gy = H * (0.38 + 0.2 * Math.cos(nowT * 0.42));
+  const grd = ctx.createRadialGradient(gx, gy, 20, gx, gy, Math.max(W, H) * 0.65);
+  grd.addColorStop(0, ACC + '3D');
+  grd.addColorStop(0.5, SEC + '22');
+  grd.addColorStop(1, 'transparent');
+  ctx.fillStyle = grd;
+  ctx.fillRect(0, 0, W, H);
+
+  // Floating particles
+  ctx.fillStyle = '#FFFFFF33';
+  particles.forEach((pt, idx) => {{
+    const px = (pt.x + nowT * 28 * pt.sp) % W;
+    const py = (pt.y + Math.sin(nowT + idx) * 18 + H) % H;
+    ctx.beginPath(); ctx.arc(px, py, pt.r, 0, Math.PI * 2); ctx.fill();
+  }});
+
+  // Animated background motif
+  ctx.save();
+  ctx.globalAlpha = 0.28 * fade;
+  ctx.strokeStyle = ACC;
+  ctx.lineWidth = 2.2;
+  if (sc.motif.includes('wave')) {{
+    for (let k = 0; k < 4; k++) {{
+      ctx.beginPath();
+      for (let x = 0; x <= W; x += 24) {{
+        const y = H * 0.62 + k * 24 + Math.sin(x * 0.012 + nowT * 2.1 + k) * 34;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }}
+      ctx.stroke();
+    }}
+  }} else if (sc.motif.includes('bar')) {{
+    const cnt = 14, bw = W * 0.035;
+    for (let b = 0; b < cnt; b++) {{
+      const bh = (0.18 + 0.28 * Math.abs(Math.sin(nowT * 2.4 + b * 0.6))) * H;
+      ctx.fillStyle = b % 2 === 0 ? ACC : SEC;
+      ctx.fillRect(W * 0.14 + b * (bw * 1.45), H * 0.84 - bh, bw, bh);
+    }}
+  }} else {{
+    for (let r = 1; r <= 3; r++) {{
+      ctx.beginPath();
+      ctx.arc(W * 0.5, H * 0.45, 75 * r + Math.sin(nowT * 1.6 + r) * 14, 0, Math.PI * 2);
+      ctx.stroke();
+    }}
+  }}
+  ctx.restore();
+
+  // Kinetic Typography
+  ctx.save();
+  ctx.globalAlpha = Math.max(0.05, Math.min(1, fade));
+  const slideY = (1 - Math.min(1, p * 3.5)) * 22;
+  ctx.fillStyle = ACC;
+  ctx.font = '700 ' + Math.round(W * 0.022) + 'px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('0' + (sIdx + 1) + ' / 0' + scenes.length, W / 2, H * 0.34 + slideY);
+
+  ctx.fillStyle = '#FFFFFF';
+  const headPx = Math.round(W * (W < H ? 0.072 : 0.052));
+  ctx.font = '800 ' + headPx + 'px -apple-system, BlinkMacSystemFont, sans-serif';
+  const hLines = wrapLines(sc.headline, W * 0.82);
+  hLines.forEach((ln, li) => {{
+    ctx.fillText(ln, W / 2, H * 0.45 + slideY + li * (headPx * 1.18));
+  }});
+
+  ctx.fillStyle = '#CBD5E1';
+  const capPx = Math.round(W * (W < H ? 0.038 : 0.026));
+  ctx.font = '400 ' + capPx + 'px -apple-system, BlinkMacSystemFont, sans-serif';
+  const cLines = wrapLines(sc.caption, W * 0.78);
+  const capStart = H * 0.45 + slideY + hLines.length * (headPx * 1.18) + 18;
+  cLines.forEach((ln, li) => {{
+    ctx.fillText(ln, W / 2, capStart + li * (capPx * 1.32));
+  }});
+  ctx.restore();
+
+  // Bottom progress stripe inside frame
+  ctx.fillStyle = ACC;
+  ctx.fillRect(0, H - 5, W * (nowT / Math.max(0.1, totalDur)), 5);
+}}
+function loop(ts) {{
+  const dt = Math.min(0.1, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (playing) {{
+    t = (t + dt) % totalDur;
+    scrub.value = Math.round((t / totalDur) * 1000);
+    tcEl.textContent = fmt(t) + ' / ' + fmt(totalDur);
+  }}
+  drawScene(t);
+  requestAnimationFrame(loop);
+}}
+btnPlay.onclick = () => {{ playing = !playing; btnPlay.textContent = playing ? '⏸ Pause' : '▶ Play'; }};
+btnRestart.onclick = () => {{ t = 0; playing = true; btnPlay.textContent = '⏸ Pause'; }};
+scrub.oninput = () => {{ t = (Number(scrub.value) / 1000) * totalDur; tcEl.textContent = fmt(t) + ' / ' + fmt(totalDur); drawScene(t); }};
+
+let recorder = null;
+btnRec.onclick = () => {{
+  if (recorder && recorder.state === 'recording') return;
+  if (typeof cv.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {{
+    btnRec.textContent = 'Not supported in browser'; return;
+  }}
+  const stream = cv.captureStream(30);
+  const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+  recorder = new MediaRecorder(stream, {{ mimeType: mime }});
+  const chunks = [];
+  recorder.ondataavailable = (e) => {{ if (e.data && e.data.size) chunks.push(e.data); }};
+  recorder.onstop = () => {{
+    const blob = new Blob(chunks, {{ type: 'video/webm' }});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'vesper_motion_video.webm'; a.click();
+    btnRec.classList.remove('rec');
+    btnRec.textContent = '⏺️ Export .webm';
+  }};
+  t = 0; playing = true; btnPlay.textContent = '⏸ Pause';
+  btnRec.classList.add('rec');
+  btnRec.textContent = '⏺️ Recording...';
+  recorder.start();
+  setTimeout(() => {{ if (recorder && recorder.state === 'recording') recorder.stop(); }}, Math.round(totalDur * 1000));
+}};
+requestAnimationFrame(loop);
+</script></body></html>"""
+
+
+def generate_vesper_animated_video_html(
+    api_keys: List[str],
+    prompt: str,
+    aspect_ratio: str = "16:9",
+    duration_sec: int = 12,
+    locale: str = "sk",
+) -> Dict[str, Any]:
+    """Vygeneruje multi-scénové animované HTML5 video (s exportom do .webm) cez bežný Gemini textový model."""
+    if not api_keys:
+        return {"ok": False, "error": "Chýba platný API kľúč Gemini."}
+    clean_prompt = re.sub(r"^/(?:video|mp4|klip|animacia)\s*", "", prompt.strip(), flags=re.I).strip() or prompt.strip()
+    lang_name = get_language_name(locale)
+    scene_dur = max(2.5, round(float(duration_sec or 12) / 4.0, 1))
+    sys_prompt = (
+        f"Create a 4-scene cinematic motion-graphics video storyboard in {lang_name} about: {clean_prompt[:3000]}.\n"
+        f"Return ONLY valid JSON: "
+        f"{{\"title\":\"...\",\"bg_hex\":\"#0B0F1A\",\"accent_hex\":\"#14B8A6\",\"secondary_hex\":\"#6366F1\","
+        f"\"scenes\":[{{\"headline\":\"...\",\"caption\":\"...\",\"motif\":\"orbit|waves|bars\",\"duration_s\":{scene_dur}}}]}}"
+    )
+    res = _pl_run_text(api_keys, sys_prompt, persona="writer")
+    if not res.get("ok"):
+        return {"ok": False, "error": res.get("error", "Generation error")}
+    parsed = _parse_json_from_llm(res["text"])
+    if not isinstance(parsed, dict) or not isinstance(parsed.get("scenes"), list):
+        parsed = {
+            "title": clean_prompt[:48],
+            "bg_hex": "#090D16",
+            "accent_hex": "#14B8A6",
+            "secondary_hex": "#6366F1",
+            "scenes": [
+                {"headline": clean_prompt[:55], "caption": res["text"][:130], "motif": "orbit", "duration_s": scene_dur},
+                {"headline": "Vesper Motion Studio", "caption": "Interactive Animated Sequence", "motif": "waves", "duration_s": scene_dur},
+            ],
+        }
+    html_code = _build_html5_video_studio_player(parsed, aspect_ratio=aspect_ratio)
+    return {
+        "ok": True,
+        "html": html_code,
+        "spec": parsed,
+        "model": res.get("model", DEFAULT_MODEL),
+        "latency_sec": res.get("latency_sec", 0.5),
+    }
 
 
 def transcribe_voice_dictation(api_keys: List[str], audio_bytes: bytes) -> str:
@@ -13071,6 +13603,94 @@ def _render_pl_tab_coldseq(t: Dict[str, str], locale: str) -> None:
         st.download_button("⬇️ Stiahnuť kampaň (.docx)", data=_markdown_to_docx_bytes("Cold-Email Sequence", cs_md), file_name="vesper_cold_sequence.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True, key="dl_csq_docx")
 
 
+def _render_pl_tab_vidgen(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vytvorí reálne MP4 video (Omni Flash / Veo pre platený API kľúč) alebo plynulú HTML5 animovanú scénu s exportom do .webm zdarma.")
+    vc1, vc2, vc3, vc4 = st.columns([1.8, 1.0, 0.9, 0.9])
+    with vc1:
+        vg_engine = st.selectbox(
+            "Video Engine",
+            options=[
+                "✨ Animovaná HTML5 Scéna + WebM (Zdarma)",
+                "🎥 AI MP4 Video (Omni Flash / Veo — platený kľúč)",
+            ],
+            key="vidgen_engine_sel",
+        )
+    with vc2:
+        vg_ratio = st.selectbox("Pomer strán", options=["16:9", "9:16"], key="vidgen_ratio_sel")
+    with vc3:
+        vg_dur = st.slider("Dĺžka (s)", min_value=4, max_value=15, value=8, key="vidgen_dur_sl")
+    with vc4:
+        vg_res = st.selectbox("Rozlíšenie", options=["720p", "1080p", "360p"], key="vidgen_res_sel")
+    vg_img = st.file_uploader("Úvodný obrázok na rozpohybovanie (voliteľné)", type=["png", "jpg", "jpeg", "webp"], key="vidgen_ref_img")
+    vg_prompt = st.text_area("Popíš scénu, pohyb kamery a dej videa", height=110, placeholder="Záber dronom ponad zasnežené Tatry pri východe slnka, jemná hmla v údolí, filmové farby...", key="vidgen_prompt_ta")
+    if st.button(t["vidgen_run"], type="primary", key="btn_vidgen_run") and vg_prompt.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        elif "MP4" in vg_engine:
+            with st.spinner("Generujem AI MP4 video (môže trvať 30–120s)..."):
+                v_res = generate_vesper_video(
+                    api_keys=keys,
+                    prompt=vg_prompt.strip(),
+                    source_image_bytes=vg_img.getvalue() if vg_img is not None else None,
+                    source_image_mime=(vg_img.type or "image/png") if vg_img is not None else None,
+                    aspect_ratio=vg_ratio,
+                    duration_sec=int(vg_dur),
+                    resolution=vg_res,
+                    locale=locale,
+                )
+            if v_res.get("ok") and v_res.get("video_bytes"):
+                st.session_state["vesper_vidgen_mp4"] = {
+                    "bytes": v_res["video_bytes"],
+                    "mime": v_res.get("video_mime", "video/mp4"),
+                    "model": v_res.get("model", "gemini-omni-1.2-flash"),
+                }
+                st.session_state.pop("vesper_vidgen_html", None)
+            else:
+                st.error(v_res.get("error", "Video error"))
+                if v_res.get("needs_paid_key"):
+                    st.info("Pre priame MP4 cez Gemini Omni Flash / Veo je potrebný API kľúč so zapnutým billingom. Zatiaľ môžeš hneď použiť režim **Animovaná HTML5 Scéna + WebM (Zdarma)**.")
+        else:
+            with st.spinner("Vytváram animovanú HTML5 scénu a storyboard..."):
+                h_res = generate_vesper_animated_video_html(
+                    api_keys=keys,
+                    prompt=vg_prompt.strip(),
+                    aspect_ratio=vg_ratio,
+                    duration_sec=int(vg_dur),
+                    locale=locale,
+                )
+            if h_res.get("ok") and h_res.get("html"):
+                st.session_state["vesper_vidgen_html"] = {"html": h_res["html"], "ratio": vg_ratio}
+                st.session_state.pop("vesper_vidgen_mp4", None)
+            else:
+                st.error(h_res.get("error", "Video error"))
+
+    mp4_out = st.session_state.get("vesper_vidgen_mp4")
+    if isinstance(mp4_out, dict) and mp4_out.get("bytes"):
+        if hasattr(st, "video"):
+            st.video(mp4_out["bytes"])
+        st.download_button(
+            t["vidgen_dl"],
+            data=mp4_out["bytes"],
+            file_name="vesper_video.mp4",
+            mime=mp4_out.get("mime", "video/mp4"),
+            use_container_width=True,
+            key="dl_pl_vidgen_mp4",
+        )
+    html_out = st.session_state.get("vesper_vidgen_html")
+    if isinstance(html_out, dict) and html_out.get("html"):
+        h_px = 620 if html_out.get("ratio") == "9:16" else 520
+        components.html(html_out["html"], height=h_px, scrolling=False)
+        st.download_button(
+            "⬇️ Stiahnuť interaktívny video prehrávač (.html)",
+            data=html_out["html"],
+            file_name="vesper_motion_video.html",
+            mime="text/html",
+            use_container_width=True,
+            key="dl_pl_vidgen_html",
+        )
+
+
 def render_prompt_library_view(locale: str) -> None:
     """Vykreslí organizované pracovné nástroje v 4 prehľadných kategóriách."""
     t = get_i18n(locale)
@@ -13081,8 +13701,8 @@ def render_prompt_library_view(locale: str) -> None:
         [t["pl_cat_create"], t["pl_cat_docs"], t["pl_cat_strategy"], t["pl_cat_auto"]]
     )
     with cat_create:
-        tab_tpl, tab_wf, tab_slides, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap, tab_moodboard, tab_games, tab_coldseq = st.tabs(
-            [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_reply"],
+        tab_tpl, tab_wf, tab_slides, tab_vidgen, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap, tab_moodboard, tab_games, tab_coldseq = st.tabs(
+            [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_vidgen"], t["pl_tab_reply"],
              t["pl_tab_invoice"], t["pl_tab_social"], t["pl_tab_uiclone"], t["pl_tab_mindmap"],
              t["pl_tab_moodboard"], t["pl_tab_games"], t["pl_tab_coldseq"]]
         )
@@ -13106,6 +13726,8 @@ def render_prompt_library_view(locale: str) -> None:
 
     with tab_slides:
         _render_pl_tab_slides(t, locale)
+    with tab_vidgen:
+        _render_pl_tab_vidgen(t, locale)
     with tab_reply:
         _render_pl_tab_reply(t, locale)
     with tab_invoice:
@@ -15225,6 +15847,17 @@ def main() -> None:
                                     key=f"dl_gen_img_{m_idx}",
                                 )
 
+                            if msg.get("video_bytes"):
+                                if hasattr(st, "video"):
+                                    st.video(msg["video_bytes"])
+                                st.download_button(
+                                    label=t["vidgen_dl"],
+                                    data=msg["video_bytes"],
+                                    file_name=f"vesper_video_{m_idx + 1}.mp4",
+                                    mime=msg.get("video_mime") or "video/mp4",
+                                    key=f"dl_gen_vid_{m_idx}",
+                                )
+
                             st.markdown(answer_txt or msg_content)
 
                             # Citované webové zdroje a načítané URL odkazy
@@ -15887,7 +16520,8 @@ def main() -> None:
             save_workspace_to_db()
 
         force_img = bool(st.session_state.pop("vesper_force_image_mode", False))
-        is_image_req = should_handle_as_image_request(raw_prompt, force_flag=force_img)
+        is_video_req = should_handle_as_video_request(raw_prompt)
+        is_image_req = False if is_video_req else should_handle_as_image_request(raw_prompt, force_flag=force_img)
 
         with chat_col:
             with st.chat_message("user"):
@@ -15904,6 +16538,69 @@ def main() -> None:
                     st.caption(f"🌐 {t['url_loaded_lbl']}: {loaded_titles}")
                 if pii_map:
                     st.caption(f"🛡️ PII Shield: {', '.join(pii_map.keys())}")
+
+            # Vetva 0: Generovanie videa priamo v chate (/video alebo príkaz na tvorbu videa)
+            if is_video_req:
+                with st.chat_message("assistant"):
+                    with st.spinner("Generujem video..."):
+                        vid_res = generate_vesper_video(
+                            api_keys=available_keys,
+                            prompt=raw_prompt,
+                            source_image_bytes=img_bytes,
+                            source_image_mime=img_mime,
+                            locale=locale,
+                        )
+                    if vid_res.get("ok") and vid_res.get("video_bytes"):
+                        bot_msg = {
+                            "id": f"a_{int(time.time() * 1000)}",
+                            "role": "assistant",
+                            "content": f"🎥 Video vygenerované ({vid_res.get('model', 'gemini-omni-1.2-flash')}).",
+                            "timestamp": time.time(),
+                            "persona": target_persona,
+                            "used_model": vid_res.get("model", "gemini-omni-1.2-flash"),
+                            "latency_sec": vid_res.get("latency_sec", 0.0),
+                            "sources": list(url_loaded_sources),
+                            "video_bytes": vid_res["video_bytes"],
+                            "video_mime": vid_res.get("video_mime", "video/mp4"),
+                        }
+                        messages.append(bot_msg)
+                        current_thread["updated_at"] = time.time()
+                        if not is_incognito:
+                            record_model_usage(bot_msg["used_model"], bot_msg["latency_sec"], mode="video")
+                            save_workspace_to_db()
+                        st.rerun()
+                    else:
+                        st.warning(f"MP4 Video API ({vid_res.get('error', '')[:220]})")
+                        anim_res = generate_vesper_animated_video_html(
+                            api_keys=available_keys,
+                            prompt=raw_prompt,
+                            locale=locale,
+                        )
+                        if anim_res.get("ok") and anim_res.get("html"):
+                            bot_msg = {
+                                "id": f"a_{int(time.time() * 1000)}",
+                                "role": "assistant",
+                                "content": f"Priame `.mp4` video vyžaduje platený API kľúč (Omni Flash / Veo), preto som ti vytvoril interaktívnu HTML5 animáciu s možnosťou **Export .webm**:\n\n```html\n{anim_res['html']}\n```",
+                                "timestamp": time.time(),
+                                "persona": "architect",
+                                "used_model": anim_res.get("model", DEFAULT_MODEL),
+                                "latency_sec": anim_res.get("latency_sec", 0.0),
+                                "sources": list(url_loaded_sources),
+                            }
+                            messages.append(bot_msg)
+                            current_thread["updated_at"] = time.time()
+                            st.session_state.vesper_show_studio = True
+                            if not is_incognito:
+                                record_model_usage(bot_msg["used_model"], bot_msg["latency_sec"], mode="video")
+                                save_workspace_to_db()
+                            st.rerun()
+                        else:
+                            st.error(vid_res.get("error", "Video error"))
+                            if messages and messages[-1]["role"] == "user":
+                                messages.pop()
+                                if not is_incognito:
+                                    save_workspace_to_db()
+                            st.stop()
 
             # Vetva A: Generovanie / úprava obrázka priamo v chate
             if is_image_req:
