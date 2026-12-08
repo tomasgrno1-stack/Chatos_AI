@@ -6789,9 +6789,13 @@ def inject_vesper_theme_css(theme: str) -> None:
             white-space: nowrap !important;
         }}
 
-        /* Neviditeľný most pre automatickú synchronizáciu s IndexedDB prehliadača */
-        div[data-testid="stVerticalBlock"]:has(> div .vesper-idb-bridge-hook),
-        div[data-testid="stContainer"]:has(.vesper-idb-bridge-hook) {{
+        /* Neviditeľný most pre automatickú synchronizáciu s IndexedDB prehliadača (iba samotné bridge elementy) */
+        div[data-testid="stElementContainer"]:has(.vesper-idb-bridge-hook),
+        div.element-container:has(.vesper-idb-bridge-hook),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_idb_bridge__"]),
+        div.element-container:has(textarea[aria-label="__vesper_idb_bridge__"]),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_idb_bridge__"]) + div[data-testid="stElementContainer"],
+        div.element-container:has(textarea[aria-label="__vesper_idb_bridge__"]) + div.element-container {{
             position: fixed !important;
             left: -99999px !important;
             top: 0 !important;
