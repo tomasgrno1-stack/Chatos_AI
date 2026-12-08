@@ -1119,6 +1119,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 AI Video Štúdio",
         "vidgen_run": "🎥 Vygenerovať video",
         "vidgen_dl": "⬇️ Stiahnuť video (.mp4)",
+        "tut_open_btn": "🎓 Spustiť tutoriál (20 kariet)",
+        "tut_badge": "Sprievodca Vesperom",
+        "tut_prev": "← Späť",
+        "tut_next": "Ďalej →",
+        "tut_finish": "✅ Dokončiť a začať",
+        "tut_skip": "Preskočiť",
+        "tut_tip_lbl": "💡 Tip na vyskúšanie",
     },
     "en": {
         "new_chat": "New thread",
@@ -1554,6 +1561,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 AI Video Studio",
         "vidgen_run": "🎥 Generate Video",
         "vidgen_dl": "⬇️ Download Video (.mp4)",
+        "tut_open_btn": "🎓 Start Tutorial (20 Cards)",
+        "tut_badge": "Vesper Tour",
+        "tut_prev": "← Back",
+        "tut_next": "Next →",
+        "tut_finish": "✅ Finish & Start",
+        "tut_skip": "Skip Tour",
+        "tut_tip_lbl": "💡 Try it out",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -1989,6 +2003,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 AI Video Studio",
         "vidgen_run": "🎥 Vygenerovat video",
         "vidgen_dl": "⬇️ Stáhnout video (.mp4)",
+        "tut_open_btn": "🎓 Spustit tutoriál (20 karet)",
+        "tut_badge": "Průvodce Vesperem",
+        "tut_prev": "← Zpět",
+        "tut_next": "Další →",
+        "tut_finish": "✅ Dokončit a začít",
+        "tut_skip": "Přeskočit",
+        "tut_tip_lbl": "💡 Tip na vyzkoušení",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2424,6 +2445,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 KI-Video-Studio",
         "vidgen_run": "🎥 Video generieren",
         "vidgen_dl": "⬇️ Video herunterladen (.mp4)",
+        "tut_open_btn": "🎓 Tutorial starten (20 Karten)",
+        "tut_badge": "Vesper-Einführung",
+        "tut_prev": "← Zurück",
+        "tut_next": "Weiter →",
+        "tut_finish": "✅ Fertig & Starten",
+        "tut_skip": "Überspringen",
+        "tut_tip_lbl": "💡 Tipp zum Ausprobieren",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -2859,6 +2887,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 Estudio Video IA",
         "vidgen_run": "🎥 Generar vídeo",
         "vidgen_dl": "⬇️ Descargar vídeo (.mp4)",
+        "tut_open_btn": "🎓 Iniciar tutorial (20 tarjetas)",
+        "tut_badge": "Guía de Vesper",
+        "tut_prev": "← Atrás",
+        "tut_next": "Siguiente →",
+        "tut_finish": "✅ Finalizar y empezar",
+        "tut_skip": "Saltar",
+        "tut_tip_lbl": "💡 Consejo práctico",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -3294,6 +3329,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 Studio Vidéo IA",
         "vidgen_run": "🎥 Générer la vidéo",
         "vidgen_dl": "⬇️ Télécharger (.mp4)",
+        "tut_open_btn": "🎓 Lancer le tutoriel (20 cartes)",
+        "tut_badge": "Guide Vesper",
+        "tut_prev": "← Précédent",
+        "tut_next": "Suivant →",
+        "tut_finish": "✅ Terminer",
+        "tut_skip": "Passer",
+        "tut_tip_lbl": "💡 Astuce à tester",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -3729,6 +3771,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 Studio Wideo AI",
         "vidgen_run": "🎥 Wygeneruj wideo",
         "vidgen_dl": "⬇️ Pobierz wideo (.mp4)",
+        "tut_open_btn": "🎓 Uruchom samouczek (20 kart)",
+        "tut_badge": "Przewodnik Vesper",
+        "tut_prev": "← Wstecz",
+        "tut_next": "Dalej →",
+        "tut_finish": "✅ Zakończ i zacznij",
+        "tut_skip": "Pomiń",
+        "tut_tip_lbl": "💡 Wskazówka",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -4164,6 +4213,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 AI Videó Stúdió",
         "vidgen_run": "🎥 Videó generálása",
         "vidgen_dl": "⬇️ Videó letöltése (.mp4)",
+        "tut_open_btn": "🎓 Bemutató indítása (20 kártya)",
+        "tut_badge": "Vesper útmutató",
+        "tut_prev": "← Vissza",
+        "tut_next": "Tovább →",
+        "tut_finish": "✅ Befejezés",
+        "tut_skip": "Kihagyás",
+        "tut_tip_lbl": "💡 Tipp kipróbálásra",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -4599,6 +4655,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 Studio Video IA",
         "vidgen_run": "🎥 Genera video",
         "vidgen_dl": "⬇️ Scarica video (.mp4)",
+        "tut_open_btn": "🎓 Avvia tutorial (20 schede)",
+        "tut_badge": "Guida Vesper",
+        "tut_prev": "← Indietro",
+        "tut_next": "Avanti →",
+        "tut_finish": "✅ Fine e inizia",
+        "tut_skip": "Salta",
+        "tut_tip_lbl": "💡 Consiglio pratico",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -5034,6 +5097,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 AI Відео Студія",
         "vidgen_run": "🎥 Згенерувати відео",
         "vidgen_dl": "⬇️ Завантажити відео (.mp4)",
+        "tut_open_btn": "🎓 Запустити туторіал (20 карток)",
+        "tut_badge": "Гід по Vesper",
+        "tut_prev": "← Назад",
+        "tut_next": "Далі →",
+        "tut_finish": "✅ Завершити",
+        "tut_skip": "Пропустити",
+        "tut_tip_lbl": "💡 Порада",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -5469,6 +5539,13 @@ I18N: Dict[str, Dict[str, str]] = {
         "pl_tab_vidgen": "🎥 AI Видео Студия",
         "vidgen_run": "🎥 Создать видео",
         "vidgen_dl": "⬇️ Скачать видео (.mp4)",
+        "tut_open_btn": "🎓 Запустить туториал (20 карточек)",
+        "tut_badge": "Гид по Vesper",
+        "tut_prev": "← Назад",
+        "tut_next": "Далее →",
+        "tut_finish": "✅ Завершить",
+        "tut_skip": "Пропустить",
+        "tut_tip_lbl": "💡 Совет",
     },
 }
 
@@ -6124,6 +6201,7 @@ def _default_prefs() -> Dict[str, Any]:
         "custom_instructions": "",
         "user_name": "",
         "user_role": "",
+        "tutorial_done": False,
     }
 
 
@@ -6175,13 +6253,15 @@ def init_workspace_state() -> None:
             merged_prefs = _default_prefs()
             if isinstance(saved_doc.get("prefs"), dict):
                 merged_prefs.update(saved_doc["prefs"])
-            st.session_state.vesper_prefs = merged_prefs
-
             saved_kn = saved_doc.get("knowledge")
             if isinstance(saved_kn, list):
                 st.session_state.vesper_knowledge = saved_kn
-
             restored_threads = _deserialize_threads_from_db(saved_doc.get("threads"))
+            if "tutorial_done" not in (saved_doc.get("prefs") or {}) and any(
+                isinstance(th, dict) and th.get("messages") for th in (restored_threads or {}).values()
+            ):
+                merged_prefs["tutorial_done"] = True
+            st.session_state.vesper_prefs = merged_prefs
             if restored_threads:
                 st.session_state.vesper_threads = restored_threads
                 saved_active = saved_doc.get("active_thread")
@@ -6323,6 +6403,14 @@ def init_workspace_state() -> None:
 
     if "vesper_ab_model_b" not in st.session_state:
         st.session_state.vesper_ab_model_b = "gemini-4-neon"
+
+    if "vesper_tutorial_step" not in st.session_state:
+        st.session_state.vesper_tutorial_step = 0
+
+    if "vesper_tutorial_open" not in st.session_state:
+        st.session_state.vesper_tutorial_open = not bool(
+            st.session_state.vesper_prefs.get("tutorial_done", False)
+        )
 
 
 init_workspace_state()
@@ -12003,7 +12091,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at", "vesper_tutorial_open", "vesper_tutorial_step"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -14636,12 +14724,20 @@ def render_memory_and_data_view(locale: str) -> None:
         saved_at = st.session_state.get("vesper_last_saved_at")
         saved_lbl = format_relative_time(float(saved_at), locale) if saved_at else t["persistence_ready"]
         st.caption(t["persistence_desc"].format(ws=get_active_workspace_id(), saved=saved_lbl))
-        if st.button(t["clear_history_btn"], key="btn_clear_server_db"):
-            clear_workspace_in_db()
-            st.session_state.vesper_threads = _default_threads()
-            st.session_state.vesper_active_thread = "thread_welcome"
-            st.session_state.pop("vesper_last_saved_at", None)
-            st.rerun()
+        mem_p1, mem_p2 = st.columns(2)
+        with mem_p1:
+            if st.button(t["clear_history_btn"], use_container_width=True, key="btn_clear_server_db"):
+                clear_workspace_in_db()
+                st.session_state.vesper_threads = _default_threads()
+                st.session_state.vesper_active_thread = "thread_welcome"
+                st.session_state.pop("vesper_last_saved_at", None)
+                st.rerun()
+        with mem_p2:
+            if st.button(t["tut_open_btn"], use_container_width=True, key="btn_mem_open_tutorial"):
+                st.session_state["vesper_tutorial_step"] = 0
+                st.session_state["vesper_tutorial_open"] = True
+                st.session_state.vesper_active_view = "chat"
+                st.rerun()
 
         st.markdown("---")
         st.markdown(f"### {t['backup_title']}")
@@ -14891,15 +14987,573 @@ def render_feedback_view(locale: str) -> None:
                 st.markdown("---")
 
 
+def get_tutorial_cards(locale: str) -> List[Dict[str, str]]:
+    """Vráti presne 20 interaktívnych kartičiek úvodného tutoriálu Vesperu."""
+    sk_cards: List[Dict[str, str]] = [
+        {
+            "icon": "👋",
+            "cat": "1 · Základ",
+            "title": "Vitajte vo Vespere",
+            "desc": "Vesper je váš jednotný AI pracovný priestor poháňaný modelmi Gemini. Automaticky rozpozná jazyk vašej správy (11+ jazykov) a prispôsobí mu celé rozhranie aj odpovede.",
+            "tip": "Napíšte prvú správu v slovenčine, češtine alebo angličtine a rozhranie sa plynule prispôsobí.",
+        },
+        {
+            "icon": "🗂️",
+            "cat": "2 · Organizácia",
+            "title": "Vlákna, pripínanie a priečinky",
+            "desc": "V ľavom bočnom paneli vytvoríte nové vlákna, pripnete dôležité rozhovory hviezdičkou ★ a zatriedite ich do tematických priečinkov s vyhľadávaním.",
+            "tip": "V časti Pamäť a dáta si vytvoríte vlastné projektové priečinky so špecifickými pravidlami.",
+        },
+        {
+            "icon": "🎭",
+            "cat": "3 · Odborníci",
+            "title": "AI Persóny na mieru",
+            "desc": "Prepínajte medzi Univerzálnou AI, Architektom kódu, Kreatívnym spisovateľom, Analytikom alebo Hĺbkovým mysliteľom — alebo si vytvorte vlastné persóny.",
+            "tip": "V rozbaľovacom menu priamo v chatovacom poli zmeníte persónu pre nasledujúcu odpoveď.",
+        },
+        {
+            "icon": "🕵️",
+            "cat": "4 · Súkromie",
+            "title": "Inkognito režim & PII štít",
+            "desc": "Inkognito vlákno sa nikdy neukladá do lokálnej databázy. Štít PII pred odoslaním automaticky zamaskuje e-maily, telefóny, IBAN aj rodné čísla.",
+            "tip": "Zapnite Štít PII v ponuke ＋ pri posielaní citlivých faktúr či osobných textov.",
+        },
+        {
+            "icon": "🌐",
+            "cat": "5 · Aktuálne dáta",
+            "title": "Webové vyhľadávanie & URL linky",
+            "desc": "Aktivujte Webové vyhľadávanie v bočnom paneli alebo vložte odkaz na web či YouTube video priamo do správy. Vesper načíta obsah a uvedie klikateľné zdroje.",
+            "tip": "Stačí prilepiť verejnú URL adresu článku k otázke — Vesper ho prečíta za vás.",
+        },
+        {
+            "icon": "⚖️",
+            "cat": "6 · Porovnanie",
+            "title": "A/B Duel dvoch modelov",
+            "desc": "Zapnite režim A/B a pošlite jeden prompt dvom rôznym modelom alebo persónam súčasne. Výsledky uvidíte vedľa seba a jedným klikom vyberiete víťaza.",
+            "tip": "Ideálne pri náročnom programovaní, prekladoch alebo porovnaní štýlu dvoch textov.",
+        },
+        {
+            "icon": "⚡",
+            "cat": "7 · Rýchlosť",
+            "title": "Prompt Optimizer & /Príkazy",
+            "desc": "Rozviňte krátku myšlienku na detailný prompt cez Prompt Optimizer, alebo používajte skratky /kod, /ui, /analyza, /video či vlastné /balíčky.",
+            "tip": "Napíšte pred text skratku /zhrn3 a dostanete bleskové zhrnutie v 3 presných bodoch.",
+        },
+        {
+            "icon": "📎",
+            "cat": "8 · Súbory",
+            "title": "Viacero príloh: PDF, DOCX, ZIP, kód",
+            "desc": "Nahrajte naraz viacero dokumentov, obrázkov, Excel/CSV tabuliek, zdrojových kódov alebo .zip archívov cez tlačidlo ＋ alebo bočný panel.",
+            "tip": "Nahranú CSV tabuľku vie Vesper okamžite premeniť na prehľadný graf priamo v odpovedi.",
+        },
+        {
+            "icon": "🎨",
+            "cat": "9 · Grafika",
+            "title": "Generovanie a úprava obrázkov",
+            "desc": "Vytvárajte obrázky, ilustrácie a koncepty priamo v chate alebo priložte fotku a napíšte, čo na nej treba upraviť.",
+            "tip": "Zapnite Režim obrázkov v menu ＋ alebo využite AI Fotolaboratórium v Knižnici promptov.",
+        },
+        {
+            "icon": "🎥",
+            "cat": "10 · Video",
+            "title": "AI Video Štúdio (/video)",
+            "desc": "Vytvárajte videá cez Gemini Omni / Veo alebo plynulé 60fps HTML5 animované scény s možnosťou stiahnutia do .webm videa zadarmo v prehliadači.",
+            "tip": "Napíšte v chate /video a opíšte scénu, pohyb kamery a náladu, alebo otvorte Knižnicu promptov.",
+        },
+        {
+            "icon": "🖥️",
+            "cat": "11 · Artefakty",
+            "title": "Štúdio Artefaktov & HTML/ZIP Export",
+            "desc": "Vygenerované weby, SVG grafiky, diagramy a kód sa zobrazia v pravom paneli so živým náhľadom a exportom do .html alebo kompletného .zip projektu.",
+            "tip": "Kliknutím na tlačidlo Štúdio v hornej lište kedykoľvek otvoríte alebo skryjete bočný náhľad.",
+        },
+        {
+            "icon": "🎙️",
+            "cat": "12 · Hlas",
+            "title": "Vesper Live & Diktovanie hlasom",
+            "desc": "Hovorte s AI naživo cez hlasovú sféru Vesper Live, diktujte správy mikrofónom alebo si dajte akúkoľvek odpoveď prečítať nahlas.",
+            "tip": "Tlačidlo 🎙 Live hneď v chatovacom poli otvorí plnohodnotný hlasový rozhovor.",
+        },
+        {
+            "icon": "🎧",
+            "cat": "13 · Audio",
+            "title": "Podcast Štúdio & Dabing",
+            "desc": "V Knižnici promptov premeníte akýkoľvek článok či poznámky na pútavý dvojhlasný podcastový dialóg alebo profesionálny dabing skript s audiom.",
+            "tip": "Skvelé na rýchle zopakovanie učiva alebo spracovanie dlhých reportov do uší.",
+        },
+        {
+            "icon": "📊",
+            "cat": "14 · Práca",
+            "title": "Prezentácie (.pptx) & BI Analytik",
+            "desc": "Získajte hotovú PowerPoint prezentáciu na stiahnutie na ľubovoľnú tému alebo nahrajte dáta do BI analytika pre automatické trendy a grafy.",
+            "tip": "Celý rozhovor aj tabuľky môžete kedykoľvek exportovať do .pdf, .docx, .xlsx alebo .html.",
+        },
+        {
+            "icon": "🧾",
+            "cat": "15 · Financie",
+            "title": "Bločky → Excel & Dane 2026",
+            "desc": "Odfoťte pokladničný blok na automatické vytiahnutie položiek a súm do Excel tabuľky, alebo využite mzdovú a daňovú kalkulačku v Knižnici promptov.",
+            "tip": "Vhodné na mesačné vyúčtovanie výdavkov bez ručného prepisovania súm.",
+        },
+        {
+            "icon": "🛡️",
+            "cat": "16 · Bezpečnosť",
+            "title": "Anti-Scam Detektor & Audit zmlúv",
+            "desc": "Skontrolujte podozrivú SMS, e-mail alebo pracovnú ponuku na znaky podvodu, alebo nahrajte zmluvu na odhalenie skrytých pokút a rizík.",
+            "tip": "Pred podpísaním nájomnej zmluvy či kliknutím na platobný link ju najprv nechajte preveriť Vesperom.",
+        },
+        {
+            "icon": "🎓",
+            "cat": "17 · Vzdelávanie",
+            "title": "Jazykový simulátor & Kartičky",
+            "desc": "Precvičujte cudzí jazyk v realistických scenároch s okamžitými opravami, tvorte študijné kartičky alebo analyzujte zdroje v akademickom výskume.",
+            "tip": "Vyskúšajte rolovú hru na letisku, pracovný pohovor alebo kaviareň v 6 svetových jazykoch.",
+        },
+        {
+            "icon": "🎮",
+            "cat": "18 · Fokus & Tvorba",
+            "title": "Mini-Hry, Moodboard & To-Do Checklist",
+            "desc": "Vytvorte si hrateľnú HTML5 mini-hru jedným klikom, dizajnový moodboard s farbami alebo si pod chatom organizujte úlohy s Pomodoro časovačom.",
+            "tip": "Každé vlákno má vlastný ✅ zoznam úloh a 25-minútový sústredený Pomodoro časovač.",
+        },
+        {
+            "icon": "🧠",
+            "cat": "19 · Pamäť",
+            "title": "Projektová pamäť, Graf & Brand Kit",
+            "desc": "V sekcii Pamäť a dáta uložíte trvalé inštrukcie pre AI, nastavíte firemné farby v Brand Kite a preskúmate interaktívny Znalostný graf prepojení.",
+            "tip": "Zapnutý Brand Kit automaticky ovplyvní paletu farieb v generovaných weboch aj prezentáciách.",
+        },
+        {
+            "icon": "❓",
+            "cat": "20 · Podpora",
+            "title": "Get Help, Spätná väzba & Zálohy",
+            "desc": "Vpravo hore máte rýchlu pomoc (Get Help) s riešením častých situácií a tlačidlo Spätná väzba. V Pamäť a dáta si stiahnete plnú zálohu do .json.",
+            "tip": "Tento sprievodca je vždy po ruke v hornom menu Get Help alebo v časti Pamäť a dáta!",
+        },
+    ]
+
+    cs_cards: List[Dict[str, str]] = [
+        {
+            "icon": "👋",
+            "cat": "1 · Základ",
+            "title": "Vítejte ve Vesperu",
+            "desc": "Vesper je váš jednotný AI pracovní prostor poháněný modely Gemini. Automaticky rozpozná jazyk zprávy (11+ jazyků) a přizpůsobí celé rozhraní i odpovědi.",
+            "tip": "Napište první zprávu česky, slovensky nebo anglicky a rozhraní se plynule přizpůsobí.",
+        },
+        {
+            "icon": "🗂️",
+            "cat": "2 · Organizace",
+            "title": "Vlákna, připínání a složky",
+            "desc": "V levém bočním panelu vytvoříte nová vlákna, připnete důležité konverzace hvězdičkou ★ a roztřídíte je do složek s vyhledáváním.",
+            "tip": "V sekci Paměť a data si vytvoříte vlastní projektové složky se specifickými pravidly.",
+        },
+        {
+            "icon": "🎭",
+            "cat": "3 · Odborníci",
+            "title": "AI Persóny na míru",
+            "desc": "Přepínejte mezi Univerzální AI, Architektem kódu, Spisovatelem, Analytikem nebo Hloubkovým myslitelem — případně si vytvořte vlastní persóny.",
+            "tip": "V nabídce přímo v chatovacím poli změníte persónu pro další odpověď.",
+        },
+        {
+            "icon": "🕵️",
+            "cat": "4 · Soukromí",
+            "title": "Inkognito režim & PII štít",
+            "desc": "Inkognito vlákno se nikdy neukládá do databáze. Štít PII před odesláním automaticky zamaskuje e-maily, telefony, IBAN i rodná čísla.",
+            "tip": "Zapněte Štít PII v menu ＋ při práci s citlivými fakturami nebo osobními údaji.",
+        },
+        {
+            "icon": "🌐",
+            "cat": "5 · Aktuální data",
+            "title": "Webové vyhledávání & URL odkazy",
+            "desc": "Aktivujte Webové vyhledávání nebo vložte odkaz na článek či YouTube video přímo do zprávy. Vesper obsah načte a přidá zdroje.",
+            "tip": "Stačí vložit veřejnou URL adresu k otázce — Vesper ji přečte za vás.",
+        },
+        {
+            "icon": "⚖️",
+            "cat": "6 · Porovnání",
+            "title": "A/B Duel dvou modelů",
+            "desc": "Zapněte režim A/B a pošlete jeden dotaz dvěma modelům nebo persónám současně. Výsledky uvidíte vedle sebe a vyberete vítěze.",
+            "tip": "Skvělé při náročném programování, překladech nebo porovnání stylu dvou textů.",
+        },
+        {
+            "icon": "⚡",
+            "cat": "7 · Rychlost",
+            "title": "Prompt Optimizer & /Příkazy",
+            "desc": "Rozviňte krátkou poznámku na detailní prompt přes Prompt Optimizer nebo používejte zkratky /kod, /ui, /analyza, /video a vlastní /balíčky.",
+            "tip": "Napište před text zkratku /zhrn3 a získáte okamžité shrnutí ve 3 bodech.",
+        },
+        {
+            "icon": "📎",
+            "cat": "8 · Soubory",
+            "title": "Více příloh: PDF, DOCX, ZIP, kód",
+            "desc": "Nahrajte najednou více dokumentů, obrázků, Excel/CSV tabulek, kódů nebo .zip archivů přes tlačítko ＋ nebo boční panel.",
+            "tip": "Nahranou CSV tabulku umí Vesper hned proměnit v přehledný graf.",
+        },
+        {
+            "icon": "🎨",
+            "cat": "9 · Grafika",
+            "title": "Tvorba a úprava obrázků",
+            "desc": "Vytvářejte ilustrace a vizuály přímo v chatu nebo přiložte fotku a popište, jak ji upravit.",
+            "tip": "Zapněte Režim obrázků v menu ＋ nebo využijte AI Fotolaboratoř v Knihovně promptů.",
+        },
+        {
+            "icon": "🎥",
+            "cat": "10 · Video",
+            "title": "AI Video Studio (/video)",
+            "desc": "Vytvářejte videa přes Gemini Omni / Veo nebo plynulé 60fps HTML5 animované scény s exportem do .webm zdarma v prohlížeči.",
+            "tip": "Napište v chatu /video a popište scénu, kameru a atmosféru.",
+        },
+        {
+            "icon": "🖥️",
+            "cat": "11 · Artefakty",
+            "title": "Studio Artefaktů & HTML/ZIP Export",
+            "desc": "Vygenerované weby, SVG grafiky a kód se otevřou v pravém panelu se živým náhledem a stažením do .html nebo .zip projektu.",
+            "tip": "Kliknutím na Studio v horní liště kdykoli otevřete nebo skryjete boční náhled.",
+        },
+        {
+            "icon": "🎙️",
+            "cat": "12 · Hlas",
+            "title": "Vesper Live & Diktování hlasem",
+            "desc": "Mluvte s AI živě přes hlasovou sféru Vesper Live, diktujte zprávy mikrofonem nebo si nechte odpověď přečíst nahlas.",
+            "tip": "Tlačítko 🎙 Live v chatovacím poli vás okamžitě přepne do hlasového režimu.",
+        },
+        {
+            "icon": "🎧",
+            "cat": "13 · Audio",
+            "title": "Podcast Studio & Dabing",
+            "desc": "V Knihovně promptů proměníte článek nebo poznámky ve dvouhlasý podcastový dialog či voiceover skript s audiem.",
+            "tip": "Ideální na rychlé zopakování látky nebo poslech dlouhých souhrnů.",
+        },
+        {
+            "icon": "📊",
+            "cat": "14 · Práce",
+            "title": "Prezentace (.pptx) & BI Analytik",
+            "desc": "Získejte hotovou PowerPoint prezentaci ke stažení nebo nahrajte tabulky do BI analytika pro automatické trendy a grafy.",
+            "tip": "Celou konverzaci snadno exportujete do .pdf, .docx, .xlsx nebo .html.",
+        },
+        {
+            "icon": "🧾",
+            "cat": "15 · Finance",
+            "title": "Účtenky → Excel & Daně 2026",
+            "desc": "Vyfoťte účtenku pro automatický převod položek do Excelu nebo využijte mzdového a daňového asistenta v Knihovně promptů.",
+            "tip": "Skvělé pro měsíční vyúčtování výdajů bez ručního přepisování.",
+        },
+        {
+            "icon": "🛡️",
+            "cat": "16 · Bezpečnost",
+            "title": "Anti-Scam Detektor & Audit smluv",
+            "desc": "Prověřte podezřelou SMS či e-mail proti phishingu, nebo nahrajte smlouvu ke kontrole skrytých pokut a rizik.",
+            "tip": "Než kliknete na neznámou výzvu k platbě, nechte ji ověřit Vesperem.",
+        },
+        {
+            "icon": "🎓",
+            "cat": "17 · Vzdělávání",
+            "title": "Jazykový simulátor & Kartičky",
+            "desc": "Procvičujte cizí jazyk v reálných rolových dialozích s opravami, tvořte kartičky nebo pracujte s akademickou literaturou.",
+            "tip": "Vyzkoušejte scénář letiště, pohovor nebo restauraci v 6 jazycích.",
+        },
+        {
+            "icon": "🎮",
+            "cat": "18 · Fokus & Tvorba",
+            "title": "Mini-Hry, Moodboard & Úkoly",
+            "desc": "Vytvořte hratelnou HTML5 mini-hru jedním klikem, designový moodboard nebo sledujte úkoly pod chatem s Pomodoro časovačem.",
+            "tip": "Každé vlákno má vlastní ✅ seznam úkolů a 25minutový Pomodoro časovač.",
+        },
+        {
+            "icon": "🧠",
+            "cat": "19 · Paměť",
+            "title": "Projektová paměť, Graf & Brand Kit",
+            "desc": "V Paměť a data uložíte trvalá pravidla pro AI, nastavíte firemní Brand Kit a prozkoumáte interaktivní Znalostní graf.",
+            "tip": "Zapnutý Brand Kit automaticky sladí barvy generovaných webů i prezentací.",
+        },
+        {
+            "icon": "❓",
+            "cat": "20 · Podpora",
+            "title": "Get Help, Zpětná vazba & Zálohy",
+            "desc": "Vpravo nahoře najdete nápovědu (Get Help) a formulář Zpětné vazby. V Paměť a data si stáhnete kompletní .json zálohu.",
+            "tip": "Tento průvodce můžete kdykoli znovu spustit z Get Help nebo Paměť a data!",
+        },
+    ]
+
+    en_cards: List[Dict[str, str]] = [
+        {
+            "icon": "👋",
+            "cat": "1 · Basics",
+            "title": "Welcome to Vesper",
+            "desc": "Vesper is your unified AI workspace powered by Gemini. It automatically detects the language of your message (11+ languages) and adapts both the UI and replies.",
+            "tip": "Send your first message in any language — Vesper switches smoothly on the fly.",
+        },
+        {
+            "icon": "🗂️",
+            "cat": "2 · Organization",
+            "title": "Threads, Pinning & Folders",
+            "desc": "Create conversations in the left sidebar, pin important threads with ★, search across history, and organize work into folders.",
+            "tip": "Create custom project folders with dedicated system instructions inside Memory & Data.",
+        },
+        {
+            "icon": "🎭",
+            "cat": "3 · Specialists",
+            "title": "Custom AI Personas",
+            "desc": "Switch between General AI, Code Architect, Writer, Analyst, and Deep Thinker — or build your own specialized personas.",
+            "tip": "Use the persona selector right inside the chat bar to switch roles for the next reply.",
+        },
+        {
+            "icon": "🕵️",
+            "cat": "4 · Privacy",
+            "title": "Incognito Mode & PII Shield",
+            "desc": "Incognito threads are never written to the local database. The PII Shield automatically masks emails, phone numbers, IBANs, and IDs before sending.",
+            "tip": "Enable PII Shield under the ＋ menu whenever working with sensitive invoices or client records.",
+        },
+        {
+            "icon": "🌐",
+            "cat": "5 · Live Research",
+            "title": "Web Search & URL / YouTube Links",
+            "desc": "Toggle Web Search in the sidebar or paste article and YouTube links directly into your message. Vesper reads them and cites clickable sources.",
+            "tip": "Paste a public URL next to your question — no manual copy-pasting needed.",
+        },
+        {
+            "icon": "⚖️",
+            "cat": "6 · Compare",
+            "title": "A/B Dual-Model Duel",
+            "desc": "Turn on A/B mode to run two models or personas side-by-side on the same prompt, then pick the winning answer with one click.",
+            "tip": "Great for comparing code quality, translations, or tone across models.",
+        },
+        {
+            "icon": "⚡",
+            "cat": "7 · Speed",
+            "title": "Prompt Optimizer & /Commands",
+            "desc": "Expand rough notes into structured prompts with Prompt Optimizer, or use shortcuts like /code, /ui, /analyze, /video, and custom /packs.",
+            "tip": "Prefix any long text with /bug or a custom slash command for instant structure.",
+        },
+        {
+            "icon": "📎",
+            "cat": "8 · Files",
+            "title": "Multi-File Upload: PDF, DOCX, ZIP, Code",
+            "desc": "Attach multiple PDFs, Word docs, spreadsheets, source code files, images, or .zip archives at once via ＋ or the sidebar.",
+            "tip": "Upload a CSV file and ask Vesper for an interactive chart right inside the chat.",
+        },
+        {
+            "icon": "🎨",
+            "cat": "9 · Visuals",
+            "title": "Image Generation & Editing",
+            "desc": "Create illustrations, icons, and concepts directly in chat, or attach a photo and describe the edits you want.",
+            "tip": "Toggle Image Mode in the ＋ menu or open AI Photo Lab in the Prompt Library.",
+        },
+        {
+            "icon": "🎥",
+            "cat": "10 · Video",
+            "title": "AI Video Studio (/video)",
+            "desc": "Generate videos via Gemini Omni / Veo or build smooth 60fps HTML5 animated scenes with free browser-side .webm video export.",
+            "tip": "Type /video followed by your scene description, camera motion, and mood.",
+        },
+        {
+            "icon": "🖥️",
+            "cat": "11 · Artifacts",
+            "title": "Artifact Studio & HTML/ZIP Export",
+            "desc": "Generated websites, SVG graphics, Mermaid diagrams, and code open in the right-hand Studio with live preview and .html or .zip download.",
+            "tip": "Click Studio in the top bar at any time to toggle the split-screen preview.",
+        },
+        {
+            "icon": "🎙️",
+            "cat": "12 · Voice",
+            "title": "Vesper Live & Voice Dictation",
+            "desc": "Talk naturally in real time via Vesper Live, dictate messages with your microphone, or listen to any reply read aloud.",
+            "tip": "Hit the 🎙 Live button right inside the input bar to enter the voice orb.",
+        },
+        {
+            "icon": "🎧",
+            "cat": "13 · Audio",
+            "title": "Podcast Studio & Voiceover",
+            "desc": "Turn articles or notes into a two-host podcast dialogue or studio voiceover script with playable audio in the Prompt Library.",
+            "tip": "Perfect for reviewing long reports or learning while commuting.",
+        },
+        {
+            "icon": "📊",
+            "cat": "14 · Productivity",
+            "title": "Slide Decks (.pptx) & BI Analyst",
+            "desc": "Generate downloadable PowerPoint presentations on any topic or upload business spreadsheets to the BI Analyst for instant charts.",
+            "tip": "Export any thread cleanly to .pdf, .docx, .xlsx, or offline HTML Snapshot.",
+        },
+        {
+            "icon": "🧾",
+            "cat": "15 · Finance",
+            "title": "Receipts → Excel & Tax Assistant",
+            "desc": "Snap a receipt photo to extract line items into Excel automatically, or calculate salary & tax scenarios in the Prompt Library.",
+            "tip": "Ideal for monthly expense tracking without manual data entry.",
+        },
+        {
+            "icon": "🛡️",
+            "cat": "16 · Security",
+            "title": "Anti-Scam Detector & Contract Audit",
+            "desc": "Check suspicious SMS messages, emails, or offers for phishing red flags, or audit contracts for hidden penalties and risks.",
+            "tip": "Always run unfamiliar payment links or rental clauses through Vesper first.",
+        },
+        {
+            "icon": "🎓",
+            "cat": "17 · Learning",
+            "title": "Language Simulator & Flashcards",
+            "desc": "Practice foreign languages in realistic roleplay scenarios with instant corrections, build study flashcards, or organize academic research.",
+            "tip": "Try airport check-in, job interview, or café roleplay in 6 world languages.",
+        },
+        {
+            "icon": "🎮",
+            "cat": "18 · Focus & Play",
+            "title": "Mini-Games, Moodboard & To-Do Checklist",
+            "desc": "Build playable HTML5 mini-games in one click, curate design moodboards, and track thread tasks with a built-in Pomodoro timer.",
+            "tip": "Each thread includes its own ✅ To-Do checklist and a 25-minute focus timer.",
+        },
+        {
+            "icon": "🧠",
+            "cat": "19 · Memory",
+            "title": "Project Memory, Knowledge Graph & Brand Kit",
+            "desc": "Save persistent AI rules, configure your company Brand Kit colors, and explore your workspace via an interactive Knowledge Graph.",
+            "tip": "An active Brand Kit automatically styles generated websites and slide decks.",
+        },
+        {
+            "icon": "❓",
+            "cat": "20 · Support",
+            "title": "Get Help, Feedback & JSON Backups",
+            "desc": "Find quick troubleshooting steps in Get Help (top right), send Feedback anytime, and download full .json backups from Memory & Data.",
+            "tip": "You can replay this 20-card tour anytime from Get Help or Memory & Data!",
+        },
+    ]
+
+    if locale == "sk":
+        return sk_cards
+    if locale == "cs":
+        return cs_cards
+    return en_cards
+
+
+def render_onboarding_tutorial(locale: str) -> None:
+    """Vykreslí interaktívny 20-kartový tutoriál pre nových používateľov s klikaním Ďalej/Späť."""
+    t = get_i18n(locale)
+    cards = get_tutorial_cards(locale)
+    total = len(cards)
+    if total == 0:
+        return
+
+    step = int(st.session_state.get("vesper_tutorial_step", 0))
+    step = max(0, min(total - 1, step))
+    st.session_state["vesper_tutorial_step"] = step
+    card = cards[step]
+    pct = int(round(((step + 1) / total) * 100))
+
+    dots_html_parts: List[str] = []
+    for i in range(total):
+        if i == step:
+            dots_html_parts.append(
+                "<span style='display:inline-block;width:16px;height:5px;border-radius:99px;background:#2DD4BF;margin:0 2px;'></span>"
+            )
+        elif i < step:
+            dots_html_parts.append(
+                "<span style='display:inline-block;width:5px;height:5px;border-radius:50%;background:rgba(45,212,191,0.55);margin:0 2px;'></span>"
+            )
+        else:
+            dots_html_parts.append(
+                "<span style='display:inline-block;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.18);margin:0 2px;'></span>"
+            )
+    dots_html = "".join(dots_html_parts)
+
+    _, tut_center, _ = st.columns([0.45, 4.1, 0.45])
+    with tut_center:
+        with st.container(border=True):
+            st.markdown(
+                f"""
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+                    <span style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#2DD4BF;">
+                        {html_lib.escape(t['tut_badge'])} · {html_lib.escape(card['cat'])}
+                    </span>
+                    <span class="font-mono" style="font-size:0.78rem;font-weight:600;color:#2DD4BF;">
+                        {step + 1} / {total}
+                    </span>
+                </div>
+                <div style="width:100%;height:4px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;margin-bottom:14px;">
+                    <div style="width:{pct}%;height:100%;background:linear-gradient(90deg,#0F766E,#2DD4BF);border-radius:99px;transition:width 0.2s ease;"></div>
+                </div>
+                <div style="display:flex;align-items:flex-start;gap:14px;">
+                    <div style="font-size:2.1rem;line-height:1.1;flex-shrink:0;margin-top:2px;">{card['icon']}</div>
+                    <div style="min-width:0;flex:1;">
+                        <div class="vesper-display" style="font-size:1.22rem;font-weight:700;color:var(--v-text);margin-bottom:6px;">
+                            {html_lib.escape(card['title'])}
+                        </div>
+                        <div style="font-size:0.92rem;line-height:1.58;color:var(--v-text-sec);">
+                            {html_lib.escape(card['desc'])}
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top:13px;padding:10px 13px;border-radius:10px;border:1px solid rgba(45,212,191,0.28);background:rgba(15,118,110,0.12);font-size:0.84rem;line-height:1.48;color:var(--v-text);">
+                    <strong style="color:#2DD4BF;">{html_lib.escape(t['tut_tip_lbl'])}:</strong> {html_lib.escape(card['tip'])}
+                </div>
+                <div style="text-align:center;margin:10px 0 6px 0;line-height:1;">
+                    {dots_html}
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
+            tc_prev, tc_skip, tc_next = st.columns([1.15, 1.0, 1.45])
+            with tc_prev:
+                if st.button(
+                    t["tut_prev"],
+                    disabled=(step <= 0),
+                    use_container_width=True,
+                    key="tut_btn_prev",
+                ):
+                    st.session_state["vesper_tutorial_step"] = max(0, step - 1)
+                    st.rerun()
+            with tc_skip:
+                if st.button(
+                    t["tut_skip"],
+                    use_container_width=True,
+                    key="tut_btn_skip",
+                ):
+                    st.session_state.vesper_prefs["tutorial_done"] = True
+                    st.session_state["vesper_tutorial_open"] = False
+                    st.session_state["vesper_tutorial_step"] = 0
+                    save_workspace_to_db()
+                    st.rerun()
+            with tc_next:
+                if step < total - 1:
+                    if st.button(
+                        t["tut_next"],
+                        type="primary",
+                        use_container_width=True,
+                        key="tut_btn_next",
+                    ):
+                        st.session_state["vesper_tutorial_step"] = min(total - 1, step + 1)
+                        st.rerun()
+                else:
+                    if st.button(
+                        t["tut_finish"],
+                        type="primary",
+                        use_container_width=True,
+                        key="tut_btn_finish",
+                    ):
+                        st.session_state.vesper_prefs["tutorial_done"] = True
+                        st.session_state["vesper_tutorial_open"] = False
+                        st.session_state["vesper_tutorial_step"] = 0
+                        save_workspace_to_db()
+                        st.rerun()
+
+
 def render_help_view(locale: str) -> None:
     """Pohľad Get Help s prípadmi riešenia problémov a preklikom na Spätnú väzbu."""
     t = get_i18n(locale)
     st.markdown(f"<h2 class='vesper-display'>{t['help_title']}</h2>", unsafe_allow_html=True)
     st.caption(t["help_desc"])
 
-    if st.button(t["help_go_fb"], type="primary", use_container_width=True, key="btn_help_to_fb_top"):
-        st.session_state.vesper_active_view = "feedback"
-        st.rerun()
+    h_top1, h_top2 = st.columns(2)
+    with h_top1:
+        if st.button(t["help_go_fb"], type="primary", use_container_width=True, key="btn_help_to_fb_top"):
+            st.session_state.vesper_active_view = "feedback"
+            st.rerun()
+    with h_top2:
+        if st.button(t["tut_open_btn"], use_container_width=True, key="btn_help_open_tutorial"):
+            st.session_state["vesper_tutorial_step"] = 0
+            st.session_state["vesper_tutorial_open"] = True
+            st.session_state.vesper_active_view = "chat"
+            st.rerun()
 
     st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
 
@@ -15533,8 +16187,13 @@ def main() -> None:
                         create_new_thread("general", locale=locale, incognito=False)
                     st.rerun()
 
+        tutorial_open = bool(st.session_state.get("vesper_tutorial_open", False))
+        if tutorial_open:
+            render_onboarding_tutorial(locale)
+
         if not messages:
-            st.markdown("<div style='height: 18vh;'></div>", unsafe_allow_html=True)
+            spacer_h = "3vh" if tutorial_open else "18vh"
+            st.markdown(f"<div style='height: {spacer_h};'></div>", unsafe_allow_html=True)
             st.markdown(
                 f"<h1 class='vesper-hero-title'>{t['welcome_title']}</h1>",
                 unsafe_allow_html=True,
