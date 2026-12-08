@@ -16663,6 +16663,9 @@ def main() -> None:
         if val:
             st.session_state["auto_prompt"] = val
             st.session_state["hero_prompt_input"] = ""
+            h_files = st.session_state.get("vesper_hero_file_uploader")
+            if h_files:
+                st.session_state["vesper_pending_hero_files"] = h_files
 
     hero_uploaded_file = None
     dictated_audio_clip = None
@@ -16687,11 +16690,16 @@ def main() -> None:
                         create_new_thread("general", locale=locale, incognito=False)
                     st.rerun()
 
+        has_pending_turn = bool(
+            str(st.session_state.get("auto_prompt") or "").strip()
+            or st.session_state.get("vesper_pending_workflow")
+            or st.session_state.get("vesper_pending_briefing")
+        )
         tutorial_open = bool(st.session_state.get("vesper_tutorial_open", False))
-        if tutorial_open:
+        if tutorial_open and not has_pending_turn:
             render_onboarding_tutorial(locale)
 
-        if not messages:
+        if not messages and not has_pending_turn:
             spacer_h = "3vh" if tutorial_open else "18vh"
             st.markdown(f"<div style='height: {spacer_h};'></div>", unsafe_allow_html=True)
             st.markdown(
@@ -17586,8 +17594,13 @@ def main() -> None:
     forced_locale = st.session_state.pop("force_reply_locale", None)
     is_audit_turn = bool(st.session_state.pop("audit_next_turn", False))
     resend_media = st.session_state.pop("vesper_resend_media", None)
+    pending_hero_files = st.session_state.pop("vesper_pending_hero_files", None)
     raw_prompt = chat_val or auto_val
-    effective_uploaded_file = (hero_uploaded_file if hero_uploaded_file else None) or (uploaded_file if uploaded_file else None)
+    effective_uploaded_file = (
+        (hero_uploaded_file if hero_uploaded_file else None)
+        or (pending_hero_files if pending_hero_files else None)
+        or (uploaded_file if uploaded_file else None)
+    )
 
     if raw_prompt:
         available_keys = get_all_gemini_api_keys()
