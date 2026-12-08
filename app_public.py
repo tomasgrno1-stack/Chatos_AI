@@ -46,6 +46,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+import uuid
 import wave
 import zipfile
 from datetime import date, datetime, timedelta
@@ -1126,6 +1127,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Dokončiť a začať",
         "tut_skip": "Preskočiť",
         "tut_tip_lbl": "💡 Tip na vyskúšanie",
+        "bv_title": "💻 Lokálne ukladanie v prehliadači (Windows disk)",
+        "bv_desc": "Automaticky ukladá všetky rozhovory, pamäť a nastavenia priamo do IndexedDB + localStorage vo vašom prehliadači na disku. Ak sa cloud reštartuje, história sa sama obnoví.",
+        "bv_toggle": "Automaticky ukladať do prehliadača (IndexedDB)",
+        "bv_pull_btn": "🔄 Obnoviť z prehliadača",
+        "bv_push_btn": "💾 Zálohovať do prehliadača teraz",
+        "bv_clear_btn": "🧹 Vymazať dáta v prehliadači",
+        "bv_status_on": "Aktívne · Priestor '{ws}' sa priebežne ukladá do úložiska prehliadača na disku.",
+        "bv_status_off": "Pozastavené · Automatické ukladanie do prehliadača je vypnuté.",
+        "bv_restored_toast": "💾 Konverzácie boli automaticky obnovené z lokálneho úložiska prehliadača.",
     },
     "en": {
         "new_chat": "New thread",
@@ -1568,6 +1578,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Finish & Start",
         "tut_skip": "Skip Tour",
         "tut_tip_lbl": "💡 Try it out",
+        "bv_title": "💻 Browser Local Storage (Windows Disk)",
+        "bv_desc": "Automatically mirrors your threads, memory, and settings to IndexedDB + localStorage inside your browser on disk. Conversations auto-restore even after cloud restarts.",
+        "bv_toggle": "Auto-save conversations to browser (IndexedDB)",
+        "bv_pull_btn": "🔄 Restore from browser",
+        "bv_push_btn": "💾 Sync to browser now",
+        "bv_clear_btn": "🧹 Clear browser vault",
+        "bv_status_on": "Active · Workspace '{ws}' is continuously synced to your local browser disk storage.",
+        "bv_status_off": "Paused · Automatic browser storage sync is turned off.",
+        "bv_restored_toast": "💾 Conversations were automatically restored from your local browser storage.",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -2010,6 +2029,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Dokončit a začít",
         "tut_skip": "Přeskočit",
         "tut_tip_lbl": "💡 Tip na vyzkoušení",
+        "bv_title": "💻 Lokální ukládání v prohlížeči (Windows disk)",
+        "bv_desc": "Automaticky ukládá konverzace, paměť a nastavení přímo do IndexedDB + localStorage ve vašem prohlížeči na disku. Po restartu cloudu se historie sama obnoví.",
+        "bv_toggle": "Automaticky ukládat do prohlížeče (IndexedDB)",
+        "bv_pull_btn": "🔄 Obnovit z prohlížeče",
+        "bv_push_btn": "💾 Zálohovat do prohlížeče teď",
+        "bv_clear_btn": "🧹 Vymazat data v prohlížeči",
+        "bv_status_on": "Aktivní · Prostor '{ws}' se průběžně ukládá do úložiště prohlížeče na disku.",
+        "bv_status_off": "Pozastaveno · Automatické ukládání do prohlížeče je vypnuté.",
+        "bv_restored_toast": "💾 Konverzace byly automaticky obnoveny z lokálního úložiště prohlížeče.",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2452,6 +2480,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Fertig & Starten",
         "tut_skip": "Überspringen",
         "tut_tip_lbl": "💡 Tipp zum Ausprobieren",
+        "bv_title": "💻 Lokaler Browser-Speicher (Windows-Festplatte)",
+        "bv_desc": "Spiegelt Chats, Speicher und Einstellungen automatisch in IndexedDB + localStorage auf Ihrer Festplatte. Nach einem Server-Neustart werden Verläufe automatisch wiederhergestellt.",
+        "bv_toggle": "Chats automatisch im Browser speichern (IndexedDB)",
+        "bv_pull_btn": "🔄 Aus Browser wiederherstellen",
+        "bv_push_btn": "💾 Jetzt im Browser sichern",
+        "bv_clear_btn": "🧹 Browser-Speicher leeren",
+        "bv_status_on": "Aktiv · Bereich '{ws}' wird laufend lokal im Browser gespeichert.",
+        "bv_status_off": "Pausiert · Automatische Browser-Speicherung ist deaktiviert.",
+        "bv_restored_toast": "💾 Unterhaltungen wurden automatisch aus Ihrem Browser-Speicher wiederhergestellt.",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -2894,6 +2931,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Finalizar y empezar",
         "tut_skip": "Saltar",
         "tut_tip_lbl": "💡 Consejo práctico",
+        "bv_title": "💻 Almacenamiento local del navegador (Disco Windows)",
+        "bv_desc": "Guarda automáticamente hilos, memoria y ajustes en IndexedDB + localStorage en tu disco. Se restauran solos tras reiniciar el servidor.",
+        "bv_toggle": "Guardar chats automáticamente en el navegador (IndexedDB)",
+        "bv_pull_btn": "🔄 Restaurar del navegador",
+        "bv_push_btn": "💾 Sincronizar ahora",
+        "bv_clear_btn": "🧹 Borrar datos del navegador",
+        "bv_status_on": "Activo · El espacio '{ws}' se guarda continuamente en el navegador.",
+        "bv_status_off": "Pausado · La sincronización automática en el navegador está desactivada.",
+        "bv_restored_toast": "💾 Las conversaciones se restauraron automáticamente desde tu navegador.",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -3336,6 +3382,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Terminer",
         "tut_skip": "Passer",
         "tut_tip_lbl": "💡 Astuce à tester",
+        "bv_title": "💻 Stockage local du navigateur (Disque Windows)",
+        "bv_desc": "Enregistre automatiquement vos fils, mémoire et réglages dans IndexedDB + localStorage sur votre disque. Restauration auto après redémarrage du cloud.",
+        "bv_toggle": "Sauvegarder automatiquement dans le navigateur (IndexedDB)",
+        "bv_pull_btn": "🔄 Restaurer depuis le navigateur",
+        "bv_push_btn": "💾 Sauvegarder maintenant",
+        "bv_clear_btn": "🧹 Effacer le stockage navigateur",
+        "bv_status_on": "Actif · L'espace '{ws}' est synchronisé sur votre disque via le navigateur.",
+        "bv_status_off": "En pause · La sauvegarde automatique dans le navigateur est désactivée.",
+        "bv_restored_toast": "💾 Vos conversations ont été restaurées automatiquement depuis le navigateur.",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -3778,6 +3833,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Zakończ i zacznij",
         "tut_skip": "Pomiń",
         "tut_tip_lbl": "💡 Wskazówka",
+        "bv_title": "💻 Lokalny zapis w przeglądarce (Dysk Windows)",
+        "bv_desc": "Automatycznie zapisuje wątki, pamięć i ustawienia w IndexedDB + localStorage na Twoim dysku. Historia odtworzy się sama po restarcie serwera.",
+        "bv_toggle": "Automatycznie zapisuj czaty w przeglądarce (IndexedDB)",
+        "bv_pull_btn": "🔄 Przywróć z przeglądarki",
+        "bv_push_btn": "💾 Zapisz w przeglądarce teraz",
+        "bv_clear_btn": "🧹 Wyczyść dane w przeglądarce",
+        "bv_status_on": "Aktywne · Obszar '{ws}' jest stale zapisywany w pamięci przeglądarki.",
+        "bv_status_off": "Wstrzymane · Automatyczny zapis w przeglądarce jest wyłączony.",
+        "bv_restored_toast": "💾 Rozmowy zostały automatycznie przywrócone z pamięci przeglądarki.",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -4220,6 +4284,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Befejezés",
         "tut_skip": "Kihagyás",
         "tut_tip_lbl": "💡 Tipp kipróbálásra",
+        "bv_title": "💻 Helyi böngésző tárolás (Windows lemez)",
+        "bv_desc": "Automatikusan menti a szálakat, memóriát és beállításokat az IndexedDB + localStorage tárolóba a lemezen. Szerver-újraindítás után automatikusan visszaáll.",
+        "bv_toggle": "Beszélgetések automatikus mentése a böngészőbe (IndexedDB)",
+        "bv_pull_btn": "🔄 Visszaállítás böngészőből",
+        "bv_push_btn": "💾 Mentés a böngészőbe most",
+        "bv_clear_btn": "🧹 Böngésző tár törlése",
+        "bv_status_on": "Aktív · A(z) '{ws}' munkaterület folyamatosan mentésre kerül a böngészőbe.",
+        "bv_status_off": "Szüneteltetve · Az automatikus böngésző-mentés ki van kapcsolva.",
+        "bv_restored_toast": "💾 A beszélgetések automatikusan visszaálltak a böngésző tárolójából.",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -4662,6 +4735,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Fine e inizia",
         "tut_skip": "Salta",
         "tut_tip_lbl": "💡 Consiglio pratico",
+        "bv_title": "💻 Archiviazione locale browser (Disco Windows)",
+        "bv_desc": "Salva automaticamente chat, memoria e impostazioni in IndexedDB + localStorage sul tuo disco. Le conversazioni si ripristinano da sole dopo un riavvio.",
+        "bv_toggle": "Salva automaticamente le chat nel browser (IndexedDB)",
+        "bv_pull_btn": "🔄 Ripristina dal browser",
+        "bv_push_btn": "💾 Sincronizza ora nel browser",
+        "bv_clear_btn": "🧹 Svuota dati nel browser",
+        "bv_status_on": "Attivo · Lo spazio '{ws}' viene salvato continuamente nel browser su disco.",
+        "bv_status_off": "In pausa · La sincronizzazione automatica nel browser è disattivata.",
+        "bv_restored_toast": "💾 Le conversazioni sono state ripristinate automaticamente dal browser.",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -5104,6 +5186,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Завершити",
         "tut_skip": "Пропустити",
         "tut_tip_lbl": "💡 Порада",
+        "bv_title": "💻 Локальне збереження в браузері (Диск Windows)",
+        "bv_desc": "Автоматично зберігає чати, пам'ять і налаштування в IndexedDB + localStorage на вашому диску. Після перезапуску сервера історія відновлюється сама.",
+        "bv_toggle": "Автоматично зберігати чати в браузері (IndexedDB)",
+        "bv_pull_btn": "🔄 Відновити з браузера",
+        "bv_push_btn": "💾 Зберегти в браузер зараз",
+        "bv_clear_btn": "🧹 Очистити дані в браузері",
+        "bv_status_on": "Активно · Простір '{ws}' постійно зберігається на диск через браузер.",
+        "bv_status_off": "Призупинено · Автоматичне збереження в браузер вимкнено.",
+        "bv_restored_toast": "💾 Розмови автоматично відновлено з локального сховища браузера.",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -5546,6 +5637,15 @@ I18N: Dict[str, Dict[str, str]] = {
         "tut_finish": "✅ Завершить",
         "tut_skip": "Пропустить",
         "tut_tip_lbl": "💡 Совет",
+        "bv_title": "💻 Локальное хранение в браузере (Диск Windows)",
+        "bv_desc": "Автоматически сохраняет переписки, память и настройки в IndexedDB + localStorage на вашем диске. После перезапуска сервера история восстанавливается сама.",
+        "bv_toggle": "Автоматически сохранять переписки в браузере (IndexedDB)",
+        "bv_pull_btn": "🔄 Восстановить из браузера",
+        "bv_push_btn": "💾 Сохранить в браузер сейчас",
+        "bv_clear_btn": "🧹 Очистить данные в браузере",
+        "bv_status_on": "Активно · Пространство '{ws}' постоянно сохраняется на диск через браузер.",
+        "bv_status_off": "Приостановлено · Автосохранение в браузер отключено.",
+        "bv_restored_toast": "💾 Переписки автоматически восстановлены из локального хранилища браузера.",
     },
 }
 
@@ -6202,6 +6302,7 @@ def _default_prefs() -> Dict[str, Any]:
         "user_name": "",
         "user_role": "",
         "tutorial_done": False,
+        "browser_vault_sync": True,
     }
 
 
@@ -6411,6 +6512,21 @@ def init_workspace_state() -> None:
         st.session_state.vesper_tutorial_open = not bool(
             st.session_state.vesper_prefs.get("tutorial_done", False)
         )
+
+    if "vesper_boot_token" not in st.session_state:
+        st.session_state.vesper_boot_token = str(uuid.uuid4())[:10]
+
+    if "vesper_browser_pull_done" not in st.session_state:
+        st.session_state.vesper_browser_pull_done = False
+
+    if "vesper_browser_pending_clear" not in st.session_state:
+        st.session_state.vesper_browser_pending_clear = False
+
+    if "vesper_browser_manual_pull" not in st.session_state:
+        st.session_state.vesper_browser_manual_pull = False
+
+    if "vesper_browser_force_push" not in st.session_state:
+        st.session_state.vesper_browser_force_push = False
 
 
 init_workspace_state()
@@ -6671,6 +6787,21 @@ def inject_vesper_theme_css(theme: str) -> None:
             width: auto !important;
             font-size: 0.73rem !important;
             white-space: nowrap !important;
+        }}
+
+        /* Neviditeľný most pre automatickú synchronizáciu s IndexedDB prehliadača */
+        div[data-testid="stVerticalBlock"]:has(> div .vesper-idb-bridge-hook),
+        div[data-testid="stContainer"]:has(.vesper-idb-bridge-hook) {{
+            position: fixed !important;
+            left: -99999px !important;
+            top: 0 !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
         }}
 
         .stButton > button:hover {{
@@ -8382,33 +8513,43 @@ def transcribe_voice_dictation(api_keys: List[str], audio_bytes: bytes) -> str:
     return ""
 
 
-def build_workspace_backup_json() -> str:
-    """Exportuje vlákna, pamäť, vlastné priečinky aj nastavenia."""
+def _build_workspace_backup_dict(include_exported_at: bool = True) -> Dict[str, Any]:
+    """Vytvorí serializovateľný slovník pracovného priestoru (bez veľkých binárnych súborov)."""
     serializable_threads: Dict[str, Any] = {}
     for tid, tdata in st.session_state.vesper_threads.items():
         if not isinstance(tdata, dict) or tdata.get("incognito"):
             continue
         clean_msgs = []
         for m in tdata.get("messages", []):
-            clean_msgs.append(
-                {
-                    "id": m.get("id"),
-                    "role": m.get("role"),
-                    "content": m.get("content", ""),
-                    "timestamp": m.get("timestamp", time.time()),
-                    "persona": m.get("persona", "general"),
-                    "sources": m.get("sources", []),
-                    "file_name": m.get("file_name"),
-                }
-            )
+            if not isinstance(m, dict):
+                continue
+            item = {
+                "id": m.get("id"),
+                "role": m.get("role"),
+                "content": m.get("content", ""),
+                "timestamp": m.get("timestamp", time.time()),
+                "persona": m.get("persona", "general"),
+                "sources": m.get("sources", []),
+                "file_name": m.get("file_name"),
+            }
+            if m.get("used_model"):
+                item["used_model"] = m.get("used_model")
+            if isinstance(m.get("latency_sec"), (int, float)):
+                item["latency_sec"] = m.get("latency_sec")
+            if m.get("ab_candidates"):
+                item["ab_candidates"] = m.get("ab_candidates")
+            clean_msgs.append(item)
         serializable_threads[tid] = {
             **tdata,
             "messages": clean_msgs,
         }
 
-    payload = {
+    active_t = st.session_state.get("vesper_active_thread", "thread_welcome")
+    if active_t not in serializable_threads:
+        active_t = next(iter(serializable_threads.keys()), "thread_welcome")
+
+    doc: Dict[str, Any] = {
         "vesper_backup_version": 1,
-        "exported_at": datetime.now().isoformat(),
         "prefs": st.session_state.vesper_prefs,
         "knowledge": st.session_state.vesper_knowledge,
         "custom_folders": st.session_state.get("vesper_custom_folders", {}),
@@ -8423,20 +8564,72 @@ def build_workspace_backup_json() -> str:
         "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
         "briefing_items": st.session_state.get("vesper_briefing_items", []),
         "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
+        "dynamic_i18n": st.session_state.get("vesper_dynamic_i18n", {}),
+        "active_thread": active_t,
         "threads": serializable_threads,
     }
-    return json.dumps(payload, ensure_ascii=False, indent=2)
+    if include_exported_at:
+        doc["exported_at"] = datetime.now().isoformat()
+    return doc
+
+
+def build_workspace_backup_json() -> str:
+    """Exportuje vlákna, pamäť, vlastné priečinky aj nastavenia."""
+    return json.dumps(_build_workspace_backup_dict(include_exported_at=True), ensure_ascii=False, indent=2)
+
+
+def build_browser_vault_json() -> str:
+    """Kompaktný deterministický JSON payload pre automatické ukladanie do IndexedDB prehliadača."""
+    return json.dumps(_build_workspace_backup_dict(include_exported_at=False), ensure_ascii=False, separators=(",", ":"))
+
+
+def _workspace_has_persistent_content() -> bool:
+    """Zistí, či má aktuálny pracovný priestor reálne používateľské dáta na zálohu."""
+    threads = st.session_state.get("vesper_threads", {})
+    non_incog = [
+        th for th in threads.values()
+        if isinstance(th, dict) and not th.get("incognito")
+    ]
+    if len(non_incog) > 1:
+        return True
+    for th in non_incog:
+        if th.get("messages") or th.get("todos"):
+            return True
+    if any(
+        bool(st.session_state.get(k))
+        for k in (
+            "vesper_custom_folders",
+            "vesper_custom_workflows",
+            "vesper_custom_personas",
+            "vesper_bookmarks",
+            "vesper_web_watches",
+            "vesper_flashcards",
+            "vesper_pipelines",
+            "vesper_feedback_log",
+        )
+    ):
+        return True
+    kn = st.session_state.get("vesper_knowledge", [])
+    default_kn_ids = {"kn_stack", "kn_clarity"}
+    if any(isinstance(item, dict) and item.get("id") not in default_kn_ids for item in kn):
+        return True
+    prefs = st.session_state.get("vesper_prefs", {})
+    if prefs.get("tutorial_done") or prefs.get("custom_instructions") or prefs.get("user_name"):
+        return True
+    return False
 
 
 def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
-    """Obnoví pracovný priestor z nahratého JSON súboru zálohy."""
+    """Obnoví pracovný priestor z nahratého JSON súboru zálohy alebo z prehliadača."""
     try:
         data = json.loads(raw_json)
         if not isinstance(data, dict) or "threads" not in data:
             return False, "Neplatný formát zálohy Vesper."
 
         if isinstance(data.get("prefs"), dict):
-            st.session_state.vesper_prefs.update(data["prefs"])
+            merged_p = _default_prefs()
+            merged_p.update(data["prefs"])
+            st.session_state.vesper_prefs = merged_p
         if isinstance(data.get("knowledge"), list):
             st.session_state.vesper_knowledge = data["knowledge"]
         if isinstance(data.get("custom_folders"), dict):
@@ -8463,14 +8656,285 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_briefing_items = data["briefing_items"]
         if isinstance(data.get("usage_log"), list):
             st.session_state.vesper_usage_log = data["usage_log"]
+        if isinstance(data.get("dynamic_i18n"), dict):
+            st.session_state["vesper_dynamic_i18n"] = data["dynamic_i18n"]
         if isinstance(data.get("threads"), dict) and data["threads"]:
             st.session_state.vesper_threads = data["threads"]
-            first_id = next(iter(data["threads"].keys()))
+            saved_active = data.get("active_thread")
+            first_id = saved_active if saved_active in data["threads"] else next(iter(data["threads"].keys()))
             st.session_state.vesper_active_thread = first_id
+            if any(isinstance(th, dict) and th.get("messages") for th in data["threads"].values()):
+                st.session_state.vesper_prefs["tutorial_done"] = True
+        st.session_state.vesper_tutorial_open = not bool(
+            st.session_state.vesper_prefs.get("tutorial_done", False)
+        )
         save_workspace_to_db()
         return True, "Pracovný priestor bol úspešne obnovený."
     except Exception as exc:
         return False, f"Chyba pri obnove zálohy: {exc}"
+
+
+def sync_browser_vault(locale: str) -> None:
+    """Automatická obojsmerná synchronizácia do IndexedDB + localStorage na disku prehliadača."""
+    t = get_i18n(locale)
+    if st.session_state.pop("vesper_browser_restored_banner", False):
+        if hasattr(st, "toast"):
+            st.toast(t["bv_restored_toast"])
+        else:
+            st.info(t["bv_restored_toast"])
+
+    ws_id = get_active_workspace_id()
+    prefs = st.session_state.get("vesper_prefs", {})
+    sync_enabled = bool(prefs.get("browser_vault_sync", True))
+    boot_token = str(st.session_state.get("vesper_boot_token") or "v1")
+    manual_pull = bool(st.session_state.get("vesper_browser_manual_pull", False))
+    pending_clear = bool(st.session_state.get("vesper_browser_pending_clear", False))
+
+    ws_js = json.dumps(ws_id)
+    boot_js = json.dumps(boot_token)
+    manual_js = "true" if manual_pull else "false"
+
+    # 1. Vymazanie z prehliadača na žiadosť používateľa
+    if pending_clear:
+        st.session_state["vesper_browser_pending_clear"] = False
+        st.session_state["vesper_browser_pull_done"] = True
+        st.session_state.pop("vesper_browser_last_pushed_hash", None)
+        clear_html = f"""<script>
+        (() => {{
+          const wsId = {ws_js};
+          const hostWin = (() => {{
+            try {{ if (window.parent && window.parent !== window && window.parent.localStorage) return window.parent; }} catch (e) {{}}
+            return window;
+          }})();
+          try {{ hostWin.localStorage.removeItem("vesper_ws_vault_" + wsId); }} catch (e) {{}}
+          try {{ hostWin.sessionStorage.removeItem("vesper_idb_pulled_" + wsId); }} catch (e) {{}}
+          try {{
+            const idb = hostWin.indexedDB || window.indexedDB;
+            if (idb) {{
+              const req = idb.open("VesperBrowserVault", 1);
+              req.onupgradeneeded = () => {{
+                const db = req.result;
+                if (!db.objectStoreNames.contains("workspaces")) db.createObjectStore("workspaces", {{ keyPath: "id" }});
+              }};
+              req.onsuccess = () => {{
+                try {{
+                  const tx = req.result.transaction("workspaces", "readwrite");
+                  tx.objectStore("workspaces").delete(wsId);
+                }} catch (e) {{}}
+              }};
+            }}
+          }} catch (e) {{}}
+        }})();
+        </script>"""
+        components.html(clear_html, height=0)
+        return
+
+    # 2. Automatická alebo ručná obnova z prehliadača (keď je server prázdny alebo používateľ klikol Obnoviť)
+    has_content = _workspace_has_persistent_content()
+    bridge_armed = bool(st.session_state.get("vesper_browser_bridge_armed", False))
+    should_pull = manual_pull or bridge_armed or (sync_enabled and not st.session_state.get("vesper_browser_pull_done", False) and not has_content)
+    if should_pull:
+        bridge_nonce = int(st.session_state.get("vesper_idb_bridge_nonce", 0))
+        with st.container():
+            st.markdown("<span class='vesper-idb-bridge-hook' style='display:none;'></span>", unsafe_allow_html=True)
+            bridge_val = st.text_area(
+                "__vesper_idb_bridge__",
+                value="",
+                key=f"vesper_idb_bridge_ta_{bridge_nonce}",
+                label_visibility="collapsed",
+            )
+            apply_clicked = st.button(
+                "__VESPER_IDB_APPLY__",
+                key=f"vesper_idb_apply_btn_{bridge_nonce}",
+            )
+
+        if apply_clicked and (bridge_val or "").strip():
+            ok_r, _ = restore_workspace_from_json(bridge_val.strip())
+            st.session_state["vesper_browser_pull_done"] = True
+            st.session_state["vesper_browser_manual_pull"] = False
+            st.session_state["vesper_browser_bridge_armed"] = False
+            st.session_state["vesper_idb_bridge_nonce"] = bridge_nonce + 1
+            if ok_r:
+                restored_compact = build_browser_vault_json()
+                st.session_state["vesper_browser_last_pushed_hash"] = hashlib.sha256(
+                    restored_compact.encode("utf-8")
+                ).hexdigest()[:16]
+                st.session_state["vesper_browser_restored_banner"] = True
+                st.rerun()
+
+        if manual_pull or not bridge_armed:
+            st.session_state["vesper_browser_manual_pull"] = False
+            st.session_state["vesper_browser_bridge_armed"] = True
+        else:
+            st.session_state["vesper_browser_bridge_armed"] = False
+            st.session_state["vesper_browser_pull_done"] = True
+            return
+
+        pull_html = f"""<script>
+        (() => {{
+          const wsId = {ws_js};
+          const bootTok = {boot_js};
+          const forceManual = {manual_js};
+          const hostWin = (() => {{
+            try {{ if (window.parent && window.parent !== window && window.parent.localStorage) return window.parent; }} catch (e) {{}}
+            return window;
+          }})();
+          const hostDoc = (() => {{
+            try {{ if (window.parent && window.parent !== window && window.parent.document) return window.parent.document; }} catch (e) {{}}
+            return document;
+          }})();
+          const guardKey = "vesper_idb_pulled_" + wsId;
+          try {{
+            if (!forceManual && hostWin.sessionStorage.getItem(guardKey) === bootTok) return;
+          }} catch (e) {{}}
+
+          const hasUsefulData = (raw) => {{
+            if (!raw || typeof raw !== "string" || raw.length < 30) return false;
+            try {{
+              const obj = JSON.parse(raw);
+              if (!obj || typeof obj !== "object" || !obj.threads) return false;
+              const ths = Object.values(obj.threads);
+              if (ths.length > 1) return true;
+              for (const th of ths) {{
+                if (th && Array.isArray(th.messages) && th.messages.length > 0) return true;
+                if (th && Array.isArray(th.todos) && th.todos.length > 0) return true;
+              }}
+              if ((obj.knowledge && obj.knowledge.length > 2) || (obj.bookmarks && obj.bookmarks.length > 0)) return true;
+              return false;
+            }} catch (e) {{
+              return false;
+            }}
+          }};
+
+          const pushToBridge = (rawJson) => {{
+            if (!hasUsefulData(rawJson)) return;
+            try {{ hostWin.sessionStorage.setItem(guardKey, bootTok); }} catch (e) {{}}
+            const findAndApply = (attempt) => {{
+              const ta = hostDoc.querySelector('textarea[aria-label="__vesper_idb_bridge__"]');
+              let btn = null;
+              const btns = hostDoc.querySelectorAll("button");
+              for (const b of btns) {{
+                if ((b.textContent || "").trim() === "__VESPER_IDB_APPLY__") {{
+                  btn = b;
+                  break;
+                }}
+              }}
+              if (!ta || !btn) {{
+                if (attempt < 15) setTimeout(() => findAndApply(attempt + 1), 120);
+                return;
+              }}
+              try {{
+                const proto = hostWin.HTMLTextAreaElement ? hostWin.HTMLTextAreaElement.prototype : window.HTMLTextAreaElement.prototype;
+                const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+                setter.call(ta, rawJson);
+                ta.dispatchEvent(new Event("input", {{ bubbles: true }}));
+                ta.dispatchEvent(new Event("change", {{ bubbles: true }}));
+                setTimeout(() => {{
+                  try {{ btn.click(); }} catch (e) {{}}
+                }}, 130);
+              }} catch (e) {{}}
+            }};
+            findAndApply(0);
+          }};
+
+          const tryLocalStorageFallback = () => {{
+            try {{
+              const lsVal = hostWin.localStorage.getItem("vesper_ws_vault_" + wsId);
+              if (lsVal) pushToBridge(lsVal);
+            }} catch (e) {{}}
+          }};
+
+          try {{
+            const idb = hostWin.indexedDB || window.indexedDB;
+            if (!idb) {{
+              tryLocalStorageFallback();
+              return;
+            }}
+            const req = idb.open("VesperBrowserVault", 1);
+            req.onupgradeneeded = () => {{
+              const db = req.result;
+              if (!db.objectStoreNames.contains("workspaces")) db.createObjectStore("workspaces", {{ keyPath: "id" }});
+            }};
+            req.onsuccess = () => {{
+              try {{
+                const tx = req.result.transaction("workspaces", "readonly");
+                const getReq = tx.objectStore("workspaces").get(wsId);
+                getReq.onsuccess = () => {{
+                  const rec = getReq.result;
+                  if (rec && rec.payload) {{
+                    pushToBridge(rec.payload);
+                  }} else {{
+                    tryLocalStorageFallback();
+                  }}
+                }};
+                getReq.onerror = () => tryLocalStorageFallback();
+              }} catch (e) {{
+                tryLocalStorageFallback();
+              }}
+            }};
+            req.onerror = () => tryLocalStorageFallback();
+          }} catch (e) {{
+            tryLocalStorageFallback();
+          }}
+        }})();
+        </script>"""
+        components.html(pull_html, height=0)
+        return
+
+    # 3. Automatické ukladanie pri zmene dát do IndexedDB + localStorage na Windows disku
+    force_push = bool(st.session_state.pop("vesper_browser_force_push", False))
+    if sync_enabled and (has_content or force_push):
+        vault_json = build_browser_vault_json()
+        cur_hash = hashlib.sha256(vault_json.encode("utf-8")).hexdigest()[:16]
+        if force_push or st.session_state.get("vesper_browser_last_pushed_hash") != cur_hash:
+            st.session_state["vesper_browser_last_pushed_hash"] = cur_hash
+            st.session_state["vesper_browser_pull_done"] = True
+            b64_payload = base64.b64encode(vault_json.encode("utf-8")).decode("ascii")
+            b64_js = json.dumps(b64_payload)
+            push_html = f"""<script>
+            (() => {{
+              const wsId = {ws_js};
+              const b64 = {b64_js};
+              const hostWin = (() => {{
+                try {{ if (window.parent && window.parent !== window && window.parent.localStorage) return window.parent; }} catch (e) {{}}
+                return window;
+              }})();
+              let rawJson = "";
+              try {{
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                rawJson = new TextDecoder("utf-8").decode(bytes);
+              }} catch (e) {{
+                return;
+              }}
+              if (!rawJson) return;
+              try {{
+                hostWin.localStorage.setItem("vesper_ws_vault_" + wsId, rawJson);
+              }} catch (e) {{}}
+              try {{
+                const idb = hostWin.indexedDB || window.indexedDB;
+                if (idb) {{
+                  const req = idb.open("VesperBrowserVault", 1);
+                  req.onupgradeneeded = () => {{
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains("workspaces")) db.createObjectStore("workspaces", {{ keyPath: "id" }});
+                  }};
+                  req.onsuccess = () => {{
+                    try {{
+                      const tx = req.result.transaction("workspaces", "readwrite");
+                      tx.objectStore("workspaces").put({{
+                        id: wsId,
+                        updatedAt: Date.now(),
+                        payload: rawJson,
+                      }});
+                    }} catch (e) {{}}
+                  }};
+                }}
+              }} catch (e) {{}}
+            }})();
+            </script>"""
+            components.html(push_html, height=0)
 
 
 # ==============================================================================
@@ -12091,7 +12555,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at", "vesper_tutorial_open", "vesper_tutorial_step"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at", "vesper_tutorial_open", "vesper_tutorial_step", "vesper_browser_pull_done", "vesper_browser_last_pushed_hash", "vesper_browser_bridge_armed", "vesper_browser_manual_pull", "vesper_browser_force_push"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -14731,12 +15195,43 @@ def render_memory_and_data_view(locale: str) -> None:
                 st.session_state.vesper_threads = _default_threads()
                 st.session_state.vesper_active_thread = "thread_welcome"
                 st.session_state.pop("vesper_last_saved_at", None)
+                st.session_state.pop("vesper_browser_last_pushed_hash", None)
+                st.session_state["vesper_browser_pending_clear"] = True
                 st.rerun()
         with mem_p2:
             if st.button(t["tut_open_btn"], use_container_width=True, key="btn_mem_open_tutorial"):
                 st.session_state["vesper_tutorial_step"] = 0
                 st.session_state["vesper_tutorial_open"] = True
                 st.session_state.vesper_active_view = "chat"
+                st.rerun()
+
+        st.markdown("---")
+        st.markdown(f"### {t['bv_title']}")
+        st.caption(t["bv_desc"])
+        old_bv = bool(prefs.get("browser_vault_sync", True))
+        new_bv = st.toggle(t["bv_toggle"], value=old_bv, key="toggle_browser_vault_sync")
+        prefs["browser_vault_sync"] = new_bv
+        if new_bv != old_bv:
+            save_workspace_to_db()
+            if new_bv:
+                st.session_state["vesper_browser_force_push"] = True
+            st.rerun()
+        st.caption((t["bv_status_on"] if new_bv else t["bv_status_off"]).format(ws=get_active_workspace_id()))
+        bv_c1, bv_c2, bv_c3 = st.columns(3)
+        with bv_c1:
+            if st.button(t["bv_push_btn"], use_container_width=True, key="btn_bv_push"):
+                st.session_state["vesper_browser_force_push"] = True
+                st.session_state.pop("vesper_browser_last_pushed_hash", None)
+                st.rerun()
+        with bv_c2:
+            if st.button(t["bv_pull_btn"], use_container_width=True, key="btn_bv_pull"):
+                st.session_state["vesper_browser_manual_pull"] = True
+                st.session_state["vesper_browser_pull_done"] = False
+                st.session_state["vesper_browser_bridge_armed"] = False
+                st.rerun()
+        with bv_c3:
+            if st.button(t["bv_clear_btn"], use_container_width=True, key="btn_bv_clear"):
+                st.session_state["vesper_browser_pending_clear"] = True
                 st.rerun()
 
         st.markdown("---")
@@ -16128,6 +16623,7 @@ def main() -> None:
     current_thread = threads[active_id]
 
     render_top_navigation(locale, current_thread)
+    sync_browser_vault(locale)
 
     active_view = st.session_state.vesper_active_view
     if active_view == "live":
