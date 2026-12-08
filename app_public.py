@@ -36,7 +36,9 @@ import inspect
 import io
 import ipaddress
 import json
+import math
 import os
+import random
 import re
 import socket
 import sqlite3
@@ -1136,6 +1138,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Aktívne · Priestor '{ws}' sa priebežne ukladá do úložiska prehliadača na disku.",
         "bv_status_off": "Pozastavené · Automatické ukladanie do prehliadača je vypnuté.",
         "bv_restored_toast": "💾 Konverzácie boli automaticky obnovené z lokálneho úložiska prehliadača.",
+        "pl_tab_clipsolve": "📸 Riešič (Ctrl+V)",
+        "pl_tab_factcheck": "🔍 Overovač faktov",
+        "pl_tab_cvstudio": "📄 CV & Motivačný list",
+        "pl_tab_fridge": "🍽️ Chladnička & Nákup",
+        "pl_tab_autohome": "🚗 Auto & Domácnosť",
+        "pl_tab_audiolab": "🎵 Zvuk & Focus Štúdio",
+        "pl_tab_qrstudio": "📱 QR & Vizitky",
+        "pl_tab_habits": "📅 Návyky & Bilancia",
+        "wf_win_title": "📁 Zrkadlenie do Windows priečinka (Chrome / Edge)",
+        "wf_win_desc": "Uloží všetky vlákna ako čitateľné .md súbory + plnú .json zálohu priamo do vybraného priečinka vo Windows (napr. Dokumenty\\Vesper).",
+        "diff_dl_html": "⬇️ Stiahnuť farebný Diff (.html)",
     },
     "en": {
         "new_chat": "New thread",
@@ -1587,6 +1600,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Active · Workspace '{ws}' is continuously synced to your local browser disk storage.",
         "bv_status_off": "Paused · Automatic browser storage sync is turned off.",
         "bv_restored_toast": "💾 Conversations were automatically restored from your local browser storage.",
+        "pl_tab_clipsolve": "📸 Clipboard Solver",
+        "pl_tab_factcheck": "🔍 Fact-Checker",
+        "pl_tab_cvstudio": "📄 CV & Cover Letter",
+        "pl_tab_fridge": "🍽️ Fridge & Groceries",
+        "pl_tab_autohome": "🚗 Auto & Home Fix",
+        "pl_tab_audiolab": "🎵 Audio & Focus Synth",
+        "pl_tab_qrstudio": "📱 QR & Cards (SVG)",
+        "pl_tab_habits": "📅 Habits & Review",
+        "wf_win_title": "📁 Mirror to Windows Folder (Chrome / Edge)",
+        "wf_win_desc": "Saves all threads as readable .md files plus a full .json backup directly into a chosen folder on your disk.",
+        "diff_dl_html": "⬇️ Download Color Diff (.html)",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -2038,6 +2062,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Aktivní · Prostor '{ws}' se průběžně ukládá do úložiště prohlížeče na disku.",
         "bv_status_off": "Pozastaveno · Automatické ukládání do prohlížeče je vypnuté.",
         "bv_restored_toast": "💾 Konverzace byly automaticky obnoveny z lokálního úložiště prohlížeče.",
+        "pl_tab_clipsolve": "📸 Řešič (Ctrl+V)",
+        "pl_tab_factcheck": "🔍 Ověřovač faktů",
+        "pl_tab_cvstudio": "📄 CV & Motivační dopis",
+        "pl_tab_fridge": "🍽️ Lednice & Nákup",
+        "pl_tab_autohome": "🚗 Auto & Domácnost",
+        "pl_tab_audiolab": "🎵 Zvuk & Focus Studio",
+        "pl_tab_qrstudio": "📱 QR & Vizitky",
+        "pl_tab_habits": "📅 Návyky & Bilance",
+        "wf_win_title": "📁 Zrcadlení do složky Windows (Chrome / Edge)",
+        "wf_win_desc": "Uloží všechna vlákna jako čitelné .md soubory + .json zálohu přímo do vybrané složky na vašem disku.",
+        "diff_dl_html": "⬇️ Stáhnout barevný Diff (.html)",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2489,6 +2524,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Aktiv · Bereich '{ws}' wird laufend lokal im Browser gespeichert.",
         "bv_status_off": "Pausiert · Automatische Browser-Speicherung ist deaktiviert.",
         "bv_restored_toast": "💾 Unterhaltungen wurden automatisch aus Ihrem Browser-Speicher wiederhergestellt.",
+        "pl_tab_clipsolve": "📸 Zwischenablage-Löser",
+        "pl_tab_factcheck": "🔍 Faktencheck",
+        "pl_tab_cvstudio": "📄 Lebenslauf-Studio",
+        "pl_tab_fridge": "🍽️ Kühlschrank & Einkauf",
+        "pl_tab_autohome": "🚗 Auto & Haus",
+        "pl_tab_audiolab": "🎵 Audio & Fokus-Synth",
+        "pl_tab_qrstudio": "📱 QR & Visitenkarten",
+        "pl_tab_habits": "📅 Gewohnheiten",
+        "wf_win_title": "📁 In lokalen Ordner spiegeln (Chrome / Edge)",
+        "wf_win_desc": "Speichert alle Chats als lesbare .md-Dateien und .json-Backup direkt in einen gewählten Ordner auf Ihrer Festplatte.",
+        "diff_dl_html": "⬇️ Farbigen Diff (.html) laden",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -2940,6 +2986,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Activo · El espacio '{ws}' se guarda continuamente en el navegador.",
         "bv_status_off": "Pausado · La sincronización automática en el navegador está desactivada.",
         "bv_restored_toast": "💾 Las conversaciones se restauraron automáticamente desde tu navegador.",
+        "pl_tab_clipsolve": "📸 Portapapeles",
+        "pl_tab_factcheck": "🔍 Verificador",
+        "pl_tab_cvstudio": "📄 CV y Carta",
+        "pl_tab_fridge": "🍽️ Nevera y Lista",
+        "pl_tab_autohome": "🚗 Auto y Hogar",
+        "pl_tab_audiolab": "🎵 Audio y Enfoque",
+        "pl_tab_qrstudio": "📱 QR y Tarjetas",
+        "pl_tab_habits": "📅 Hábitos",
+        "wf_win_title": "📁 Espejo a carpeta local (Chrome / Edge)",
+        "wf_win_desc": "Guarda todos los hilos como archivos .md legibles y copia .json directamente en una carpeta de tu disco.",
+        "diff_dl_html": "⬇️ Descargar Diff (.html)",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -3391,6 +3448,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Actif · L'espace '{ws}' est synchronisé sur votre disque via le navigateur.",
         "bv_status_off": "En pause · La sauvegarde automatique dans le navigateur est désactivée.",
         "bv_restored_toast": "💾 Vos conversations ont été restaurées automatiquement depuis le navigateur.",
+        "pl_tab_clipsolve": "📸 Presse-papiers",
+        "pl_tab_factcheck": "🔍 Vérificateur",
+        "pl_tab_cvstudio": "📄 CV & Lettre",
+        "pl_tab_fridge": "🍽️ Frigo & Courses",
+        "pl_tab_autohome": "🚗 Auto & Maison",
+        "pl_tab_audiolab": "🎵 Audio & Focus",
+        "pl_tab_qrstudio": "📱 QR & Cartes",
+        "pl_tab_habits": "📅 Habitudes",
+        "wf_win_title": "📁 Miroir vers dossier local (Chrome / Edge)",
+        "wf_win_desc": "Enregistre vos discussions en fichiers .md lisibles et sauvegarde .json dans un dossier de votre disque.",
+        "diff_dl_html": "⬇️ Télécharger Diff (.html)",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -3842,6 +3910,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Aktywne · Obszar '{ws}' jest stale zapisywany w pamięci przeglądarki.",
         "bv_status_off": "Wstrzymane · Automatyczny zapis w przeglądarce jest wyłączony.",
         "bv_restored_toast": "💾 Rozmowy zostały automatycznie przywrócone z pamięci przeglądarki.",
+        "pl_tab_clipsolve": "📸 Schowek (Ctrl+V)",
+        "pl_tab_factcheck": "🔍 Weryfikator faktów",
+        "pl_tab_cvstudio": "📄 CV i List",
+        "pl_tab_fridge": "🍽️ Lodówka i Zakupy",
+        "pl_tab_autohome": "🚗 Auto i Dom",
+        "pl_tab_audiolab": "🎵 Audio i Focus",
+        "pl_tab_qrstudio": "📱 QR i Wizytówki",
+        "pl_tab_habits": "📅 Nawyki",
+        "wf_win_title": "📁 Zapisz do folderu Windows (Chrome / Edge)",
+        "wf_win_desc": "Zapisuje wszystkie wątki jako czytelne pliki .md oraz kopię .json bezpośrednio w wybranym folderze na dysku.",
+        "diff_dl_html": "⬇️ Pobierz kolorowy Diff (.html)",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -4293,6 +4372,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Aktív · A(z) '{ws}' munkaterület folyamatosan mentésre kerül a böngészőbe.",
         "bv_status_off": "Szüneteltetve · Az automatikus böngésző-mentés ki van kapcsolva.",
         "bv_restored_toast": "💾 A beszélgetések automatikusan visszaálltak a böngésző tárolójából.",
+        "pl_tab_clipsolve": "📸 Vágólap-megoldó",
+        "pl_tab_factcheck": "🔍 Tényellenőrző",
+        "pl_tab_cvstudio": "📄 Önéletrajz Stúdió",
+        "pl_tab_fridge": "🍽️ Hűtő & Bevásárlás",
+        "pl_tab_autohome": "🚗 Autó & Otthon",
+        "pl_tab_audiolab": "🎵 Hang & Fókusz",
+        "pl_tab_qrstudio": "📱 QR & Névjegy",
+        "pl_tab_habits": "📅 Szokásnapló",
+        "wf_win_title": "📁 Mentés Windows mappába (Chrome / Edge)",
+        "wf_win_desc": "Minden szálat olvasható .md fájlként és .json mentésként közvetlenül a kiválasztott mappába ír a lemezen.",
+        "diff_dl_html": "⬇️ Színes Diff (.html) letöltése",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -4744,6 +4834,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Attivo · Lo spazio '{ws}' viene salvato continuamente nel browser su disco.",
         "bv_status_off": "In pausa · La sincronizzazione automatica nel browser è disattivata.",
         "bv_restored_toast": "💾 Le conversazioni sono state ripristinate automaticamente dal browser.",
+        "pl_tab_clipsolve": "📸 Appunti (Ctrl+V)",
+        "pl_tab_factcheck": "🔍 Fact-Checker",
+        "pl_tab_cvstudio": "📄 CV & Lettera",
+        "pl_tab_fridge": "🍽️ Frigo & Spesa",
+        "pl_tab_autohome": "🚗 Auto & Casa",
+        "pl_tab_audiolab": "🎵 Audio & Focus",
+        "pl_tab_qrstudio": "📱 QR & Biglietti",
+        "pl_tab_habits": "📅 Abitudini",
+        "wf_win_title": "📁 Specchio su cartella locale (Chrome / Edge)",
+        "wf_win_desc": "Salva tutte le chat in file .md leggibili e backup .json direttamente in una cartella sul tuo disco.",
+        "diff_dl_html": "⬇️ Scarica Diff (.html)",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -5195,6 +5296,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Активно · Простір '{ws}' постійно зберігається на диск через браузер.",
         "bv_status_off": "Призупинено · Автоматичне збереження в браузер вимкнено.",
         "bv_restored_toast": "💾 Розмови автоматично відновлено з локального сховища браузера.",
+        "pl_tab_clipsolve": "📸 Буфер (Ctrl+V)",
+        "pl_tab_factcheck": "🔍 Фактчек",
+        "pl_tab_cvstudio": "📄 Резюме і Лист",
+        "pl_tab_fridge": "🍽️ Холодильник",
+        "pl_tab_autohome": "🚗 Авто і Дім",
+        "pl_tab_audiolab": "🎵 Аудіо і Фокус",
+        "pl_tab_qrstudio": "📱 QR і Візитки",
+        "pl_tab_habits": "📅 Звички",
+        "wf_win_title": "📁 Зберегти в папку Windows (Chrome / Edge)",
+        "wf_win_desc": "Зберігає всі чати як файли .md та копію .json безпосередньо в обрану папку на вашому диску.",
+        "diff_dl_html": "⬇️ Завантажити Diff (.html)",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -5646,6 +5758,17 @@ I18N: Dict[str, Dict[str, str]] = {
         "bv_status_on": "Активно · Пространство '{ws}' постоянно сохраняется на диск через браузер.",
         "bv_status_off": "Приостановлено · Автосохранение в браузер отключено.",
         "bv_restored_toast": "💾 Переписки автоматически восстановлены из локального хранилища браузера.",
+        "pl_tab_clipsolve": "📸 Буфер (Ctrl+V)",
+        "pl_tab_factcheck": "🔍 Фактчекинг",
+        "pl_tab_cvstudio": "📄 Резюме и Письмо",
+        "pl_tab_fridge": "🍽️ Холодильник",
+        "pl_tab_autohome": "🚗 Авто и Дом",
+        "pl_tab_audiolab": "🎵 Аудио и Фокус",
+        "pl_tab_qrstudio": "📱 QR и Визитки",
+        "pl_tab_habits": "📅 Привычки",
+        "wf_win_title": "📁 Сохранить в папку Windows (Chrome / Edge)",
+        "wf_win_desc": "Сохраняет все чаты в читаемых файлах .md и .json-копии прямо в выбранную папку на вашем диске.",
+        "diff_dl_html": "⬇️ Скачать Diff (.html)",
     },
 }
 
@@ -6236,6 +6359,8 @@ def save_workspace_to_db(workspace_id: Optional[str] = None) -> bool:
             "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
             "briefing_items": st.session_state.get("vesper_briefing_items", []),
             "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
+            "habits": st.session_state.get("vesper_habits", [])[:80],
+            "habit_logs": st.session_state.get("vesper_habit_logs", {}),
             "threads": _serialize_threads_for_db(st.session_state.get("vesper_threads", {})),
             "active_thread": (
                 st.session_state.get("vesper_active_thread", "thread_welcome")
@@ -6398,6 +6523,10 @@ def init_workspace_state() -> None:
                 st.session_state["vesper_briefing_items"] = saved_doc["briefing_items"]
             if isinstance(saved_doc.get("usage_log"), list):
                 st.session_state["vesper_usage_log"] = saved_doc["usage_log"]
+            if isinstance(saved_doc.get("habits"), list):
+                st.session_state["vesper_habits"] = saved_doc["habits"]
+            if isinstance(saved_doc.get("habit_logs"), dict):
+                st.session_state["vesper_habit_logs"] = saved_doc["habit_logs"]
 
     if "vesper_prefs" not in st.session_state:
         st.session_state.vesper_prefs = _default_prefs()
@@ -6453,6 +6582,16 @@ def init_workspace_state() -> None:
 
     if "vesper_usage_log" not in st.session_state or not isinstance(st.session_state.vesper_usage_log, list):
         st.session_state.vesper_usage_log = []
+
+    if "vesper_habits" not in st.session_state or not isinstance(st.session_state.vesper_habits, list):
+        st.session_state.vesper_habits = [
+            {"id": "hb_water", "icon": "💧", "name": "Pitný režim (2L vody)", "target": 7},
+            {"id": "hb_focus", "icon": "🎯", "name": "Hlboká práca / Učenie (30 min)", "target": 5},
+            {"id": "hb_move", "icon": "🏃", "name": "Pohyb / Prechádzka", "target": 5},
+        ]
+
+    if "vesper_habit_logs" not in st.session_state or not isinstance(st.session_state.vesper_habit_logs, dict):
+        st.session_state.vesper_habit_logs = {}
 
     if "vesper_threads" not in st.session_state:
         st.session_state.vesper_threads = _default_threads()
@@ -6789,13 +6928,25 @@ def inject_vesper_theme_css(theme: str) -> None:
             white-space: nowrap !important;
         }}
 
-        /* Neviditeľný most pre automatickú synchronizáciu s IndexedDB prehliadača (iba samotné bridge elementy) */
+        /* Neviditeľný most pre automatickú synchronizáciu s IndexedDB, schránkou a Windows priečinkom (iba samotné bridge elementy) */
         div[data-testid="stElementContainer"]:has(.vesper-idb-bridge-hook),
         div.element-container:has(.vesper-idb-bridge-hook),
         div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_idb_bridge__"]),
         div.element-container:has(textarea[aria-label="__vesper_idb_bridge__"]),
         div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_idb_bridge__"]) + div[data-testid="stElementContainer"],
-        div.element-container:has(textarea[aria-label="__vesper_idb_bridge__"]) + div.element-container {{
+        div.element-container:has(textarea[aria-label="__vesper_idb_bridge__"]) + div.element-container,
+        div[data-testid="stElementContainer"]:has(.vesper-clip-bridge-hook),
+        div.element-container:has(.vesper-clip-bridge-hook),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_clip_bridge__"]),
+        div.element-container:has(textarea[aria-label="__vesper_clip_bridge__"]),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_clip_bridge__"]) + div[data-testid="stElementContainer"],
+        div.element-container:has(textarea[aria-label="__vesper_clip_bridge__"]) + div.element-container,
+        div[data-testid="stElementContainer"]:has(.vesper-winfs-bridge-hook),
+        div.element-container:has(.vesper-winfs-bridge-hook),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_winfs_bridge__"]),
+        div.element-container:has(textarea[aria-label="__vesper_winfs_bridge__"]),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_winfs_bridge__"]) + div[data-testid="stElementContainer"],
+        div.element-container:has(textarea[aria-label="__vesper_winfs_bridge__"]) + div.element-container {{
             position: fixed !important;
             left: -99999px !important;
             top: 0 !important;
@@ -7307,7 +7458,7 @@ def compute_usage_analytics(threads: Dict[str, Any], usage_log: List[Dict[str, A
 
 
 def _extract_uploaded_diff_text(up_file: Any) -> str:
-    """Bezpečne načíta text z nahraného súboru (.txt, kód, .docx) pre Diff porovnávač."""
+    """Bezpečne načíta text z nahraného súboru (.txt, kód, .docx, .pdf) pre Diff porovnávač."""
     if up_file is None:
         return ""
     raw_b = up_file.getvalue()
@@ -7318,6 +7469,31 @@ def _extract_uploaded_diff_text(up_file: Any) -> str:
             return "\n".join(p.text for p in doc.paragraphs)
         except Exception:
             pass
+    if fname.endswith(".pdf") or getattr(up_file, "type", "") == "application/pdf":
+        extracted = _extract_pdf_pages_numbered(raw_b, max_chars=40000)
+        if extracted.strip():
+            return extracted
+        # Čistý Python fallback pre jednoduché ne-komprimované PDF textové operátory
+        raw_hits = re.findall(rb"\(([^()\r\n]{2,200})\)\s*T[jJ]", raw_b)
+        if raw_hits:
+            decoded = [h.decode("latin-1", errors="ignore").replace("\\(", "(").replace("\\)", ")") for h in raw_hits]
+            joined = "\n".join(x.strip() for x in decoded if x.strip())
+            if len(joined) > 20:
+                return joined[:40000]
+        # Ak je PDF skenované bez textovej vrstvy a je dostupný Gemini kľúč, vytiahne čistý text
+        p_keys = get_all_gemini_api_keys()
+        if p_keys and HAS_GENAI and genai is not None and types is not None:
+            try:
+                p_res = _pl_run_text(
+                    p_keys,
+                    "Extract the complete verbatim plain text from this PDF preserving line breaks and numbered clauses. Output ONLY the extracted text.",
+                    pdf_bytes=raw_b,
+                    persona="analyst",
+                )
+                if p_res.get("ok") and p_res.get("text", "").strip():
+                    return p_res["text"].strip()[:40000]
+            except Exception:
+                pass
     return raw_b.decode("utf-8", errors="ignore")
 
 
@@ -8568,6 +8744,8 @@ def _build_workspace_backup_dict(include_exported_at: bool = True) -> Dict[str, 
         "feedback_log": st.session_state.get("vesper_feedback_log", [])[-50:],
         "briefing_items": st.session_state.get("vesper_briefing_items", []),
         "usage_log": st.session_state.get("vesper_usage_log", [])[-500:],
+        "habits": st.session_state.get("vesper_habits", [])[:80],
+        "habit_logs": st.session_state.get("vesper_habit_logs", {}),
         "dynamic_i18n": st.session_state.get("vesper_dynamic_i18n", {}),
         "active_thread": active_t,
         "threads": serializable_threads,
@@ -8610,7 +8788,13 @@ def _workspace_has_persistent_content() -> bool:
             "vesper_flashcards",
             "vesper_pipelines",
             "vesper_feedback_log",
+            "vesper_habit_logs",
         )
+    ):
+        return True
+    habits = st.session_state.get("vesper_habits", [])
+    if isinstance(habits, list) and (
+        len(habits) > 3 or any(isinstance(h, dict) and not str(h.get("id", "")).startswith("hb_") for h in habits)
     ):
         return True
     kn = st.session_state.get("vesper_knowledge", [])
@@ -8660,6 +8844,10 @@ def restore_workspace_from_json(raw_json: str) -> Tuple[bool, str]:
             st.session_state.vesper_briefing_items = data["briefing_items"]
         if isinstance(data.get("usage_log"), list):
             st.session_state.vesper_usage_log = data["usage_log"]
+        if isinstance(data.get("habits"), list):
+            st.session_state.vesper_habits = data["habits"]
+        if isinstance(data.get("habit_logs"), dict):
+            st.session_state.vesper_habit_logs = data["habit_logs"]
         if isinstance(data.get("dynamic_i18n"), dict):
             st.session_state["vesper_dynamic_i18n"] = data["dynamic_i18n"]
         if isinstance(data.get("threads"), dict) and data["threads"]:
@@ -9087,6 +9275,16 @@ def _markdown_to_docx_bytes(title: str, content_md: str) -> bytes:
         "messages": [{"role": "assistant", "content": content_md, "timestamp": time.time()}],
     }
     return export_thread_docx(pseudo_thread)
+
+
+def _markdown_to_pdf_bytes(title: str, content_md: str) -> bytes:
+    """Vytvorí čistý PDF dokument z Markdown textu."""
+    pseudo_thread = {
+        "title": title or "Vesper Document",
+        "created_at": time.time(),
+        "messages": [{"role": "assistant", "content": content_md, "timestamp": time.time()}],
+    }
+    return export_thread_pdf(pseudo_thread)
 
 
 def _extract_action_items(text: str) -> List[str]:
@@ -12559,7 +12757,7 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     if target_ws != cur_ws:
                         st.session_state["vesper_workspace_id"] = target_ws
                         st.session_state["vesper_db_hydrated"] = False
-                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at", "vesper_tutorial_open", "vesper_tutorial_step", "vesper_browser_pull_done", "vesper_browser_last_pushed_hash", "vesper_browser_bridge_armed", "vesper_browser_manual_pull", "vesper_browser_force_push"):
+                        for clear_k in ("vesper_threads", "vesper_knowledge", "vesper_custom_folders", "vesper_custom_workflows", "vesper_custom_personas", "vesper_bookmarks", "vesper_brand_kit", "vesper_web_watches", "vesper_flashcards", "vesper_pipelines", "vesper_slash_packs", "vesper_feedback_log", "vesper_briefing_items", "vesper_usage_log", "vesper_habits", "vesper_habit_logs", "vesper_prefs", "vesper_active_thread", "vesper_last_saved_at", "vesper_tutorial_open", "vesper_tutorial_step", "vesper_browser_pull_done", "vesper_browser_last_pushed_hash", "vesper_browser_bridge_armed", "vesper_browser_manual_pull", "vesper_browser_force_push"):
                             st.session_state.pop(clear_k, None)
                         _write_query_params(target_ws, None)
                         init_workspace_state()
@@ -13283,25 +13481,918 @@ def _render_pl_tab_study(t: Dict[str, str], locale: str) -> None:
                         st.rerun()
 
 
-def _pl_run_text(api_keys: List[str], prompt: str, sys_instr: str = "", web_search: bool = False, model_name: Optional[str] = None, files: Optional[Any] = None) -> Dict[str, Any]:
+# ------------------------------------------------------------------------------
+# Čisté pomocné enginy pre nové nástroje (QR SVG, Focus Synth WAV, Clipboard, WinFS)
+# ------------------------------------------------------------------------------
+_QR_VER_INFO: Dict[int, Tuple[int, int, int, int, int]] = {
+    # version: (total_codewords_M, ec_per_blk_M, g1_M, d1_M, align_coords) -> separátne L/M tabuľky nižšie
+}
+
+_QR_RS_L: Dict[int, Tuple[int, int, int, int, int]] = {
+    # version: (ec_per_blk, g1_blocks, d1_cw, g2_blocks, d2_cw)
+    1: (7, 1, 19, 0, 0),
+    2: (10, 1, 34, 0, 0),
+    3: (15, 1, 55, 0, 0),
+    4: (20, 1, 80, 0, 0),
+    5: (26, 1, 108, 0, 0),
+    6: (18, 2, 68, 0, 0),
+    7: (20, 2, 78, 0, 0),
+    8: (24, 2, 97, 0, 0),
+    9: (30, 2, 116, 0, 0),
+    10: (18, 2, 68, 2, 69),
+    11: (20, 4, 81, 0, 0),
+    12: (24, 2, 92, 2, 93),
+    13: (26, 4, 107, 0, 0),
+    14: (30, 3, 115, 1, 116),
+    15: (22, 5, 87, 1, 88),
+}
+
+_QR_RS_M: Dict[int, Tuple[int, int, int, int, int]] = {
+    1: (10, 1, 16, 0, 0),
+    2: (16, 1, 28, 0, 0),
+    3: (26, 1, 44, 0, 0),
+    4: (18, 2, 32, 0, 0),
+    5: (24, 2, 43, 0, 0),
+    6: (16, 4, 27, 0, 0),
+    7: (18, 4, 31, 0, 0),
+    8: (22, 2, 38, 2, 39),
+    9: (22, 3, 36, 2, 37),
+    10: (26, 4, 43, 1, 44),
+    11: (30, 1, 50, 4, 51),
+    12: (22, 6, 36, 2, 37),
+    13: (22, 8, 37, 1, 38),
+    14: (24, 4, 40, 5, 41),
+    15: (24, 5, 41, 5, 42),
+}
+
+_QR_ALIGN: Dict[int, List[int]] = {
+    1: [],
+    2: [6, 18],
+    3: [6, 22],
+    4: [6, 26],
+    5: [6, 30],
+    6: [6, 34],
+    7: [6, 22, 38],
+    8: [6, 24, 42],
+    9: [6, 26, 46],
+    10: [6, 28, 50],
+    11: [6, 30, 54],
+    12: [6, 32, 58],
+    13: [6, 34, 62],
+    14: [6, 26, 46, 66],
+    15: [6, 26, 48, 70],
+}
+
+
+def _qr_gf_tables() -> Tuple[List[int], List[int]]:
+    exp_t = [0] * 512
+    log_t = [0] * 256
+    x = 1
+    for i in range(255):
+        exp_t[i] = x
+        log_t[x] = i
+        x <<= 1
+        if x & 0x100:
+            x ^= 0x11D
+    for i in range(255, 512):
+        exp_t[i] = exp_t[i - 255]
+    return exp_t, log_t
+
+
+def _qr_rs_encode(data_cw: List[int], ec_count: int, exp_t: List[int], log_t: List[int]) -> List[int]:
+    def _poly_mul(p: List[int], q: List[int]) -> List[int]:
+        res = [0] * (len(p) + len(q) - 1)
+        for i, a in enumerate(p):
+            if a == 0:
+                continue
+            la = log_t[a]
+            for j, b in enumerate(q):
+                if b == 0:
+                    continue
+                res[i + j] ^= exp_t[la + log_t[b]]
+        return res
+
+    gen = [1]
+    for i in range(ec_count):
+        gen = _poly_mul(gen, [1, exp_t[i]])
+    buf = list(data_cw) + [0] * ec_count
+    for i in range(len(data_cw)):
+        coef = buf[i]
+        if coef != 0:
+            lc = log_t[coef]
+            for j in range(len(gen)):
+                if gen[j] != 0:
+                    buf[i + j] ^= exp_t[lc + log_t[gen[j]]]
+    return buf[len(data_cw):]
+
+
+def _qr_bch_format(data_5bit: int) -> int:
+    d = data_5bit << 10
+    poly = 0x537
+    for i in range(14, 9, -1):
+        if d & (1 << i):
+            d ^= poly << (i - 10)
+    return ((data_5bit << 10) | d) ^ 0x5412
+
+
+def _qr_bch_version(ver: int) -> int:
+    d = ver << 12
+    poly = 0x1F25
+    for i in range(17, 11, -1):
+        if d & (1 << i):
+            d ^= poly << (i - 12)
+    return (ver << 12) | d
+
+
+def generate_qr_matrix(data: str) -> List[List[bool]]:
+    """Čistý Python generátor ISO 18004 QR matice (Byte mode, ECC M/L, verzia 1–15)."""
+    raw_bytes = (data or "https://vesper.app").encode("utf-8")
+    if len(raw_bytes) > 515:
+        raw_bytes = raw_bytes[:515]
+
+    chosen_ver = 15
+    chosen_ec_char = "L"
+    chosen_spec = _QR_RS_L[15]
+
+    for ec_char, table in (("M", _QR_RS_M), ("L", _QR_RS_L)):
+        found = False
+        for ver in range(1, 16):
+            ec_cw, g1, d1, g2, d2 = table[ver]
+            cap_cw = g1 * d1 + g2 * d2
+            cc_bits = 8 if ver < 10 else 16
+            need_bits = 4 + cc_bits + len(raw_bytes) * 8
+            if need_bits <= cap_cw * 8:
+                chosen_ver = ver
+                chosen_ec_char = ec_char
+                chosen_spec = (ec_cw, g1, d1, g2, d2)
+                found = True
+                break
+        if found:
+            break
+
+    ec_cw, g1, d1, g2, d2 = chosen_spec
+    cap_cw = g1 * d1 + g2 * d2
+    cc_bits = 8 if chosen_ver < 10 else 16
+
+    bits: List[int] = [0, 1, 0, 0]  # Byte mode 0100
+    for sh in range(cc_bits - 1, -1, -1):
+        bits.append((len(raw_bytes) >> sh) & 1)
+    for b in raw_bytes:
+        for sh in range(7, -1, -1):
+            bits.append((b >> sh) & 1)
+    term_len = min(4, cap_cw * 8 - len(bits))
+    bits.extend([0] * term_len)
+    while len(bits) % 8 != 0:
+        bits.append(0)
+    data_cw: List[int] = []
+    for i in range(0, len(bits), 8):
+        val = 0
+        for j in range(8):
+            val = (val << 1) | bits[i + j]
+        data_cw.append(val)
+    pad_toggle = 0
+    while len(data_cw) < cap_cw:
+        data_cw.append(0xEC if pad_toggle % 2 == 0 else 0x11)
+        pad_toggle += 1
+
+    exp_t, log_t = _qr_gf_tables()
+    data_blocks: List[List[int]] = []
+    ec_blocks: List[List[int]] = []
+    pos = 0
+    for _ in range(g1):
+        blk = data_cw[pos : pos + d1]
+        pos += d1
+        data_blocks.append(blk)
+        ec_blocks.append(_qr_rs_encode(blk, ec_cw, exp_t, log_t))
+    for _ in range(g2):
+        blk = data_cw[pos : pos + d2]
+        pos += d2
+        data_blocks.append(blk)
+        ec_blocks.append(_qr_rs_encode(blk, ec_cw, exp_t, log_t))
+
+    final_cw: List[int] = []
+    max_d = max(d1, d2)
+    for i in range(max_d):
+        for blk in data_blocks:
+            if i < len(blk):
+                final_cw.append(blk[i])
+    for i in range(ec_cw):
+        for eblk in ec_blocks:
+            final_cw.append(eblk[i])
+
+    final_bits: List[int] = []
+    for cw in final_cw:
+        for sh in range(7, -1, -1):
+            final_bits.append((cw >> sh) & 1)
+    # Remainder bits pre verzie 2-6: 7, 7-13: 0, 14-15: 3
+    rem_bits = 7 if 2 <= chosen_ver <= 6 else (3 if chosen_ver >= 14 else 0)
+    final_bits.extend([0] * rem_bits)
+
+    size = 17 + 4 * chosen_ver
+    grid: List[List[Optional[bool]]] = [[None] * size for _ in range(size)]
+    func: List[List[bool]] = [[False] * size for _ in range(size)]
+
+    def _set_func(r: int, c: int, val: bool) -> None:
+        if 0 <= r < size and 0 <= c < size:
+            grid[r][c] = val
+            func[r][c] = True
+
+    def _place_finder(r0: int, c0: int) -> None:
+        for dr in range(-1, 8):
+            for dc in range(-1, 8):
+                rr, cc = r0 + dr, c0 + dc
+                if not (0 <= rr < size and 0 <= cc < size):
+                    continue
+                if dr in (-1, 7) or dc in (-1, 7):
+                    _set_func(rr, cc, False)
+                elif dr in (0, 6) or dc in (0, 6) or (2 <= dr <= 4 and 2 <= dc <= 4):
+                    _set_func(rr, cc, True)
+                else:
+                    _set_func(rr, cc, False)
+
+    _place_finder(0, 0)
+    _place_finder(0, size - 7)
+    _place_finder(size - 7, 0)
+
+    # Timing patterns
+    for i in range(8, size - 8):
+        bit_v = (i % 2) == 0
+        if not func[6][i]:
+            _set_func(6, i, bit_v)
+        if not func[i][6]:
+            _set_func(i, 6, bit_v)
+
+    # Alignment patterns
+    coords = _QR_ALIGN.get(chosen_ver, [])
+    for ar in coords:
+        for ac in coords:
+            if (ar < 9 and ac < 9) or (ar < 9 and ac > size - 10) or (ar > size - 10 and ac < 9):
+                continue
+            for dr in range(-2, 3):
+                for dc in range(-2, 3):
+                    _set_func(ar + dr, ac + dc, abs(dr) == 2 or abs(dc) == 2 or (dr == 0 and dc == 0))
+
+    # Dark module + Format reserve
+    _set_func(4 * chosen_ver + 9, 8, True)
+    for i in range(9):
+        if not func[8][i]:
+            func[8][i] = True
+            grid[8][i] = False
+        if not func[i][8]:
+            func[i][8] = True
+            grid[i][8] = False
+    for i in range(8):
+        if not func[8][size - 1 - i]:
+            func[8][size - 1 - i] = True
+            grid[8][size - 1 - i] = False
+        if not func[size - 1 - i][8]:
+            func[size - 1 - i][8] = True
+            grid[size - 1 - i][8] = False
+
+    # Version info for V >= 7
+    if chosen_ver >= 7:
+        vbits = _qr_bch_version(chosen_ver)
+        for i in range(18):
+            bv = bool((vbits >> i) & 1)
+            r = i // 3
+            c = size - 11 + (i % 3)
+            _set_func(r, c, bv)
+            _set_func(c, r, bv)
+
+    # Data bit zig-zag placement
+    b_idx = 0
+    col = size - 1
+    up = True
+    while col > 0:
+        if col == 6:
+            col -= 1
+        rows_iter = range(size - 1, -1, -1) if up else range(size)
+        for r in rows_iter:
+            for dc in (0, -1):
+                cc = col + dc
+                if not func[r][cc]:
+                    bit_on = bool(final_bits[b_idx]) if b_idx < len(final_bits) else False
+                    grid[r][cc] = bit_on
+                    b_idx += 1
+        up = not up
+        col -= 2
+
+    def _mask_cond(m_id: int, r: int, c: int) -> bool:
+        if m_id == 0:
+            return (r + c) % 2 == 0
+        if m_id == 1:
+            return r % 2 == 0
+        if m_id == 2:
+            return c % 3 == 0
+        if m_id == 3:
+            return (r + c) % 3 == 0
+        if m_id == 4:
+            return ((r // 2) + (c // 3)) % 2 == 0
+        if m_id == 5:
+            return ((r * c) % 2 + (r * c) % 3) == 0
+        if m_id == 6:
+            return (((r * c) % 2) + ((r * c) % 3)) % 2 == 0
+        return (((r + c) % 2) + ((r * c) % 3)) % 2 == 0
+
+    def _apply_format(mat: List[List[bool]], m_id: int) -> None:
+        ec_bits = 1 if chosen_ec_char == "L" else 0  # L=01, M=00
+        fmt = _qr_bch_format((ec_bits << 3) | m_id)
+        for i in range(6):
+            mat[8][i] = bool((fmt >> (14 - i)) & 1)
+        mat[8][7] = bool((fmt >> 8) & 1)
+        mat[8][8] = bool((fmt >> 7) & 1)
+        mat[7][8] = bool((fmt >> 6) & 1)
+        for i in range(6):
+            mat[5 - i][8] = bool((fmt >> (5 - i)) & 1)
+        for i in range(8):
+            mat[size - 1 - i][8] = bool((fmt >> (14 - i)) & 1)
+        for i in range(7):
+            mat[8][size - 7 + i] = bool((fmt >> (6 - i)) & 1)
+
+    def _penalty(mat: List[List[bool]]) -> int:
+        pen = 0
+        # N1 runs >= 5
+        for r in range(size):
+            run = 1
+            for c in range(1, size):
+                if mat[r][c] == mat[r][c - 1]:
+                    run += 1
+                else:
+                    if run >= 5:
+                        pen += 3 + (run - 5)
+                    run = 1
+            if run >= 5:
+                pen += 3 + (run - 5)
+        for c in range(size):
+            run = 1
+            for r in range(1, size):
+                if mat[r][c] == mat[r - 1][c]:
+                    run += 1
+                else:
+                    if run >= 5:
+                        pen += 3 + (run - 5)
+                    run = 1
+            if run >= 5:
+                pen += 3 + (run - 5)
+        # N2 2x2 blocks
+        for r in range(size - 1):
+            for c in range(size - 1):
+                v = mat[r][c]
+                if v == mat[r][c + 1] == mat[r + 1][c] == mat[r + 1][c + 1]:
+                    pen += 3
+        # N4 dark balance
+        dark = sum(1 for r in range(size) for c in range(size) if mat[r][c])
+        pct = (dark * 100) // (size * size)
+        pen += min(abs(pct - 50) // 5, abs(50 - pct) // 5) * 10
+        return pen
+
+    best_mat: List[List[bool]] = []
+    best_pen = 10**9
+    for m_id in range(8):
+        cand: List[List[bool]] = []
+        for r in range(size):
+            row_b: List[bool] = []
+            for c in range(size):
+                val = bool(grid[r][c])
+                if not func[r][c] and _mask_cond(m_id, r, c):
+                    val = not val
+                row_b.append(val)
+            cand.append(row_b)
+        _apply_format(cand, m_id)
+        sc = _penalty(cand)
+        if sc < best_pen:
+            best_pen = sc
+            best_mat = cand
+    return best_mat
+
+
+def generate_qr_svg(
+    data: str,
+    dark_color: str = "#0F172A",
+    light_color: str = "#FFFFFF",
+    accent_color: str = "#0D9488",
+    style: str = "rounded",
+    label: str = "",
+) -> str:
+    """Vytvorí ostrý vektorový QR kód (.svg) vo farbách Brand Kitu."""
+    mat = generate_qr_matrix(data)
+    n = len(mat)
+    quiet = 4
+    total = n + quiet * 2
+    cell = 10
+    w_px = total * cell
+    extra_h = 34 if label.strip() else 0
+    h_px = w_px + extra_h
+    dark_c = "#" + _norm_hex_no_hash(dark_color, "0F172A")
+    light_c = "#" + _norm_hex_no_hash(light_color, "FFFFFF")
+    acc_c = "#" + _norm_hex_no_hash(accent_color, "0D9488")
+
+    def _is_finder(r: int, c: int) -> bool:
+        return (r < 7 and c < 7) or (r < 7 and c >= n - 7) or (r >= n - 7 and c < 7)
+
+    rects: List[str] = [
+        f'<rect width="{w_px}" height="{h_px}" rx="16" fill="{light_c}"/>'
+    ]
+    for r in range(n):
+        for c in range(n):
+            if not mat[r][c]:
+                continue
+            x = (c + quiet) * cell
+            y = (r + quiet) * cell
+            is_eye = _is_finder(r, c)
+            fill_c = acc_c if (is_eye and 2 <= (r % max(1, n - 7) if r >= n - 7 else r) <= 4 and 2 <= (c % max(1, n - 7) if c >= n - 7 else c) <= 4) else dark_c
+            if is_eye:
+                # Finder centrum zvýraznené akcentom pre moderný look pri zachovaní čitateľnosti
+                if (2 <= r <= 4 and 2 <= c <= 4) or (2 <= r <= 4 and n - 5 <= c <= n - 3) or (n - 5 <= r <= n - 3 and 2 <= c <= 4):
+                    fill_c = acc_c
+                else:
+                    fill_c = dark_c
+            if style == "dots" and not is_eye:
+                rects.append(f'<circle cx="{x + cell/2:.1f}" cy="{y + cell/2:.1f}" r="{cell*0.43:.1f}" fill="{fill_c}"/>')
+            elif style == "rounded":
+                rects.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="2.4" fill="{fill_c}"/>')
+            else:
+                rects.append(f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" fill="{fill_c}"/>')
+    if label.strip():
+        safe_lbl = xml_escape(label.strip()[:42])
+        rects.append(
+            f'<text x="{w_px / 2:.1f}" y="{w_px + 18}" text-anchor="middle" '
+            f'font-family="Inter,Arial,sans-serif" font-size="15" font-weight="700" fill="{dark_c}">{safe_lbl}</text>'
+        )
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w_px} {h_px}" width="{w_px}" height="{h_px}">'
+        + "".join(rects)
+        + "</svg>"
+    )
+
+
+def generate_vcard_card_svg(
+    name: str,
+    role: str,
+    company: str,
+    email: str,
+    phone: str,
+    website: str,
+    qr_payload: str,
+    primary_hex: str = "#0F172A",
+    accent_hex: str = "#2DD4BF",
+    style: str = "rounded",
+) -> str:
+    """Vygeneruje tlačovú vektorovú vizitku 850x500 (.svg) s vloženým QR kódom."""
+    prim = "#" + _norm_hex_no_hash(primary_hex, "0F172A")
+    acc = "#" + _norm_hex_no_hash(accent_hex, "2DD4BF")
+    qr_svg = generate_qr_svg(qr_payload, dark_color=prim, light_color="#FFFFFF", accent_color=acc, style=style)
+    # Extrahujeme viewBox a vnútro QR SVG
+    vb_m = re.search(r'viewBox="0 0 (\d+) (\d+)"', qr_svg)
+    qr_w = float(vb_m.group(1)) if vb_m else 330.0
+    inner_m = re.search(r"<svg[^>]*>(.*)</svg>", qr_svg, flags=re.DOTALL)
+    qr_inner = inner_m.group(1) if inner_m else ""
+    scale = 260.0 / max(1.0, qr_w)
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 500" width="850" height="500">'
+        f'<defs><linearGradient id="vbg" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0%" stop-color="{prim}"/><stop offset="100%" stop-color="#090D16"/></linearGradient></defs>'
+        f'<rect width="850" height="500" rx="24" fill="url(#vbg)"/>'
+        f'<rect x="0" y="0" width="12" height="500" fill="{acc}"/>'
+        f'<circle cx="780" cy="60" r="140" fill="{acc}" fill-opacity="0.08"/>'
+        f'<text x="58" y="88" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2.5" fill="{acc}">{xml_escape((company or "VESPER STUDIO").upper()[:36])}</text>'
+        f'<text x="58" y="168" font-family="Inter,Arial,sans-serif" font-size="40" font-weight="800" fill="#F8FAFC">{xml_escape((name or "Alex Novák")[:28])}</text>'
+        f'<text x="58" y="210" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="500" fill="#CBD5E1">{xml_escape((role or "Product Architect")[:40])}</text>'
+        f'<line x1="58" y1="252" x2="430" y2="252" stroke="{acc}" stroke-opacity="0.45" stroke-width="2"/>'
+        f'<text x="58" y="308" font-family="JetBrains Mono,monospace" font-size="17" fill="#E2E8F0">✉  {xml_escape((email or "")[:40])}</text>'
+        f'<text x="58" y="346" font-family="JetBrains Mono,monospace" font-size="17" fill="#E2E8F0">☎  {xml_escape((phone or "")[:32])}</text>'
+        f'<text x="58" y="384" font-family="JetBrains Mono,monospace" font-size="17" fill="{acc}">⌘  {xml_escape((website or "")[:40])}</text>'
+        f'<g transform="translate(534,120) scale({scale:.4f})">{qr_inner}</g>'
+        f'<text x="664" y="418" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="13" fill="#94A3B8">SCAN TO CONNECT</text>'
+        f'</svg>'
+    )
+
+
+def synthesize_focus_wav(preset: str = "rain", duration_sec: int = 20, sample_rate: int = 22050) -> bytes:
+    """Čistý Python PCM syntezátor fokus zvukov (Dážď, Brown Noise/Kaviareň, 40Hz Binaural, Kozmický Pad, Krb)."""
+    dur = max(4, min(60, int(duration_sec)))
+    n_samples = dur * sample_rate
+    rng = random.Random(42)
+    is_stereo = preset == "binaural40"
+    fade_len = min(int(sample_rate * 0.8), n_samples // 6)
+
+    samples_l: List[float] = [0.0] * n_samples
+    samples_r: List[float] = [0.0] * n_samples if is_stereo else []
+
+    if preset == "binaural40":
+        # Stereo 40 Hz Gamma Focus: L=200 Hz, R=240 Hz + jemný teplý 100 Hz podtón
+        for i in range(n_samples):
+            t = i / sample_rate
+            pad = 0.20 * math.sin(2.0 * math.pi * 100.0 * t)
+            breath = 0.85 + 0.15 * math.sin(2.0 * math.pi * 0.12 * t)
+            samples_l[i] = (0.55 * math.sin(2.0 * math.pi * 200.0 * t) + pad) * breath
+            samples_r[i] = (0.55 * math.sin(2.0 * math.pi * 240.0 * t) + pad) * breath
+    elif preset == "space":
+        # Hlboký ambientný akord A2 + E3 + A3 + C#4 s pomalou moduláciou
+        freqs = (110.0, 164.81, 220.0, 277.18)
+        for i in range(n_samples):
+            t = i / sample_rate
+            lfo = 0.72 + 0.28 * math.sin(2.0 * math.pi * 0.08 * t)
+            v = (
+                0.40 * math.sin(2.0 * math.pi * freqs[0] * t)
+                + 0.28 * math.sin(2.0 * math.pi * freqs[1] * t + 0.4)
+                + 0.20 * math.sin(2.0 * math.pi * freqs[2] * t + 0.2 * math.sin(t * 0.7))
+                + 0.12 * math.sin(2.0 * math.pi * freqs[3] * t)
+            ) * lfo
+            samples_l[i] = v
+    elif preset == "fire":
+        # Praskajúci krb: teplý nízky šum + náhodné krátke prasknutia
+        lp = 0.0
+        pop_env = 0.0
+        for i in range(n_samples):
+            w = rng.uniform(-1.0, 1.0)
+            lp = 0.94 * lp + 0.06 * w
+            if rng.random() < 0.00055:
+                pop_env = rng.uniform(0.35, 0.85)
+            pop_env *= 0.975
+            samples_l[i] = lp * 1.9 + pop_env * rng.uniform(-0.7, 0.7)
+    elif preset == "cafe":
+        # Hrejivý hnedý šum / šum kaviarne (hlboký low-pass filtrácia)
+        brown = 0.0
+        smooth = 0.0
+        for i in range(n_samples):
+            w = rng.uniform(-1.0, 1.0)
+            brown = max(-1.0, min(1.0, (brown + 0.035 * w) / 1.015))
+            smooth = 0.86 * smooth + 0.14 * brown
+            samples_l[i] = smooth * 1.35
+    else:
+        # "rain": mäkký dážď na okno (pink-like šum + jemné náhodné kvapky)
+        b0 = b1 = b2 = 0.0
+        drop_env = 0.0
+        drop_freq = 900.0
+        for i in range(n_samples):
+            w = rng.uniform(-1.0, 1.0)
+            b0 = 0.997 * b0 + w * 0.029
+            b1 = 0.985 * b1 + w * 0.032
+            b2 = 0.950 * b2 + w * 0.048
+            if rng.random() < 0.0012:
+                drop_env = rng.uniform(0.12, 0.28)
+                drop_freq = rng.uniform(700.0, 1650.0)
+            drop_env *= 0.992
+            drop_sig = drop_env * math.sin(2.0 * math.pi * drop_freq * (i / sample_rate))
+            samples_l[i] = (b0 + b1 + b2) * 0.72 + drop_sig
+
+    # Normalizácia a plynulé fade-in / fade-out proti prasknutiu
+    peak = max([abs(x) for x in samples_l] + ([abs(x) for x in samples_r] if is_stereo else [0.01]))
+    gain = 0.78 / max(1e-6, peak)
+
+    pcm = bytearray()
+    for i in range(n_samples):
+        env = 1.0
+        if i < fade_len:
+            env = i / max(1, fade_len)
+        elif i >= n_samples - fade_len:
+            env = (n_samples - 1 - i) / max(1, fade_len)
+        vl = int(max(-32767, min(32767, samples_l[i] * gain * env * 32767)))
+        if is_stereo:
+            vr = int(max(-32767, min(32767, samples_r[i] * gain * env * 32767)))
+            pcm.extend(struct.pack("<hh", vl, vr))
+        else:
+            pcm.extend(struct.pack("<h", vl))
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as wf:
+        wf.setnchannels(2 if is_stereo else 1)
+        wf.setsampwidth(2)
+        wf.setframerate(sample_rate)
+        wf.writeframes(bytes(pcm))
+    return buf.getvalue()
+
+
+def _build_audiolab_webaudio_html(preset_name: str, bpm: int = 72) -> str:
+    """Interaktívny HTML5 WebAudio Fokus & Lofi Beat prehrávač v štúdiu."""
+    safe_name = html_lib.escape(preset_name)
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
+    <style>
+      body{{margin:0;background:#0F1117;color:#F8FAFC;font-family:Inter,system-ui,sans-serif;padding:14px;}}
+      .box{{border:1px solid rgba(45,212,191,0.28);border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,#111827,#0B0D10);display:flex;align-items:center;justify-content:space-between;gap:12px;}}
+      .btn{{background:#0D9488;color:#fff;border:none;border-radius:10px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:13px;}}
+      .btn.stop{{background:#334155;}}
+      .meta{{font-size:12px;color:#94A3B8;margin-top:3px;}}
+      .title{{font-weight:700;font-size:14px;color:#2DD4BF;}}
+    </style></head><body>
+    <div class="box">
+      <div>
+        <div class="title">🎛️ Live WebAudio Synth · {safe_name}</div>
+        <div class="meta" id="st">Klikni Spustiť pre nepretržitú ambientnú fokus slučku ({int(bpm)} BPM)</div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn" id="playBtn">▶ Spustiť Live Synth</button>
+        <button class="btn stop" id="stopBtn">■ Stop</button>
+      </div>
+    </div>
+    <script>
+      let ctx = null, timer = null, master = null;
+      const chords = [[220,261.63,329.63],[174.61,220,261.63],[196,246.94,293.66],[164.81,196,246.94]];
+      let step = 0;
+      function stopAudio(){{
+        if (timer) {{ clearInterval(timer); timer = null; }}
+        if (ctx) {{ try{{ ctx.close(); }}catch(e){{}} ctx = null; }}
+        document.getElementById("st").textContent = "Zastavené";
+      }}
+      function playChord(){{
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const notes = chords[step % chords.length];
+        step++;
+        notes.forEach((f, idx) => {{
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = idx === 0 ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.08, now + 0.6);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 2.4);
+          osc.connect(g); g.connect(master);
+          osc.start(now); osc.stop(now + 2.5);
+        }});
+      }}
+      document.getElementById("playBtn").onclick = () => {{
+        stopAudio();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = 0.55;
+        master.connect(ctx.destination);
+        playChord();
+        const ms = Math.max(1200, Math.round((60 / {max(40, min(140, int(bpm)))}) * 2000));
+        timer = setInterval(playChord, ms);
+        document.getElementById("st").textContent = "Hrá naživo (nekonečná fokus slučka)...";
+      }};
+      document.getElementById("stopBtn").onclick = stopAudio;
+    </script></body></html>"""
+
+
+def _build_clipboard_paste_html(nonce: int, label: str = "Ctrl+V / Paste") -> str:
+    """Interaktívna zóna pre prilepenie obrázka zo schránky (Ctrl+V, tlačidlo alebo drag&drop)."""
+    safe_lbl = html_lib.escape(label)
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
+    <style>
+      body{{margin:0;background:transparent;font-family:Inter,system-ui,sans-serif;color:#E2E8F0;}}
+      .zone{{border:2px dashed rgba(45,212,191,0.48);border-radius:14px;background:rgba(15,23,42,0.72);
+             padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+             cursor:pointer;outline:none;transition:border-color .15s,background .15s;}}
+      .zone:focus,.zone.over{{border-color:#2DD4BF;background:rgba(13,148,136,0.16);}}
+      .t1{{font-size:14px;font-weight:700;color:#F8FAFC;}}
+      .t2{{font-size:12px;color:#94A3B8;margin-top:3px;}}
+      .btn{{background:#0D9488;color:#fff;border:none;border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:12px;white-space:nowrap;}}
+    </style></head><body>
+    <div id="pz" class="zone" tabindex="0">
+      <div>
+        <div class="t1">📸 {safe_lbl}</div>
+        <div class="t2" id="pstat">Klikni sem a stlač Ctrl+V (alebo pretiahni screenshot) — ihneď sa nahrá.</div>
+      </div>
+      <button type="button" class="btn" id="pbtn">📋 Zo schránky</button>
+    </div>
+    <script>
+      const hostWin = (() => {{ try {{ if (window.parent && window.parent !== window) return window.parent; }} catch(e){{}} return window; }})();
+      const hostDoc = (() => {{ try {{ if (window.parent && window.parent !== window && window.parent.document) return window.parent.document; }} catch(e){{}} return document; }})();
+      const st = document.getElementById("pstat");
+      const pz = document.getElementById("pz");
+
+      const sendImageBlob = (blob) => {{
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {{
+          try {{
+            const maxW = 1600;
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL("image/png");
+            URL.revokeObjectURL(url);
+            const ta = hostDoc.querySelector('textarea[aria-label="__vesper_clip_bridge__"]');
+            let btn = null;
+            for (const b of hostDoc.querySelectorAll("button")) {{
+              if ((b.textContent || "").trim() === "__VESPER_CLIP_APPLY__") {{ btn = b; break; }}
+            }}
+            if (!ta || !btn) {{ st.textContent = "Most sa inicializuje, skús Ctrl+V ešte raz."; return; }}
+            const proto = hostWin.HTMLTextAreaElement ? hostWin.HTMLTextAreaElement.prototype : window.HTMLTextAreaElement.prototype;
+            Object.getOwnPropertyDescriptor(proto, "value").set.call(ta, dataUrl);
+            ta.dispatchEvent(new Event("input", {{ bubbles: true }}));
+            ta.dispatchEvent(new Event("change", {{ bubbles: true }}));
+            st.textContent = "✅ Obrázok načítaný (" + c.width + "×" + c.height + "), odosielam...";
+            setTimeout(() => {{ try {{ btn.click(); }} catch(e){{}} }}, 120);
+          }} catch (e) {{
+            st.textContent = "Chyba spracovania obrázka: " + e;
+          }}
+        }};
+        img.src = url;
+      }};
+
+      const handlePasteEvent = (e) => {{
+        const items = (e.clipboardData || (e.originalEvent && e.originalEvent.clipboardData) || {{}}).items || [];
+        for (const it of items) {{
+          if (it.type && it.type.indexOf("image") !== -1) {{
+            e.preventDefault();
+            sendImageBlob(it.getAsFile());
+            return;
+          }}
+        }}
+      }};
+
+      window.addEventListener("paste", handlePasteEvent);
+      pz.addEventListener("click", () => pz.focus());
+      pz.addEventListener("dragover", (e) => {{ e.preventDefault(); pz.classList.add("over"); }});
+      pz.addEventListener("dragleave", () => pz.classList.remove("over"));
+      pz.addEventListener("drop", (e) => {{
+        e.preventDefault();
+        pz.classList.remove("over");
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f && f.type.startsWith("image/")) sendImageBlob(f);
+      }});
+
+      document.getElementById("pbtn").onclick = async (ev) => {{
+        ev.stopPropagation();
+        try {{
+          if (!navigator.clipboard || !navigator.clipboard.read) {{
+            st.textContent = "Použi prosím kliknutie do poľa + Ctrl+V alebo nahratie súboru nižšie.";
+            pz.focus();
+            return;
+          }}
+          const items = await navigator.clipboard.read();
+          for (const item of items) {{
+            const imgType = item.types.find((t) => t.startsWith("image/"));
+            if (imgType) {{
+              const blob = await item.getType(imgType);
+              sendImageBlob(blob);
+              return;
+            }}
+          }}
+          st.textContent = "V schránke sa nenašiel žiadny obrázok.";
+        }} catch (err) {{
+          st.textContent = "Prehliadač blokuje priame tlačidlo — klikni do boxu a stlač Ctrl+V.";
+          pz.focus();
+        }}
+      }};
+    </script></body></html>"""
+
+
+def _build_windows_folder_zip_bytes(backup_json: str, threads_md: Dict[str, str]) -> bytes:
+    """Vytvorí ZIP archív (vesper_backup.json + všetky vlákna v threads/*.md) ako univerzálnu zálohu pre disk."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("vesper_backup.json", backup_json.encode("utf-8"))
+        for fname, md_body in threads_md.items():
+            zf.writestr(f"threads/{fname}", md_body.encode("utf-8"))
+    return buf.getvalue()
+
+
+def _build_windows_folder_sync_html(backup_json: str, threads_md: Dict[str, str], nonce: int) -> str:
+    """File System Access API widget (Chrome/Edge) pre priamy zápis a načítanie do reálneho Windows priečinka."""
+    payload = {"backup_json": backup_json, "threads": threads_md}
+    b64_payload = base64.b64encode(json.dumps(payload, ensure_ascii=False).encode("utf-8")).decode("ascii")
+    b64_js = json.dumps(b64_payload)
+    return f"""<!DOCTYPE html><html><head><meta charset="utf-8"/>
+    <style>
+      body{{margin:0;background:transparent;font-family:Inter,system-ui,sans-serif;color:#E2E8F0;}}
+      .card{{border:1px solid rgba(45,212,191,0.32);border-radius:14px;background:rgba(15,23,42,0.8);padding:14px 16px;}}
+      .row{{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}}
+      .btn{{background:#0D9488;color:#fff;border:none;border-radius:9px;padding:8px 13px;font-weight:700;cursor:pointer;font-size:12px;}}
+      .btn.sec{{background:#1E293B;border:1px solid rgba(255,255,255,0.14);}}
+      .status{{font-size:12px;color:#94A3B8;margin-top:9px;line-height:1.45;}}
+      .hdr{{font-size:13px;font-weight:700;color:#2DD4BF;}}
+    </style></head><body>
+    <div class="card">
+      <div class="hdr">📁 Priamy prístup k priečinku vo Windows (Chrome / Edge File System Access)</div>
+      <div class="row">
+        <button class="btn" id="btnSaveDir">📁 Vybrať priečinok a zapísať (.json + .md)</button>
+        <button class="btn sec" id="btnLoadDir">📥 Obnoviť vesper_backup.json z priečinka</button>
+      </div>
+      <div class="status" id="winfsStat">Pripravené (#{nonce}): uloží celý JSON trezor aj čitateľné .md súbory všetkých rozhovorov do vybraného priečinka na disku C:\\ / D:\\.</div>
+    </div>
+    <script>
+      const b64Data = {b64_js};
+      const stat = document.getElementById("winfsStat");
+      const hostWin = (() => {{ try {{ if (window.parent && window.parent !== window) return window.parent; }} catch(e){{}} return window; }})();
+      const hostDoc = (() => {{ try {{ if (window.parent && window.parent !== window && window.parent.document) return window.parent.document; }} catch(e){{}} return document; }})();
+
+      const getPicker = () => {{
+        try {{ if (typeof hostWin.showDirectoryPicker === "function") return () => hostWin.showDirectoryPicker({{ mode: "readwrite" }}); }} catch(e){{}}
+        if (typeof window.showDirectoryPicker === "function") return () => window.showDirectoryPicker({{ mode: "readwrite" }});
+        return null;
+      }};
+
+      const decodePayload = () => {{
+        const bin = atob(b64Data);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+      }};
+
+      document.getElementById("btnSaveDir").onclick = async () => {{
+        const picker = getPicker();
+        if (!picker) {{
+          stat.textContent = "⚠️ Tento prehliadač alebo iframe blokuje File System Access API (použi Chrome/Edge mimo prísneho sandboxu alebo tlačidlo ZIP nižšie).";
+          return;
+        }}
+        try {{
+          const dirHandle = await picker();
+          const data = decodePayload();
+          const jf = await dirHandle.getFileHandle("vesper_backup.json", {{ create: true }});
+          const jw = await jf.createWritable();
+          await jw.write(data.backup_json || "{{}}");
+          await jw.close();
+
+          const subDir = await dirHandle.getDirectoryHandle("threads", {{ create: true }});
+          let count = 0;
+          for (const [fname, content] of Object.entries(data.threads || {{}})) {{
+            const fh = await subDir.getFileHandle(fname, {{ create: true }});
+            const wr = await fh.createWritable();
+            await wr.write(content);
+            await wr.close();
+            count++;
+          }}
+          stat.textContent = "✅ Zapísané do priečinka '" + dirHandle.name + "': vesper_backup.json + " + count + "× .md rozhovorov v podpriečinku threads/.";
+        }} catch (err) {{
+          if (err && err.name === "AbortError") {{
+            stat.textContent = "Výber priečinka bol zrušený.";
+          }} else {{
+            stat.textContent = "⚠️ Zápis zablokovaný prehliadačom (" + (err && err.message ? err.message : err) + "). Použi ZIP export nižšie.";
+          }}
+        }}
+      }};
+
+      document.getElementById("btnLoadDir").onclick = async () => {{
+        const picker = getPicker();
+        if (!picker) {{
+          stat.textContent = "⚠️ File System Access API nie je v tomto kontexte dostupné — nahraj súbor cez JSON zálohu nižšie.";
+          return;
+        }}
+        try {{
+          const dirHandle = await picker();
+          const fh = await dirHandle.getFileHandle("vesper_backup.json");
+          const file = await fh.getFile();
+          const rawJson = await file.text();
+          const ta = hostDoc.querySelector('textarea[aria-label="__vesper_winfs_bridge__"]');
+          let btn = null;
+          for (const b of hostDoc.querySelectorAll("button")) {{
+            if ((b.textContent || "").trim() === "__VESPER_WINFS_APPLY__") {{ btn = b; break; }}
+          }}
+          if (!ta || !btn) {{ stat.textContent = "Most pre obnovu nenájdený."; return; }}
+          const proto = hostWin.HTMLTextAreaElement ? hostWin.HTMLTextAreaElement.prototype : window.HTMLTextAreaElement.prototype;
+          Object.getOwnPropertyDescriptor(proto, "value").set.call(ta, rawJson);
+          ta.dispatchEvent(new Event("input", {{ bubbles: true }}));
+          ta.dispatchEvent(new Event("change", {{ bubbles: true }}));
+          stat.textContent = "✅ Načítané z '" + dirHandle.name + "/vesper_backup.json', obnovujem...";
+          setTimeout(() => {{ try {{ btn.click(); }} catch(e){{}} }}, 120);
+        }} catch (err) {{
+          stat.textContent = "⚠️ Nepodarilo sa načítať vesper_backup.json: " + (err && err.message ? err.message : err);
+        }}
+      }};
+    </script></body></html>"""
+
+
+def _pl_run_text(
+    api_keys: List[str],
+    prompt: str,
+    sys_instr: str = "",
+    web_search: bool = False,
+    model_name: Optional[str] = None,
+    files: Optional[Any] = None,
+    persona: str = "general",
+    web: Optional[bool] = None,
+    img_bytes: Optional[bytes] = None,
+    img_mime: Optional[str] = None,
+    pdf_bytes: Optional[bytes] = None,
+    temperature: float = 0.45,
+) -> Dict[str, Any]:
     """Jednotný pomocník pre nástroje Knižnice promptov."""
     prefs = st.session_state.vesper_prefs
     mdl = model_name or prefs.get("model", DEFAULT_MODEL)
-    api_msgs: List[Dict[str, Any]] = [{"role": "user", "content": prompt}]
+    use_web = bool(web) if web is not None else bool(web_search)
+    msg_obj: Dict[str, Any] = {"role": "user", "content": prompt}
+    if img_bytes:
+        msg_obj["image_bytes"] = img_bytes
+        msg_obj["image_mime"] = img_mime or "image/png"
+    if pdf_bytes:
+        msg_obj["pdf_bytes"] = pdf_bytes
     if files is not None:
         img_b, img_m, pdf_b, x_m, f_txt, _ = _process_uploaded_files(files, locale=prefs.get("locale", "sk"))
-        api_msgs[0].update({
+        msg_obj.update({
             "content": f"{prompt}\n\n{f_txt}" if f_txt else prompt,
-            "image_bytes": img_b, "image_mime": img_m, "pdf_bytes": pdf_b, "extra_media": x_m,
+            "image_bytes": img_b or msg_obj.get("image_bytes"),
+            "image_mime": img_m or msg_obj.get("image_mime"),
+            "pdf_bytes": pdf_b or msg_obj.get("pdf_bytes"),
+            "extra_media": x_m,
         })
     return run_single_gemini_reply(
         api_keys=api_keys,
         model_name=mdl,
-        api_contents=build_api_contents(api_msgs, fast_mode=False),
+        api_contents=build_api_contents([msg_obj], fast_mode=False),
         system_instruction=sys_instr or build_brand_kit_context(),
-        web_search=web_search,
-        temperature=0.45,
-        persona="general",
+        web_search=use_web,
+        temperature=temperature,
+        persona=persona,
         fast_mode=False,
         dead_models_snapshot=list(st.session_state.get("vesper_dead_models", [])),
     )
@@ -14247,6 +15338,501 @@ def _render_pl_tab_vidgen(t: Dict[str, str], locale: str) -> None:
         )
 
 
+def _render_pl_tab_clipsolve(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vlož screenshot z Windows/Mac cez Ctrl+V, pretiahni ho alebo nahraj súbor — Vesper vyrieši rovnicu, opraví chybu v kóde či prepíše tabuľku.")
+    c_nonce = int(st.session_state.get("vesper_clip_bridge_nonce", 0))
+    with st.container():
+        st.markdown("<span class='vesper-clip-bridge-hook' style='display:none;'></span>", unsafe_allow_html=True)
+        clip_raw = st.text_area(
+            "__vesper_clip_bridge__",
+            value="",
+            key=f"vesper_clip_bridge_ta_{c_nonce}",
+            label_visibility="collapsed",
+        )
+        clip_apply = st.button("__VESPER_CLIP_APPLY__", key=f"vesper_clip_apply_btn_{c_nonce}")
+
+    if clip_apply and (clip_raw or "").strip().startswith("data:image"):
+        try:
+            hdr, b64_part = clip_raw.strip().split(",", 1)
+            mime_m = re.match(r"data:(image/[a-zA-Z0-9.+-]+);base64", hdr)
+            c_mime = mime_m.group(1) if mime_m else "image/png"
+            st.session_state["vesper_clipsolve_img"] = {
+                "bytes": base64.b64decode(b64_part),
+                "mime": c_mime,
+                "name": "clipboard_paste.png",
+            }
+            st.session_state["vesper_clip_bridge_nonce"] = c_nonce + 1
+            st.rerun()
+        except Exception:
+            pass
+
+    components.html(_build_clipboard_paste_html(c_nonce, label=t["pl_tab_clipsolve"]), height=96)
+    up_clip = st.file_uploader("Alebo vyber obrázok zo súboru (.png, .jpg, .webp)", type=["png", "jpg", "jpeg", "webp"], key="clip_file_up")
+    if up_clip is not None:
+        raw_cb = up_clip.getvalue()
+        h_cb = hashlib.sha256(raw_cb).hexdigest()
+        if h_cb != st.session_state.get("vesper_clip_last_hash"):
+            st.session_state["vesper_clip_last_hash"] = h_cb
+            st.session_state["vesper_clipsolve_img"] = {
+                "bytes": raw_cb,
+                "mime": up_clip.type or "image/png",
+                "name": up_clip.name,
+            }
+
+    clip_state = st.session_state.get("vesper_clipsolve_img")
+    if isinstance(clip_state, dict) and clip_state.get("bytes"):
+        p_c1, p_c2 = st.columns([1.4, 2.0])
+        with p_c1:
+            st.image(clip_state["bytes"], caption=clip_state.get("name", "Screenshot"), use_container_width=True)
+            if st.button("🗑️ Vymazať obrázok", key="btn_clip_clear", use_container_width=True):
+                st.session_state.pop("vesper_clipsolve_img", None)
+                st.session_state.pop("vesper_clipsolve_out", None)
+                st.rerun()
+        with p_c2:
+            cs_mode = st.selectbox(
+                "Čo mám so screenshotom urobiť?",
+                options=[
+                    "Automaticky rozpoznať & vyriešiť (Auto)",
+                    "Matematika / Fyzika / Príklad krok za krokom",
+                    "Opraviť chybu kódu / Stacktrace / Terminál",
+                    "Prepis tabuľky alebo textu (OCR → Markdown)",
+                    "Vysvetliť graf, schému alebo UI obrazovku",
+                ],
+                key="clip_mode_sel",
+            )
+            cs_q = st.text_input("Doplňujúca otázka (voliteľné)", placeholder="Napr. Vysvetli to jednoducho a uveď len finálny SQL dopyt", key="clip_q_inp")
+            if st.button("✨ Analyzovať & Vyriešiť", type="primary", use_container_width=True, key="btn_clip_run"):
+                keys = get_all_gemini_api_keys()
+                if not keys:
+                    render_missing_key_banner(locale, "")
+                else:
+                    lang_name = get_language_name(locale)
+                    prompt = (
+                        f"You are Vesper Vision Solver. Reply strictly in {lang_name} ({locale}).\n"
+                        f"Mode: {cs_mode}\n"
+                        f"Extra instruction: {cs_q.strip() or 'Solve thoroughly, clearly structured with step-by-step reasoning and crisp final answer.'}"
+                    )
+                    with st.spinner("Analyzujem obrázok zo schránky..."):
+                        res = _pl_run_text(
+                            keys,
+                            prompt,
+                            persona="analyst",
+                            img_bytes=clip_state["bytes"],
+                            img_mime=clip_state.get("mime", "image/png"),
+                        )
+                    if res.get("ok"):
+                        st.session_state["vesper_clipsolve_out"] = res["text"]
+                        record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="clipsolve")
+                    else:
+                        st.error(res.get("error", "Error"))
+
+    if st.session_state.get("vesper_clipsolve_out"):
+        out_txt = st.session_state["vesper_clipsolve_out"]
+        st.markdown(out_txt)
+        st.download_button("⬇️ Stiahnuť riešenie (.md)", data=out_txt, file_name="vesper_clipboard_solution.md", mime="text/markdown", key="dl_clip_md")
+
+
+def _render_pl_tab_factcheck(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vlož tvrdenie, správu zo sociálnej siete alebo odkaz na článok — Vesper rozbije jednotlivé fakty a overí ich cez Google Search.")
+    fc_inp = st.text_area("Tvrdenie, text správy alebo URL adresa na overenie", height=130, placeholder="Napr.: 'Od mája 2026 sa mení DPH na elektrinu na 5 %' alebo vlož URL článku...", key="fc_inp_ta")
+    fc_c1, fc_c2 = st.columns([1.6, 1.0])
+    with fc_c1:
+        fc_depth = st.selectbox("Režim overenia", options=["Štandardné overenie (Verdikt + Zdroje)", "Prísny novinársky Fact-Check (Claim-by-Claim)"], key="fc_depth_sel")
+    with fc_c2:
+        fc_ctx = st.text_input("Kontext / Krajina (voliteľné)", value="SK / EU", key="fc_ctx_inp")
+    if st.button("🔍 Overiť fakty cez Web", type="primary", key="btn_fc_run") and fc_inp.strip():
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            url_ctx, url_srcs, _ = enrich_prompt_with_urls(fc_inp)
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"Perform an objective {fc_depth} using live Google Search grounding. Respond exclusively in {lang_name} ({locale}). Region context: {fc_ctx}.\n"
+                f"Structure your response strictly as:\n"
+                f"1. **🛡️ Celkový Verdikt & Skóre dôveryhodnosti (0–100 %)** (Pravda / Prevažne pravda / Polopravda / Zavádzajúce / Nepravda / Neoveriteľné)\n"
+                f"2. **📋 Rozbor tvrdení** as a clean Markdown table: `| Tvrdenie | Verdikt | Vysvetlenie & Overený fakt |`\n"
+                f"3. **🔗 Použité overené zdroje** (titles & URLs found via search).\n\n"
+                f"INPUT TO VERIFY:\n{fc_inp.strip()[:8000]}\n\n{url_ctx}"
+            )
+            with st.spinner("Overujem tvrdenia na webe..."):
+                res = _pl_run_text(keys, prompt, web_search=True, persona="analyst", temperature=0.2)
+            if res.get("ok"):
+                st.session_state["vesper_factcheck_out"] = {"text": res["text"], "urls": url_srcs}
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="factcheck")
+            else:
+                st.error(res.get("error", "Error"))
+    fc_out = st.session_state.get("vesper_factcheck_out")
+    if isinstance(fc_out, dict) and fc_out.get("text"):
+        st.markdown(fc_out["text"])
+        st.download_button("⬇️ Stiahnuť Fact-Check report (.md)", data=fc_out["text"], file_name="vesper_factcheck.md", mime="text/markdown", key="dl_fc_md")
+
+
+def _render_pl_tab_cvstudio(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vytvorí uhladené ATS životopis + cielený motivačný list na mieru pracovnej ponuke s priamym exportom do PDF a DOCX.")
+    cv_up = st.file_uploader("Nahraj existujúce CV (.pdf, .docx, .txt — voliteľné)", type=["pdf", "docx", "txt", "md"], key="cvst_up_file")
+    if cv_up is not None:
+        raw_cv = cv_up.getvalue()
+        h_cv = hashlib.sha256(raw_cv).hexdigest()
+        if h_cv != st.session_state.get("vesper_cvst_hash"):
+            st.session_state["vesper_cvst_hash"] = h_cv
+            if cv_up.name.lower().endswith(".pdf"):
+                st.session_state["cvst_exp_ta"] = _extract_pdf_pages_numbered(raw_cv) or ""
+            else:
+                st.session_state["cvst_exp_ta"] = _extract_document_text_for_tool(cv_up)
+
+    cv1, cv2, cv3 = st.columns([1.2, 1.2, 1.0])
+    with cv1:
+        cv_name = st.text_input("Meno a priezvisko", value=st.session_state.vesper_prefs.get("user_name", ""), placeholder="Ing. Ján Novák", key="cvst_name_inp")
+        cv_contact = st.text_input("Kontakt (e-mail · telefón · mesto / LinkedIn)", placeholder="jan@example.sk · +421 900... · Bratislava", key="cvst_contact_inp")
+    with cv2:
+        cv_role = st.text_input("Cieľová pozícia", value=st.session_state.vesper_prefs.get("user_role", ""), placeholder="Senior Product Manager / Python Developer", key="cvst_role_inp")
+        cv_lang = st.selectbox("Jazyk výsledného CV a listu", options=["Slovenčina", "English", "Čeština", "Deutsch"], key="cvst_lang_sel")
+    with cv3:
+        cv_style = st.selectbox("Štýl štruktúry", options=["Moderný Exec (Impact metriky)", "Technický Senior (Stack & Projekty)", "Univerzálny ATS Clean"], key="cvst_style_sel")
+
+    cv_exp = st.text_area("Tvoje skúsenosti, projekty, vzdelanie a zručnosti", height=130, placeholder="5 rokov praxe v B2B SaaS, Python, FastAPI, vedenie 4-členného tímu...", key="cvst_exp_ta")
+    cv_job = st.text_area("Inzerát / Pracovná ponuka na prispôsobenie (voliteľné)", height=95, key="cvst_job_ta")
+
+    if st.button("📄 Vygenerovať CV & Motivačný list", type="primary", key="btn_cvst_run") and (cv_exp.strip() or cv_up is not None):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            prompt = (
+                f"Create an ATS-optimized professional CV AND a tailored Cover Letter in {cv_lang} (style: {cv_style}).\n"
+                f"Candidate: {cv_name or 'Candidate'} | Contact: {cv_contact or 'email / phone'} | Target Role: {cv_role or 'Specialist'}\n\n"
+                f"BACKGROUND & EXPERIENCE:\n{cv_exp[:12000]}\n\n"
+                f"TARGET JOB DESCRIPTION:\n{cv_job[:6000] or 'General target role optimization'}\n\n"
+                f"Format cleanly in Markdown with two clear H1 sections separated by `===COVER_LETTER===`:\n"
+                f"Part 1 (before `===COVER_LETTER===`): Full structured CV with Summary, Core Skills, Quantified Experience Bullets, Education.\n"
+                f"Part 2 (after `===COVER_LETTER===`): Persuasive 3-paragraph Cover Letter + 3 likely interview questions with crisp answers."
+            )
+            with st.spinner("Pripravujem CV a motivačný list..."):
+                res = _pl_run_text(keys, prompt, persona="writer", temperature=0.4)
+            if res.get("ok"):
+                parts = res["text"].split("===COVER_LETTER===")
+                cv_md = parts[0].strip()
+                cl_md = parts[1].strip() if len(parts) > 1 else ""
+                st.session_state["vesper_cvstudio_out"] = {
+                    "cv_md": cv_md,
+                    "cl_md": cl_md,
+                    "title": f"CV - {cv_name or cv_role or 'Candidate'}",
+                }
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="cvstudio")
+            else:
+                st.error(res.get("error", "Error"))
+
+    cv_out = st.session_state.get("vesper_cvstudio_out")
+    if isinstance(cv_out, dict) and cv_out.get("cv_md"):
+        t_cv, t_cl = st.tabs(["📄 Životopis (CV)", "✉️ Motivačný list & Pohovor"])
+        with t_cv:
+            st.markdown(cv_out["cv_md"])
+            d1, d2, d3 = st.columns(3)
+            with d1:
+                st.download_button("⬇️ CV (.pdf)", data=_markdown_to_pdf_bytes(cv_out["title"], cv_out["cv_md"]), file_name="vesper_cv.pdf", mime="application/pdf", use_container_width=True, key="dl_cv_pdf")
+            with d2:
+                st.download_button("⬇️ CV (.docx)", data=_markdown_to_docx_bytes(cv_out["title"], cv_out["cv_md"]), file_name="vesper_cv.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True, key="dl_cv_docx")
+            with d3:
+                st.download_button("⬇️ CV (.md)", data=cv_out["cv_md"], file_name="vesper_cv.md", mime="text/markdown", use_container_width=True, key="dl_cv_md")
+        with t_cl:
+            cl_txt = cv_out.get("cl_md") or cv_out["cv_md"]
+            st.markdown(cl_txt)
+            c1, c2 = st.columns(2)
+            with c1:
+                st.download_button("⬇️ Motivačný list (.pdf)", data=_markdown_to_pdf_bytes("Motivačný list", cl_txt), file_name="vesper_cover_letter.pdf", mime="application/pdf", use_container_width=True, key="dl_cl_pdf")
+            with c2:
+                st.download_button("⬇️ Motivačný list (.docx)", data=_markdown_to_docx_bytes("Motivačný list", cl_txt), file_name="vesper_cover_letter.docx", mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", use_container_width=True, key="dl_cl_docx")
+
+
+def _render_pl_tab_fridge(t: Dict[str, str], locale: str) -> None:
+    st.caption("Odfoť otvorenú chladničku alebo napíš suroviny — Vesper navrhne rýchle recepty s makrami a chýbajúce veci roztriedi do nákupného zoznamu.")
+    fr_img = st.file_uploader("Fotka chladničky / surovín (voliteľné)", type=["png", "jpg", "jpeg", "webp"], key="fridge_img_up")
+    fr_txt = st.text_area("Alebo vypíš suroviny doma", height=95, placeholder="3 vajcia, cuketa, kuracie prsia, ryža, mozzarella, cesnak...", key="fridge_txt_ta")
+    fr1, fr2, fr3 = st.columns([1.4, 1.0, 0.8])
+    with fr1:
+        fr_goal = st.selectbox("Cieľ & Štýl", options=["Rýchla večera do 20 min", "Fitness / High-Protein", "Low-Carb / Chudnutie", "Vegetariánske", "Úsporné rodinné varenie"], key="fridge_goal_sel")
+    with fr2:
+        fr_allergy = st.text_input("Alergie / bez čoho?", placeholder="napr. bez laktózy, bez lepku", key="fridge_allergy_inp")
+    with fr3:
+        fr_serv = st.slider("Porcie", min_value=1, max_value=6, value=2, key="fridge_serv_sl")
+    if st.button("🍽️ Navrhnúť recepty & nákupný zoznam", type="primary", key="btn_fridge_run") and (fr_img is not None or fr_txt.strip()):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"You are a practical chef & nutrition coach. Respond in {lang_name} ({locale}).\n"
+                f"Goal: {fr_goal} | Servings: {fr_serv} | Restrictions: {fr_allergy or 'None'}.\n"
+                f"Listed ingredients: {fr_txt or 'Identify everything visible in the fridge photo!'}\n\n"
+                f"Deliver:\n"
+                f"1. **🥗 3 Concrete Recipes** using mostly available items (Time, Ingredients, Short Steps, Estimated kcal / Protein / Carbs / Fat per portion).\n"
+                f"2. **🛒 Smart Categorized Shopping List** (`- [ ] Item`) ONLY for any extra staples needed (grouped by Produce, Dairy/Meat, Pantry)."
+            )
+            with st.spinner("Vymýšľam recepty z chladničky..."):
+                res = _pl_run_text(keys, prompt, persona="general", files=fr_img)
+            if res.get("ok"):
+                st.session_state["vesper_fridge_out"] = res["text"]
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="fridge")
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_fridge_out"):
+        st.markdown(st.session_state["vesper_fridge_out"])
+        st.download_button("⬇️ Stiahnuť recepty & zoznam (.md)", data=st.session_state["vesper_fridge_out"], file_name="vesper_fridge_plan.md", mime="text/markdown", key="dl_fridge_md")
+
+
+def _render_pl_tab_autohome(t: Dict[str, str], locale: str) -> None:
+    st.caption("Odfoť kontrolku na palubovke auta, chybový kód na práčke či problém v byte — Vesper určí závažnosť, príčinu a odhad ceny opravy.")
+    ah_cat = st.selectbox("Oblasť problému", options=["🚗 Auto & Palubná doska", "🧺 Spotrebič (práčka, umývačka, kotol)", "🔧 Domácnosť (elektro, voda, stena)"], key="ah_cat_sel")
+    ah_img = st.file_uploader("Fotka kontrolky, displeja s chybou alebo závady (voliteľné)", type=["png", "jpg", "jpeg", "webp"], key="ah_img_up")
+    ah_sym = st.text_area("Popíš príznak, značku/model alebo chybový kód", height=105, placeholder="Škoda Octavia 2.0 TDI — svieti oranžová kontrolka motora a auto stratilo ťah... / Práčka Bosch chyba E18", key="ah_sym_ta")
+    if st.button("🔧 Diagnostikovať problém", type="primary", key="btn_ah_run") and (ah_img is not None or ah_sym.strip()):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            prompt = (
+                f"You are an experienced master mechanic and home appliance technician. Reply in {lang_name} ({locale}).\n"
+                f"Category: {ah_cat}\nDetails: {ah_sym.strip() or 'Inspect the uploaded photo closely.'}\n\n"
+                f"Structure clearly:\n"
+                f"1. **🚦 Stupeň závažnosti** (🟢 Bezpečné / 🟡 Pozor — riešiť čoskoro / 🔴 STOP — ihneď vypnúť alebo nepokračovať v jazde!)\n"
+                f"2. **🔍 Najpravdepodobnejšie príčiny (zoradené od najčastejšej)**\n"
+                f"3. **🛠️ Čo vieš bezpečne skontrolovať sám (DIY Checklist)** + jasné upozornenie na bezpečnosť\n"
+                f"4. **💶 Orientačný férový odhad opravy v servise (EUR)** a na čo si dať pozor."
+            )
+            with st.spinner("Diagnostikujem závadu..."):
+                res = _pl_run_text(keys, prompt, persona="analyst", files=ah_img)
+            if res.get("ok"):
+                st.session_state["vesper_autohome_out"] = res["text"]
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="autohome")
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_autohome_out"):
+        st.markdown(st.session_state["vesper_autohome_out"])
+
+
+def _render_pl_tab_audiolab(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vstavaný generátor fokus zvukov bez internetu aj živý WebAudio ambientný syntezátor so stiahnutím čistého .wav súboru.")
+    presets = {
+        "rain": "🌧️ Mäkký dážď na okno (Rain)",
+        "cafe": "☕ Kaviareň & Hnedý šum (Deep Brown Noise)",
+        "binaural40": "🧠 40 Hz Gamma Binaural Focus (Slúchadlá)",
+        "space": "🌌 Hlboký kozmický pad (Ambient)",
+        "fire": "🔥 Praskajúci krb (Fireplace)",
+    }
+    au1, au2, au3 = st.columns([1.6, 0.9, 0.9])
+    with au1:
+        au_preset = st.selectbox("Zvukový profil", options=list(presets.keys()), format_func=lambda k: presets[k], key="au_preset_sel")
+    with au2:
+        au_dur = st.slider("Dĺžka .wav (s)", min_value=6, max_value=45, value=18, key="au_dur_sl")
+    with au3:
+        au_bpm = st.slider("Tempo Live Synth (BPM)", min_value=48, max_value=120, value=72, key="au_bpm_sl")
+
+    if st.button("🎵 Vygenerovať .wav stopu", type="primary", key="btn_au_gen"):
+        with st.spinner("Syntetizujem bezstratové PCM .wav..."):
+            wav_b = synthesize_focus_wav(au_preset, duration_sec=int(au_dur))
+            st.session_state["vesper_audiolab_wav"] = {
+                "bytes": wav_b,
+                "name": f"vesper_focus_{au_preset}_{au_dur}s.wav",
+                "label": presets[au_preset],
+            }
+    wav_state = st.session_state.get("vesper_audiolab_wav")
+    if isinstance(wav_state, dict) and wav_state.get("bytes"):
+        st.caption(f"🔊 {wav_state['label']}")
+        st.audio(wav_state["bytes"], format="audio/wav")
+        st.download_button("⬇️ Stiahnuť zvuk (.wav)", data=wav_state["bytes"], file_name=wav_state["name"], mime="audio/wav", use_container_width=True, key="dl_au_wav")
+
+    st.markdown("#### 🎛️ Nekonečná živá ambientná slučka v prehliadači")
+    components.html(_build_audiolab_webaudio_html(presets[au_preset], bpm=int(au_bpm)), height=98)
+
+
+def _render_pl_tab_qrstudio(t: Dict[str, str], locale: str) -> None:
+    st.caption("Vektorový ISO QR kód (URL, Wi-Fi prihlásenie alebo digitálna vizitka) vo farbách tvojho Brand Kitu + tlačová SVG vizitka.")
+    bk = st.session_state.get("vesper_brand_kit", {})
+    def_dark = "#" + _norm_hex_no_hash(str(bk.get("primary") or "#0F172A"), "0F172A")
+    def_acc = "#" + _norm_hex_no_hash(str(bk.get("accent") or "#0D9488"), "0D9488")
+
+    qr_kind = st.radio(
+        "Typ QR obsahu",
+        options=["URL / Text", "Wi-Fi Prihlásenie", "Vizitka (vCard + Tlačová karta)"],
+        horizontal=True,
+        key="qr_kind_rad",
+    )
+
+    payload = "https://vesper.app"
+    card_svg: Optional[str] = None
+    v_name = v_role = v_comp = v_mail = v_tel = v_web = ""
+
+    if qr_kind == "URL / Text":
+        payload = st.text_input("Odkaz (URL) alebo ľubovoľný text", value="https://vesper.app", key="qr_url_inp")
+    elif qr_kind == "Wi-Fi Prihlásenie":
+        w1, w2, w3 = st.columns(3)
+        with w1:
+            w_ssid = st.text_input("Názov siete (SSID)", value="Vesper_Office", key="qr_wifi_ssid")
+        with w2:
+            w_pass = st.text_input("Heslo Wi-Fi", type="password", value="tajneheslo", key="qr_wifi_pass")
+        with w3:
+            w_enc = st.selectbox("Šifrovanie", options=["WPA", "WEP", "nopass"], key="qr_wifi_enc")
+        esc_ssid = w_ssid.replace(";", r"\;").replace(":", r"\:")
+        esc_pass = w_pass.replace(";", r"\;").replace(":", r"\:")
+        payload = f"WIFI:T:{w_enc};S:{esc_ssid};P:{esc_pass};;"
+    else:
+        vc1, vc2 = st.columns(2)
+        with vc1:
+            v_name = st.text_input("Meno a priezvisko", value=st.session_state.vesper_prefs.get("user_name") or "Alex Novák", key="qr_vc_name")
+            v_role = st.text_input("Pozícia / Rola", value=st.session_state.vesper_prefs.get("user_role") or "Product Architect", key="qr_vc_role")
+            v_comp = st.text_input("Firma", value=str(bk.get("name") or "Vesper Studio"), key="qr_vc_comp")
+        with vc2:
+            v_mail = st.text_input("E-mail", value="alex@vesper.studio", key="qr_vc_mail")
+            v_tel = st.text_input("Telefón", value="+421 900 123 456", key="qr_vc_tel")
+            v_web = st.text_input("Web", value="https://vesper.app", key="qr_vc_web")
+        payload = (
+            "BEGIN:VCARD\nVERSION:3.0\n"
+            f"FN:{v_name}\nORG:{v_comp}\nTITLE:{v_role}\n"
+            f"TEL;TYPE=CELL:{v_tel}\nEMAIL:{v_mail}\nURL:{v_web}\nEND:VCARD"
+        )
+
+    sc1, sc2, sc3, sc4 = st.columns([1.2, 1.0, 0.8, 0.8])
+    with sc1:
+        qr_label = st.text_input("Popis pod QR kódom (voliteľné)", value="", key="qr_lbl_inp")
+    with sc2:
+        qr_style = st.selectbox("Tvar bodov", options=["rounded", "dots", "square"], key="qr_style_sel")
+    with sc3:
+        if hasattr(st, "color_picker"):
+            qr_dark = st.color_picker("Hlavná farba", value=def_dark, key="qr_dark_cp")
+        else:
+            qr_dark = st.text_input("Hlavná farba", value=def_dark, key="qr_dark_cp")
+    with sc4:
+        if hasattr(st, "color_picker"):
+            qr_acc = st.color_picker("Akcent rohov", value=def_acc, key="qr_acc_cp")
+        else:
+            qr_acc = st.text_input("Akcent rohov", value=def_acc, key="qr_acc_cp")
+
+    qr_svg = generate_qr_svg(payload, dark_color=qr_dark, light_color="#FFFFFF", accent_color=qr_acc, style=qr_style, label=qr_label)
+    if qr_kind.startswith("Vizitka"):
+        card_svg = generate_vcard_card_svg(v_name, v_role, v_comp, v_mail, v_tel, v_web, payload, primary_hex=qr_dark, accent_hex=qr_acc, style=qr_style)
+
+    pv_c1, pv_c2 = st.columns([1.0, 1.5]) if card_svg else (st.container(), None)
+    with pv_c1:
+        components.html(f"<div style='display:flex;justify-content:center;padding:8px;background:#0F1117;border-radius:14px;'>{qr_svg}</div>", height=320)
+        st.download_button("⬇️ Stiahnuť QR kód (.svg)", data=qr_svg, file_name="vesper_qr.svg", mime="image/svg+xml", use_container_width=True, key="dl_qr_svg")
+    if pv_c2 is not None and card_svg is not None:
+        with pv_c2:
+            components.html(f"<div style='display:flex;justify-content:center;padding:8px;background:#0F1117;border-radius:14px;'>{card_svg}</div>", height=320)
+            st.download_button("⬇️ Stiahnuť tlačovú vizitku (.svg)", data=card_svg, file_name="vesper_business_card.svg", mime="image/svg+xml", use_container_width=True, key="dl_vcard_svg")
+
+
+def _render_pl_tab_habits(t: Dict[str, str], locale: str) -> None:
+    st.caption("Denné sledovanie návykov s 7-dňovým prehľadom, poznámkou dňa a AI týždenným koučingom (ukladá sa automaticky do trezoru).")
+    habits = st.session_state.setdefault("vesper_habits", [])
+    logs = st.session_state.setdefault("vesper_habit_logs", {})
+    today_d = date.today()
+    today_iso = today_d.isoformat()
+    today_rec = logs.setdefault(today_iso, {"done": [], "note": ""})
+    if not isinstance(today_rec, dict):
+        today_rec = {"done": [], "note": ""}
+        logs[today_iso] = today_rec
+    done_set = set(today_rec.get("done") or [])
+
+    # Pridanie nového návyku
+    with st.form("form_add_habit", clear_on_submit=True):
+        hc1, hc2 = st.columns([3.2, 1.0])
+        with hc1:
+            new_hb_title = st.text_input("Nový návyk", placeholder="Napr. 10 000 krokov / Čítanie 20 min / Žiadny cukor", label_visibility="collapsed", key="hb_new_inp")
+        with hc2:
+            add_hb_ok = st.form_submit_button("➕ Pridať návyk", use_container_width=True)
+        if add_hb_ok and new_hb_title.strip():
+            habits.append({"id": f"hbc_{int(time.time() * 1000)}", "title": new_hb_title.strip()})
+            save_workspace_to_db()
+            st.rerun()
+
+    st.markdown(f"#### Dnešný check-in ({today_iso})")
+    changed = False
+    new_done: List[str] = []
+    for hb_idx, hb in enumerate(list(habits)):
+        hb_id = str(hb.get("id") or f"hb_{hb_idx}")
+        hb_title = str(hb.get("title") or "Návyk")
+        # Výpočet aktuálneho streaku
+        streak = 0
+        for d_off in range(0, 60):
+            d_k = (today_d - timedelta(days=d_off)).isoformat()
+            d_done = set((logs.get(d_k) or {}).get("done") or [])
+            if hb_id in d_done:
+                streak += 1
+            elif d_off == 0:
+                continue
+            else:
+                break
+
+        r1, r2, r3 = st.columns([3.0, 0.9, 0.5])
+        with r1:
+            chk = st.checkbox(hb_title, value=(hb_id in done_set), key=f"hb_chk_{today_iso}_{hb_id}")
+            if chk:
+                new_done.append(hb_id)
+            if chk != (hb_id in done_set):
+                changed = True
+        with r2:
+            st.caption(f"🔥 {streak}d séria")
+        with r3:
+            if st.button("✕", key=f"hb_del_{hb_id}", use_container_width=True):
+                st.session_state["vesper_habits"] = [x for x in habits if str(x.get("id")) != hb_id]
+                save_workspace_to_db()
+                st.rerun()
+
+    old_note = str(today_rec.get("note") or "")
+    new_note = st.text_input("Krátka večerná / denná poznámka (ako sa darilo?)", value=old_note, key=f"hb_note_{today_iso}")
+    if new_note != old_note:
+        today_rec["note"] = new_note
+        changed = True
+    if changed:
+        today_rec["done"] = new_done
+        logs[today_iso] = today_rec
+        save_workspace_to_db()
+
+    # 7-dňový graf plnenia
+    last7_labels: List[str] = []
+    last7_vals: List[float] = []
+    tot_h = max(1, len(habits))
+    summary_lines: List[str] = []
+    for d_off in range(6, -1, -1):
+        d_obj = today_d - timedelta(days=d_off)
+        d_k = d_obj.isoformat()
+        rec = logs.get(d_k) or {}
+        d_cnt = len([hid for hid in (rec.get("done") or []) if any(str(h.get("id")) == hid for h in habits)])
+        pct = round((d_cnt / tot_h) * 100.0, 1)
+        last7_labels.append(d_obj.strftime("%d.%m"))
+        last7_vals.append(pct)
+        summary_lines.append(f"{d_k}: {d_cnt}/{len(habits)} ({pct}%) | note: {rec.get('note', '')}")
+
+    components.html(build_csv_chart_html(last7_labels, last7_vals, "bar", "% Plnenie návykov (7 dní)", "dark"), height=285)
+
+    if st.button("🧠 AI Týždenná bilancia & koučing", type="primary", key="btn_hb_ai"):
+        keys = get_all_gemini_api_keys()
+        if not keys:
+            render_missing_key_banner(locale, "")
+        else:
+            lang_name = get_language_name(locale)
+            hb_names = [str(h.get("title")) for h in habits]
+            prompt = (
+                f"You are an encouraging, pragmatic personal habit coach. Reply in {lang_name} ({locale}).\n"
+                f"Tracked habits: {hb_names}\n"
+                f"Last 7 days logs:\n" + "\n".join(summary_lines) + "\n\n"
+                f"Give:\n1) **📊 Zhodnotenie týždňa** (highlights & weakest pattern)\n"
+                f"2) **🎯 3 malé konkrétne úpravy na budúci týždeň** (zero fluff)."
+            )
+            with st.spinner("Pripravujem týždenný koučing..."):
+                res = _pl_run_text(keys, prompt, persona="writer")
+            if res.get("ok"):
+                st.session_state["vesper_habit_ai_out"] = res["text"]
+                record_model_usage(res.get("model", DEFAULT_MODEL), res.get("latency_sec", 0.5), mode="habits")
+            else:
+                st.error(res.get("error", "Error"))
+    if st.session_state.get("vesper_habit_ai_out"):
+        st.markdown(st.session_state["vesper_habit_ai_out"])
+
+
 def render_prompt_library_view(locale: str) -> None:
     """Vykreslí organizované pracovné nástroje v 4 prehľadných kategóriách."""
     t = get_i18n(locale)
@@ -14257,26 +15843,26 @@ def render_prompt_library_view(locale: str) -> None:
         [t["pl_cat_create"], t["pl_cat_docs"], t["pl_cat_strategy"], t["pl_cat_auto"]]
     )
     with cat_create:
-        tab_tpl, tab_wf, tab_slides, tab_vidgen, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap, tab_moodboard, tab_games, tab_coldseq = st.tabs(
+        tab_tpl, tab_wf, tab_slides, tab_vidgen, tab_reply, tab_invoice, tab_social, tab_uiclone, tab_mindmap, tab_moodboard, tab_games, tab_coldseq, tab_audiolab, tab_qrstudio = st.tabs(
             [t["pl_tab_templates"], t["pl_tab_workflows"], t["pl_tab_slides"], t["pl_tab_vidgen"], t["pl_tab_reply"],
              t["pl_tab_invoice"], t["pl_tab_social"], t["pl_tab_uiclone"], t["pl_tab_mindmap"],
-             t["pl_tab_moodboard"], t["pl_tab_games"], t["pl_tab_coldseq"]]
+             t["pl_tab_moodboard"], t["pl_tab_games"], t["pl_tab_coldseq"], t["pl_tab_audiolab"], t["pl_tab_qrstudio"]]
         )
     with cat_docs:
-        tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch, tab_receipts, tab_research, tab_video, tab_coderev, tab_scam, tab_academic = st.tabs(
-            [t["pl_tab_diff"], t["pl_tab_translate"], t["pl_tab_audit"], t["pl_tab_bi"],
+        tab_clipsolve, tab_factcheck, tab_diff, tab_trans, tab_audit, tab_bi, tab_meeting, tab_watch, tab_receipts, tab_research, tab_video, tab_coderev, tab_scam, tab_academic = st.tabs(
+            [t["pl_tab_clipsolve"], t["pl_tab_factcheck"], t["pl_tab_diff"], t["pl_tab_translate"], t["pl_tab_audit"], t["pl_tab_bi"],
              t["pl_tab_meeting"], t["pl_tab_watch"], t["pl_tab_receipts"], t["pl_tab_research"],
              t["pl_tab_video"], t["pl_tab_coderev"], t["pl_tab_scam"], t["pl_tab_academic"]]
         )
     with cat_strategy:
-        tab_roundtable, tab_planner, tab_decision, tab_brief, tab_finlab, tab_travel, tab_career, tab_shop, tab_legal, tab_markets, tab_tax2026 = st.tabs(
+        tab_roundtable, tab_planner, tab_decision, tab_brief, tab_finlab, tab_travel, tab_career, tab_cvstudio, tab_shop, tab_legal, tab_markets, tab_tax2026 = st.tabs(
             [t["pl_tab_roundtable"], t["pl_tab_planner"], t["pl_tab_decision"], t["pl_tab_briefing"],
-             t["pl_tab_finlab"], t["pl_tab_travel"], t["pl_tab_career"], t["pl_tab_shop"],
+             t["pl_tab_finlab"], t["pl_tab_travel"], t["pl_tab_career"], t["pl_tab_cvstudio"], t["pl_tab_shop"],
              t["pl_tab_legal"], t["pl_tab_markets"], t["pl_tab_tax2026"]]
         )
     with cat_auto:
-        tab_study, tab_pipeline, tab_digest, tab_roleplay, tab_langsim, tab_podcast, tab_snapshot = st.tabs(
-            [t["pl_tab_study"], t["pl_tab_pipeline"], t["pl_tab_digest"], t["pl_tab_roleplay"],
+        tab_habits, tab_fridge, tab_autohome, tab_study, tab_pipeline, tab_digest, tab_roleplay, tab_langsim, tab_podcast, tab_snapshot = st.tabs(
+            [t["pl_tab_habits"], t["pl_tab_fridge"], t["pl_tab_autohome"], t["pl_tab_study"], t["pl_tab_pipeline"], t["pl_tab_digest"], t["pl_tab_roleplay"],
              t["pl_tab_langsim"], t["pl_tab_podcast"], t["pl_tab_snapshot"]]
         )
 
@@ -14352,6 +15938,22 @@ def render_prompt_library_view(locale: str) -> None:
         _render_pl_tab_podcast(t, locale)
     with tab_snapshot:
         _render_pl_tab_snapshot(t, locale)
+    with tab_clipsolve:
+        _render_pl_tab_clipsolve(t, locale)
+    with tab_factcheck:
+        _render_pl_tab_factcheck(t, locale)
+    with tab_cvstudio:
+        _render_pl_tab_cvstudio(t, locale)
+    with tab_fridge:
+        _render_pl_tab_fridge(t, locale)
+    with tab_autohome:
+        _render_pl_tab_autohome(t, locale)
+    with tab_audiolab:
+        _render_pl_tab_audiolab(t, locale)
+    with tab_qrstudio:
+        _render_pl_tab_qrstudio(t, locale)
+    with tab_habits:
+        _render_pl_tab_habits(t, locale)
 
     lang_key = "sk" if locale == "sk" else "en"
 
@@ -14518,7 +16120,7 @@ def render_prompt_library_view(locale: str) -> None:
         with d_col_a:
             up_a = st.file_uploader(
                 t["diff_upload_lbl"],
-                type=["txt", "md", "py", "ts", "tsx", "js", "json", "csv", "sql", "html", "docx"],
+                type=["txt", "md", "py", "ts", "tsx", "js", "json", "csv", "sql", "html", "docx", "pdf"],
                 key="diff_up_a",
             )
             if up_a is not None:
@@ -14531,7 +16133,7 @@ def render_prompt_library_view(locale: str) -> None:
         with d_col_b:
             up_b = st.file_uploader(
                 t["diff_upload_lbl"],
-                type=["txt", "md", "py", "ts", "tsx", "js", "json", "csv", "sql", "html", "docx"],
+                type=["txt", "md", "py", "ts", "tsx", "js", "json", "csv", "sql", "html", "docx", "pdf"],
                 key="diff_up_b",
             )
             if up_b is not None:
@@ -14548,6 +16150,14 @@ def render_prompt_library_view(locale: str) -> None:
             added_n, removed_n, same_n, diff_html = compute_diff_stats_and_html(val_a, val_b, theme="dark")
             st.caption(t["diff_stats"].format(added=added_n, removed=removed_n, unchanged=same_n))
             components.html(diff_html, height=400, scrolling=True)
+            st.download_button(
+                t["diff_dl_html"],
+                data=diff_html,
+                file_name="vesper_diff_report.html",
+                mime="text/html",
+                use_container_width=True,
+                key="dl_diff_html_btn",
+            )
 
             if st.button(t["diff_ai_btn"], type="primary", key="btn_diff_ai_analyze"):
                 d_keys = get_all_gemini_api_keys()
@@ -15239,8 +16849,49 @@ def render_memory_and_data_view(locale: str) -> None:
                 st.rerun()
 
         st.markdown("---")
-        st.markdown(f"### {t['backup_title']}")
+        st.markdown(f"### {t['wf_win_title']}")
+        st.caption(t["wf_win_desc"])
+        w_nonce = int(st.session_state.get("vesper_winfs_nonce", 0))
+        with st.container():
+            st.markdown("<span class='vesper-winfs-bridge-hook' style='display:none;'></span>", unsafe_allow_html=True)
+            winfs_raw = st.text_area(
+                "__vesper_winfs_bridge__",
+                value="",
+                key=f"vesper_winfs_bridge_ta_{w_nonce}",
+                label_visibility="collapsed",
+            )
+            winfs_apply = st.button("__VESPER_WINFS_APPLY__", key=f"vesper_winfs_apply_btn_{w_nonce}")
+
+        if winfs_apply and (winfs_raw or "").strip():
+            ok_w, msg_w = restore_workspace_from_json(winfs_raw.strip())
+            st.session_state["vesper_winfs_nonce"] = w_nonce + 1
+            if ok_w:
+                st.session_state["vesper_browser_restored_banner"] = True
+                st.success(msg_w)
+                st.rerun()
+            else:
+                st.error(msg_w)
+
         backup_str = build_workspace_backup_json()
+        threads_md_map: Dict[str, str] = {}
+        for tid_m, th_m in persist_threads.items():
+            raw_t = str(th_m.get("title") or tid_m)
+            slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", _to_ascii_latin(raw_t)).strip("_")[:48] or "chat"
+            fname_md = f"{slug}_{re.sub(r'[^a-zA-Z0-9_-]+', '', str(tid_m))[:12]}.md"
+            threads_md_map[fname_md] = export_thread_markdown(th_m)
+
+        components.html(_build_windows_folder_sync_html(backup_str, threads_md_map, w_nonce), height=146)
+        st.download_button(
+            label="📦 Stiahnuť kompletný balík pre Windows priečinok (.zip s .json + .md)",
+            data=_build_windows_folder_zip_bytes(backup_str, threads_md_map),
+            file_name=f"vesper_windows_mirror_{datetime.now().strftime('%Y%m%d_%H%M')}.zip",
+            mime="application/zip",
+            use_container_width=True,
+            key="dl_win_mirror_zip",
+        )
+
+        st.markdown("---")
+        st.markdown(f"### {t['backup_title']}")
         st.download_button(
             label=t["backup_dl_btn"],
             data=backup_str,
