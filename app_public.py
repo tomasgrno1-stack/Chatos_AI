@@ -705,6 +705,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Blesková odozva (< 5s)",
         "fast_mode_help": "Vypne pomalé skryté premýšľanie a optimalizuje výstup pre okamžitú reakciu.",
         "auto_studio": "Automaticky otvárať Štúdio pri HTML/SVG",
+        "wait_game": "Mini-hra počas čakania na odpoveď",
         "show_studio": "Štúdio artefaktov",
         "hide_studio": "Skryť štúdio",
         "attach_label": "Priložiť obrázok, PDF alebo kód",
@@ -1167,6 +1168,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Fast response (< 5s)",
         "fast_mode_help": "Disables hidden thinking overhead and optimizes output for sub-5s replies.",
         "auto_studio": "Auto-open Studio on HTML/SVG",
+        "wait_game": "Play mini-game while waiting",
         "show_studio": "Artifact Studio",
         "hide_studio": "Hide Studio",
         "attach_label": "Attach image, PDF, or code",
@@ -1629,6 +1631,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Blesková odezva (< 5s)",
         "fast_mode_help": "Vypne pomalé skryté přemýšlení a zrychlí odpovědi.",
         "auto_studio": "Automaticky otevírat Studio u HTML/SVG",
+        "wait_game": "Minihra při čekání na odpověď",
         "show_studio": "Studio artefaktů",
         "hide_studio": "Skrýt studio",
         "attach_label": "Přiložit obrázek, PDF nebo kód",
@@ -2091,6 +2094,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Schnelle Antwort (< 5s)",
         "fast_mode_help": "Deaktiviert langsame Denkschritte für sofortige Antworten.",
         "auto_studio": "Studio bei HTML/SVG automatisch öffnen",
+        "wait_game": "Minispiel beim Warten spielen",
         "show_studio": "Artefakt-Studio",
         "hide_studio": "Studio ausblenden",
         "attach_label": "Bild, PDF oder Code anhängen",
@@ -2553,6 +2557,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Respuesta rápida (< 5s)",
         "fast_mode_help": "Desactiva el razonamiento oculto lento para responder al instante.",
         "auto_studio": "Abrir Estudio automáticamente con HTML/SVG",
+        "wait_game": "Minijuego mientras esperas",
         "show_studio": "Estudio de artefactos",
         "hide_studio": "Ocultar estudio",
         "attach_label": "Adjuntar imagen, PDF o código",
@@ -3015,6 +3020,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Réponse rapide (< 5s)",
         "fast_mode_help": "Désactive la réflexion cachée pour des réponses instantanées.",
         "auto_studio": "Ouvrir le Studio pour HTML/SVG",
+        "wait_game": "Mini-jeu pendant l'attente",
         "show_studio": "Studio d'artefacts",
         "hide_studio": "Masquer le studio",
         "attach_label": "Joindre image, PDF ou code",
@@ -3477,6 +3483,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Błyskawiczna odpowiedź (< 5s)",
         "fast_mode_help": "Wyłącza powolne ukryte myślenie dla szybkich odpowiedzi.",
         "auto_studio": "Otwieraj Studio dla HTML/SVG",
+        "wait_game": "Minigra podczas czekania",
         "show_studio": "Studio artefaktów",
         "hide_studio": "Ukryj studio",
         "attach_label": "Załącz obraz, PDF lub kod",
@@ -3939,6 +3946,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Villámgyors válasz (< 5s)",
         "fast_mode_help": "Optimalizált mód az azonnali válaszadáshoz.",
         "auto_studio": "Stúdió automatikus megnyitása HTML/SVG-nél",
+        "wait_game": "Minijáték várakozás közben",
         "show_studio": "Stúdió",
         "hide_studio": "Stúdió elrejtése",
         "attach_label": "Kép, PDF vagy kód csatolása",
@@ -4401,6 +4409,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Risposta rapida (< 5s)",
         "fast_mode_help": "Ottimizza la risposta per latenza inferiore a 5 secondi.",
         "auto_studio": "Apri Studio con HTML/SVG",
+        "wait_game": "Minigioco durante l'attesa",
         "show_studio": "Studio artefatti",
         "hide_studio": "Nascondi Studio",
         "attach_label": "Allega immagine, PDF o codice",
@@ -4863,6 +4872,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Швидка відповідь (< 5с)",
         "fast_mode_help": "Оптимізує модель для миттєвих відповідей.",
         "auto_studio": "Автоматично відкривати Студію для HTML/SVG",
+        "wait_game": "Міні-гра під час очікування",
         "show_studio": "Студія артефактів",
         "hide_studio": "Сховати студію",
         "attach_label": "Додати зображення, PDF або код",
@@ -5325,6 +5335,7 @@ I18N: Dict[str, Dict[str, str]] = {
         "fast_mode": "Быстрый ответ (< 5с)",
         "fast_mode_help": "Оптимизирует модель для мгновенного отклика.",
         "auto_studio": "Автооткрытие Студии для HTML/SVG",
+        "wait_game": "Мини-игра во время ожидания",
         "show_studio": "Студия артефактов",
         "hide_studio": "Скрыть студию",
         "attach_label": "Прикрепить фото, PDF или код",
@@ -6419,6 +6430,7 @@ def _default_prefs() -> Dict[str, Any]:
         "model": DEFAULT_MODEL,
         "fast_mode": True,
         "auto_studio": True,
+        "wait_game": True,
         "live_voice": "Zephyr",
         "live_autoplay": True,
         "live_sync_thread": True,
@@ -12703,7 +12715,15 @@ def render_sidebar(locale: str) -> Optional[Any]:
             )
             prefs["auto_studio"] = auto_st
 
-            if model_changed or fast_on != old_fast or auto_st != old_auto_st or (web_on != old_web and not cur_is_incog):
+            old_wait_g = bool(prefs.get("wait_game", True))
+            wait_g = st.toggle(
+                t["wait_game"],
+                value=old_wait_g,
+                key="wait_game_toggle",
+            )
+            prefs["wait_game"] = wait_g
+
+            if model_changed or fast_on != old_fast or auto_st != old_auto_st or wait_g != old_wait_g or (web_on != old_web and not cur_is_incog):
                 save_workspace_to_db()
 
         # Nahrávanie príloh (viacero súborov naraz + .zip / .docx)
@@ -17966,6 +17986,792 @@ def _get_live_greeting(locale: str) -> str:
     return _LIVE_GREETING_MAP.get(locale, _LIVE_GREETING_MAP["en"])
 
 
+_WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
+    "sk": {
+        "waiting_chat": "Vesper premýšľa… Zahraj si zatiaľ minihru!",
+        "waiting_video": "Generujem video… Kráť si chvíľu minihrou!",
+        "waiting_img": "Tvorím obrázok… Zahraj si zatiaľ minihru!",
+        "waiting_ab": "Porovnávam modely… Zahraj si minihru!",
+        "waiting_wf": "Beží workflow… Zahraj si minihru!",
+        "score": "Skóre",
+        "best": "Rekord",
+        "runner": "🦖 Skok",
+        "snake": "🐍 Hadík",
+        "reflex": "⚡ Reflex",
+        "hint_runner": "Medzerník / ↑ / Klik = Skok (aj dvojskok) · Zbieraj diamanty!",
+        "hint_snake": "Šípky / WASD alebo tlačidlá nižšie · Zbieraj body!",
+        "hint_reflex": "Klikaj na žiariace kruhy skôr, než zmiznú!",
+        "gameover": "Koniec hry! Klikni alebo stlač Medzerník pre reštart",
+        "restart": "Reštart",
+    },
+    "en": {
+        "waiting_chat": "Vesper is thinking… Play a mini-game while you wait!",
+        "waiting_video": "Generating video… Play a quick mini-game!",
+        "waiting_img": "Creating image… Play while it renders!",
+        "waiting_ab": "Comparing models… Play while you wait!",
+        "waiting_wf": "Running workflow… Play a mini-game!",
+        "score": "Score",
+        "best": "Best",
+        "runner": "🦖 Runner",
+        "snake": "🐍 Snake",
+        "reflex": "⚡ Reflex",
+        "hint_runner": "Space / ↑ / Click = Jump (double-jump!) · Collect gems!",
+        "hint_snake": "Arrows / WASD or pads below · Grab glowing orbs!",
+        "hint_reflex": "Tap glowing targets before the ring shrinks!",
+        "gameover": "Game over! Tap or press Space to play again",
+        "restart": "Restart",
+    },
+    "cs": {
+        "waiting_chat": "Vesper přemýšlí… Zahraj si zatím minihru!",
+        "waiting_video": "Generuji video… Zkrať si čekání minihrou!",
+        "waiting_img": "Tvořím obrázek… Zahraj si zatím minihru!",
+        "waiting_ab": "Porovnávám modely… Zahraj si minihru!",
+        "waiting_wf": "Běží workflow… Zahraj si minihru!",
+        "score": "Skóre",
+        "best": "Rekord",
+        "runner": "🦖 Skok",
+        "snake": "🐍 Had",
+        "reflex": "⚡ Reflex",
+        "hint_runner": "Mezerník / ↑ / Klik = Skok (i dvojskok) · Sbírej diamanty!",
+        "hint_snake": "Šipky / WASD nebo tlačítka dole · Sbírej body!",
+        "hint_reflex": "Klikej na svítící terče, než zmizí!",
+        "gameover": "Konec hry! Klikni nebo stiskni Mezerník pro restart",
+        "restart": "Restart",
+    },
+    "de": {
+        "waiting_chat": "Vesper denkt nach… Spiel solange ein Minispiel!",
+        "waiting_video": "Video wird erstellt… Spiel kurz eine Runde!",
+        "waiting_img": "Bild wird erstellt… Spiel während du wartest!",
+        "waiting_ab": "Modelle werden verglichen… Spiel eine Runde!",
+        "waiting_wf": "Workflow läuft… Spiel ein Minispiel!",
+        "score": "Punkte",
+        "best": "Rekord",
+        "runner": "🦖 Runner",
+        "snake": "🐍 Snake",
+        "reflex": "⚡ Reflex",
+        "hint_runner": "Leertaste / ↑ / Klick = Sprung (Doppelsprung!) · Sammle Kristalle!",
+        "hint_snake": "Pfeile / WASD oder Tasten unten · Sammle Punkte!",
+        "hint_reflex": "Klicke auf leuchtende Ziele bevor sie schrumpfen!",
+        "gameover": "Game Over! Klicke oder Leertaste für Neustart",
+        "restart": "Neustart",
+    },
+    "es": {
+        "waiting_chat": "Vesper está pensando… ¡Juega mientras esperas!",
+        "waiting_video": "Generando video… ¡Juega un minijuego!",
+        "waiting_img": "Creando imagen… ¡Juega mientras carga!",
+        "waiting_ab": "Comparando modelos… ¡Juega un momento!",
+        "waiting_wf": "Ejecutando flujo… ¡Juega mientras tanto!",
+        "score": "Puntos",
+        "best": "Récord",
+        "runner": "🦖 Runner",
+        "snake": "🐍 Snake",
+        "reflex": "⚡ Reflejos",
+        "hint_runner": "Espacio / ↑ / Clic = Saltar (¡doble salto!) · ¡Recoge gemas!",
+        "hint_snake": "Flechas / WASD o botones abajo · ¡Atrapa orbes!",
+        "hint_reflex": "¡Toca los objetivos brillantes antes de que se encojan!",
+        "gameover": "¡Fin del juego! Haz clic o Espacio para reiniciar",
+        "restart": "Reiniciar",
+    },
+    "fr": {
+        "waiting_chat": "Vesper réfléchit… Joue en attendant !",
+        "waiting_video": "Création de la vidéo… Joue un mini-jeu !",
+        "waiting_img": "Création de l'image… Joue pendant le rendu !",
+        "waiting_ab": "Comparaison des modèles… Joue en attendant !",
+        "waiting_wf": "Workflow en cours… Joue un mini-jeu !",
+        "score": "Score",
+        "best": "Record",
+        "runner": "🦖 Runner",
+        "snake": "🐍 Snake",
+        "reflex": "⚡ Réflexe",
+        "hint_runner": "Espace / ↑ / Clic = Sauter (double saut !) · Attrape les gemmes !",
+        "hint_snake": "Flèches / WASD ou boutons · Attrape les orbes !",
+        "hint_reflex": "Clique sur les cibles lumineuses avant qu'elles ne rétrécissent !",
+        "gameover": "Perdu ! Clique ou Espace pour rejouer",
+        "restart": "Rejouer",
+    },
+    "pl": {
+        "waiting_chat": "Vesper myśli… Zagraj w minigrę w międzyczasie!",
+        "waiting_video": "Generuję wideo… Zagraj w minigrę!",
+        "waiting_img": "Tworzę obraz… Zagraj czekając!",
+        "waiting_ab": "Porównuję modele… Zagraj w minigrę!",
+        "waiting_wf": "Workflow w toku… Zagraj w minigrę!",
+        "score": "Wynik",
+        "best": "Rekord",
+        "runner": "🦖 Skok",
+        "snake": "🐍 Wąż",
+        "reflex": "⚡ Refleks",
+        "hint_runner": "Spacja / ↑ / Klik = Skok (podwójny skok!) · Zbieraj klejnoty!",
+        "hint_snake": "Strzałki / WASD lub przyciski · Zbieraj punkty!",
+        "hint_reflex": "Klikaj świecące cele zanim znikną!",
+        "gameover": "Koniec gry! Kliknij lub naciśnij Spację",
+        "restart": "Od nowa",
+    },
+    "hu": {
+        "waiting_chat": "Vesper gondolkodik… Játssz addig egy minijátékot!",
+        "waiting_video": "Videó készül… Játssz várakozás közben!",
+        "waiting_img": "Kép készül… Játssz egy gyors kört!",
+        "waiting_ab": "Modellek összehasonlítása… Játssz addig!",
+        "waiting_wf": "Munkafolyamat fut… Játssz egy minijátékot!",
+        "score": "Pont",
+        "best": "Rekord",
+        "runner": "🦖 Futó",
+        "snake": "🐍 Kígyó",
+        "reflex": "⚡ Reflex",
+        "hint_runner": "Szóköz / ↑ / Katt = Ugrás (dupla ugrás!) · Gyűjts kristályokat!",
+        "hint_snake": "Nyilak / WASD vagy gombok alul · Gyűjts pontokat!",
+        "hint_reflex": "Kattints a fénylő körökre mielőtt eltűnnek!",
+        "gameover": "Vége! Kattints vagy Szóköz az újrakezdéshez",
+        "restart": "Újra",
+    },
+    "it": {
+        "waiting_chat": "Vesper sta pensando… Gioca nell'attesa!",
+        "waiting_video": "Generazione video… Gioca a un minigioco!",
+        "waiting_img": "Creazione immagine… Gioca mentre aspetti!",
+        "waiting_ab": "Confronto modelli… Gioca un momento!",
+        "waiting_wf": "Workflow in corso… Gioca nell'attesa!",
+        "score": "Punti",
+        "best": "Record",
+        "runner": "🦖 Runner",
+        "snake": "🐍 Snake",
+        "reflex": "⚡ Riflessi",
+        "hint_runner": "Spazio / ↑ / Clic = Salta (doppio salto!) · Raccogli gemme!",
+        "hint_snake": "Frecce / WASD o tasti sotto · Prendi le sfere!",
+        "hint_reflex": "Tocca i bersagli luminosi prima che spariscano!",
+        "gameover": "Game over! Clicca o premi Spazio per riprovare",
+        "restart": "Riprova",
+    },
+    "uk": {
+        "waiting_chat": "Vesper думає… Зіграй у міні-гру, поки чекаєш!",
+        "waiting_video": "Генерую відео… Зіграй у міні-гру!",
+        "waiting_img": "Створюю зображення… Зіграй поки рендериться!",
+        "waiting_ab": "Порівнюю моделі… Зіграй у міні-гру!",
+        "waiting_wf": "Виконується сценарій… Зіграй у міні-гру!",
+        "score": "Рахунок",
+        "best": "Рекорд",
+        "runner": "🦖 Стрибок",
+        "snake": "🐍 Змійка",
+        "reflex": "⚡ Рефлекс",
+        "hint_runner": "Пробіл / ↑ / Клік = Стрибок (подвійний!) · Збирай кристали!",
+        "hint_snake": "Стрілки / WASD або кнопки · Збирай сфери!",
+        "hint_reflex": "Натискай на світні цілі, доки не зникли!",
+        "gameover": "Гру закінчено! Клік або Пробіл для рестарту",
+        "restart": "Спочатку",
+    },
+    "ru": {
+        "waiting_chat": "Vesper думает… Сыграй в мини-игру, пока ждёшь!",
+        "waiting_video": "Создаю видео… Сыграй в мини-игру!",
+        "waiting_img": "Рисую изображение… Сыграй пока ждёшь!",
+        "waiting_ab": "Сравниваю модели… Сыграй в мини-игру!",
+        "waiting_wf": "Выполняется сценарий… Сыграй в мини-игру!",
+        "score": "Счёт",
+        "best": "Рекорд",
+        "runner": "🦖 Прыжок",
+        "snake": "🐍 Змейка",
+        "reflex": "⚡ Рефлекс",
+        "hint_runner": "Пробел / ↑ / Клик = Прыжок (двойной!) · Собирай кристаллы!",
+        "hint_snake": "Стрелки / WASD или кнопки · Собирай сферы!",
+        "hint_reflex": "Кликай по светящимся целям, пока не исчезли!",
+        "gameover": "Игра окончена! Клик или Пробел для рестарта",
+        "restart": "Заново",
+    },
+}
+
+
+def _get_wait_game_labels(locale: str) -> Dict[str, str]:
+    return _WAIT_GAME_LABELS.get(locale) or _WAIT_GAME_LABELS["en"]
+
+
+def render_wait_minigame_widget(
+    slot: Any,
+    status_key: str,
+    theme: str,
+    locale: str,
+) -> None:
+    """Vykreslí interaktívnu 3-v-1 arkádovú minihru (Runner / Snake / Reflex) počas čakania na AI odpoveď."""
+    lbls = _get_wait_game_labels(locale)
+    status_txt = lbls.get(status_key, lbls["waiting_chat"])
+    is_dark = theme == "dark"
+    bg = "#10141B" if is_dark else "#F8FAFC"
+    card = "#161B24" if is_dark else "#FFFFFF"
+    border = "rgba(45, 212, 191, 0.28)" if is_dark else "rgba(15, 118, 110, 0.24)"
+    fg = "#F4F4F5" if is_dark else "#18181B"
+    sub = "#94A3B8" if is_dark else "#64748B"
+    accent = "#2DD4BF" if is_dark else "#0F766E"
+    canvas_bg = "#0B0E14" if is_dark else "#F1F5F9"
+
+    arcade_tpl = """<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: transparent;
+      color: __FG__;
+      font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
+      user-select: none;
+      overflow: hidden;
+    }
+    .box {
+      background: __CARD__;
+      border: 1px solid __BORDER__;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+    }
+    .hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.80rem;
+      font-weight: 600;
+      color: __FG__;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: __ACCENT__;
+      box-shadow: 0 0 10px __ACCENT__;
+      animation: pulse 1.2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse { 0%,100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .tab-btn {
+      background: __BG__;
+      color: __SUB__;
+      border: 1px solid __BORDER__;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: __ACCENT__;
+      color: #081212;
+      border-color: __ACCENT__;
+    }
+    .scores {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: __ACCENT__;
+      background: __BG__;
+      border: 1px solid __BORDER__;
+      border-radius: 8px;
+      padding: 3px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid __BORDER__;
+      background: __CANVAS_BG__;
+      cursor: pointer;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 170px;
+    }
+    .ftr {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.72rem;
+      color: __SUB__;
+    }
+    .dpad {
+      display: none;
+      gap: 4px;
+      align-items: center;
+    }
+    .dpad.show { display: flex; }
+    .dpad button {
+      background: __BG__;
+      color: __FG__;
+      border: 1px solid __BORDER__;
+      border-radius: 6px;
+      width: 26px;
+      height: 22px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .restart-btn {
+      background: __BG__;
+      color: __FG__;
+      border: 1px solid __BORDER__;
+      border-radius: 7px;
+      padding: 2px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .restart-btn:hover { border-color: __ACCENT__; color: __ACCENT__; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="hdr">
+      <div class="status"><span class="dot"></span><span id="statusTxt">__STATUS__</span></div>
+      <div class="controls">
+        <div class="tabs">
+          <button type="button" class="tab-btn" data-mode="runner">__RUNNER_LBL__</button>
+          <button type="button" class="tab-btn" data-mode="snake">__SNAKE_LBL__</button>
+          <button type="button" class="tab-btn" data-mode="reflex">__REFLEX_LBL__</button>
+        </div>
+        <div class="scores" id="scoreBadge">0</div>
+      </div>
+    </div>
+    <div class="canvas-wrap" id="wrap">
+      <canvas id="cv"></canvas>
+    </div>
+    <div class="ftr">
+      <span id="hintTxt"></span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="dpad" id="snakeDpad">
+          <button type="button" data-dir="L">◀</button>
+          <button type="button" data-dir="U">▲</button>
+          <button type="button" data-dir="D">▼</button>
+          <button type="button" data-dir="R">▶</button>
+        </div>
+        <button type="button" class="restart-btn" id="restartBtn">↻ __RESTART_LBL__</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const LBL = __LBLS_JSON__;
+      const IS_DARK = __IS_DARK__;
+      const ACCENT = "__ACCENT__";
+      const FG = "__FG__";
+      const SUB = "__SUB__";
+      const CANVAS_BG = "__CANVAS_BG__";
+
+      const cv = document.getElementById("cv");
+      const wrap = document.getElementById("wrap");
+      const ctx = cv.getContext("2d");
+      const scoreBadge = document.getElementById("scoreBadge");
+      const hintTxt = document.getElementById("hintTxt");
+      const snakeDpad = document.getElementById("snakeDpad");
+      const restartBtn = document.getElementById("restartBtn");
+      const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+
+      let W = 620, H = 170;
+      const resize = () => {
+        const r = wrap.getBoundingClientRect();
+        W = Math.max(320, Math.floor(r.width));
+        H = 170;
+        cv.width = W;
+        cv.height = H;
+      };
+      resize();
+      window.addEventListener("resize", resize);
+
+      const getBest = (m) => {
+        try { return parseInt(localStorage.getItem("vesper_wait_best_" + m) || "0", 10) || 0; } catch (e) { return 0; }
+      };
+      const setBest = (m, val) => {
+        try { localStorage.setItem("vesper_wait_best_" + m, String(val)); } catch (e) {}
+      };
+
+      let mode = "runner";
+      try {
+        const savedM = localStorage.getItem("vesper_wait_arcade_mode");
+        if (savedM === "runner" || savedM === "snake" || savedM === "reflex") mode = savedM;
+      } catch (e) {}
+
+      let score = 0;
+      let best = getBest(mode);
+      let gameOver = false;
+      let lastTs = performance.now();
+
+      const updateHud = () => {
+        if (score > best) { best = score; setBest(mode, best); }
+        scoreBadge.textContent = LBL.score + ": " + score + "  ·  " + LBL.best + ": " + best;
+      };
+
+      // --- 1. CYBER RUNNER STATE ---
+      const groundY = H - 28;
+      let dino = { x: 56, y: groundY - 26, w: 24, h: 26, vy: 0, jumps: 0 };
+      let obstacles = [];
+      let gems = [];
+      let obsTimer = 0;
+      let runSpeed = 245;
+      let dashOff = 0;
+
+      const resetRunner = () => {
+        score = 0;
+        gameOver = false;
+        dino = { x: 56, y: groundY - 26, w: 24, h: 26, vy: 0, jumps: 0 };
+        obstacles = [];
+        gems = [];
+        obsTimer = 0.7;
+        runSpeed = 250;
+        updateHud();
+      };
+      const jumpRunner = () => {
+        if (gameOver) { resetRunner(); return; }
+        if (dino.jumps < 2) {
+          dino.vy = dino.jumps === 0 ? -430 : -365;
+          dino.jumps++;
+        }
+      };
+
+      // --- 2. NEON SNAKE STATE ---
+      const cell = 14;
+      let cols = Math.floor(W / cell), rows = Math.floor(H / cell);
+      let snake = [], sDir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 }, food = { x: 10, y: 5 }, sAcc = 0;
+      const spawnFood = () => {
+        cols = Math.max(12, Math.floor(W / cell));
+        rows = Math.max(8, Math.floor(H / cell));
+        for (let k = 0; k < 50; k++) {
+          const fx = Math.floor(Math.random() * cols);
+          const fy = Math.floor(Math.random() * rows);
+          if (!snake.some((p) => p.x === fx && p.y === fy)) { food = { x: fx, y: fy }; return; }
+        }
+      };
+      const resetSnake = () => {
+        score = 0;
+        gameOver = false;
+        cols = Math.max(12, Math.floor(W / cell));
+        rows = Math.max(8, Math.floor(H / cell));
+        const cx = Math.floor(cols / 2), cy = Math.floor(rows / 2);
+        snake = [{ x: cx, y: cy }, { x: cx - 1, y: cy }, { x: cx - 2, y: cy }];
+        sDir = { x: 1, y: 0 };
+        nextDir = { x: 1, y: 0 };
+        sAcc = 0;
+        spawnFood();
+        updateHud();
+      };
+      const steerSnake = (dx, dy) => {
+        if (gameOver) { resetSnake(); return; }
+        if (dx !== 0 && sDir.x === 0) nextDir = { x: dx, y: 0 };
+        if (dy !== 0 && sDir.y === 0) nextDir = { x: 0, y: dy };
+      };
+
+      // --- 3. REFLEX PULSE STATE ---
+      let target = { x: 180, y: 85, r: 22, life: 1.8, maxLife: 1.8 };
+      let combo = 1;
+      let ripples = [];
+      const spawnTarget = () => {
+        const pad = 32;
+        const r = Math.max(14, 24 - Math.min(8, Math.floor(score / 8)));
+        const maxL = Math.max(0.85, 1.85 - Math.min(0.85, score * 0.02));
+        target = {
+          x: pad + Math.random() * Math.max(40, W - pad * 2),
+          y: pad + Math.random() * Math.max(30, H - pad * 2),
+          r,
+          life: maxL,
+          maxLife: maxL,
+        };
+      };
+      const resetReflex = () => {
+        score = 0;
+        combo = 1;
+        gameOver = false;
+        ripples = [];
+        spawnTarget();
+        updateHud();
+      };
+
+      const switchMode = (m) => {
+        mode = m;
+        try { localStorage.setItem("vesper_wait_arcade_mode", m); } catch (e) {}
+        best = getBest(m);
+        tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+        snakeDpad.classList.toggle("show", m === "snake");
+        hintTxt.textContent = m === "runner" ? LBL.hint_runner : (m === "snake" ? LBL.hint_snake : LBL.hint_reflex);
+        if (m === "runner") resetRunner();
+        else if (m === "snake") resetSnake();
+        else resetReflex();
+      };
+
+      tabBtns.forEach((b) => { b.onclick = () => switchMode(b.dataset.mode); });
+      restartBtn.onclick = () => switchMode(mode);
+
+      snakeDpad.querySelectorAll("button").forEach((btn) => {
+        btn.onclick = () => {
+          const d = btn.dataset.dir;
+          if (d === "L") steerSnake(-1, 0);
+          else if (d === "R") steerSnake(1, 0);
+          else if (d === "U") steerSnake(0, -1);
+          else if (d === "D") steerSnake(0, 1);
+        };
+      });
+
+      wrap.addEventListener("pointerdown", (ev) => {
+        const rect = cv.getBoundingClientRect();
+        const px = (ev.clientX - rect.left) * (W / rect.width);
+        const py = (ev.clientY - rect.top) * (H / rect.height);
+        if (mode === "runner") {
+          jumpRunner();
+        } else if (mode === "snake") {
+          if (gameOver) resetSnake();
+        } else if (mode === "reflex") {
+          if (gameOver) { resetReflex(); return; }
+          const dist = Math.hypot(px - target.x, py - target.y);
+          if (dist <= target.r + 8) {
+            score += combo;
+            combo = Math.min(5, combo + 1);
+            ripples.push({ x: target.x, y: target.y, r: target.r, alpha: 0.9 });
+            updateHud();
+            spawnTarget();
+          } else {
+            combo = 1;
+          }
+        }
+      });
+
+      window.addEventListener("keydown", (ev) => {
+        const k = ev.key;
+        if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(k)) {
+          ev.preventDefault();
+        }
+        if (mode === "runner") {
+          if (k === " " || k === "ArrowUp" || k === "w" || k === "W") jumpRunner();
+        } else if (mode === "snake") {
+          if (k === "ArrowLeft" || k === "a" || k === "A") steerSnake(-1, 0);
+          else if (k === "ArrowRight" || k === "d" || k === "D") steerSnake(1, 0);
+          else if (k === "ArrowUp" || k === "w" || k === "W") steerSnake(0, -1);
+          else if (k === "ArrowDown" || k === "s" || k === "S") steerSnake(0, 1);
+          else if (k === " " && gameOver) resetSnake();
+        } else if (mode === "reflex") {
+          if (k === " " && gameOver) resetReflex();
+        }
+      });
+
+      const drawGameOver = () => {
+        ctx.fillStyle = IS_DARK ? "rgba(11,14,20,0.74)" : "rgba(241,245,249,0.82)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = FG;
+        ctx.font = "700 14px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(LBL.gameover, W / 2, H / 2 + 4);
+      };
+
+      const step = (now) => {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        ctx.clearRect(0, 0, W, H);
+
+        if (mode === "runner") {
+          if (!gameOver) {
+            runSpeed = Math.min(470, runSpeed + dt * 5.5);
+            dashOff = (dashOff + runSpeed * dt) % 36;
+            dino.vy += 1260 * dt;
+            dino.y += dino.vy * dt;
+            if (dino.y >= groundY - dino.h) {
+              dino.y = groundY - dino.h;
+              dino.vy = 0;
+              dino.jumps = 0;
+            }
+            obsTimer -= dt;
+            if (obsTimer <= 0) {
+              const oh = 20 + Math.floor(Math.random() * 20);
+              const ow = 14 + Math.floor(Math.random() * 10);
+              obstacles.push({ x: W + 15, y: groundY - oh, w: ow, h: oh, passed: false });
+              if (Math.random() < 0.55) {
+                gems.push({ x: W + 65 + Math.random() * 50, y: groundY - 46 - Math.random() * 34, r: 7 });
+              }
+              obsTimer = 0.72 + Math.random() * 0.75;
+            }
+            for (let i = obstacles.length - 1; i >= 0; i--) {
+              const o = obstacles[i];
+              o.x -= runSpeed * dt;
+              if (!o.passed && o.x + o.w < dino.x) { o.passed = true; score += 1; updateHud(); }
+              if (
+                dino.x + 4 < o.x + o.w &&
+                dino.x + dino.w - 4 > o.x &&
+                dino.y + 4 < o.y + o.h &&
+                dino.y + dino.h - 2 > o.y
+              ) {
+                gameOver = true;
+              }
+              if (o.x + o.w < -20) obstacles.splice(i, 1);
+            }
+            for (let i = gems.length - 1; i >= 0; i--) {
+              const g = gems[i];
+              g.x -= runSpeed * dt;
+              if (Math.hypot((dino.x + dino.w / 2) - g.x, (dino.y + dino.h / 2) - g.y) < g.r + 14) {
+                score += 5;
+                updateHud();
+                gems.splice(i, 1);
+                continue;
+              }
+              if (g.x < -20) gems.splice(i, 1);
+            }
+          }
+
+          // Ground line
+          ctx.strokeStyle = ACCENT;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, groundY);
+          ctx.lineTo(W, groundY);
+          ctx.stroke();
+
+          ctx.fillStyle = SUB;
+          for (let gx = -dashOff; gx < W; gx += 36) {
+            ctx.fillRect(gx, groundY + 8, 16, 2);
+          }
+
+          // Player bot
+          ctx.fillStyle = ACCENT;
+          ctx.beginPath();
+          ctx.roundRect(dino.x, dino.y, dino.w, dino.h, 6);
+          ctx.fill();
+          ctx.fillStyle = IS_DARK ? "#091214" : "#FFFFFF";
+          ctx.fillRect(dino.x + 14, dino.y + 6, 5, 5);
+
+          // Obstacles
+          ctx.fillStyle = "#F43F5E";
+          for (const o of obstacles) {
+            ctx.beginPath();
+            ctx.roundRect(o.x, o.y, o.w, o.h, 4);
+            ctx.fill();
+          }
+
+          // Gems
+          ctx.fillStyle = "#FBBF24";
+          for (const g of gems) {
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          if (gameOver) drawGameOver();
+        } else if (mode === "snake") {
+          if (!gameOver) {
+            sAcc += dt;
+            const stepDur = Math.max(0.068, 0.125 - score * 0.002);
+            if (sAcc >= stepDur) {
+              sAcc = 0;
+              sDir = nextDir;
+              const head = { x: snake[0].x + sDir.x, y: snake[0].y + sDir.y };
+              if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || snake.some((p) => p.x === head.x && p.y === head.y)) {
+                gameOver = true;
+              } else {
+                snake.unshift(head);
+                if (head.x === food.x && head.y === food.y) {
+                  score += 2;
+                  updateHud();
+                  spawnFood();
+                } else {
+                  snake.pop();
+                }
+              }
+            }
+          }
+          // Food
+          ctx.fillStyle = "#FBBF24";
+          ctx.beginPath();
+          ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Snake
+          snake.forEach((p, idx) => {
+            ctx.fillStyle = idx === 0 ? ACCENT : (IS_DARK ? "rgba(45,212,191,0.62)" : "rgba(15,118,110,0.68)");
+            ctx.beginPath();
+            ctx.roundRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2, 4);
+            ctx.fill();
+          });
+          if (gameOver) drawGameOver();
+        } else if (mode === "reflex") {
+          if (!gameOver) {
+            target.life -= dt;
+            if (target.life <= 0) {
+              gameOver = true;
+            }
+          }
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.r += 55 * dt;
+            rp.alpha -= 2.2 * dt;
+            if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+            ctx.strokeStyle = ACCENT;
+            ctx.globalAlpha = rp.alpha;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+          if (!gameOver) {
+            const ratio = Math.max(0, target.life / target.maxLife);
+            ctx.strokeStyle = "#F59E0B";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(target.x, target.y, target.r + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
+            ctx.stroke();
+
+            ctx.fillStyle = ACCENT;
+            ctx.beginPath();
+            ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = IS_DARK ? "#081212" : "#FFFFFF";
+            ctx.font = "700 12px sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("x" + combo, target.x, target.y + 4);
+          } else {
+            drawGameOver();
+          }
+        }
+
+        requestAnimationFrame(step);
+      };
+
+      switchMode(mode);
+      requestAnimationFrame(step);
+    })();
+  </script>
+</body>
+</html>"""
+
+    html_arcade = (
+        arcade_tpl.replace("__BG__", bg)
+        .replace("__CARD__", card)
+        .replace("__BORDER__", border)
+        .replace("__FG__", fg)
+        .replace("__SUB__", sub)
+        .replace("__ACCENT__", accent)
+        .replace("__CANVAS_BG__", canvas_bg)
+        .replace("__IS_DARK__", "true" if is_dark else "false")
+        .replace("__STATUS__", html_lib.escape(status_txt))
+        .replace("__RUNNER_LBL__", html_lib.escape(lbls["runner"]))
+        .replace("__SNAKE_LBL__", html_lib.escape(lbls["snake"]))
+        .replace("__REFLEX_LBL__", html_lib.escape(lbls["reflex"]))
+        .replace("__RESTART_LBL__", html_lib.escape(lbls["restart"]))
+        .replace("__LBLS_JSON__", json.dumps(lbls, ensure_ascii=False))
+    )
+    with slot.container():
+        components.html(html_arcade, height=264)
+
+
 def render_live_voice_orb(
     call_active: bool,
     theme: str,
@@ -19609,6 +20415,9 @@ def main() -> None:
             )
 
             with chat_col:
+                wf_wait_slot = st.empty()
+                if prefs.get("wait_game", True):
+                    render_wait_minigame_widget(wf_wait_slot, "waiting_wf", theme, locale)
                 total_s = len(wf_steps)
                 for s_idx, step_instr in enumerate(wf_steps, start=1):
                     step_user_txt = (
@@ -19647,6 +20456,7 @@ def main() -> None:
                             dead_models_snapshot=dead_snap_wf,
                         )
                     if not wf_res.get("ok"):
+                        wf_wait_slot.empty()
                         st.error(f"**{t['api_err_prefix']}**\n\n{wf_res.get('error', '')}")
                         break
                     prev_output = wf_res.get("text", "")
@@ -19839,6 +20649,9 @@ def main() -> None:
             # Vetva 0: Generovanie videa priamo v chate (/video alebo príkaz na tvorbu videa)
             if is_video_req:
                 with st.chat_message("assistant"):
+                    wait_slot = st.empty()
+                    if prefs.get("wait_game", True):
+                        render_wait_minigame_widget(wait_slot, "waiting_video", theme, locale)
                     with st.spinner("Generujem video..."):
                         vid_res = generate_vesper_video(
                             api_keys=available_keys,
@@ -19892,6 +20705,7 @@ def main() -> None:
                                 save_workspace_to_db()
                             st.rerun()
                         else:
+                            wait_slot.empty()
                             st.error(vid_res.get("error", "Video error"))
                             if messages and messages[-1]["role"] == "user":
                                 messages.pop()
@@ -19911,6 +20725,9 @@ def main() -> None:
                             break
 
                 with st.chat_message("assistant"):
+                    wait_slot = st.empty()
+                    if prefs.get("wait_game", True):
+                        render_wait_minigame_widget(wait_slot, "waiting_img", theme, locale)
                     with st.spinner(t["img_gen_spinner"]):
                         img_res = generate_or_edit_vesper_image(
                             api_keys=available_keys,
@@ -19939,6 +20756,7 @@ def main() -> None:
                             save_workspace_to_db()
                         st.rerun()
                     else:
+                        wait_slot.empty()
                         st.error(f"**{t['img_err_prefix']}**\n\n{img_res.get('error', '')}")
                         if messages and messages[-1]["role"] == "user":
                             messages.pop()
@@ -19985,6 +20803,9 @@ def main() -> None:
                     temp_b = temp_val
                 dead_snap = list(st.session_state.get("vesper_dead_models", []))
                 with st.chat_message("assistant"):
+                    wait_slot = st.empty()
+                    if prefs.get("wait_game", True):
+                        render_wait_minigame_widget(wait_slot, "waiting_ab", theme, locale)
                     with st.spinner(f"⚖️ {model_a} vs {model_b}..."):
                         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ab_pool:
                             fut_a = ab_pool.submit(
@@ -20058,6 +20879,7 @@ def main() -> None:
                             save_workspace_to_db()
                         st.rerun()
                     else:
+                        wait_slot.empty()
                         err_txt = res_a.get("error") or res_b.get("error") or "A/B error"
                         st.error(f"**{t['api_err_prefix']}**\n\n{err_txt}")
                         if messages and messages[-1]["role"] == "user":
@@ -20068,6 +20890,9 @@ def main() -> None:
 
             # Vetva B2: Blesková streamovaná textová/kódová/audit odpoveď
             with st.chat_message("assistant"):
+                wait_slot = st.empty()
+                if prefs.get("wait_game", True):
+                    render_wait_minigame_widget(wait_slot, "waiting_chat", theme, locale)
                 placeholder = st.empty()
                 accumulated = ""
                 sources: List[Dict[str, str]] = list(url_loaded_sources)
@@ -20120,6 +20945,7 @@ def main() -> None:
                                 first_painted = True
 
                     elif ev_type == "error":
+                        wait_slot.empty()
                         placeholder.empty()
                         st.error(f"**{t['api_err_prefix']}**\n\n{info_msg}")
                         if messages and messages[-1]["role"] == "user":
