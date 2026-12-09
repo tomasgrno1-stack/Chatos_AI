@@ -6946,7 +6946,13 @@ def inject_vesper_theme_css(theme: str) -> None:
         div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_winfs_bridge__"]),
         div.element-container:has(textarea[aria-label="__vesper_winfs_bridge__"]),
         div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_winfs_bridge__"]) + div[data-testid="stElementContainer"],
-        div.element-container:has(textarea[aria-label="__vesper_winfs_bridge__"]) + div.element-container {{
+        div.element-container:has(textarea[aria-label="__vesper_winfs_bridge__"]) + div.element-container,
+        div[data-testid="stElementContainer"]:has(.vesper-live-bridge-hook),
+        div.element-container:has(.vesper-live-bridge-hook),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_live_audio_bridge__"]),
+        div.element-container:has(textarea[aria-label="__vesper_live_audio_bridge__"]),
+        div[data-testid="stElementContainer"]:has(textarea[aria-label="__vesper_live_audio_bridge__"]) + div[data-testid="stElementContainer"],
+        div.element-container:has(textarea[aria-label="__vesper_live_audio_bridge__"]) + div.element-container {{
             position: fixed !important;
             left: -99999px !important;
             top: 0 !important;
@@ -17909,101 +17915,491 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
     st.markdown("<hr style='margin: 8px 0 16px 0;'>", unsafe_allow_html=True)
 
 
-def render_live_voice_orb(state_mode: str, theme: str, locale: str) -> None:
-    """Vykreslí čistú interaktívnu zvukovú sféru Vesper Live (bez externých závislostí)."""
-    t = get_i18n(locale)
+_LIVE_GREETING_MAP: Dict[str, str] = {
+    "sk": "Ahoj! S čím ti dnes môžem pomôcť?",
+    "en": "Hi! How can I help you today?",
+    "cs": "Ahoj! S čím ti dnes můžu pomoct?",
+    "de": "Hallo! Wobei kann ich dir heute helfen?",
+    "es": "¡Hola! ¿En qué puedo ayudarte hoy?",
+    "fr": "Bonjour ! Comment puis-je t'aider aujourd'hui ?",
+    "pl": "Cześć! W czym mogę Ci dzisiaj pomóc?",
+    "hu": "Szia! Miben segíthetek ma?",
+    "it": "Ciao! Come posso aiutarti oggi?",
+    "uk": "Привіт! Чим я можу допомогти тобі сьогодні?",
+    "ru": "Привет! Чем я могу помочь тебе сегодня?",
+}
+
+_LIVE_ORB_LABELS: Dict[str, Dict[str, str]] = {
+    "sk": {
+        "idle": "Klikni na šedý kruh — Vesper sa ozve a môžete sa rozprávať",
+        "start_cta": "🎙️ Začať hovor",
+        "speaking": "Vesper hovorí...",
+        "listening": "Počúvam... Hovor (po odmlčaní automaticky odošlem)",
+        "thinking": "Spracúvam tvoju odpoveď...",
+        "mic_denied": "Mikrofón je v prehliadači blokovaný — povoľ ho alebo použi mikrofón nižšie",
+        "tap_audio": "🔊 Klikni pre prehratie hlasu",
+        "btn_start": "📞 Klikni na kruh alebo sem — Začať hovor",
+        "btn_end": "⏹️ Ukončiť hovor",
+        "empty": "Klikni na šedý kruh vľavo — Vesper sa ťa hneď opýta, s čím ti môže pomôcť, a potom mu môžeš odpovedať hlasom.",
+    },
+    "en": {
+        "idle": "Tap the grey circle — Vesper will greet you and start listening",
+        "start_cta": "🎙️ Start Call",
+        "speaking": "Vesper is speaking...",
+        "listening": "Listening... Speak naturally (auto-sends on pause)",
+        "thinking": "Thinking and preparing voice reply...",
+        "mic_denied": "Mic blocked in browser — allow mic permission or use recorder below",
+        "tap_audio": "🔊 Tap to hear Vesper",
+        "btn_start": "📞 Tap circle or click to Start Call",
+        "btn_end": "⏹️ End Call",
+        "empty": "Tap the grey circle on the left — Vesper will greet you out loud and listen for your voice.",
+    },
+}
+
+
+def _get_live_orb_labels(locale: str) -> Dict[str, str]:
+    base = _LIVE_ORB_LABELS.get(locale) or _LIVE_ORB_LABELS["en"]
+    return base
+
+
+def _get_live_greeting(locale: str) -> str:
+    return _LIVE_GREETING_MAP.get(locale, _LIVE_GREETING_MAP["en"])
+
+
+def render_live_voice_orb(
+    call_active: bool,
+    theme: str,
+    locale: str,
+    reply_wav_b64: str = "",
+    reply_text: str = "",
+    reply_nonce: int = 0,
+    autoplay: bool = True,
+) -> None:
+    """Interaktívna klikateľná hlasová sféra Vesper Live s automatickým pozdravom a hands-free mikrofónom."""
+    lbls = _get_live_orb_labels(locale)
     is_dark = theme == "dark"
     bg = "#0B0D10" if is_dark else "#FAF9F6"
     fg = "#F4F4F5" if is_dark else "#1C1917"
     sub = "#A1A1AA" if is_dark else "#57534E"
-    if state_mode == "speaking":
-        status_txt = t["live_orb_speaking"]
-        pulse_speed = "1.2s"
-        ring_alpha = "0.45"
-    elif state_mode == "listening":
-        status_txt = t["live_orb_listening"]
-        pulse_speed = "1.6s"
-        ring_alpha = "0.38"
-    else:
-        status_txt = t["live_orb_ready"]
-        pulse_speed = "3.4s"
-        ring_alpha = "0.22"
+    lang_tag = SPEECH_LANG_TAGS.get(locale, "en-US")
 
-    html_orb = f"""
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="UTF-8" />
-      <style>
-        * {{ box-sizing: border-box; margin: 0; padding: 0; }}
-        body {{
-          background: {bg};
-          color: {fg};
-          font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          min-height: 230px;
-          overflow: hidden;
-        }}
-        .orb-stage {{
-          position: relative;
-          width: 150px;
-          height: 150px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }}
-        .ring {{
-          position: absolute;
-          border-radius: 50%;
-          border: 1.5px solid rgba(45, 212, 191, {ring_alpha});
-          animation: ripple {pulse_speed} ease-in-out infinite;
-        }}
-        .ring.r1 {{ width: 148px; height: 148px; animation-delay: 0s; }}
-        .ring.r2 {{ width: 122px; height: 122px; animation-delay: 0.45s; }}
-        .core {{
-          width: 86px;
-          height: 86px;
-          border-radius: 50%;
-          background: radial-gradient(circle at 35% 30%, #5EEAD4 0%, #0F766E 55%, #092E2B 100%);
-          box-shadow: 0 0 36px rgba(45, 212, 191, 0.35), inset 0 0 18px rgba(255, 255, 255, 0.2);
-          animation: breathe {pulse_speed} ease-in-out infinite;
-        }}
-        .label {{
-          margin-top: 14px;
-          font-size: 0.85rem;
-          font-weight: 500;
-          color: {sub};
-          letter-spacing: 0.01em;
-        }}
-        @keyframes breathe {{
-          0%, 100% {{ transform: scale(0.96); }}
-          50% {{ transform: scale(1.06); }}
-        }}
-        @keyframes ripple {{
-          0%, 100% {{ transform: scale(0.95); opacity: 0.55; }}
-          50% {{ transform: scale(1.08); opacity: 1; }}
-        }}
-      </style>
-    </head>
-    <body>
-      <div class="orb-stage">
-        <div class="ring r1"></div>
-        <div class="ring r2"></div>
-        <div class="core"></div>
-      </div>
-      <div class="label">{status_txt}</div>
-    </body>
-    </html>
-    """
-    components.html(html_orb, height=240)
+    template_html = """<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: __BG__;
+      color: __FG__;
+      font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 256px;
+      overflow: hidden;
+      user-select: none;
+    }
+    .orb-btn {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      outline: none;
+      border-radius: 50%;
+    }
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(148, 163, 184, 0.28);
+      transition: border-color 0.3s, transform 0.12s;
+      pointer-events: none;
+    }
+    .ring.r1 { width: 170px; height: 170px; animation: ripple 3.2s ease-in-out infinite; }
+    .ring.r2 { width: 140px; height: 140px; animation: ripple 3.2s ease-in-out infinite 0.45s; }
+    .core {
+      width: 102px;
+      height: 102px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #CBD5E1 0%, #64748B 52%, #334155 100%);
+      box-shadow: 0 0 28px rgba(148, 163, 184, 0.24), inset 0 0 18px rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F8FAFC;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px;
+      transition: transform 0.14s ease, background 0.35s ease, box-shadow 0.35s ease;
+      animation: breathe 3.4s ease-in-out infinite;
+    }
+    .orb-btn:hover .core {
+      transform: scale(1.06);
+      box-shadow: 0 0 40px rgba(45, 212, 191, 0.38), inset 0 0 20px rgba(255, 255, 255, 0.24);
+    }
+    body.state-speaking .ring { border-color: rgba(45, 212, 191, 0.55); animation-duration: 1.15s; }
+    body.state-speaking .core {
+      background: radial-gradient(circle at 35% 30%, #5EEAD4 0%, #0F766E 55%, #092E2B 100%);
+      box-shadow: 0 0 42px rgba(45, 212, 191, 0.48), inset 0 0 20px rgba(255, 255, 255, 0.25);
+      animation-duration: 1.15s;
+    }
+    body.state-listening .ring { border-color: rgba(52, 211, 153, 0.65); animation-duration: 1.4s; }
+    body.state-listening .core {
+      background: radial-gradient(circle at 35% 30%, #6EE7B7 0%, #059669 58%, #064E3B 100%);
+      box-shadow: 0 0 46px rgba(16, 185, 129, 0.52), inset 0 0 20px rgba(255, 255, 255, 0.28);
+      animation-duration: 1.4s;
+    }
+    body.state-thinking .ring { border-color: rgba(251, 191, 36, 0.55); animation-duration: 0.9s; }
+    body.state-thinking .core {
+      background: radial-gradient(circle at 35% 30%, #FDE68A 0%, #D97706 58%, #78350F 100%);
+      box-shadow: 0 0 38px rgba(245, 158, 11, 0.45);
+      animation-duration: 0.9s;
+    }
+    .label {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: __SUB__;
+      text-align: center;
+      max-width: 310px;
+      line-height: 1.35;
+      padding: 0 10px;
+    }
+    @keyframes breathe { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1.04); } }
+    @keyframes ripple { 0%, 100% { transform: scale(0.95); opacity: 0.5; } 50% { transform: scale(1.09); opacity: 1; } }
+  </style>
+</head>
+<body class="state-idle">
+  <button type="button" class="orb-btn" id="orbBtn" title="Vesper Live">
+    <div class="ring r1" id="r1"></div>
+    <div class="ring r2" id="r2"></div>
+    <div class="core" id="orbCore">🎙️</div>
+  </button>
+  <div class="label" id="orbLabel">__IDLE_LBL__</div>
+  <script>
+    (() => {
+      const CALL_ACTIVE = __CALL_ACTIVE__;
+      const AUTOPLAY = __AUTOPLAY__;
+      const REPLY_NONCE = __REPLY_NONCE__;
+      const WAV_B64 = __WAV_B64__;
+      const REPLY_TEXT = __REPLY_TEXT__;
+      const LANG_TAG = __LANG_TAG__;
+      const LBL = __LBLS_JSON__;
+
+      const hostWin = (() => {
+        try { if (window.parent && window.parent !== window && window.parent.document) return window.parent; } catch (e) {}
+        return window;
+      })();
+      const hostDoc = (() => {
+        try { if (window.parent && window.parent !== window && window.parent.document) return window.parent.document; } catch (e) {}
+        return document;
+      })();
+
+      const orbBtn = document.getElementById("orbBtn");
+      const orbCore = document.getElementById("orbCore");
+      const orbLabel = document.getElementById("orbLabel");
+      const r1 = document.getElementById("r1");
+
+      let mediaStream = null;
+      let audioCtx = null;
+      let procNode = null;
+      let chunks = [];
+      let speechStarted = false;
+      let speechFrames = 0;
+      let silenceStartMs = 0;
+      let speechStartMs = 0;
+      let stopped = false;
+      let pendingPlayAudio = null;
+
+      const setVisual = (mode, text, coreIcon) => {
+        document.body.className = "state-" + mode;
+        orbLabel.textContent = text || "";
+        if (coreIcon !== undefined) orbCore.textContent = coreIcon;
+      };
+
+      const sendBridge = (payload) => {
+        const findAndClick = (attempt) => {
+          const ta = hostDoc.querySelector('textarea[aria-label="__vesper_live_audio_bridge__"]');
+          let btn = null;
+          for (const b of hostDoc.querySelectorAll("button")) {
+            if ((b.textContent || "").trim() === "__VESPER_LIVE_APPLY__") { btn = b; break; }
+          }
+          if (!ta || !btn) {
+            if (attempt < 15) setTimeout(() => findAndClick(attempt + 1), 100);
+            return;
+          }
+          const proto = hostWin.HTMLTextAreaElement ? hostWin.HTMLTextAreaElement.prototype : window.HTMLTextAreaElement.prototype;
+          Object.getOwnPropertyDescriptor(proto, "value").set.call(ta, payload);
+          ta.dispatchEvent(new Event("input", { bubbles: true }));
+          ta.dispatchEvent(new Event("change", { bubbles: true }));
+          setTimeout(() => { try { btn.click(); } catch (e) {} }, 90);
+        };
+        findAndClick(0);
+      };
+
+      const ensureHostPlayer = () => {
+        let el = hostDoc.getElementById("vesper-live-call-player");
+        if (!el) {
+          el = hostDoc.createElement("audio");
+          el.id = "vesper-live-call-player";
+          el.style.display = "none";
+          hostDoc.body.appendChild(el);
+        }
+        return el;
+      };
+
+      const unlockAudio = () => {
+        try {
+          const pl = ensureHostPlayer();
+          pl.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+          pl.play().catch(() => {});
+        } catch (e) {}
+      };
+
+      const cleanupMic = () => {
+        stopped = true;
+        if (procNode) { try { procNode.disconnect(); } catch (e) {} procNode = null; }
+        if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+        if (mediaStream) {
+          try { mediaStream.getTracks().forEach((t) => t.stop()); } catch (e) {}
+          mediaStream = null;
+        }
+      };
+
+      const encodeWav16k = (buffers, srcRate) => {
+        let total = 0;
+        for (const b of buffers) total += b.length;
+        const merged = new Float32Array(total);
+        let off = 0;
+        for (const b of buffers) { merged.set(b, off); off += b.length; }
+
+        const dstRate = 16000;
+        const ratio = srcRate / dstRate;
+        const outLen = Math.max(1, Math.floor(merged.length / ratio));
+        const pcm16 = new Int16Array(outLen);
+        for (let i = 0; i < outLen; i++) {
+          const idx = Math.min(merged.length - 1, Math.floor(i * ratio));
+          const s = Math.max(-1, Math.min(1, merged[idx]));
+          pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+        }
+        const wavBuf = new ArrayBuffer(44 + pcm16.byteLength);
+        const view = new DataView(wavBuf);
+        const wrStr = (o, str) => { for (let i = 0; i < str.length; i++) view.setUint8(o + i, str.charCodeAt(i)); };
+        wrStr(0, "RIFF");
+        view.setUint32(4, 36 + pcm16.byteLength, true);
+        wrStr(8, "WAVE");
+        wrStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, dstRate, true);
+        view.setUint32(28, dstRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        wrStr(36, "data");
+        view.setUint32(40, pcm16.byteLength, true);
+        new Int16Array(wavBuf, 44).set(pcm16);
+
+        const bytes = new Uint8Array(wavBuf);
+        let bin = "";
+        const chunkSz = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSz) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSz));
+        }
+        return "data:audio/wav;base64," + btoa(bin);
+      };
+
+      const submitMicAndSend = () => {
+        if (stopped) return;
+        const srcRate = audioCtx ? audioCtx.sampleRate : 16000;
+        const captured = chunks.slice();
+        cleanupMic();
+        if (!captured.length) {
+          sendBridge("__END_CALL__");
+          return;
+        }
+        setVisual("thinking", LBL.thinking, "✨");
+        const dataUrl = encodeWav16k(captured, srcRate);
+        sendBridge(dataUrl);
+      };
+
+      const startListening = async () => {
+        if (!CALL_ACTIVE) return;
+        cleanupMic();
+        stopped = false;
+        chunks = [];
+        speechStarted = false;
+        speechFrames = 0;
+        silenceStartMs = 0;
+        speechStartMs = 0;
+
+        const md = (hostWin.navigator && hostWin.navigator.mediaDevices) || navigator.mediaDevices;
+        if (!md || !md.getUserMedia) {
+          setVisual("listening", LBL.mic_denied, "🎙️");
+          return;
+        }
+        try {
+          mediaStream = await md.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+          });
+          const AC = hostWin.AudioContext || window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+          const source = audioCtx.createMediaStreamSource(mediaStream);
+          procNode = audioCtx.createScriptProcessor(2048, 1, 1);
+          setVisual("listening", LBL.listening, "🎤");
+
+          procNode.onaudioprocess = (ev) => {
+            if (stopped) return;
+            const input = ev.inputBuffer.getChannelData(0);
+            const copy = new Float32Array(input.length);
+            copy.set(input);
+            let sum = 0;
+            for (let i = 0; i < copy.length; i++) sum += copy[i] * copy[i];
+            const rms = Math.sqrt(sum / copy.length);
+            const boost = Math.min(1.26, 0.96 + rms * 2.2);
+            r1.style.transform = "scale(" + boost.toFixed(2) + ")";
+
+            if (rms > 0.014) {
+              speechFrames++;
+              if (speechFrames >= 3 && !speechStarted) {
+                speechStarted = true;
+                speechStartMs = Date.now();
+              }
+              silenceStartMs = 0;
+            } else if (speechStarted) {
+              if (!silenceStartMs) silenceStartMs = Date.now();
+            }
+
+            if (speechStarted) {
+              chunks.push(copy);
+              const silDur = silenceStartMs ? (Date.now() - silenceStartMs) : 0;
+              if (silDur >= 1350 || (speechStartMs && (Date.now() - speechStartMs) >= 24000)) {
+                submitMicAndSend();
+              }
+            } else {
+              // Udržiavaj 400ms pre-roll buffer, aby sa neodrezal začiatok prvej slabiky
+              chunks.push(copy);
+              if (chunks.length > 6) chunks.shift();
+            }
+          };
+
+          const silentGain = audioCtx.createGain();
+          silentGain.gain.value = 0;
+          source.connect(procNode);
+          procNode.connect(silentGain);
+          silentGain.connect(audioCtx.destination);
+        } catch (err) {
+          setVisual("listening", LBL.mic_denied, "🎙️");
+        }
+      };
+
+      const playReplyThenListen = () => {
+        if (!CALL_ACTIVE) return;
+        const alreadyPlayed = hostWin.__vesperLivePlayedNonce === REPLY_NONCE;
+        if (!AUTOPLAY || REPLY_NONCE <= 0 || alreadyPlayed) {
+          startListening();
+          return;
+        }
+        hostWin.__vesperLivePlayedNonce = REPLY_NONCE;
+
+        if (WAV_B64) {
+          const pl = ensureHostPlayer();
+          pendingPlayAudio = null;
+          pl.onended = () => { pendingPlayAudio = null; startListening(); };
+          pl.onerror = () => { pendingPlayAudio = null; startListening(); };
+          pl.src = "data:audio/wav;base64," + WAV_B64;
+          setVisual("speaking", LBL.speaking, "🔊");
+          const p = pl.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              pendingPlayAudio = pl;
+              setVisual("speaking", LBL.tap_audio, "🔊");
+            });
+          }
+        } else if (REPLY_TEXT && "speechSynthesis" in hostWin) {
+          try {
+            hostWin.speechSynthesis.cancel();
+            const Utt = hostWin.SpeechSynthesisUtterance || window.SpeechSynthesisUtterance;
+            const u = new Utt(REPLY_TEXT);
+            u.lang = LANG_TAG;
+            u.onend = () => startListening();
+            u.onerror = () => startListening();
+            setVisual("speaking", LBL.speaking, "🔊");
+            hostWin.speechSynthesis.speak(u);
+          } catch (e) {
+            startListening();
+          }
+        } else {
+          startListening();
+        }
+      };
+
+      orbBtn.onclick = () => {
+        unlockAudio();
+        if (!CALL_ACTIVE) {
+          setVisual("thinking", LBL.thinking, "✨");
+          sendBridge("__START_CALL__");
+          return;
+        }
+        if (pendingPlayAudio) {
+          const pl = pendingPlayAudio;
+          pendingPlayAudio = null;
+          setVisual("speaking", LBL.speaking, "🔊");
+          pl.play().catch(() => startListening());
+          return;
+        }
+        if (document.body.className === "state-listening" && speechStarted) {
+          submitMicAndSend();
+          return;
+        }
+        cleanupMic();
+        try {
+          const pl = hostDoc.getElementById("vesper-live-call-player");
+          if (pl) { pl.pause(); pl.src = ""; }
+          if ("speechSynthesis" in hostWin) hostWin.speechSynthesis.cancel();
+        } catch (e) {}
+        sendBridge("__END_CALL__");
+      };
+
+      window.addEventListener("beforeunload", cleanupMic);
+
+      if (!CALL_ACTIVE) {
+        setVisual("idle", LBL.idle, LBL.start_cta);
+      } else {
+        playReplyThenListen();
+      }
+    })();
+  </script>
+</body>
+</html>"""
+
+    html_orb = (
+        template_html.replace("__BG__", bg)
+        .replace("__FG__", fg)
+        .replace("__SUB__", sub)
+        .replace("__IDLE_LBL__", html_lib.escape(lbls["idle"]))
+        .replace("__CALL_ACTIVE__", "true" if call_active else "false")
+        .replace("__AUTOPLAY__", "true" if autoplay else "false")
+        .replace("__REPLY_NONCE__", str(int(reply_nonce)))
+        .replace("__WAV_B64__", json.dumps(reply_wav_b64 or ""))
+        .replace("__REPLY_TEXT__", json.dumps(reply_text or "", ensure_ascii=False))
+        .replace("__LANG_TAG__", json.dumps(lang_tag, ensure_ascii=False))
+        .replace("__LBLS_JSON__", json.dumps(lbls, ensure_ascii=False))
+    )
+    components.html(html_orb, height=265)
 
 
 def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any]) -> None:
-    """Vykreslí plnohodnotný režim Vesper Live pre hlasovú konverzáciu v štýle Gemini Live."""
+    """Vykreslí plnohodnotný hands-free hlasový hovor Vesper Live (kliknutie na kruh → pozdrav → odpoveď hlasom)."""
     t = get_i18n(locale)
+    lbls = _get_live_orb_labels(locale)
     prefs = st.session_state.vesper_prefs
     turns: List[Dict[str, Any]] = st.session_state.vesper_live_turns
     available_keys = get_all_gemini_api_keys()
@@ -18014,6 +18410,7 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         st.caption(t["live_subtitle"])
     with c_back:
         if st.button(t["live_back_btn"], use_container_width=True, key="live_back_btn"):
+            st.session_state["vesper_live_call_active"] = False
             st.session_state.vesper_active_view = "chat"
             st.rerun()
 
@@ -18021,16 +18418,102 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         render_missing_key_banner(locale, "")
         return
 
+    call_active = bool(st.session_state.get("vesper_live_call_active", False))
+    b_nonce = int(st.session_state.get("vesper_live_bridge_nonce", 0))
+    voice_ids = [v["id"] for v in LIVE_VOICES]
+    cur_voice = prefs.get("live_voice", "Zephyr")
+    if cur_voice not in voice_ids:
+        cur_voice = "Zephyr"
+
+    # Neviditeľný leaf-most pre kliknutie na šedý kruh a automatické odoslanie reči z mikrofónu
+    with st.container():
+        st.markdown("<span class='vesper-live-bridge-hook' style='display:none;'></span>", unsafe_allow_html=True)
+        bridge_payload = st.text_area(
+            "__vesper_live_audio_bridge__",
+            value="",
+            key=f"vesper_live_bridge_ta_{b_nonce}",
+            label_visibility="collapsed",
+        )
+        bridge_clicked = st.button(
+            "__VESPER_LIVE_APPLY__",
+            key=f"vesper_live_apply_btn_{b_nonce}",
+        )
+
+    def _start_live_call_greeting(voice_sel: str, loc_sel: str) -> None:
+        st.session_state["vesper_live_call_active"] = True
+        greet_txt = _get_live_greeting(loc_sel)
+        cache = st.session_state.setdefault("vesper_live_greeting_cache", {})
+        c_key = f"{loc_sel}:{voice_sel}"
+        greet_wav = cache.get(c_key)
+        if not greet_wav:
+            greet_wav = synthesize_reply_tts_across_keys(available_keys, greet_txt, voice_sel)
+            if greet_wav:
+                cache[c_key] = greet_wav
+        if not turns or not turns[-1].get("is_greeting"):
+            turns.append(
+                {
+                    "id": f"live_greet_{int(time.time() * 1000)}",
+                    "user_text": "",
+                    "assistant_text": greet_txt,
+                    "wav_bytes": greet_wav or b"",
+                    "model": f"{voice_sel} · greeting",
+                    "latency_sec": 0.2,
+                    "transport": "greeting",
+                    "is_greeting": True,
+                    "timestamp": time.time(),
+                }
+            )
+        st.session_state["vesper_live_reply_nonce"] = int(st.session_state.get("vesper_live_reply_nonce", 0)) + 1
+        st.session_state["vesper_live_bridge_nonce"] = b_nonce + 1
+
+    raw_wav_from_bridge: Optional[bytes] = None
+    if bridge_clicked and (bridge_payload or "").strip():
+        clean_bp = bridge_payload.strip()
+        if clean_bp == "__START_CALL__":
+            _start_live_call_greeting(cur_voice, locale)
+            st.rerun()
+        elif clean_bp == "__END_CALL__":
+            st.session_state["vesper_live_call_active"] = False
+            st.session_state["vesper_live_bridge_nonce"] = b_nonce + 1
+            st.rerun()
+        elif clean_bp.startswith("data:audio/") and "," in clean_bp:
+            try:
+                raw_wav_from_bridge = base64.b64decode(clean_bp.split(",", 1)[1])
+            except Exception:
+                raw_wav_from_bridge = None
+
+    latest_wav_b64 = ""
+    latest_reply_txt = ""
+    if turns:
+        last_t = turns[-1]
+        latest_reply_txt = str(last_t.get("assistant_text") or "")
+        if last_t.get("wav_bytes"):
+            latest_wav_b64 = base64.b64encode(last_t["wav_bytes"]).decode("ascii")
+
+    reply_nonce = int(st.session_state.get("vesper_live_reply_nonce", 0))
     c_left, c_right = st.columns([1.05, 1.25], gap="large")
 
     with c_left:
-        orb_state = "speaking" if turns and turns[-1].get("wav_bytes") else "idle"
-        render_live_voice_orb(orb_state, theme=theme, locale=locale)
+        render_live_voice_orb(
+            call_active=call_active,
+            theme=theme,
+            locale=locale,
+            reply_wav_b64=latest_wav_b64,
+            reply_text=latest_reply_txt,
+            reply_nonce=reply_nonce,
+            autoplay=bool(prefs.get("live_autoplay", True)),
+        )
 
-        voice_ids = [v["id"] for v in LIVE_VOICES]
-        cur_voice = prefs.get("live_voice", "Zephyr")
-        if cur_voice not in voice_ids:
-            cur_voice = "Zephyr"
+        if not call_active:
+            if st.button(lbls["btn_start"], type="primary", use_container_width=True, key="btn_live_start_call"):
+                _start_live_call_greeting(cur_voice, locale)
+                st.rerun()
+        else:
+            if st.button(lbls["btn_end"], use_container_width=True, key="btn_live_end_call"):
+                st.session_state["vesper_live_call_active"] = False
+                st.session_state["vesper_live_bridge_nonce"] = b_nonce + 1
+                st.rerun()
+
         old_voice = prefs.get("live_voice", "Zephyr")
         picked_voice = st.selectbox(
             t["live_voice_lbl"],
@@ -18066,7 +18549,7 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         ):
             save_workspace_to_db()
 
-        # Mikrofónový vstup (natívny v Streamlit >= 1.40) + záložný upload audia
+        # Záložný manuálny mikrofón (ak by prehliadač/iframe blokoval hands-free getUserMedia)
         audio_clip = None
         if hasattr(st, "audio_input"):
             audio_clip = st.audio_input(
@@ -18074,7 +18557,6 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
                 key="vesper_live_mic",
             )
         else:
-            st.info(t["live_empty_info"])
             audio_clip = st.file_uploader(
                 t["attach_label"],
                 type=["wav"],
@@ -18088,45 +18570,31 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
         with c_t2:
             if turns and st.button(t["live_clear_btn"], use_container_width=True, key="live_clear_btn"):
                 st.session_state.vesper_live_turns = []
+                st.session_state["vesper_live_call_active"] = False
                 st.rerun()
 
         if not turns:
-            st.info(t["live_empty_info"])
+            st.info(lbls["empty"])
         else:
-            newest_idx = len(turns) - 1
-            supports_autoplay = "autoplay" in inspect.signature(st.audio).parameters
             for idx, turn in enumerate(turns):
-                with st.chat_message("user"):
-                    st.markdown(turn.get("user_text", "🎤"))
+                u_txt = str(turn.get("user_text") or "").strip()
+                if u_txt:
+                    with st.chat_message("user"):
+                        st.markdown(u_txt)
                 with st.chat_message("assistant"):
                     lat = turn.get("latency_sec")
                     lat_badge = f" · {lat:.1f}s" if isinstance(lat, (int, float)) else ""
                     st.caption(f"Vesper Live ({picked_voice} · {turn.get('model', 'live')}{lat_badge})")
                     if turn.get("assistant_text"):
                         st.markdown(turn["assistant_text"])
-                    if turn.get("wav_bytes"):
-                        audio_kw: Dict[str, Any] = {"format": "audio/wav"}
-                        if supports_autoplay:
-                            audio_kw["autoplay"] = idx == newest_idx and bool(prefs.get("live_autoplay", True))
-                        st.audio(turn["wav_bytes"], **audio_kw)
-                    elif idx == newest_idx and turn.get("assistant_text"):
-                        safe_speak = json.dumps(turn["assistant_text"])
-                        lang_code = SPEECH_LANG_TAGS.get(locale, "en-US")
-                        components.html(
-                            f"""<script>
-                            try {{
-                              if ('speechSynthesis' in window && {str(bool(prefs.get('live_autoplay', True))).lower()}) {{
-                                window.speechSynthesis.cancel();
-                                const u = new SpeechSynthesisUtterance({safe_speak});
-                                u.lang = '{lang_code}';
-                                window.speechSynthesis.speak(u);
-                              }}
-                            }} catch(e) {{}}
-                            </script>""",
-                            height=0,
-                        )
 
-    # Spodné textové pole MIMO st.columns() — Streamlit zakazuje st.chat_input vo vnútri stĺpcov
+            # Voliteľné ručné zopakovanie poslednej odpovede mimo hlavnej konverzácie (bez "hlasových správ" pri každom kroku)
+            last_wav = turns[-1].get("wav_bytes")
+            if last_wav:
+                with st.expander("🔊 Zopakovať poslednú hlasovú odpoveď", expanded=False):
+                    st.audio(last_wav, format="audio/wav")
+
+    # Voliteľné textové pole mimo stĺpcov iba ako tichá záloha
     live_text_val = st.chat_input(
         t["live_input_ph"],
         key="vesper_live_text_input",
@@ -18134,7 +18602,11 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
 
     raw_wav: Optional[bytes] = None
     should_run_live = False
-    if audio_clip is not None:
+    if raw_wav_from_bridge is not None and len(raw_wav_from_bridge) >= 1200:
+        raw_wav = raw_wav_from_bridge
+        should_run_live = True
+        st.session_state["vesper_live_bridge_nonce"] = b_nonce + 1
+    elif audio_clip is not None:
         clip_bytes = audio_clip.getvalue()
         clip_hash = hashlib.sha256(clip_bytes).hexdigest() if clip_bytes else ""
         if clip_bytes and clip_hash != st.session_state.get("vesper_last_live_audio_hash"):
@@ -18183,6 +18655,8 @@ def render_live_voice_view(locale: str, theme: str, active_thread: Dict[str, Any
                 "timestamp": time.time(),
             }
             turns.append(turn_record)
+            st.session_state["vesper_live_call_active"] = True
+            st.session_state["vesper_live_reply_nonce"] = int(st.session_state.get("vesper_live_reply_nonce", 0)) + 1
 
             if prefs.get("live_sync_thread", True):
                 th_msgs = active_thread.setdefault("messages", [])
