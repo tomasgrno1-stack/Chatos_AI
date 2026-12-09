@@ -13264,6 +13264,28 @@ def render_sidebar(locale: str) -> Optional[Any]:
                     st.session_state.vesper_active_view = "privacy"
                     st.rerun()
 
+        sb_q1, sb_q2 = st.columns(2)
+        with sb_q1:
+            is_cmd_open = bool(st.session_state.get("vesper_cmd_palette_open", False))
+            if st.button(
+                t["cmd_palette_btn"],
+                type="primary" if is_cmd_open else "secondary",
+                use_container_width=True,
+                key="nav_cmd_palette",
+            ):
+                st.session_state["vesper_cmd_palette_open"] = not is_cmd_open
+                st.rerun()
+        with sb_q2:
+            is_zen = bool(st.session_state.get("vesper_zen_mode", False))
+            if st.button(
+                t["zen_mode_btn"],
+                type="primary" if is_zen else "secondary",
+                use_container_width=True,
+                key="nav_zen_mode",
+            ):
+                st.session_state["vesper_zen_mode"] = not is_zen
+                st.rerun()
+
     return uploaded_file
 
 
@@ -19798,8 +19820,8 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
         col_weights.append(0.76)
     if has_studio:
         col_weights.append(0.95)
-    spacer_w = max(0.35, 7.6 - sum(col_weights) - 2.35)
-    col_weights.extend([spacer_w, 0.72, 0.68, 0.50, 0.58])
+    spacer_w = max(0.35, 7.6 - sum(col_weights) - 1.15)
+    col_weights.extend([spacer_w, 0.50, 0.58])
 
     nav_cols = st.columns(col_weights, gap="small")
     idx_c = 0
@@ -19811,12 +19833,10 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
     c_studio = nav_cols[idx_c] if has_studio else None
     if has_studio:
         idx_c += 1
-    c_spacer, c_cmd, c_zen, c_help, c_fb = (
+    c_spacer, c_help, c_fb = (
         nav_cols[idx_c],
         nav_cols[idx_c + 1],
         nav_cols[idx_c + 2],
-        nav_cols[idx_c + 3],
-        nav_cols[idx_c + 4],
     )
 
     with c_nav1:
@@ -19918,26 +19938,6 @@ def render_top_navigation(locale: str, active_thread: Dict[str, Any]) -> None:
                 st.rerun()
     with c_spacer:
         st.markdown("<span class='vesper-topnav-hook' style='display:none;'></span>", unsafe_allow_html=True)
-    with c_cmd:
-        is_cmd_open = bool(st.session_state.get("vesper_cmd_palette_open", False))
-        if st.button(
-            t["cmd_palette_btn"],
-            type="primary" if is_cmd_open else "secondary",
-            use_container_width=True,
-            key="nav_cmd_palette",
-        ):
-            st.session_state["vesper_cmd_palette_open"] = not is_cmd_open
-            st.rerun()
-    with c_zen:
-        is_zen = bool(st.session_state.get("vesper_zen_mode", False))
-        if st.button(
-            t["zen_mode_btn"],
-            type="primary" if is_zen else "secondary",
-            use_container_width=True,
-            key="nav_zen_mode",
-        ):
-            st.session_state["vesper_zen_mode"] = not is_zen
-            st.rerun()
     with c_help:
         if st.button(
             t["nav_help"],
