@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vesper AI — Offline</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #19202e;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(45, 212, 191, 0.35);
+      --text: #f1f5f9;
+      --text-sec: #94a3b8;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+      --accent-text: #2dd4bf;
+      --warn: #f59e0b;
+      --ok: #22c55e;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(20, 184, 166, 0.12), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Plus Jakarta Sans", sans-serif;
+      line-height: 1.55;
+    }
+
+    .shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: max(20px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .lang-btn {
+      background: var(--surface);
+      color: var(--text-sec);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .status-row.online {
+      background: rgba(34, 197, 94, 0.12);
+      color: #4ade80;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+
+    p.muted {
+      margin: 0 0 18px 0;
+      color: var(--text-sec);
+      font-size: 0.94rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1 1 160px;
+      min-height: 46px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #062825;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-primary:active, .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      margin: 0 0 10px 0;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: var(--border-strong);
+    }
+
+    .game-arena {
+      position: relative;
+      height: 150px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .orb {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-text);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-sec);
+      margin-top: 10px;
+    }
+
+    .tiny-note {
+      font-size: 0.76rem;
+      color: var(--text-sec);
+      text-align: center;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L20.5 7.5V16.5L12 21.5L3.5 16.5V7.5L12 2.5Z" stroke="#2dd4bf" stroke-width="1.8"/>
+          <path d="M8.5 9.25L12 16L15.5 9.25" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Vesper AI</span>
+      </div>
+      <button id="langToggle" class="lang-btn" type="button">SK / EN</button>
+    </div>
+
+    <section class="card">
+      <div id="statusBadge" class="status-row">
+        <span class="dot"></span>
+        <span id="statusText">Offline režim</span>
+      </div>
+      <h1 id="mainTitle">Chýba internetové pripojenie</h1>
+      <p id="mainDesc" class="muted">
+        Vesper momentálne nedokáže kontaktovať AI modely. Tvoje lokálne poznámky a konverzácie v zariadení sú v bezpečí — po návrate signálu sa stačí pripojiť znova.
+      </p>
+      <div class="btn-row">
+        <button id="retryBtn" class="btn-primary" type="button">🔄 Skúsiť znova</button>
+        <button id="privacyBtn" class="btn-secondary" type="button">🛡️ Súkromie</button>
+      </div>
+      <div id="privacyBox" style="display:none; margin-top:14px; padding-top:14px; border-top:1px solid var(--border); font-size:0.84rem; color:var(--text-sec);"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span id="notesTitle">📝 Offline poznámky</span>
+        <span id="notesSaved" style="font-size:0.75rem; color:var(--accent-text);"></span>
+      </div>
+      <p id="notesSub" class="section-sub">Ukladá sa priamo do pamäte mobilu — nezmaže sa ani bez internetu.</p>
+      <textarea id="notesInput" placeholder="Napíš si nápad alebo prompt na neskôr..."></textarea>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span id="gameTitle">🎮 Offline postrehová hra</span>
+        <button id="gameStartBtn" class="lang-btn" type="button">Štart (15s)</button>
+      </div>
+      <div class="game-arena" id="gameArena">
+        <span id="gameHint" style="color:var(--text-sec); font-size:0.85rem;">Ťukni na Štart a chytaj tyrkysový bod</span>
+        <button id="orbBtn" class="orb" type="button">◆</button>
+      </div>
+      <div class="game-meta">
+        <span id="scoreLbl">Skóre: 0</span>
+        <span id="bestLbl">Rekord: 0</span>
+        <span id="timeLbl">Čas: 15s</span>
+      </div>
+    </section>
+
+    <div id="footerHint" class="tiny-note">Vesper AI · Pripravené pre offline režim</div>
+  </main>
+
+  <script>
+    (function () {
+      const APP_URL = "https://polaris--ai.streamlit.app/";
+      const STRINGS = {
+        sk: {
+          badgeOffline: "Offline režim",
+          badgeOnline: "Pripojenie obnovené!",
+          title: "Chýba internetové pripojenie",
+          desc: "Vesper momentálne nedokáže kontaktovať AI modely. Tvoje lokálne poznámky a konverzácie v zariadení sú v bezpečí — po návrate signálu sa stačí pripojiť znova.",
+          retry: "🔄 Skúsiť znova",
+          checking: "⏳ Pripájam...",
+          privacy: "🛡️ Súkromie",
+          privacyText: "Vesper ukladá tvoje poznámky a lokálne konverzácie iba v tomto zariadení. Správy pre AI sa posielajú cez šifrované HTTPS pripojenie výhradne na spracovanie odpovede bez reklamného sledovania. Kontakt: radogrno@gmail.com",
+          notesTitle: "📝 Offline poznámky",
+          notesSub: "Ukladá sa priamo do pamäte zariadenia — nezmaže sa ani bez internetu.",
+          notesPh: "Napíš si nápad alebo prompt na neskôr...",
+          saved: "Uložené lokálne",
+          gameTitle: "🎮 Offline postrehová hra",
+          start: "Štart (15s)",
+          hint: "Ťukni na Štart a chytaj tyrkysový bod",
+          gameOver: "Koniec kola! Skóre: ",
+          score: "Skóre: ",
+          best: "Rekord: ",
+          time: "Čas: ",
+          footer: "Vesper AI · Offline obrazovka"
+        },
+        en: {
+          badgeOffline: "Offline mode",
+          badgeOnline: "Back online!",
+          title: "No internet connection",
+          desc: "Vesper cannot reach the AI models right now. Your local notes and saved chats stay safe on your device — tap Try again once your signal returns.",
+          retry: "🔄 Try again",
+          checking: "⏳ Reconnecting...",
+          privacy: "🛡️ Privacy",
+          privacyText: "Vesper keeps your offline notes and local chats strictly on your device. AI prompts are transmitted over encrypted HTTPS solely to generate your requested replies, with zero ad tracking. Contact: radogrno@gmail.com",
+          notesTitle: "📝 Offline Scratchpad",
+          notesSub: "Saved directly on your device — works even in airplane mode.",
+          notesPh: "Jot down an idea or prompt for later...",
+          saved: "Saved locally",
+          gameTitle: "🎮 Offline Reflex Game",
+          start: "Start (15s)",
+          hint: "Tap Start and catch the teal orb",
+          gameOver: "Time's up! Score: ",
+          score: "Score: ",
+          best: "Best: ",
+          time: "Time: ",
+          footer: "Vesper AI · Offline Fallback"
+        }
+      };
+
+      let lang = (navigator.language || "sk").toLowerCase().startsWith("sk") || (navigator.language || "").toLowerCase().startsWith("cs") ? "sk" : "en";
+      const el = (id) => document.getElementById(id);
+
+      let score = 0;
+      let best = Number(localStorage.getItem("vesper_offline_best") || "0") || 0;
+      let secs = 15;
+      let timerId = null;
+
+      function applyLang() {
+        const s = STRINGS[lang];
+        const isOnline = navigator.onLine;
+        el("statusBadge").className = "status-row" + (isOnline ? " online" : "");
+        el("statusText").textContent = isOnline ? s.badgeOnline : s.badgeOffline;
+        el("mainTitle").textContent = s.title;
+        el("mainDesc").textContent = s.desc;
+        el("retryBtn").textContent = s.retry;
+        el("privacyBtn").textContent = s.privacy;
+        el("privacyBox").textContent = s.privacyText;
+        el("notesTitle").textContent = s.notesTitle;
+        el("notesSub").textContent = s.notesSub;
+        el("notesInput").placeholder = s.notesPh;
+        el("gameTitle").textContent = s.gameTitle;
+        el("gameStartBtn").textContent = s.start;
+        if (!timerId) el("gameHint").textContent = s.hint;
+        el("scoreLbl").textContent = s.score + score;
+        el("bestLbl").textContent = s.best + best;
+        el("timeLbl").textContent = s.time + secs + "s";
+        el("footerHint").textContent = s.footer;
+      }
+
+      el("langToggle").addEventListener("click", function () {
+        lang = lang === "sk" ? "en" : "sk";
+        applyLang();
+      });
+
+      el("privacyBtn").addEventListener("click", function () {
+        const box = el("privacyBox");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      });
+
+      function reconnect() {
+        const s = STRINGS[lang];
+        el("retryBtn").textContent = s.checking;
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          window.location.reload();
+        } else {
+          window.location.replace(APP_URL);
+        }
+      }
+
+      el("retryBtn").addEventListener("click", reconnect);
+
+      window.addEventListener("online", function () {
+        applyLang();
+      });
+      window.addEventListener("offline", function () {
+        applyLang();
+      });
+
+      const notesEl = el("notesInput");
+      notesEl.value = localStorage.getItem("vesper_offline_notes") || "";
+      notesEl.addEventListener("input", function () {
+        try {
+          localStorage.setItem("vesper_offline_notes", notesEl.value);
+          el("notesSaved").textContent = STRINGS[lang].saved;
+          setTimeout(() => { el("notesSaved").textContent = ""; }, 1400);
+        } catch (e) {}
+      });
+
+      function moveOrb() {
+        const arena = el("gameArena");
+        const orb = el("orbBtn");
+        const maxX = Math.max(10, arena.clientWidth - 54);
+        const maxY = Math.max(10, arena.clientHeight - 54);
+        orb.style.left = Math.floor(8 + Math.random() * maxX) + "px";
+        orb.style.top = Math.floor(8 + Math.random() * maxY) + "px";
+        orb.style.display = "flex";
+      }
+
+      el("gameStartBtn").addEventListener("click", function () {
+        if (timerId) clearInterval(timerId);
+        score = 0;
+        secs = 15;
+        el("gameHint").style.display = "none";
+        moveOrb();
+        applyLang();
+        timerId = setInterval(function () {
+          secs -= 1;
+          el("timeLbl").textContent = STRINGS[lang].time + secs + "s";
+          if (secs <= 0) {
+            clearInterval(timerId);
+            timerId = null;
+            el("orbBtn").style.display = "none";
+            el("gameHint").textContent = STRINGS[lang].gameOver + score;
+            el("gameHint").style.display = "block";
+            if (score > best) {
+              best = score;
+              try { localStorage.setItem("vesper_offline_best", String(best)); } catch (e) {}
+              el("bestLbl").textContent = STRINGS[lang].best + best;
+            }
+          }
+        }, 1000);
+      });
+
+      el("orbBtn").addEventListener("click", function () {
+        if (!timerId) return;
+        score += 1;
+        el("scoreLbl").textContent = STRINGS[lang].score + score;
+        moveOrb();
+      });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
