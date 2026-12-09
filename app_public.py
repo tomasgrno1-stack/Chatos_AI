@@ -1169,6 +1169,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Zrkadlenie do Windows priečinka (Chrome / Edge)",
         "wf_win_desc": "Uloží všetky vlákna ako čitateľné .md súbory + plnú .json zálohu priamo do vybraného priečinka vo Windows (napr. Dokumenty\\Vesper).",
         "diff_dl_html": "⬇️ Stiahnuť farebný Diff (.html)",
+        "privacy_btn": "🛡️ Zásady súkromia",
+        "privacy_title": "🛡️ Zásady ochrany osobných údajov",
+        "privacy_desc": "Transparentný prehľad o tom, ako Vesper spracúva správy, súbory, hlas a lokálne úložisko.",
+        "privacy_back_btn": "← Späť do Vespera",
+        "offline_title": "Chýba internetové pripojenie",
+        "offline_desc": "AI odpovede sú dočasne pozastavené. Tvoje lokálne uložené dáta v prehliadači zostávajú v bezpečí.",
+        "offline_retry": "🔄 Skúsiť znova",
+        "offline_dismiss": "Pokračovať v čítaní",
     },
     "en": {
         "new_chat": "New thread",
@@ -1651,6 +1659,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Mirror to Windows Folder (Chrome / Edge)",
         "wf_win_desc": "Saves all threads as readable .md files plus a full .json backup directly into a chosen folder on your disk.",
         "diff_dl_html": "⬇️ Download Color Diff (.html)",
+        "privacy_btn": "🛡️ Privacy Policy",
+        "privacy_title": "🛡️ Privacy Policy",
+        "privacy_desc": "Clear overview of how Vesper processes prompts, attachments, voice input, and local browser storage.",
+        "privacy_back_btn": "← Back to Vesper",
+        "offline_title": "You're offline",
+        "offline_desc": "AI replies are paused until your connection returns. Your locally saved workspace stays safe.",
+        "offline_retry": "🔄 Try again",
+        "offline_dismiss": "Keep reading",
     },
     "cs": {
         "new_chat": "Nový rozhovor",
@@ -2133,6 +2149,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Zrcadlení do složky Windows (Chrome / Edge)",
         "wf_win_desc": "Uloží všechna vlákna jako čitelné .md soubory + .json zálohu přímo do vybrané složky na vašem disku.",
         "diff_dl_html": "⬇️ Stáhnout barevný Diff (.html)",
+        "privacy_btn": "🛡️ Zásady soukromí",
+        "privacy_title": "🛡️ Zásady ochrany osobních údajů",
+        "privacy_desc": "Přehled, jak Vesper zpracovává zprávy, soubory, hlas a lokální úložiště.",
+        "privacy_back_btn": "← Zpět do Vesperu",
+        "offline_title": "Chybí připojení k internetu",
+        "offline_desc": "AI odpovědi jsou pozastaveny. Vaše lokálně uložená data v prohlížeči zůstávají v bezpečí.",
+        "offline_retry": "🔄 Zkusit znovu",
+        "offline_dismiss": "Pokračovat ve čtení",
     },
     "de": {
         "new_chat": "Neuer Chat",
@@ -2615,6 +2639,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 In lokalen Ordner spiegeln (Chrome / Edge)",
         "wf_win_desc": "Speichert alle Chats als lesbare .md-Dateien und .json-Backup direkt in einen gewählten Ordner auf Ihrer Festplatte.",
         "diff_dl_html": "⬇️ Farbigen Diff (.html) laden",
+        "privacy_btn": "🛡️ Datenschutz",
+        "privacy_title": "🛡️ Datenschutzerklärung",
+        "privacy_desc": "Wie Vesper Eingaben, Dateien, Spracheingaben und den lokalen Browser-Speicher verarbeitet.",
+        "privacy_back_btn": "← Zurück zu Vesper",
+        "offline_title": "Keine Internetverbindung",
+        "offline_desc": "KI-Antworten pausieren, bis Sie wieder online sind. Lokal gespeicherte Chats bleiben sicher.",
+        "offline_retry": "🔄 Erneut versuchen",
+        "offline_dismiss": "Weiterlesen",
     },
     "es": {
         "new_chat": "Nuevo chat",
@@ -3097,6 +3129,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Espejo a carpeta local (Chrome / Edge)",
         "wf_win_desc": "Guarda todos los hilos como archivos .md legibles y copia .json directamente en una carpeta de tu disco.",
         "diff_dl_html": "⬇️ Descargar Diff (.html)",
+        "privacy_btn": "🛡️ Privacidad",
+        "privacy_title": "🛡️ Política de privacidad",
+        "privacy_desc": "Resumen claro de cómo Vesper procesa mensajes, archivos, voz y almacenamiento local.",
+        "privacy_back_btn": "← Volver a Vesper",
+        "offline_title": "Sin conexión a internet",
+        "offline_desc": "Las respuestas de IA están en pausa hasta que vuelva la señal. Tus datos locales siguen a salvo.",
+        "offline_retry": "🔄 Reintentar",
+        "offline_dismiss": "Seguir leyendo",
     },
     "fr": {
         "new_chat": "Nouvelle discussion",
@@ -3579,6 +3619,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Miroir vers dossier local (Chrome / Edge)",
         "wf_win_desc": "Enregistre vos discussions en fichiers .md lisibles et sauvegarde .json dans un dossier de votre disque.",
         "diff_dl_html": "⬇️ Télécharger Diff (.html)",
+        "privacy_btn": "🛡️ Confidentialité",
+        "privacy_title": "🛡️ Politique de confidentialité",
+        "privacy_desc": "Comment Vesper traite vos messages, fichiers, voix et le stockage local du navigateur.",
+        "privacy_back_btn": "← Retour à Vesper",
+        "offline_title": "Vous êtes hors ligne",
+        "offline_desc": "Les réponses IA sont en pause jusqu'au retour de la connexion. Vos données locales restent intactes.",
+        "offline_retry": "🔄 Réessayer",
+        "offline_dismiss": "Continuer la lecture",
     },
     "pl": {
         "new_chat": "Nowy czat",
@@ -4061,6 +4109,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Zapisz do folderu Windows (Chrome / Edge)",
         "wf_win_desc": "Zapisuje wszystkie wątki jako czytelne pliki .md oraz kopię .json bezpośrednio w wybranym folderze na dysku.",
         "diff_dl_html": "⬇️ Pobierz kolorowy Diff (.html)",
+        "privacy_btn": "🛡️ Prywatność",
+        "privacy_title": "🛡️ Polityka prywatności",
+        "privacy_desc": "Przejrzysty opis przetwarzania wiadomości, plików, głosu i pamięci lokalnej przez Vesper.",
+        "privacy_back_btn": "← Wróć do Vespera",
+        "offline_title": "Brak połączenia z internetem",
+        "offline_desc": "Odpowiedzi AI są wstrzymane do czasu powrotu sieci. Twoje dane lokalne są bezpieczne.",
+        "offline_retry": "🔄 Spróbuj ponownie",
+        "offline_dismiss": "Czytaj dalej",
     },
     "hu": {
         "new_chat": "Új beszélgetés",
@@ -4543,6 +4599,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Mentés Windows mappába (Chrome / Edge)",
         "wf_win_desc": "Minden szálat olvasható .md fájlként és .json mentésként közvetlenül a kiválasztott mappába ír a lemezen.",
         "diff_dl_html": "⬇️ Színes Diff (.html) letöltése",
+        "privacy_btn": "🛡️ Adatvédelem",
+        "privacy_title": "🛡️ Adatvédelmi irányelvek",
+        "privacy_desc": "Hogyan kezeli a Vesper az üzeneteket, fájlokat, hangot és a helyi böngészőtárolást.",
+        "privacy_back_btn": "← Vissza a Vesperbe",
+        "offline_title": "Nincs internetkapcsolat",
+        "offline_desc": "Az AI-válaszok szünetelnek a kapcsolat helyreállásáig. A helyi adataid biztonságban vannak.",
+        "offline_retry": "🔄 Újra",
+        "offline_dismiss": "Olvasás folytatása",
     },
     "it": {
         "new_chat": "Nuova chat",
@@ -5025,6 +5089,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Specchio su cartella locale (Chrome / Edge)",
         "wf_win_desc": "Salva tutte le chat in file .md leggibili e backup .json direttamente in una cartella sul tuo disco.",
         "diff_dl_html": "⬇️ Scarica Diff (.html)",
+        "privacy_btn": "🛡️ Privacy",
+        "privacy_title": "🛡️ Informativa sulla privacy",
+        "privacy_desc": "Come Vesper gestisce messaggi, allegati, voce e archiviazione locale nel browser.",
+        "privacy_back_btn": "← Torna a Vesper",
+        "offline_title": "Sei offline",
+        "offline_desc": "Le risposte AI sono in pausa fino al ripristino della rete. I dati salvati localmente sono al sicuro.",
+        "offline_retry": "🔄 Riprova",
+        "offline_dismiss": "Continua a leggere",
     },
     "uk": {
         "new_chat": "Новий чат",
@@ -5507,6 +5579,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Зберегти в папку Windows (Chrome / Edge)",
         "wf_win_desc": "Зберігає всі чати як файли .md та копію .json безпосередньо в обрану папку на вашому диску.",
         "diff_dl_html": "⬇️ Завантажити Diff (.html)",
+        "privacy_btn": "🛡️ Конфіденційність",
+        "privacy_title": "🛡️ Політика конфіденційності",
+        "privacy_desc": "Як Vesper обробляє повідомлення, файли, голос і локальне сховище браузера.",
+        "privacy_back_btn": "← Назад до Vesper",
+        "offline_title": "Немає з'єднання з інтернетом",
+        "offline_desc": "Відповіді ШІ призупинено до відновлення мережі. Ваші локальні дані в безпеці.",
+        "offline_retry": "🔄 Спробувати знову",
+        "offline_dismiss": "Продовжити читання",
     },
     "ru": {
         "new_chat": "Новый чат",
@@ -5989,6 +6069,14 @@ I18N: Dict[str, Dict[str, str]] = {
         "wf_win_title": "📁 Сохранить в папку Windows (Chrome / Edge)",
         "wf_win_desc": "Сохраняет все чаты в читаемых файлах .md и .json-копии прямо в выбранную папку на вашем диске.",
         "diff_dl_html": "⬇️ Скачать Diff (.html)",
+        "privacy_btn": "🛡️ Конфиденциальность",
+        "privacy_title": "🛡️ Политика конфиденциальности",
+        "privacy_desc": "Как Vesper обрабатывает сообщения, файлы, голос и локальное хранилище браузера.",
+        "privacy_back_btn": "← Назад в Vesper",
+        "offline_title": "Нет подключения к интернету",
+        "offline_desc": "Ответы ИИ приостановлены до восстановления сети. Ваши локальные данные в безопасности.",
+        "offline_retry": "🔄 Повторить",
+        "offline_dismiss": "Продолжить чтение",
     },
 }
 
@@ -6403,6 +6491,39 @@ def _read_query_chat_id() -> Optional[str]:
     except Exception:
         pass
     return None
+
+
+def _read_query_page() -> Optional[str]:
+    """Bezpečne prečíta ?page=... (napr. privacy) alebo ?privacy=1 z URL."""
+    try:
+        qp = getattr(st, "query_params", None)
+        if qp is not None and hasattr(qp, "get"):
+            val = qp.get("page")
+            if isinstance(val, list):
+                val = val[0] if val else None
+            if val:
+                cleaned = re.sub(r"[^a-zA-Z0-9_-]+", "", str(val).strip().lower())
+                if cleaned:
+                    return cleaned[:32]
+            priv_flag = qp.get("privacy")
+            if isinstance(priv_flag, list):
+                priv_flag = priv_flag[0] if priv_flag else None
+            if str(priv_flag or "").strip().lower() in ("1", "true", "yes"):
+                return "privacy"
+    except Exception:
+        pass
+    return None
+
+
+def _clear_query_page() -> None:
+    """Odstráni ?page / ?privacy z URL pri návrate do pracovného priestoru."""
+    try:
+        qp = getattr(st, "query_params", None)
+        if qp is not None and hasattr(qp, "pop"):
+            qp.pop("page", None)
+            qp.pop("privacy", None)
+    except Exception:
+        pass
 
 
 def _write_query_params(ws_id: str, chat_id: Optional[str] = None) -> None:
@@ -13139,6 +13260,10 @@ def render_sidebar(locale: str) -> Optional[Any]:
                 if manual_k.strip():
                     st.session_state["session_api_key"] = manual_k.strip()
 
+                if st.button(t["privacy_btn"], use_container_width=True, key="btn_sidebar_privacy"):
+                    st.session_state.vesper_active_view = "privacy"
+                    st.rerun()
+
     return uploaded_file
 
 
@@ -19545,7 +19670,7 @@ def render_help_view(locale: str) -> None:
     st.markdown(f"<h2 class='vesper-display'>{t['help_title']}</h2>", unsafe_allow_html=True)
     st.caption(t["help_desc"])
 
-    h_top1, h_top2 = st.columns(2)
+    h_top1, h_top2, h_top3 = st.columns(3)
     with h_top1:
         if st.button(t["help_go_fb"], type="primary", use_container_width=True, key="btn_help_to_fb_top"):
             st.session_state.vesper_active_view = "feedback"
@@ -19555,6 +19680,10 @@ def render_help_view(locale: str) -> None:
             st.session_state["vesper_tutorial_step"] = 0
             st.session_state["vesper_tutorial_open"] = True
             st.session_state.vesper_active_view = "chat"
+            st.rerun()
+    with h_top3:
+        if st.button(t["privacy_btn"], use_container_width=True, key="btn_help_to_privacy"):
+            st.session_state.vesper_active_view = "privacy"
             st.rerun()
 
     st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
@@ -19607,6 +19736,50 @@ def render_help_view(locale: str) -> None:
     if st.button(t["help_go_fb"], use_container_width=True, key="btn_help_to_fb_bot"):
         st.session_state.vesper_active_view = "feedback"
         st.rerun()
+
+
+def render_privacy_policy_view(locale: str) -> None:
+    """Samostatný pohľad Zásad ochrany osobných údajov (prístupný aj cez ?page=privacy)."""
+    t = get_i18n(locale)
+    st.markdown(f"<h2 class='vesper-display'>{t['privacy_title']}</h2>", unsafe_allow_html=True)
+    st.caption(t["privacy_desc"])
+
+    if st.button(t["privacy_back_btn"], type="primary", key="btn_privacy_back_ws"):
+        _clear_query_page()
+        st.session_state.vesper_active_view = "chat"
+        st.rerun()
+
+    st.markdown("---")
+    st.markdown(
+        """
+**Effective Date:** December 9, 2026 · **Application:** Vesper AI (`https://polaris--ai.streamlit.app/`) · **Contact:** `radogrno@gmail.com`
+
+### 1. Data You Submit (Prompts, Files & Audio)
+* Messages, pasted images, attached files (`.pdf`, `.docx`, `.txt`, `.csv`, `.xlsx`, `.zip`), and optional voice clips are transmitted over encrypted HTTPS solely to the **Google Gemini API** (and, only when you toggle it on, **Google Search Grounding** or public URL fetching) to produce your requested responses.
+* Vesper does **not** sell user data, embed third-party ad trackers, or serve targeted advertising.
+
+### 2. Workspace Isolation & Local Storage
+* **Isolated Workspaces:** Every browser session or signed-in user receives a separate workspace ID (`p_...` or `u_...`) so conversations and settings are never mixed across accounts.
+* **Local Browser Vault (`IndexedDB` / `localStorage`):** When enabled, your threads, memory notes, and preferences are mirrored locally in your browser so they survive cloud restarts.
+* **Incognito Mode:** Incognito threads live strictly in temporary memory and are **never** written to disk, database, or browser storage.
+
+### 3. Optional Device Permissions (Web & Android)
+* **Internet (`INTERNET`, `ACCESS_NETWORK_STATE`):** Used to connect to AI models and detect offline state cleanly.
+* **Microphone (`RECORD_AUDIO` — optional):** Accessed **only** when you explicitly tap voice recording or Live Voice mode.
+* **Files / Camera (optional):** Accessed **only** when you upload an attachment or export generated documents.
+
+### 4. Deletion & Your Rights
+* You can delete individual threads anytime, clear your local browser vault in **Memory & Data → Clear browser data**, export full `.json` backups, or request removal of server-side workspace records via `radogrno@gmail.com`.
+
+---
+
+### 🇸🇰 Súhrn v slovenčine
+* **Čo spracúvame:** Iba texty, súbory a hlasové vstupy, ktoré dobrovoľne odošlete do chatu — cez šifrované HTTPS idú do **Google Gemini API** na vygenerovanie odpovede.
+* **Žiadne reklamy ani sledovanie:** Dáta nepredávame a v aplikácii nie sú reklamné SDK.
+* **Oddelené účty & Inkognito:** Priestory používateľov sú prísne oddelené a režim **Inkognito** sa nikam neukladá.
+* **Kontakt pre Google Play / ochranu údajov:** `radogrno@gmail.com`
+"""
+    )
 
 
 # ==============================================================================
@@ -19854,6 +20027,70 @@ def _inject_cmd_palette_hotkey_listener() -> None:
     )
 
 
+def _inject_offline_guard(locale: str) -> None:
+    """Sleduje stav pripojenia v prehliadači a pri výpadku internetu zobrazí Vesper offline obrazovku."""
+    t = get_i18n(locale)
+    labels_json = json.dumps(
+        {
+            "title": t.get("offline_title", "You're offline"),
+            "desc": t.get("offline_desc", "AI replies are paused until your connection returns."),
+            "retry": t.get("offline_retry", "Try again"),
+            "dismiss": t.get("offline_dismiss", "Keep reading"),
+        },
+        ensure_ascii=False,
+    )
+    script_html = (
+        "<script>(function(){try{"
+        "const pWin=window.parent,pDoc=pWin.document;"
+        f"pWin.__vesperOfflineLabels={labels_json};"
+        "function showOv(){"
+        "if(pWin.__vesperOfflineDismissed)return;"
+        "const L=pWin.__vesperOfflineLabels||{};"
+        "let ov=pDoc.getElementById('vesper-offline-overlay');"
+        "if(!ov){"
+        "ov=pDoc.createElement('div');ov.id='vesper-offline-overlay';"
+        "ov.style.cssText='position:fixed;inset:0;z-index:999999;background:rgba(11,14,20,0.92);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Plus Jakarta Sans,sans-serif;';"
+        "const card=pDoc.createElement('div');"
+        "card.style.cssText='max-width:440px;width:100%;background:#131823;border:1px solid rgba(45,212,191,0.35);border-radius:16px;padding:24px;color:#f1f5f9;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.6);';"
+        "const badge=pDoc.createElement('div');"
+        "badge.textContent='⚡ OFFLINE';"
+        "badge.style.cssText='display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,0.16);color:#fbbf24;font-size:12px;font-weight:700;margin-bottom:12px;';"
+        "const h=pDoc.createElement('h3');h.id='vesper-ov-title';"
+        "h.style.cssText='margin:0 0 8px 0;font-size:20px;color:#f8fafc;';"
+        "const p=pDoc.createElement('p');p.id='vesper-ov-desc';"
+        "p.style.cssText='margin:0 0 18px 0;font-size:14px;line-height:1.55;color:#94a3b8;';"
+        "const row=pDoc.createElement('div');"
+        "row.style.cssText='display:flex;gap:10px;justify-content:center;flex-wrap:wrap;';"
+        "const bRetry=pDoc.createElement('button');bRetry.id='vesper-ov-retry';"
+        "bRetry.style.cssText='padding:10px 18px;border-radius:10px;border:none;background:#14b8a6;color:#042f2e;font-weight:700;font-size:14px;cursor:pointer;';"
+        "bRetry.onclick=function(){if(pWin.navigator.onLine){hideOv();pWin.location.reload();}};"
+        "const bDis=pDoc.createElement('button');bDis.id='vesper-ov-dismiss';"
+        "bDis.style.cssText='padding:10px 16px;border-radius:10px;border:1px solid rgba(255,255,255,0.14);background:#1e293b;color:#e2e8f0;font-weight:600;font-size:14px;cursor:pointer;';"
+        "bDis.onclick=function(){pWin.__vesperOfflineDismissed=true;hideOv();};"
+        "row.appendChild(bRetry);row.appendChild(bDis);"
+        "card.appendChild(badge);card.appendChild(h);card.appendChild(p);card.appendChild(row);"
+        "ov.appendChild(card);pDoc.body.appendChild(ov);"
+        "}"
+        "pDoc.getElementById('vesper-ov-title').textContent=L.title||'Offline';"
+        "pDoc.getElementById('vesper-ov-desc').textContent=L.desc||'';"
+        "pDoc.getElementById('vesper-ov-retry').textContent=L.retry||'Retry';"
+        "pDoc.getElementById('vesper-ov-dismiss').textContent=L.dismiss||'Dismiss';"
+        "}"
+        "function hideOv(){"
+        "const ov=pDoc.getElementById('vesper-offline-overlay');if(ov)ov.remove();"
+        "}"
+        "if(!pWin.__vesperOfflineGuardBound){"
+        "pWin.__vesperOfflineGuardBound=true;"
+        "pWin.addEventListener('offline',function(){pWin.__vesperOfflineDismissed=false;showOv();});"
+        "pWin.addEventListener('online',function(){pWin.__vesperOfflineDismissed=false;hideOv();});"
+        "}"
+        "if(pWin.navigator && pWin.navigator.onLine===false){showOv();}"
+        "else{hideOv();}"
+        "}catch(e){}})();</script>"
+    )
+    components.html(script_html, height=0)
+
+
 def render_command_palette(locale: str, active_thread: Dict[str, Any]) -> None:
     """Interaktívna globálna paleta príkazov (Ctrl+K) naprieč pohľadmi, nástrojmi, vláknami a rolami."""
     t = get_i18n(locale)
@@ -19880,6 +20117,7 @@ def render_command_palette(locale: str, active_thread: Dict[str, Any]) -> None:
             {"id": "act_studio", "label": f"🪟 {t['show_studio']} Toggle", "meta": "Studio", "kw": "studio artifacts html preview", "act": ("studio", "")},
             {"id": "act_new_chat", "label": f"➕ {t['new_chat']}", "meta": "Vlákno / Thread", "kw": "new thread novy rozhovor", "act": ("new_thread", "")},
             {"id": "act_incog", "label": f"🕶️ {t['incognito_btn']}", "meta": "Súkromie", "kw": "incognito inkognito private", "act": ("incognito", "")},
+            {"id": "view_privacy", "label": t["privacy_btn"], "meta": "Legal / Privacy", "kw": "privacy policy gdpr sukromie", "act": ("view", "privacy")},
         ]
         for pl_key, cat_key, kw_extra in _COMMAND_PALETTE_STUDIOS:
             lbl = t.get(pl_key, pl_key)
@@ -21673,6 +21911,11 @@ def main() -> None:
     t = get_i18n(locale)
 
     inject_vesper_theme_css(theme)
+    if _read_query_page() == "privacy":
+        _inject_offline_guard(locale)
+        render_privacy_policy_view(locale)
+        return
+
     uploaded_file = render_sidebar(locale)
 
     threads = st.session_state.vesper_threads
@@ -21685,6 +21928,7 @@ def main() -> None:
     render_top_navigation(locale, current_thread)
     sync_browser_vault(locale)
     _inject_cmd_palette_hotkey_listener()
+    _inject_offline_guard(locale)
     if st.session_state.get("vesper_cmd_palette_open", False):
         render_command_palette(locale, current_thread)
     if st.session_state.get("vesper_zen_mode", False):
@@ -21705,6 +21949,9 @@ def main() -> None:
         return
     if active_view == "help":
         render_help_view(locale)
+        return
+    if active_view == "privacy":
+        render_privacy_policy_view(locale)
         return
 
     # Rozloženie: Konverzácia (vľavo) + voliteľné Štúdio Artefaktov (vpravo)
