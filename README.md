@@ -59,4 +59,4 @@ Ready to see what it does on your own prompt?
 
 Built with Streamlit & Google Gemini · ⭐ Star the repo if Vesper saved you time!
 
-Try yourself: (https://vesper-ai.streamlit.app/?chat=thread_welcome) Enjoy It!
+Try yourself: (https://vesper-ai.streamlit.app/) Enjoy It!
