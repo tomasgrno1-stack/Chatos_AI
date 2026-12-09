@@ -17988,11 +17988,12 @@ def _get_live_greeting(locale: str) -> str:
 
 _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
     "sk": {
-        "waiting_chat": "Vesper premýšľa… Zahraj si zatiaľ minihru!",
-        "waiting_video": "Generujem video… Kráť si chvíľu minihrou!",
-        "waiting_img": "Tvorím obrázok… Zahraj si zatiaľ minihru!",
-        "waiting_ab": "Porovnávam modely… Zahraj si minihru!",
-        "waiting_wf": "Beží workflow… Zahraj si minihru!",
+        "waiting_chat": "Vesper premýšľa...",
+        "waiting_video": "Generujem video...",
+        "waiting_img": "Tvorím obrázok...",
+        "waiting_ab": "Porovnávam modely...",
+        "waiting_wf": "Vesper spracúva workflow...",
+        "gamepad_title": "Zahrať si minihru počas čakania",
         "score": "Skóre",
         "best": "Rekord",
         "runner": "🦖 Skok",
@@ -18005,11 +18006,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Reštart",
     },
     "en": {
-        "waiting_chat": "Vesper is thinking… Play a mini-game while you wait!",
-        "waiting_video": "Generating video… Play a quick mini-game!",
-        "waiting_img": "Creating image… Play while it renders!",
-        "waiting_ab": "Comparing models… Play while you wait!",
-        "waiting_wf": "Running workflow… Play a mini-game!",
+        "waiting_chat": "Vesper is thinking...",
+        "waiting_video": "Generating video...",
+        "waiting_img": "Creating image...",
+        "waiting_ab": "Comparing models...",
+        "waiting_wf": "Running workflow...",
+        "gamepad_title": "Play a mini-game while waiting",
         "score": "Score",
         "best": "Best",
         "runner": "🦖 Runner",
@@ -18022,11 +18024,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Restart",
     },
     "cs": {
-        "waiting_chat": "Vesper přemýšlí… Zahraj si zatím minihru!",
-        "waiting_video": "Generuji video… Zkrať si čekání minihrou!",
-        "waiting_img": "Tvořím obrázek… Zahraj si zatím minihru!",
-        "waiting_ab": "Porovnávám modely… Zahraj si minihru!",
-        "waiting_wf": "Běží workflow… Zahraj si minihru!",
+        "waiting_chat": "Vesper přemýšlí...",
+        "waiting_video": "Generuji video...",
+        "waiting_img": "Tvořím obrázek...",
+        "waiting_ab": "Porovnávám modely...",
+        "waiting_wf": "Běží workflow...",
+        "gamepad_title": "Zahrát si minihru při čekání",
         "score": "Skóre",
         "best": "Rekord",
         "runner": "🦖 Skok",
@@ -18039,11 +18042,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Restart",
     },
     "de": {
-        "waiting_chat": "Vesper denkt nach… Spiel solange ein Minispiel!",
-        "waiting_video": "Video wird erstellt… Spiel kurz eine Runde!",
-        "waiting_img": "Bild wird erstellt… Spiel während du wartest!",
-        "waiting_ab": "Modelle werden verglichen… Spiel eine Runde!",
-        "waiting_wf": "Workflow läuft… Spiel ein Minispiel!",
+        "waiting_chat": "Vesper denkt nach...",
+        "waiting_video": "Video wird erstellt...",
+        "waiting_img": "Bild wird erstellt...",
+        "waiting_ab": "Modelle werden verglichen...",
+        "waiting_wf": "Workflow läuft...",
+        "gamepad_title": "Minispiel beim Warten spielen",
         "score": "Punkte",
         "best": "Rekord",
         "runner": "🦖 Runner",
@@ -18056,11 +18060,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Neustart",
     },
     "es": {
-        "waiting_chat": "Vesper está pensando… ¡Juega mientras esperas!",
-        "waiting_video": "Generando video… ¡Juega un minijuego!",
-        "waiting_img": "Creando imagen… ¡Juega mientras carga!",
-        "waiting_ab": "Comparando modelos… ¡Juega un momento!",
-        "waiting_wf": "Ejecutando flujo… ¡Juega mientras tanto!",
+        "waiting_chat": "Vesper está pensando...",
+        "waiting_video": "Generando video...",
+        "waiting_img": "Creando imagen...",
+        "waiting_ab": "Comparando modelos...",
+        "waiting_wf": "Ejecutando flujo...",
+        "gamepad_title": "Jugar un minijuego mientras esperas",
         "score": "Puntos",
         "best": "Récord",
         "runner": "🦖 Runner",
@@ -18073,11 +18078,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Reiniciar",
     },
     "fr": {
-        "waiting_chat": "Vesper réfléchit… Joue en attendant !",
-        "waiting_video": "Création de la vidéo… Joue un mini-jeu !",
-        "waiting_img": "Création de l'image… Joue pendant le rendu !",
-        "waiting_ab": "Comparaison des modèles… Joue en attendant !",
-        "waiting_wf": "Workflow en cours… Joue un mini-jeu !",
+        "waiting_chat": "Vesper réfléchit...",
+        "waiting_video": "Création de la vidéo...",
+        "waiting_img": "Création de l'image...",
+        "waiting_ab": "Comparaison des modèles...",
+        "waiting_wf": "Workflow en cours...",
+        "gamepad_title": "Jouer à un mini-jeu en attendant",
         "score": "Score",
         "best": "Record",
         "runner": "🦖 Runner",
@@ -18090,11 +18096,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Rejouer",
     },
     "pl": {
-        "waiting_chat": "Vesper myśli… Zagraj w minigrę w międzyczasie!",
-        "waiting_video": "Generuję wideo… Zagraj w minigrę!",
-        "waiting_img": "Tworzę obraz… Zagraj czekając!",
-        "waiting_ab": "Porównuję modele… Zagraj w minigrę!",
-        "waiting_wf": "Workflow w toku… Zagraj w minigrę!",
+        "waiting_chat": "Vesper myśli...",
+        "waiting_video": "Generuję wideo...",
+        "waiting_img": "Tworzę obraz...",
+        "waiting_ab": "Porównuję modele...",
+        "waiting_wf": "Workflow w toku...",
+        "gamepad_title": "Zagraj w minigrę podczas czekania",
         "score": "Wynik",
         "best": "Rekord",
         "runner": "🦖 Skok",
@@ -18107,11 +18114,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Od nowa",
     },
     "hu": {
-        "waiting_chat": "Vesper gondolkodik… Játssz addig egy minijátékot!",
-        "waiting_video": "Videó készül… Játssz várakozás közben!",
-        "waiting_img": "Kép készül… Játssz egy gyors kört!",
-        "waiting_ab": "Modellek összehasonlítása… Játssz addig!",
-        "waiting_wf": "Munkafolyamat fut… Játssz egy minijátékot!",
+        "waiting_chat": "Vesper gondolkodik...",
+        "waiting_video": "Videó készül...",
+        "waiting_img": "Kép készül...",
+        "waiting_ab": "Modellek összehasonlítása...",
+        "waiting_wf": "Munkafolyamat fut...",
+        "gamepad_title": "Minijáték várakozás közben",
         "score": "Pont",
         "best": "Rekord",
         "runner": "🦖 Futó",
@@ -18124,11 +18132,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Újra",
     },
     "it": {
-        "waiting_chat": "Vesper sta pensando… Gioca nell'attesa!",
-        "waiting_video": "Generazione video… Gioca a un minigioco!",
-        "waiting_img": "Creazione immagine… Gioca mentre aspetti!",
-        "waiting_ab": "Confronto modelli… Gioca un momento!",
-        "waiting_wf": "Workflow in corso… Gioca nell'attesa!",
+        "waiting_chat": "Vesper sta pensando...",
+        "waiting_video": "Generazione video...",
+        "waiting_img": "Creazione immagine...",
+        "waiting_ab": "Confronto modelli...",
+        "waiting_wf": "Workflow in corso...",
+        "gamepad_title": "Gioca a un minigioco nell'attesa",
         "score": "Punti",
         "best": "Record",
         "runner": "🦖 Runner",
@@ -18141,11 +18150,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Riprova",
     },
     "uk": {
-        "waiting_chat": "Vesper думає… Зіграй у міні-гру, поки чекаєш!",
-        "waiting_video": "Генерую відео… Зіграй у міні-гру!",
-        "waiting_img": "Створюю зображення… Зіграй поки рендериться!",
-        "waiting_ab": "Порівнюю моделі… Зіграй у міні-гру!",
-        "waiting_wf": "Виконується сценарій… Зіграй у міні-гру!",
+        "waiting_chat": "Vesper думає...",
+        "waiting_video": "Генерую відео...",
+        "waiting_img": "Створюю зображення...",
+        "waiting_ab": "Порівнюю моделі...",
+        "waiting_wf": "Виконується сценарій...",
+        "gamepad_title": "Зіграти в міні-гру під час очікування",
         "score": "Рахунок",
         "best": "Рекорд",
         "runner": "🦖 Стрибок",
@@ -18158,11 +18168,12 @@ _WAIT_GAME_LABELS: Dict[str, Dict[str, str]] = {
         "restart": "Спочатку",
     },
     "ru": {
-        "waiting_chat": "Vesper думает… Сыграй в мини-игру, пока ждёшь!",
-        "waiting_video": "Создаю видео… Сыграй в мини-игру!",
-        "waiting_img": "Рисую изображение… Сыграй пока ждёшь!",
-        "waiting_ab": "Сравниваю модели… Сыграй в мини-игру!",
-        "waiting_wf": "Выполняется сценарий… Сыграй в мини-игру!",
+        "waiting_chat": "Vesper думает...",
+        "waiting_video": "Создаю видео...",
+        "waiting_img": "Рисую изображение...",
+        "waiting_ab": "Сравниваю модели...",
+        "waiting_wf": "Выполняется сценарий...",
+        "gamepad_title": "Сыграть в мини-игру пока ждёшь",
         "score": "Счёт",
         "best": "Рекорд",
         "runner": "🦖 Прыжок",
@@ -18187,7 +18198,7 @@ def render_wait_minigame_widget(
     theme: str,
     locale: str,
 ) -> None:
-    """Vykreslí interaktívnu 3-v-1 arkádovú minihru (Runner / Snake / Reflex) počas čakania na AI odpoveď."""
+    """Vykreslí kompaktný stav 'Vesper premýšľa...' s točiacim sa kolieskom a ikonkou ovládača 🎮 na otvorenie minihry."""
     lbls = _get_wait_game_labels(locale)
     status_txt = lbls.get(status_key, lbls["waiting_chat"])
     is_dark = theme == "dark"
@@ -18212,12 +18223,78 @@ def render_wait_minigame_widget(
       user-select: none;
       overflow: hidden;
     }
-    .box {
+    .bar-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      max-width: 100%;
+    }
+    .bar-wrap.expanded {
+      display: flex;
+      width: 100%;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: __CARD__;
+      border: 1px solid __BORDER__;
+      border-radius: 999px;
+      padding: 7px 12px 7px 11px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      width: fit-content;
+    }
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 2.3px solid rgba(148, 163, 184, 0.28);
+      border-top-color: __ACCENT__;
+      animation: vspin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+    @keyframes vspin { to { transform: rotate(360deg); } }
+    .status-txt {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: __FG__;
+      white-space: nowrap;
+    }
+    .pad-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid __BORDER__;
+      background: __BG__;
+      color: __FG__;
+      font-size: 1.02rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      flex-shrink: 0;
+    }
+    .pad-btn:hover {
+      transform: scale(1.08);
+      border-color: __ACCENT__;
+    }
+    .pad-btn.active {
+      background: __ACCENT__;
+      border-color: __ACCENT__;
+      color: #081212;
+    }
+    .arcade-panel {
+      display: none;
+      margin-top: 8px;
       background: __CARD__;
       border: 1px solid __BORDER__;
       border-radius: 14px;
-      padding: 10px 12px;
+      padding: 9px 11px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.16);
+    }
+    .bar-wrap.expanded .arcade-panel {
+      display: block;
     }
     .hdr {
       display: flex;
@@ -18225,31 +18302,7 @@ def render_wait_minigame_widget(
       justify-content: space-between;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-    .status {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.80rem;
-      font-weight: 600;
-      color: __FG__;
-    }
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: __ACCENT__;
-      box-shadow: 0 0 10px __ACCENT__;
-      animation: pulse 1.2s ease-in-out infinite;
-      flex-shrink: 0;
-    }
-    @keyframes pulse { 0%,100% { opacity: 0.4; transform: scale(0.85); } 50% { opacity: 1; transform: scale(1.15); } }
-    .controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
+      margin-bottom: 7px;
     }
     .tabs {
       display: flex;
@@ -18284,7 +18337,7 @@ def render_wait_minigame_widget(
     .canvas-wrap {
       position: relative;
       width: 100%;
-      height: 170px;
+      height: 148px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid __BORDER__;
@@ -18294,7 +18347,7 @@ def render_wait_minigame_widget(
     canvas {
       display: block;
       width: 100%;
-      height: 170px;
+      height: 148px;
     }
     .ftr {
       margin-top: 6px;
@@ -18335,10 +18388,15 @@ def render_wait_minigame_widget(
   </style>
 </head>
 <body>
-  <div class="box">
-    <div class="hdr">
-      <div class="status"><span class="dot"></span><span id="statusTxt">__STATUS__</span></div>
-      <div class="controls">
+  <div class="bar-wrap" id="barWrap">
+    <div class="pill">
+      <div class="spinner" aria-hidden="true"></div>
+      <span class="status-txt">__STATUS__</span>
+      <button type="button" class="pad-btn" id="padToggleBtn" title="__GAMEPAD_TITLE__" aria-label="__GAMEPAD_TITLE__">🎮</button>
+    </div>
+
+    <div class="arcade-panel" id="arcadePanel">
+      <div class="hdr">
         <div class="tabs">
           <button type="button" class="tab-btn" data-mode="runner">__RUNNER_LBL__</button>
           <button type="button" class="tab-btn" data-mode="snake">__SNAKE_LBL__</button>
@@ -18346,23 +18404,24 @@ def render_wait_minigame_widget(
         </div>
         <div class="scores" id="scoreBadge">0</div>
       </div>
-    </div>
-    <div class="canvas-wrap" id="wrap">
-      <canvas id="cv"></canvas>
-    </div>
-    <div class="ftr">
-      <span id="hintTxt"></span>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <div class="dpad" id="snakeDpad">
-          <button type="button" data-dir="L">◀</button>
-          <button type="button" data-dir="U">▲</button>
-          <button type="button" data-dir="D">▼</button>
-          <button type="button" data-dir="R">▶</button>
+      <div class="canvas-wrap" id="wrap">
+        <canvas id="cv"></canvas>
+      </div>
+      <div class="ftr">
+        <span id="hintTxt"></span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <div class="dpad" id="snakeDpad">
+            <button type="button" data-dir="L">◀</button>
+            <button type="button" data-dir="U">▲</button>
+            <button type="button" data-dir="D">▼</button>
+            <button type="button" data-dir="R">▶</button>
+          </div>
+          <button type="button" class="restart-btn" id="restartBtn">↻ __RESTART_LBL__</button>
         </div>
-        <button type="button" class="restart-btn" id="restartBtn">↻ __RESTART_LBL__</button>
       </div>
     </div>
   </div>
+
   <script>
     (() => {
       const LBL = __LBLS_JSON__;
@@ -18370,8 +18429,9 @@ def render_wait_minigame_widget(
       const ACCENT = "__ACCENT__";
       const FG = "__FG__";
       const SUB = "__SUB__";
-      const CANVAS_BG = "__CANVAS_BG__";
 
+      const barWrap = document.getElementById("barWrap");
+      const padToggleBtn = document.getElementById("padToggleBtn");
       const cv = document.getElementById("cv");
       const wrap = document.getElementById("wrap");
       const ctx = cv.getContext("2d");
@@ -18381,16 +18441,31 @@ def render_wait_minigame_widget(
       const restartBtn = document.getElementById("restartBtn");
       const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
 
-      let W = 620, H = 170;
+      let expanded = false;
+      let rafId = null;
+      let W = 620, H = 148;
+
+      const setFrameHeight = (h) => {
+        try {
+          if (window.frameElement) {
+            window.frameElement.setAttribute("height", String(h));
+            window.frameElement.style.height = h + "px";
+            window.frameElement.style.minHeight = h + "px";
+          }
+        } catch (e) {}
+        try {
+          window.parent.postMessage({ isStreamlitMessage: true, type: "streamlit:setFrameHeight", height: h }, "*");
+        } catch (e) {}
+      };
+
       const resize = () => {
         const r = wrap.getBoundingClientRect();
-        W = Math.max(320, Math.floor(r.width));
-        H = 170;
+        W = Math.max(300, Math.floor(r.width));
+        H = 148;
         cv.width = W;
         cv.height = H;
       };
-      resize();
-      window.addEventListener("resize", resize);
+      window.addEventListener("resize", () => { if (expanded) resize(); });
 
       const getBest = (m) => {
         try { return parseInt(localStorage.getItem("vesper_wait_best_" + m) || "0", 10) || 0; } catch (e) { return 0; }
@@ -18415,35 +18490,31 @@ def render_wait_minigame_widget(
         scoreBadge.textContent = LBL.score + ": " + score + "  ·  " + LBL.best + ": " + best;
       };
 
-      // --- 1. CYBER RUNNER STATE ---
-      const groundY = H - 28;
-      let dino = { x: 56, y: groundY - 26, w: 24, h: 26, vy: 0, jumps: 0 };
-      let obstacles = [];
-      let gems = [];
-      let obsTimer = 0;
-      let runSpeed = 245;
-      let dashOff = 0;
+      // --- 1. CYBER RUNNER ---
+      const groundY = H - 24;
+      let dino = { x: 52, y: groundY - 24, w: 22, h: 24, vy: 0, jumps: 0 };
+      let obstacles = [], gems = [], obsTimer = 0, runSpeed = 245, dashOff = 0;
 
       const resetRunner = () => {
         score = 0;
         gameOver = false;
-        dino = { x: 56, y: groundY - 26, w: 24, h: 26, vy: 0, jumps: 0 };
+        dino = { x: 52, y: groundY - 24, w: 22, h: 24, vy: 0, jumps: 0 };
         obstacles = [];
         gems = [];
         obsTimer = 0.7;
-        runSpeed = 250;
+        runSpeed = 245;
         updateHud();
       };
       const jumpRunner = () => {
         if (gameOver) { resetRunner(); return; }
         if (dino.jumps < 2) {
-          dino.vy = dino.jumps === 0 ? -430 : -365;
+          dino.vy = dino.jumps === 0 ? -410 : -350;
           dino.jumps++;
         }
       };
 
-      // --- 2. NEON SNAKE STATE ---
-      const cell = 14;
+      // --- 2. NEON SNAKE ---
+      const cell = 13;
       let cols = Math.floor(W / cell), rows = Math.floor(H / cell);
       let snake = [], sDir = { x: 1, y: 0 }, nextDir = { x: 1, y: 0 }, food = { x: 10, y: 5 }, sAcc = 0;
       const spawnFood = () => {
@@ -18474,20 +18545,17 @@ def render_wait_minigame_widget(
         if (dy !== 0 && sDir.y === 0) nextDir = { x: 0, y: dy };
       };
 
-      // --- 3. REFLEX PULSE STATE ---
-      let target = { x: 180, y: 85, r: 22, life: 1.8, maxLife: 1.8 };
-      let combo = 1;
-      let ripples = [];
+      // --- 3. REFLEX PULSE ---
+      let target = { x: 180, y: 74, r: 20, life: 1.8, maxLife: 1.8 };
+      let combo = 1, ripples = [];
       const spawnTarget = () => {
-        const pad = 32;
-        const r = Math.max(14, 24 - Math.min(8, Math.floor(score / 8)));
+        const pad = 28;
+        const r = Math.max(13, 22 - Math.min(8, Math.floor(score / 8)));
         const maxL = Math.max(0.85, 1.85 - Math.min(0.85, score * 0.02));
         target = {
           x: pad + Math.random() * Math.max(40, W - pad * 2),
           y: pad + Math.random() * Math.max(30, H - pad * 2),
-          r,
-          life: maxL,
-          maxLife: maxL,
+          r, life: maxL, maxLife: maxL,
         };
       };
       const resetReflex = () => {
@@ -18525,6 +18593,7 @@ def render_wait_minigame_widget(
       });
 
       wrap.addEventListener("pointerdown", (ev) => {
+        if (!expanded) return;
         const rect = cv.getBoundingClientRect();
         const px = (ev.clientX - rect.left) * (W / rect.width);
         const py = (ev.clientY - rect.top) * (H / rect.height);
@@ -18534,8 +18603,7 @@ def render_wait_minigame_widget(
           if (gameOver) resetSnake();
         } else if (mode === "reflex") {
           if (gameOver) { resetReflex(); return; }
-          const dist = Math.hypot(px - target.x, py - target.y);
-          if (dist <= target.r + 8) {
+          if (Math.hypot(px - target.x, py - target.y) <= target.r + 8) {
             score += combo;
             combo = Math.min(5, combo + 1);
             ripples.push({ x: target.x, y: target.y, r: target.r, alpha: 0.9 });
@@ -18548,10 +18616,9 @@ def render_wait_minigame_widget(
       });
 
       window.addEventListener("keydown", (ev) => {
+        if (!expanded) return;
         const k = ev.key;
-        if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(k)) {
-          ev.preventDefault();
-        }
+        if ([" ", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(k)) ev.preventDefault();
         if (mode === "runner") {
           if (k === " " || k === "ArrowUp" || k === "w" || k === "W") jumpRunner();
         } else if (mode === "snake") {
@@ -18569,19 +18636,20 @@ def render_wait_minigame_widget(
         ctx.fillStyle = IS_DARK ? "rgba(11,14,20,0.74)" : "rgba(241,245,249,0.82)";
         ctx.fillRect(0, 0, W, H);
         ctx.fillStyle = FG;
-        ctx.font = "700 14px -apple-system, sans-serif";
+        ctx.font = "700 13px -apple-system, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText(LBL.gameover, W / 2, H / 2 + 4);
       };
 
       const step = (now) => {
+        if (!expanded) { rafId = null; return; }
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
         ctx.clearRect(0, 0, W, H);
 
         if (mode === "runner") {
           if (!gameOver) {
-            runSpeed = Math.min(470, runSpeed + dt * 5.5);
+            runSpeed = Math.min(460, runSpeed + dt * 5.5);
             dashOff = (dashOff + runSpeed * dt) % 36;
             dino.vy += 1260 * dt;
             dino.y += dino.vy * dt;
@@ -18592,161 +18660,109 @@ def render_wait_minigame_widget(
             }
             obsTimer -= dt;
             if (obsTimer <= 0) {
-              const oh = 20 + Math.floor(Math.random() * 20);
-              const ow = 14 + Math.floor(Math.random() * 10);
+              const oh = 18 + Math.floor(Math.random() * 18);
+              const ow = 13 + Math.floor(Math.random() * 9);
               obstacles.push({ x: W + 15, y: groundY - oh, w: ow, h: oh, passed: false });
               if (Math.random() < 0.55) {
-                gems.push({ x: W + 65 + Math.random() * 50, y: groundY - 46 - Math.random() * 34, r: 7 });
+                gems.push({ x: W + 62 + Math.random() * 48, y: groundY - 40 - Math.random() * 30, r: 6.5 });
               }
-              obsTimer = 0.72 + Math.random() * 0.75;
+              obsTimer = 0.72 + Math.random() * 0.72;
             }
             for (let i = obstacles.length - 1; i >= 0; i--) {
               const o = obstacles[i];
               o.x -= runSpeed * dt;
               if (!o.passed && o.x + o.w < dino.x) { o.passed = true; score += 1; updateHud(); }
               if (
-                dino.x + 4 < o.x + o.w &&
-                dino.x + dino.w - 4 > o.x &&
-                dino.y + 4 < o.y + o.h &&
-                dino.y + dino.h - 2 > o.y
-              ) {
-                gameOver = true;
-              }
+                dino.x + 4 < o.x + o.w && dino.x + dino.w - 4 > o.x &&
+                dino.y + 4 < o.y + o.h && dino.y + dino.h - 2 > o.y
+              ) { gameOver = true; }
               if (o.x + o.w < -20) obstacles.splice(i, 1);
             }
             for (let i = gems.length - 1; i >= 0; i--) {
               const g = gems[i];
               g.x -= runSpeed * dt;
-              if (Math.hypot((dino.x + dino.w / 2) - g.x, (dino.y + dino.h / 2) - g.y) < g.r + 14) {
-                score += 5;
-                updateHud();
-                gems.splice(i, 1);
-                continue;
+              if (Math.hypot((dino.x + dino.w / 2) - g.x, (dino.y + dino.h / 2) - g.y) < g.r + 13) {
+                score += 5; updateHud(); gems.splice(i, 1); continue;
               }
               if (g.x < -20) gems.splice(i, 1);
             }
           }
-
-          // Ground line
-          ctx.strokeStyle = ACCENT;
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(0, groundY);
-          ctx.lineTo(W, groundY);
-          ctx.stroke();
-
+          ctx.strokeStyle = ACCENT; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, groundY); ctx.lineTo(W, groundY); ctx.stroke();
           ctx.fillStyle = SUB;
-          for (let gx = -dashOff; gx < W; gx += 36) {
-            ctx.fillRect(gx, groundY + 8, 16, 2);
-          }
-
-          // Player bot
+          for (let gx = -dashOff; gx < W; gx += 36) ctx.fillRect(gx, groundY + 7, 15, 2);
           ctx.fillStyle = ACCENT;
-          ctx.beginPath();
-          ctx.roundRect(dino.x, dino.y, dino.w, dino.h, 6);
-          ctx.fill();
+          ctx.beginPath(); ctx.roundRect(dino.x, dino.y, dino.w, dino.h, 5); ctx.fill();
           ctx.fillStyle = IS_DARK ? "#091214" : "#FFFFFF";
-          ctx.fillRect(dino.x + 14, dino.y + 6, 5, 5);
-
-          // Obstacles
+          ctx.fillRect(dino.x + 13, dino.y + 5, 4, 4);
           ctx.fillStyle = "#F43F5E";
-          for (const o of obstacles) {
-            ctx.beginPath();
-            ctx.roundRect(o.x, o.y, o.w, o.h, 4);
-            ctx.fill();
-          }
-
-          // Gems
+          for (const o of obstacles) { ctx.beginPath(); ctx.roundRect(o.x, o.y, o.w, o.h, 4); ctx.fill(); }
           ctx.fillStyle = "#FBBF24";
-          for (const g of gems) {
-            ctx.beginPath();
-            ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
-            ctx.fill();
-          }
-
+          for (const g of gems) { ctx.beginPath(); ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2); ctx.fill(); }
           if (gameOver) drawGameOver();
         } else if (mode === "snake") {
           if (!gameOver) {
             sAcc += dt;
             const stepDur = Math.max(0.068, 0.125 - score * 0.002);
             if (sAcc >= stepDur) {
-              sAcc = 0;
-              sDir = nextDir;
+              sAcc = 0; sDir = nextDir;
               const head = { x: snake[0].x + sDir.x, y: snake[0].y + sDir.y };
               if (head.x < 0 || head.y < 0 || head.x >= cols || head.y >= rows || snake.some((p) => p.x === head.x && p.y === head.y)) {
                 gameOver = true;
               } else {
                 snake.unshift(head);
-                if (head.x === food.x && head.y === food.y) {
-                  score += 2;
-                  updateHud();
-                  spawnFood();
-                } else {
-                  snake.pop();
-                }
+                if (head.x === food.x && head.y === food.y) { score += 2; updateHud(); spawnFood(); }
+                else snake.pop();
               }
             }
           }
-          // Food
           ctx.fillStyle = "#FBBF24";
-          ctx.beginPath();
-          ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.38, 0, Math.PI * 2);
-          ctx.fill();
-
-          // Snake
+          ctx.beginPath(); ctx.arc(food.x * cell + cell / 2, food.y * cell + cell / 2, cell * 0.38, 0, Math.PI * 2); ctx.fill();
           snake.forEach((p, idx) => {
             ctx.fillStyle = idx === 0 ? ACCENT : (IS_DARK ? "rgba(45,212,191,0.62)" : "rgba(15,118,110,0.68)");
-            ctx.beginPath();
-            ctx.roundRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2, 4);
-            ctx.fill();
+            ctx.beginPath(); ctx.roundRect(p.x * cell + 1, p.y * cell + 1, cell - 2, cell - 2, 4); ctx.fill();
           });
           if (gameOver) drawGameOver();
         } else if (mode === "reflex") {
-          if (!gameOver) {
-            target.life -= dt;
-            if (target.life <= 0) {
-              gameOver = true;
-            }
-          }
+          if (!gameOver) { target.life -= dt; if (target.life <= 0) gameOver = true; }
           for (let i = ripples.length - 1; i >= 0; i--) {
-            const rp = ripples[i];
-            rp.r += 55 * dt;
-            rp.alpha -= 2.2 * dt;
+            const rp = ripples[i]; rp.r += 55 * dt; rp.alpha -= 2.2 * dt;
             if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
-            ctx.strokeStyle = ACCENT;
-            ctx.globalAlpha = rp.alpha;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-            ctx.stroke();
-            ctx.globalAlpha = 1;
+            ctx.strokeStyle = ACCENT; ctx.globalAlpha = rp.alpha; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
           }
           if (!gameOver) {
             const ratio = Math.max(0, target.life / target.maxLife);
-            ctx.strokeStyle = "#F59E0B";
-            ctx.lineWidth = 3;
-            ctx.beginPath();
-            ctx.arc(target.x, target.y, target.r + 8, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio);
-            ctx.stroke();
-
+            ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(target.x, target.y, target.r + 7, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ratio); ctx.stroke();
             ctx.fillStyle = ACCENT;
-            ctx.beginPath();
-            ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(target.x, target.y, target.r, 0, Math.PI * 2); ctx.fill();
             ctx.fillStyle = IS_DARK ? "#081212" : "#FFFFFF";
-            ctx.font = "700 12px sans-serif";
-            ctx.textAlign = "center";
+            ctx.font = "700 12px sans-serif"; ctx.textAlign = "center";
             ctx.fillText("x" + combo, target.x, target.y + 4);
-          } else {
-            drawGameOver();
-          }
+          } else { drawGameOver(); }
         }
-
-        requestAnimationFrame(step);
+        rafId = requestAnimationFrame(step);
       };
 
-      switchMode(mode);
-      requestAnimationFrame(step);
+      padToggleBtn.onclick = () => {
+        expanded = !expanded;
+        barWrap.classList.toggle("expanded", expanded);
+        padToggleBtn.classList.toggle("active", expanded);
+        if (expanded) {
+          setFrameHeight(272);
+          setTimeout(() => {
+            resize();
+            switchMode(mode);
+            lastTs = performance.now();
+            if (!rafId) rafId = requestAnimationFrame(step);
+          }, 30);
+        } else {
+          setFrameHeight(56);
+        }
+      };
+
+      setFrameHeight(56);
     })();
   </script>
 </body>
@@ -18762,6 +18778,7 @@ def render_wait_minigame_widget(
         .replace("__CANVAS_BG__", canvas_bg)
         .replace("__IS_DARK__", "true" if is_dark else "false")
         .replace("__STATUS__", html_lib.escape(status_txt))
+        .replace("__GAMEPAD_TITLE__", html_lib.escape(lbls["gamepad_title"]))
         .replace("__RUNNER_LBL__", html_lib.escape(lbls["runner"]))
         .replace("__SNAKE_LBL__", html_lib.escape(lbls["snake"]))
         .replace("__REFLEX_LBL__", html_lib.escape(lbls["reflex"]))
@@ -18769,7 +18786,7 @@ def render_wait_minigame_widget(
         .replace("__LBLS_JSON__", json.dumps(lbls, ensure_ascii=False))
     )
     with slot.container():
-        components.html(html_arcade, height=264)
+        components.html(html_arcade, height=56)
 
 
 def render_live_voice_orb(
@@ -20443,7 +20460,12 @@ def main() -> None:
                     }
                     messages.append(u_wf_msg)
                     api_wf_msgs = list(messages[:-1]) + [{**u_wf_msg, "content": step_api_txt}]
-                    with st.spinner(t["wf_running"].format(step=s_idx, total=total_s)):
+                    _wf_spin_ctx = (
+                        contextlib.nullcontext()
+                        if prefs.get("wait_game", True)
+                        else st.spinner(t["wf_running"].format(step=s_idx, total=total_s))
+                    )
+                    with _wf_spin_ctx:
                         wf_res = run_single_gemini_reply(
                             api_keys=wf_keys,
                             model_name=wf_model,
@@ -20652,7 +20674,12 @@ def main() -> None:
                     wait_slot = st.empty()
                     if prefs.get("wait_game", True):
                         render_wait_minigame_widget(wait_slot, "waiting_video", theme, locale)
-                    with st.spinner("Generujem video..."):
+                    _vid_spin_ctx = (
+                        contextlib.nullcontext()
+                        if prefs.get("wait_game", True)
+                        else st.spinner("Generujem video...")
+                    )
+                    with _vid_spin_ctx:
                         vid_res = generate_vesper_video(
                             api_keys=available_keys,
                             prompt=raw_prompt,
@@ -20728,7 +20755,12 @@ def main() -> None:
                     wait_slot = st.empty()
                     if prefs.get("wait_game", True):
                         render_wait_minigame_widget(wait_slot, "waiting_img", theme, locale)
-                    with st.spinner(t["img_gen_spinner"]):
+                    _img_spin_ctx = (
+                        contextlib.nullcontext()
+                        if prefs.get("wait_game", True)
+                        else st.spinner(t["img_gen_spinner"])
+                    )
+                    with _img_spin_ctx:
                         img_res = generate_or_edit_vesper_image(
                             api_keys=available_keys,
                             prompt=raw_prompt,
@@ -20806,7 +20838,12 @@ def main() -> None:
                     wait_slot = st.empty()
                     if prefs.get("wait_game", True):
                         render_wait_minigame_widget(wait_slot, "waiting_ab", theme, locale)
-                    with st.spinner(f"⚖️ {model_a} vs {model_b}..."):
+                    _ab_spin_ctx = (
+                        contextlib.nullcontext()
+                        if prefs.get("wait_game", True)
+                        else st.spinner(f"⚖️ {model_a} vs {model_b}...")
+                    )
+                    with _ab_spin_ctx:
                         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ab_pool:
                             fut_a = ab_pool.submit(
                                 run_single_gemini_reply,
