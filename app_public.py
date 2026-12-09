@@ -7308,6 +7308,10 @@ def inject_vesper_theme_css(theme: str) -> None:
             padding: 0.5rem 0 !important;
         }}
 
+        .vesper-user-card-wrap {{
+            padding-bottom: 0.75rem;
+        }}
+
         .vesper-user-card {{
             background-color: var(--v-user-bubble);
             border: 1px solid var(--v-border);
@@ -21972,7 +21976,7 @@ def main() -> None:
                         if msg.get("file_name") and (not msg.get("image_bytes") or msg.get("extra_media") or "," in str(msg.get("file_name", ""))):
                             st.caption(f"{t['attachment_lbl']}: {msg['file_name']}")
                         st.markdown(
-                            f"<div class='vesper-user-card'>{html_lib.escape(msg_content)}</div>",
+                            f"<div class='vesper-user-card-wrap'><div class='vesper-user-card'>{html_lib.escape(msg_content)}</div></div>",
                             unsafe_allow_html=True,
                         )
                         u_cap_col, u_ed_col = st.columns([4.4, 1.0])
@@ -22808,7 +22812,7 @@ def main() -> None:
                         st.image(xm["bytes"], width=240)
                 if attached_name and (not img_bytes or extra_media or "," in str(attached_name)):
                     st.caption(f"{t['attachment_lbl']}: {attached_name}")
-                st.markdown(f"<div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div>", unsafe_allow_html=True)
+                st.markdown(f"<div class='vesper-user-card-wrap'><div class='vesper-user-card'>{html_lib.escape(final_user_prompt)}</div></div>", unsafe_allow_html=True)
                 if url_loaded_sources:
                     loaded_titles = ", ".join(s.get("title", s.get("url", ""))[:32] for s in url_loaded_sources)
                     st.caption(f"🌐 {t['url_loaded_lbl']}: {loaded_titles}")
