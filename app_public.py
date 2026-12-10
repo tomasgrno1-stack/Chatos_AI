@@ -145,6 +145,12 @@ SUPPORTED_MODELS: List[Dict[str, str]] = [
         "desc_en": "High-speed GA model broadly compatible with public Google AI Studio keys.",
     },
     {
+        "id": "gemini-2.5-flash-lite",
+        "label": "Gemini 2.5 Flash Lite (Záložný bleskový)",
+        "desc_sk": "Ľahký záložný Flash model s vysokou dostupnosťou pri špičke záťaže.",
+        "desc_en": "Lightweight backup Flash model with high availability during demand spikes.",
+    },
+    {
         "id": "gemini-4-neon",
         "label": "Gemini 4 Neon (Pro Reasoning)",
         "desc_sk": "Pokročilé uvažovanie pre zložitú architektúru, matematiku a ladenie.",
@@ -11506,13 +11512,16 @@ def robust_stream_gemini(
 
     fallback_order = [
         "gemini-3.1-flash-lite",
-        "gemini-4-hydrogen",
         "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-4-hydrogen",
+        "gemini-2.5-pro",
         "gemini-4-neon",
     ]
 
     candidate_models: List[str] = []
-    if selected_model not in dead_models:
+    if selected_model and selected_model not in dead_models:
         candidate_models.append(selected_model)
     if preferred_working and preferred_working not in candidate_models and preferred_working not in dead_models:
         candidate_models.append(preferred_working)
@@ -11538,90 +11547,95 @@ def robust_stream_gemini(
         effective_max_tokens = 2200 if persona == "architect" else 1536
 
     error_log: List[str] = []
+    seen_503 = False
 
-    for model_idx, model_name in enumerate(candidate_models):
-        is_gemini4 = model_name.startswith("gemini-4-")
+    def _build_cfg_kwargs(m_name: str) -> Dict[str, Any]:
+        is_g4 = m_name.startswith("gemini-4-")
+        cfg_kw: Dict[str, Any] = {
+            "system_instruction": system_instruction,
+        }
+        if not is_g4:
+            cfg_kw["temperature"] = temperature
+        if effective_max_tokens is not None and not is_g4:
+            cfg_kw["max_output_tokens"] = effective_max_tokens
+        if tools is not None:
+            cfg_kw["tools"] = tools
+
+        if is_g4:
+            # Gemini 4 podporuje thinking_level (nikdy thinking_budget ani temperature)
+            if hasattr(types, "ThinkingConfig") and hasattr(types, "ThinkingLevel"):
+                try:
+                    lvl = (
+                        types.ThinkingLevel.LOW
+                        if fast_mode or persona != "thinker"
+                        else types.ThinkingLevel.MEDIUM
+                    )
+                    cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_level=lvl)
+                except Exception:
+                    pass
+        elif hasattr(types, "ThinkingConfig"):
+            try:
+                budget = (512 if fast_mode else 1536) if persona == "thinker" else 0
+                cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_budget=budget)
+            except Exception:
+                pass
+        return cfg_kw
+
+    def _is_cfg_rejection(err_low: str) -> bool:
+        if "404" in err_low or "not_found" in err_low or "is not found" in err_low:
+            return False
+        return any(
+            tok in err_low
+            for tok in ("thinking", "budget", "level", "invalid_argument", "unknown", "tool", "google_search")
+        )
+
+    def _open_and_prime_stream(client_obj: Any, m_name: str, cfg_kw: Dict[str, Any]) -> Tuple[Any, Any]:
+        local_kw = dict(cfg_kw)
+        for attempt in range(2):
+            try:
+                stream = client_obj.models.generate_content_stream(
+                    model=m_name,
+                    contents=api_contents,
+                    config=types.GenerateContentConfig(**local_kw),
+                )
+                s_iter = iter(stream)
+                f_chunk = next(s_iter)
+                return f_chunk, s_iter
+            except StopIteration:
+                raise ValueError("Prázdna odpoveď zo streamu (StopIteration).")
+            except Exception as exc_open:
+                err_l = str(exc_open).lower()
+                if attempt == 0 and _is_cfg_rejection(err_l):
+                    local_kw.pop("thinking_config", None)
+                    local_kw.pop("max_output_tokens", None)
+                    if "tool" in err_l or "search" in err_l or "grounding" in err_l:
+                        local_kw.pop("tools", None)
+                    continue
+                raise
+
+    # Ak niektoré modely boli v dead_models, pri úplnom zlyhaní ich ešte skúsime
+    full_pass_models = list(candidate_models)
+    for m_dead in fallback_order:
+        if m_dead not in full_pass_models:
+            full_pass_models.append(m_dead)
+
+    for model_idx, model_name in enumerate(full_pass_models):
+        model_503_keys = 0
         for key_idx, key in enumerate(api_keys):
             try:
                 client = get_cached_genai_client(key) or genai.Client(api_key=key)
-                cfg_kwargs: Dict[str, Any] = {
-                    "system_instruction": system_instruction,
-                }
-                if not is_gemini4:
-                    cfg_kwargs["temperature"] = temperature
-                if effective_max_tokens is not None and not is_gemini4:
-                    cfg_kwargs["max_output_tokens"] = effective_max_tokens
-                if tools is not None:
-                    cfg_kwargs["tools"] = tools
-
-                if is_gemini4:
-                    # Gemini 4 podporuje thinking_level (nikdy thinking_budget ani temperature)
-                    if hasattr(types, "ThinkingConfig") and hasattr(types, "ThinkingLevel"):
-                        try:
-                            lvl = (
-                                types.ThinkingLevel.LOW
-                                if fast_mode or persona != "thinker"
-                                else types.ThinkingLevel.MEDIUM
-                            )
-                            cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_level=lvl)
-                        except Exception:
-                            pass
-                elif hasattr(types, "ThinkingConfig"):
-                    try:
-                        budget = (512 if fast_mode else 1536) if persona == "thinker" else 0
-                        cfg_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=budget)
-                    except Exception:
-                        pass
-
-                try:
-                    stream = client.models.generate_content_stream(
-                        model=model_name,
-                        contents=api_contents,
-                        config=types.GenerateContentConfig(**cfg_kwargs),
-                    )
-                except Exception as cfg_err:
-                    cfg_err_low = str(cfg_err).lower()
-                    if any(tok in cfg_err_low for tok in ("thinking", "unknown", "invalid_argument", "budget", "level", "tool")):
-                        cfg_kwargs.pop("thinking_config", None)
-                        cfg_kwargs.pop("max_output_tokens", None)
-                        if "tool" in cfg_err_low or "search" in cfg_err_low:
-                            cfg_kwargs.pop("tools", None)
-                        stream = client.models.generate_content_stream(
-                            model=model_name,
-                            contents=api_contents,
-                            config=types.GenerateContentConfig(**cfg_kwargs),
-                        )
-                    else:
-                        raise
-
-                stream_iter = iter(stream)
-                try:
-                    first_chunk = next(stream_iter)
-                except StopIteration:
-                    return
-                except Exception as first_err:
-                    err_str = str(first_err)
-                    err_low = err_str.lower()
-                    error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
-                    if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
-                        continue
-                    if "404" in err_low or "not_found" in err_low or "not found" in err_low or "is not supported" in err_low:
-                        if model_name not in dead_models:
-                            dead_models.add(model_name)
-                            st.session_state.vesper_dead_models = list(dead_models)
-                        break
-                    if "503" in err_low or "unavailable" in err_low or "overloaded" in err_low:
-                        if key_idx < len(api_keys) - 1:
-                            continue
-                        break
-                    break
+                cfg_kwargs = _build_cfg_kwargs(model_name)
+                first_chunk, stream_iter = _open_and_prime_stream(client, model_name, cfg_kwargs)
 
                 note: Optional[str] = None
                 if model_name != selected_model:
-                    note = f"Model `{selected_model}` bol preskočený — odpoveď dodal rýchly model `{model_name}`."
+                    note = f"Model `{selected_model}` bol dočasne preskočený — odpoveď dodal záložný model `{model_name}`."
                 elif key_idx > 0:
                     note = f"Primárny API kľúč dosiahol limit — Vesper automaticky prepol na kľúč #{key_idx + 1}."
 
+                if model_name in dead_models:
+                    dead_models.discard(model_name)
+                    st.session_state.vesper_dead_models = list(dead_models)
                 st.session_state.vesper_preferred_working_model = model_name
                 st.session_state.vesper_key_stats["requests"] += 1
                 st.session_state.vesper_key_stats["last_model"] = model_name
@@ -11636,21 +11650,60 @@ def robust_stream_gemini(
             except Exception as outer_err:
                 err_str = str(outer_err)
                 err_low = err_str.lower()
-                error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
+                if not any(f"`{model_name}`" in e and ("503" in e or "unavailable" in e.lower()) for e in error_log):
+                    error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
                 if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
                     continue
-                if "404" in err_low or "not_found" in err_low or "not found" in err_low or "is not supported" in err_low:
+                if "403" in err_low or "api_key_invalid" in err_low or "permission_denied" in err_low or "expired" in err_low:
+                    continue
+                if "404" in err_low or "not_found" in err_low or "is not found" in err_low:
                     if model_name not in dead_models:
                         dead_models.add(model_name)
                         st.session_state.vesper_dead_models = list(dead_models)
                     break
-                if "503" in err_low or "unavailable" in err_low:
-                    if key_idx < len(api_keys) - 1:
+                if "503" in err_low or "unavailable" in err_low or "overloaded" in err_low or "high demand" in err_low:
+                    seen_503 = True
+                    model_503_keys += 1
+                    # 503 je spravidla globálne preťaženie modelu, nie kľúča — prepni rýchlo na ďalší model
+                    if model_503_keys < 2 and key_idx < len(api_keys) - 1:
                         continue
                     break
                 break
 
-    summary = "\n".join(f"- {item}" for item in error_log[:6])
+    # Záložný pokus bez streamovania po krátkom čakaní pri globálnej 503 špičke
+    if seen_503 and api_keys:
+        time.sleep(0.85)
+        retry_models: List[str] = []
+        for rm in ("gemini-2.5-flash", "gemini-2.5-flash-lite", selected_model, "gemini-3.5-flash-lite"):
+            if rm and rm not in retry_models:
+                retry_models.append(rm)
+        for rm in retry_models:
+            for key_idx, key in enumerate(api_keys[:2]):
+                try:
+                    client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                    cfg_kw = _build_cfg_kwargs(rm)
+                    cfg_kw.pop("thinking_config", None)
+                    resp = client.models.generate_content(
+                        model=rm,
+                        contents=api_contents,
+                        config=types.GenerateContentConfig(**cfg_kw),
+                    )
+                    if (getattr(resp, "text", None) or "").strip():
+                        note = (
+                            f"Po krátkej špičke (503) odpoveď dodal model `{rm}`."
+                            if rm != selected_model
+                            else None
+                        )
+                        st.session_state.vesper_preferred_working_model = rm
+                        st.session_state.vesper_key_stats["requests"] += 1
+                        st.session_state.vesper_key_stats["last_model"] = rm
+                        st.session_state.vesper_key_stats["fallbacks"] += 1
+                        yield ("chunk", resp, rm, note)
+                        return
+                except Exception:
+                    continue
+
+    summary = "\n".join(f"- {item}" for item in error_log[:12])
     yield ("error", None, selected_model, summary or "Nepodarilo sa spojiť s Gemini API.")
 
 
@@ -12759,10 +12812,22 @@ def run_single_gemini_reply(
 
     t0 = time.perf_counter()
     dead = set(dead_models_snapshot or [])
-    fallback_order = [model_name, "gemini-3.1-flash-lite", "gemini-4-hydrogen", "gemini-2.5-flash", "gemini-4-neon"]
+    fallback_order = [
+        model_name,
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash-lite",
+        "gemini-4-hydrogen",
+        "gemini-2.5-pro",
+        "gemini-4-neon",
+    ]
     candidates: List[str] = []
     for m in fallback_order:
-        if m not in candidates and (m not in dead or m == model_name):
+        if m and m not in candidates and (m not in dead or m == model_name):
+            candidates.append(m)
+    for m in fallback_order:
+        if m and m not in candidates:
             candidates.append(m)
 
     tools = None
@@ -12772,10 +12837,10 @@ def run_single_gemini_reply(
         except Exception:
             tools = [{"google_search": {}}]
 
-    last_err = ""
+    err_list: List[str] = []
     for m_cand in candidates:
         is_g4 = m_cand.startswith("gemini-4-")
-        for key in api_keys:
+        for k_idx, key in enumerate(api_keys):
             try:
                 client = genai.Client(api_key=key)
                 cfg_kw: Dict[str, Any] = {"system_instruction": system_instruction}
@@ -12802,9 +12867,11 @@ def run_single_gemini_reply(
                         config=types.GenerateContentConfig(**cfg_kw),
                     )
                 except Exception as cfg_exc:
-                    if any(tok in str(cfg_exc).lower() for tok in ("thinking", "unknown", "invalid_argument", "tool")):
+                    err_c = str(cfg_exc).lower()
+                    if any(tok in err_c for tok in ("thinking", "budget", "level", "unknown", "invalid_argument", "tool", "google_search")):
                         cfg_kw.pop("thinking_config", None)
-                        cfg_kw.pop("tools", None)
+                        if "tool" in err_c or "search" in err_c or "grounding" in err_c:
+                            cfg_kw.pop("tools", None)
                         resp = client.models.generate_content(
                             model=m_cand,
                             contents=api_contents,
@@ -12823,11 +12890,15 @@ def run_single_gemini_reply(
                         "error": "",
                     }
             except Exception as exc:
-                last_err = str(exc)
-                err_l = last_err.lower()
-                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l:
+                msg = str(exc)
+                err_l = msg.lower()
+                if not any(f"`{m_cand}`" in e for e in err_list):
+                    err_list.append(f"Model `{m_cand}` (kľúč #{k_idx + 1}): {msg}")
+                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l or "403" in err_l or "api_key_invalid" in err_l:
                     continue
-                if "404" in err_l or "not_found" in err_l or "not found" in err_l:
+                if "404" in err_l or "not_found" in err_l or "is not found" in err_l:
+                    break
+                if "503" in err_l or "unavailable" in err_l or "overloaded" in err_l:
                     break
                 break
     return {
@@ -12835,7 +12906,7 @@ def run_single_gemini_reply(
         "model": model_name,
         "text": "",
         "latency_sec": round(max(0.1, time.perf_counter() - t0), 2),
-        "error": last_err or "Nepodarilo sa získať odpoveď.",
+        "error": "\n".join(f"- {e}" for e in err_list[:10]) or "Nepodarilo sa získať odpoveď.",
     }
 
 
