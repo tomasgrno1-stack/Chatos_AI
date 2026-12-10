@@ -7125,8 +7125,6 @@ def inject_vesper_theme_css(theme: str) -> None:
 
     css = f"""
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
         :root {{
             --v-bg: {bg_app};
             --v-sidebar: {bg_sidebar};
@@ -9539,8 +9537,23 @@ def sync_browser_vault(locale: str) -> None:
     # 3. Automatické ukladanie pri zmene dát do IndexedDB + localStorage v tomto prehliadači
     force_push = bool(st.session_state.pop("vesper_browser_force_push", False))
     if sync_enabled and (has_content or force_push):
+        threads_map = st.session_state.get("vesper_threads", {})
+        active_tid = st.session_state.get("vesper_active_thread", "")
+        active_msgs = threads_map.get(active_tid, {}).get("messages", []) if isinstance(threads_map.get(active_tid), dict) else []
+        state_sig = (
+            st.session_state.get("vesper_last_saved_at"),
+            active_tid,
+            len(threads_map),
+            len(active_msgs),
+            len(st.session_state.get("vesper_knowledge", [])),
+            str(prefs.get("model", "")),
+            str(prefs.get("locale", "")),
+        )
+        if not force_push and st.session_state.get("vesper_browser_last_checked_sig") == state_sig:
+            return
         vault_json = build_browser_vault_json()
         cur_hash = hashlib.sha256(vault_json.encode("utf-8")).hexdigest()[:16]
+        st.session_state["vesper_browser_last_checked_sig"] = state_sig
         if force_push or st.session_state.get("vesper_browser_last_pushed_hash") != cur_hash:
             st.session_state["vesper_browser_last_pushed_hash"] = cur_hash
             st.session_state["vesper_browser_pull_done"] = True
@@ -9634,10 +9647,15 @@ def _cache_resource_if_available(fn: Any) -> Any:
 
 
 @_cache_resource_if_available
-def get_cached_genai_client(api_key: str) -> Any:
-    """Opakovane používa HTTP/TLS spojenie klienta Gemini API medzi správami."""
+def get_cached_genai_client(api_key: str, timeout_ms: int = 24000) -> Any:
+    """Opakovane používa HTTP/TLS spojenie klienta Gemini API s ochranou proti zaveseniu na mobilných dátach."""
     if not HAS_GENAI or genai is None:
         return None
+    if types is not None and hasattr(types, "HttpOptions"):
+        try:
+            return genai.Client(api_key=api_key, http_options=types.HttpOptions(timeout=timeout_ms))
+        except Exception:
+            pass
     return genai.Client(api_key=api_key)
 
 
@@ -9776,6 +9794,43 @@ def _extract_action_items(text: str) -> List[str]:
     return tasks[:12]
 
 
+def _optimize_image_for_transport(
+    raw_b: bytes,
+    mime: str,
+    max_dim: int = 1536,
+    size_threshold: int = 360_000,
+) -> Tuple[bytes, str]:
+    """Zmenší veľké fotky z mobilu pre rýchlejšie odoslanie na mobilných dátach bez viditeľnej straty."""
+    if not raw_b or len(raw_b) <= size_threshold:
+        return raw_b, mime
+    try:
+        from PIL import Image as _PIL_Image  # type: ignore
+    except Exception:
+        return raw_b, mime
+    try:
+        with _PIL_Image.open(io.BytesIO(raw_b)) as im:
+            im.load()
+            w, h = im.size
+            if max(w, h) > max_dim:
+                im.thumbnail((max_dim, max_dim))
+            has_alpha = im.mode in ("RGBA", "LA") or ("transparency" in im.info)
+            out_buf = io.BytesIO()
+            if has_alpha and mime == "image/png":
+                im.save(out_buf, format="PNG", optimize=True)
+                out_mime = "image/png"
+            else:
+                if im.mode != "RGB":
+                    im = im.convert("RGB")
+                im.save(out_buf, format="JPEG", quality=82, optimize=True)
+                out_mime = "image/jpeg"
+            opt_b = out_buf.getvalue()
+            if opt_b and len(opt_b) < len(raw_b):
+                return opt_b, out_mime
+    except Exception:
+        pass
+    return raw_b, mime
+
+
 def _process_uploaded_files(
     uploaded_items: Any,
     locale: str = "sk",
@@ -9812,6 +9867,7 @@ def _process_uploaded_files(
 
         if ftype.startswith("image/") or flow.endswith((".png", ".jpg", ".jpeg", ".webp")):
             mime = ftype or "image/png"
+            raw_b, mime = _optimize_image_for_transport(raw_b, mime)
             if first_img_b is None:
                 first_img_b = raw_b
                 first_img_mime = mime
@@ -11435,7 +11491,7 @@ function reset() {{ setMode(initSecs / 60); }}
 
 def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -> List[Any]:
     """Zostaví zoznam types.Content z posledných správ vrátane viacerých príloh (optimalizované pre latenciu)."""
-    window = 8 if fast_mode else 14
+    window = 6 if fast_mode else 12
     recent = messages[-window:] if len(messages) > window else messages
     formatted: List[Any] = []
     total = len(recent)
@@ -11470,7 +11526,7 @@ def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -
                     parts.append(types.Part.from_bytes(data=bytes(xb), mime_type=xmime))
         if text_val:
             if fast_mode and idx < total - 2:
-                text_val = _condense_old_message_text(text_val, max_chars=1400)
+                text_val = _condense_old_message_text(text_val, max_chars=1100)
             parts.append(types.Part.from_text(text=text_val))
 
         if parts:
@@ -11613,74 +11669,77 @@ def robust_stream_gemini(
                     continue
                 raise
 
-    # Ak niektoré modely boli v dead_models, pri úplnom zlyhaní ich ešte skúsime
+    # Najskôr skúsime živé modely; mŕtve (404) modely len ak zlyhajú všetky dostupné
+    req_timeout_ms = 24000 if fast_mode else 45000
     full_pass_models = list(candidate_models)
-    for m_dead in fallback_order:
-        if m_dead not in full_pass_models:
-            full_pass_models.append(m_dead)
+    dead_tail = [m_dead for m_dead in fallback_order if m_dead not in full_pass_models]
 
-    for model_idx, model_name in enumerate(full_pass_models):
-        model_503_keys = 0
-        for key_idx, key in enumerate(api_keys):
-            try:
-                client = get_cached_genai_client(key) or genai.Client(api_key=key)
-                cfg_kwargs = _build_cfg_kwargs(model_name)
-                first_chunk, stream_iter = _open_and_prime_stream(client, model_name, cfg_kwargs)
+    def _run_model_pass(models_seq: List[str]) -> Generator[Tuple[str, Any, str, Optional[str]], None, bool]:
+        nonlocal seen_503
+        for model_idx, model_name in enumerate(models_seq):
+            for key_idx, key in enumerate(api_keys):
+                try:
+                    client = get_cached_genai_client(key, timeout_ms=req_timeout_ms) or genai.Client(api_key=key)
+                    cfg_kwargs = _build_cfg_kwargs(model_name)
+                    first_chunk, stream_iter = _open_and_prime_stream(client, model_name, cfg_kwargs)
 
-                note: Optional[str] = None
-                if model_name != selected_model:
-                    note = f"Model `{selected_model}` bol dočasne preskočený — odpoveď dodal záložný model `{model_name}`."
-                elif key_idx > 0:
-                    note = f"Primárny API kľúč dosiahol limit — Vesper automaticky prepol na kľúč #{key_idx + 1}."
+                    note: Optional[str] = None
+                    if model_name != selected_model:
+                        note = f"Model `{selected_model}` bol dočasne preskočený — odpoveď dodal záložný model `{model_name}`."
+                    elif key_idx > 0:
+                        note = f"Primárny API kľúč dosiahol limit — Vesper automaticky prepol na kľúč #{key_idx + 1}."
 
-                if model_name in dead_models:
-                    dead_models.discard(model_name)
-                    st.session_state.vesper_dead_models = list(dead_models)
-                st.session_state.vesper_preferred_working_model = model_name
-                st.session_state.vesper_key_stats["requests"] += 1
-                st.session_state.vesper_key_stats["last_model"] = model_name
-                if model_idx > 0 or key_idx > 0:
-                    st.session_state.vesper_key_stats["fallbacks"] += 1
-
-                yield ("chunk", first_chunk, model_name, note)
-                for next_chunk in stream_iter:
-                    yield ("chunk", next_chunk, model_name, None)
-                return
-
-            except Exception as outer_err:
-                err_str = str(outer_err)
-                err_low = err_str.lower()
-                if not any(f"`{model_name}`" in e and ("503" in e or "unavailable" in e.lower()) for e in error_log):
-                    error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
-                if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
-                    continue
-                if "403" in err_low or "api_key_invalid" in err_low or "permission_denied" in err_low or "expired" in err_low:
-                    continue
-                if "404" in err_low or "not_found" in err_low or "is not found" in err_low:
-                    if model_name not in dead_models:
-                        dead_models.add(model_name)
+                    if model_name in dead_models:
+                        dead_models.discard(model_name)
                         st.session_state.vesper_dead_models = list(dead_models)
-                    break
-                if "503" in err_low or "unavailable" in err_low or "overloaded" in err_low or "high demand" in err_low:
-                    seen_503 = True
-                    model_503_keys += 1
-                    # 503 je spravidla globálne preťaženie modelu, nie kľúča — prepni rýchlo na ďalší model
-                    if model_503_keys < 2 and key_idx < len(api_keys) - 1:
-                        continue
-                    break
-                break
+                    st.session_state.vesper_preferred_working_model = model_name
+                    st.session_state.vesper_key_stats["requests"] += 1
+                    st.session_state.vesper_key_stats["last_model"] = model_name
+                    if model_idx > 0 or key_idx > 0:
+                        st.session_state.vesper_key_stats["fallbacks"] += 1
 
-    # Záložný pokus bez streamovania po krátkom čakaní pri globálnej 503 špičke
-    if seen_503 and api_keys:
-        time.sleep(0.85)
+                    yield ("chunk", first_chunk, model_name, note)
+                    for next_chunk in stream_iter:
+                        yield ("chunk", next_chunk, model_name, None)
+                    return True
+
+                except Exception as outer_err:
+                    err_str = str(outer_err)
+                    err_low = err_str.lower()
+                    if not any(f"`{model_name}`" in e and ("503" in e or "unavailable" in e.lower()) for e in error_log):
+                        error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
+                    if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
+                        continue
+                    if "403" in err_low or "api_key_invalid" in err_low or "permission_denied" in err_low or "expired" in err_low:
+                        continue
+                    if "404" in err_low or "not_found" in err_low or "is not found" in err_low:
+                        if model_name not in dead_models:
+                            dead_models.add(model_name)
+                            st.session_state.vesper_dead_models = list(dead_models)
+                        break
+                    if any(tok in err_low for tok in ("503", "unavailable", "overloaded", "high demand", "timeout", "timed out", "deadline", "502", "504")):
+                        seen_503 = True
+                        # Rýchle prepnutie na ďalší model na 1. pokus bez čakania na ďalšie kľúče
+                        break
+                    break
+        return False
+
+    succeeded = yield from _run_model_pass(full_pass_models)
+    if succeeded:
+        return
+
+    # Záložný pokus bez streamovania pri globálnej 503 špičke alebo zlyhaní živých kandidátov
+    if (seen_503 or dead_tail) and api_keys:
+        if seen_503:
+            time.sleep(0.35)
         retry_models: List[str] = []
-        for rm in ("gemini-2.5-flash", "gemini-2.5-flash-lite", selected_model, "gemini-3.5-flash-lite"):
+        for rm in ("gemini-2.5-flash", "gemini-2.5-flash-lite", selected_model, *dead_tail):
             if rm and rm not in retry_models:
                 retry_models.append(rm)
-        for rm in retry_models:
+        for rm in retry_models[:5]:
             for key_idx, key in enumerate(api_keys[:2]):
                 try:
-                    client = get_cached_genai_client(key) or genai.Client(api_key=key)
+                    client = get_cached_genai_client(key, timeout_ms=24000) or genai.Client(api_key=key)
                     cfg_kw = _build_cfg_kwargs(rm)
                     cfg_kw.pop("thinking_config", None)
                     resp = client.models.generate_content(
@@ -11694,6 +11753,9 @@ def robust_stream_gemini(
                             if rm != selected_model
                             else None
                         )
+                        if rm in dead_models:
+                            dead_models.discard(rm)
+                            st.session_state.vesper_dead_models = list(dead_models)
                         st.session_state.vesper_preferred_working_model = rm
                         st.session_state.vesper_key_stats["requests"] += 1
                         st.session_state.vesper_key_stats["last_model"] = rm
@@ -12842,7 +12904,7 @@ def run_single_gemini_reply(
         is_g4 = m_cand.startswith("gemini-4-")
         for k_idx, key in enumerate(api_keys):
             try:
-                client = genai.Client(api_key=key)
+                client = get_cached_genai_client(key, timeout_ms=35000) or genai.Client(api_key=key)
                 cfg_kw: Dict[str, Any] = {"system_instruction": system_instruction}
                 if not is_g4:
                     cfg_kw["temperature"] = temperature
@@ -19698,42 +19760,8 @@ _COMMAND_PALETTE_STUDIOS: List[Tuple[str, str, str]] = [
 ]
 
 
-def _inject_cmd_palette_hotkey_listener() -> None:
-    """Pridá klávesovú skratku Ctrl+K / Cmd+K do rodičovského dokumentu pre Command Palette."""
-    components.html(
-        """
-        <script>
-        (function() {
-            try {
-                const pWin = window.parent;
-                const pDoc = pWin.document;
-                if (!pWin.__vesperCmdHotkeyBound) {
-                    pWin.__vesperCmdHotkeyBound = true;
-                    pDoc.addEventListener('keydown', function(ev) {
-                        const isCmdK = (ev.ctrlKey || ev.metaKey) && String(ev.key || '').toLowerCase() === 'k';
-                        if (!isCmdK) return;
-                        ev.preventDefault();
-                        ev.stopPropagation();
-                        const btns = pDoc.querySelectorAll('button');
-                        for (const b of btns) {
-                            const txt = (b.innerText || b.textContent || '');
-                            if (txt.includes('Ctrl+K')) {
-                                b.click();
-                                break;
-                            }
-                        }
-                    }, true);
-                }
-            } catch (err) {}
-        })();
-        </script>
-        """,
-        height=0,
-    )
-
-
-def _inject_offline_guard(locale: str) -> None:
-    """Sleduje stav pripojenia v prehliadači a pri výpadku internetu zobrazí Vesper offline obrazovku."""
+def _inject_runtime_helpers(locale: str) -> None:
+    """Vloží neblokujúce fonty, Ctrl+K skratku a sledovanie offline stavu v jednom ľahkom iframe."""
     t = get_i18n(locale)
     labels_json = json.dumps(
         {
@@ -19747,6 +19775,22 @@ def _inject_offline_guard(locale: str) -> None:
     script_html = (
         "<script>(function(){try{"
         "const pWin=window.parent,pDoc=pWin.document;"
+        "if(pDoc.head && !pDoc.getElementById('vesper-gfonts-link')){"
+        "const lk=pDoc.createElement('link');lk.id='vesper-gfonts-link';lk.rel='stylesheet';"
+        "lk.href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';"
+        "pDoc.head.appendChild(lk);"
+        "}"
+        "if(!pWin.__vesperCmdHotkeyBound){"
+        "pWin.__vesperCmdHotkeyBound=true;"
+        "pDoc.addEventListener('keydown',function(ev){"
+        "const isCmdK=(ev.ctrlKey||ev.metaKey)&&String(ev.key||'').toLowerCase()==='k';"
+        "if(!isCmdK)return;"
+        "ev.preventDefault();ev.stopPropagation();"
+        "const btns=pDoc.querySelectorAll('button');"
+        "for(const b of btns){const txt=(b.innerText||b.textContent||'');"
+        "if(txt.includes('Ctrl+K')){b.click();break;}}"
+        "},true);"
+        "}"
         f"pWin.__vesperOfflineLabels={labels_json};"
         "function showOv(){"
         "if(pWin.__vesperOfflineDismissed)return;"
@@ -19794,6 +19838,16 @@ def _inject_offline_guard(locale: str) -> None:
         "}catch(e){}})();</script>"
     )
     components.html(script_html, height=0)
+
+
+def _inject_cmd_palette_hotkey_listener() -> None:
+    """Zachovaná spätná kompatibilita volania Ctrl+K listenera."""
+    _inject_runtime_helpers(st.session_state.get("vesper_prefs", {}).get("locale", "sk"))
+
+
+def _inject_offline_guard(locale: str) -> None:
+    """Zachovaná spätná kompatibilita volania offline strážcu."""
+    _inject_runtime_helpers(locale)
 
 
 def render_command_palette(locale: str, active_thread: Dict[str, Any]) -> None:
@@ -21632,8 +21686,7 @@ def main() -> None:
 
     render_top_navigation(locale, current_thread)
     sync_browser_vault(locale)
-    _inject_cmd_palette_hotkey_listener()
-    _inject_offline_guard(locale)
+    _inject_runtime_helpers(locale)
     if st.session_state.get("vesper_cmd_palette_open", False):
         render_command_palette(locale, current_thread)
     if st.session_state.get("vesper_zen_mode", False):
@@ -22745,7 +22798,6 @@ def main() -> None:
 
         if not is_incognito:
             _write_query_params(get_active_workspace_id(), active_id)
-            save_workspace_to_db()
 
         force_img = bool(st.session_state.pop("vesper_force_image_mode", False))
         is_video_req = should_handle_as_video_request(raw_prompt)
@@ -23075,7 +23127,8 @@ def main() -> None:
                         if chunk_text:
                             accumulated += chunk_text
                             now_t = time.time()
-                            if not first_painted or (now_t - last_paint >= 0.08):
+                            paint_gap = 0.22 if len(accumulated) < 2200 else (0.35 if len(accumulated) < 5500 else 0.50)
+                            if not first_painted or (now_t - last_paint >= paint_gap):
                                 placeholder.markdown(accumulated + " ▌")
                                 last_paint = now_t
                                 first_painted = True
