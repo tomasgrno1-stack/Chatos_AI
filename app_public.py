@@ -12285,6 +12285,14 @@ def enrich_prompt_with_urls(prompt_text: str) -> Tuple[str, List[Dict[str, str]]
 
 def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[bool, str]:
     """Bezpečne spustí Python kód zo Štúdia v izolovanom prostredí bez sieťových/systémových volaní."""
+    import builtins as _py_builtins
+    import collections
+    import datetime as _datetime_mod
+    import itertools
+    import math
+    import random
+    import statistics
+
     try:
         tree = ast.parse(code_str)
     except SyntaxError as syn_err:
@@ -12292,63 +12300,117 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
 
     blocked_modules = {
         "os", "sys", "subprocess", "socket", "shutil", "pathlib", "ctypes",
-        "importlib", "urllib", "requests", "http", "ftplib", "sqlite3", "pickle",
+        "importlib", "requests", "http", "ftplib", "sqlite3", "pickle", "marshal",
+        "builtins", "inspect", "gc", "threading", "multiprocessing", "asyncio",
+        "signal", "tempfile", "glob", "pty", "tty", "fcntl", "resource",
+        "webbrowser", "streamlit", "google",
     }
+    safe_modules = {
+        "__future__", "math", "cmath", "statistics", "decimal", "fractions",
+        "random", "numbers", "json", "csv", "re", "string", "textwrap",
+        "difflib", "unicodedata", "datetime", "time", "calendar", "zoneinfo",
+        "collections", "itertools", "functools", "operator", "heapq", "bisect",
+        "array", "copy", "dataclasses", "typing", "types", "enum", "abc",
+        "contextlib", "hashlib", "hmac", "base64", "binascii", "uuid",
+        "secrets", "html", "io", "pprint", "struct", "warnings", "traceback",
+        "urllib.parse",
+        # Bezpečné dátové, validačné a dokumentové balíky
+        "pydantic", "pydantic_core", "annotated_types", "typing_extensions",
+        "email_validator", "pandas", "numpy", "scipy", "sympy", "fpdf",
+        "docx", "openpyxl", "PIL", "dateutil", "pytz", "yaml",
+    }
+    blocked_dunder_attrs = {
+        "__subclasses__", "__globals__", "__builtins__", "__code__", "__closure__",
+    }
+
+    def _is_module_allowed(mod_name: str, from_items: Tuple[str, ...] = ()) -> bool:
+        clean = str(mod_name or "").strip()
+        if not clean:
+            return False
+        root = clean.split(".")[0]
+        if clean == "urllib.parse" or (clean == "urllib" and bool(from_items) and all(x == "parse" for x in from_items)):
+            return True
+        if clean in blocked_modules or root in blocked_modules:
+            return False
+        return clean in safe_modules or root in safe_modules
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for alias in node.names:
-                root_mod = alias.name.split(".")[0]
-                if root_mod in blocked_modules:
+                if not _is_module_allowed(alias.name):
+                    root_mod = alias.name.split(".")[0]
                     return False, f"Bezpečnostné obmedzenie: modul `{root_mod}` nie je v pieskovisku povolený."
         elif isinstance(node, ast.ImportFrom):
-            root_mod = (node.module or "").split(".")[0]
-            if root_mod in blocked_modules:
-                return False, f"Bezpečnostné obmedzenie: modul `{root_mod}` nie je v pieskovisku povolený."
+            mod_name = node.module or ""
+            from_names = tuple(a.name for a in node.names)
+            if not _is_module_allowed(mod_name, from_names):
+                root_mod = mod_name.split(".")[0] if mod_name else ""
+                return False, f"Bezpečnostné obmedzenie: modul `{root_mod or mod_name}` nie je v pieskovisku povolený."
+        elif isinstance(node, ast.Attribute) and node.attr in blocked_dunder_attrs:
+            return False, f"Bezpečnostné obmedzenie: atribút `{node.attr}` nie je v pieskovisku povolený."
         elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
             if node.func.id in ("open", "exec", "eval", "compile", "__import__", "input"):
                 return False, f"Bezpečnostné obmedzenie: funkcia `{node.func.id}()` nie je v pieskovisku povolená."
 
-    import collections
-    import itertools
-    import math
-    import random
-    import statistics
+    def _safe_import(name: str, globals_arg: Any = None, locals_arg: Any = None, fromlist: Any = (), level: int = 0) -> Any:
+        if level != 0:
+            raise ImportError("Relatívny import nie je v pieskovisku povolený.")
+        from_items = tuple(str(x) for x in (fromlist or ()))
+        if not _is_module_allowed(name, from_items):
+            raise ImportError(f"Modul `{name}` nie je v pieskovisku povolený.")
+        try:
+            return _py_builtins.__import__(name, globals_arg, locals_arg, fromlist, level)
+        except ModuleNotFoundError as mnf:
+            raise ImportError(f"Balík `{name}` nie je nainštalovaný v prostredí ({mnf.name}).")
 
-    allowed_mods: Dict[str, Any] = {
+    def _safe_getattr(obj: Any, attr_name: str, *default_args: Any) -> Any:
+        if str(attr_name) in blocked_dunder_attrs:
+            raise AttributeError(f"Atribút `{attr_name}` nie je v pieskovisku povolený.")
+        return _py_builtins.getattr(obj, attr_name, *default_args)
+
+    safe_builtins: Dict[str, Any] = {
+        "__build_class__": _py_builtins.__build_class__,
+        "__import__": _safe_import,
+        "abs": abs, "all": all, "any": any, "ascii": ascii, "bin": bin,
+        "bool": bool, "bytearray": bytearray, "bytes": bytes, "callable": callable,
+        "chr": chr, "classmethod": classmethod, "complex": complex, "dict": dict,
+        "dir": dir, "divmod": divmod, "enumerate": enumerate, "filter": filter,
+        "float": float, "format": format, "frozenset": frozenset,
+        "getattr": _safe_getattr, "hasattr": hasattr, "hash": hash, "hex": hex,
+        "id": id, "int": int, "isinstance": isinstance, "issubclass": issubclass,
+        "len": len, "list": list, "map": map, "max": max, "min": min,
+        "next": next, "object": object, "oct": oct, "ord": ord, "pow": pow,
+        "print": print, "property": property, "range": range, "repr": repr,
+        "reversed": reversed, "round": round, "set": set, "setattr": setattr,
+        "slice": slice, "sorted": sorted, "staticmethod": staticmethod,
+        "str": str, "sum": sum, "super": super, "tuple": tuple, "type": type,
+        "zip": zip,
+        "ArithmeticError": ArithmeticError, "AssertionError": AssertionError,
+        "AttributeError": AttributeError, "Exception": Exception,
+        "ImportError": ImportError, "IndexError": IndexError,
+        "KeyError": KeyError, "LookupError": LookupError,
+        "ModuleNotFoundError": ModuleNotFoundError, "NameError": NameError,
+        "NotImplementedError": NotImplementedError, "OverflowError": OverflowError,
+        "RuntimeError": RuntimeError, "StopIteration": StopIteration,
+        "TypeError": TypeError, "ValueError": ValueError,
+        "ZeroDivisionError": ZeroDivisionError,
+    }
+    exec_ns: Dict[str, Any] = {
+        "__name__": "__main__",
+        "__builtins__": safe_builtins,
         "math": math,
         "statistics": statistics,
         "json": json,
         "csv": csv,
-        "datetime": datetime,
+        "datetime": _datetime_mod,
         "re": re,
         "itertools": itertools,
         "collections": collections,
         "random": random,
     }
     if HAS_PANDAS and pd is not None:
-        allowed_mods["pandas"] = pd
-        allowed_mods["pd"] = pd
-
-    def _safe_import(name: str, globals_arg: Any = None, locals_arg: Any = None, fromlist: Any = (), level: int = 0) -> Any:
-        root = name.split(".")[0]
-        if root in allowed_mods:
-            return allowed_mods[root]
-        raise ImportError(f"Modul `{name}` nie je v pieskovisku povolený.")
-
-    safe_builtins: Dict[str, Any] = {
-        "abs": abs, "all": all, "any": any, "bin": bin, "bool": bool, "chr": chr,
-        "dict": dict, "divmod": divmod, "enumerate": enumerate, "filter": filter,
-        "float": float, "format": format, "frozenset": frozenset, "hex": hex,
-        "int": int, "isinstance": isinstance, "len": len, "list": list, "map": map,
-        "max": max, "min": min, "next": next, "oct": oct, "ord": ord, "pow": pow,
-        "print": print, "range": range, "repr": repr, "reversed": reversed,
-        "round": round, "set": set, "slice": slice, "sorted": sorted, "str": str,
-        "sum": sum, "tuple": tuple, "type": type, "zip": zip,
-        "Exception": Exception, "ValueError": ValueError, "TypeError": TypeError,
-        "KeyError": KeyError, "IndexError": IndexError, "ZeroDivisionError": ZeroDivisionError,
-        "__import__": _safe_import,
-    }
-    exec_ns: Dict[str, Any] = {"__builtins__": safe_builtins, **allowed_mods}
+        exec_ns["pandas"] = pd
+        exec_ns["pd"] = pd
 
     def _run_target() -> Tuple[bool, str]:
         buf = io.StringIO()
