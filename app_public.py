@@ -12292,6 +12292,7 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
     import math
     import random
     import statistics
+    import types as _types_mod
 
     try:
         tree = ast.parse(code_str)
@@ -12313,11 +12314,14 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
         "array", "copy", "dataclasses", "typing", "types", "enum", "abc",
         "contextlib", "hashlib", "hmac", "base64", "binascii", "uuid",
         "secrets", "html", "io", "pprint", "struct", "warnings", "traceback",
-        "urllib.parse",
+        "logging", "unittest", "doctest", "timeit", "graphlib", "ipaddress",
+        "mimetypes", "email", "weakref", "zlib", "gzip",
+        "urllib.parse", "xml.etree.ElementTree", "xml.sax.saxutils",
         # Bezpečné dátové, validačné a dokumentové balíky
         "pydantic", "pydantic_core", "annotated_types", "typing_extensions",
         "email_validator", "pandas", "numpy", "scipy", "sympy", "fpdf",
         "docx", "openpyxl", "PIL", "dateutil", "pytz", "yaml",
+        "fastapi", "starlette",
     }
     blocked_dunder_attrs = {
         "__subclasses__", "__globals__", "__builtins__", "__code__", "__closure__",
@@ -12329,6 +12333,10 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
             return False
         root = clean.split(".")[0]
         if clean == "urllib.parse" or (clean == "urllib" and bool(from_items) and all(x == "parse" for x in from_items)):
+            return True
+        if clean.startswith("xml."):
+            return clean in ("xml.etree", "xml.etree.ElementTree", "xml.sax", "xml.sax.saxutils")
+        if clean == "xml" and bool(from_items) and all(x in ("etree", "sax") for x in from_items):
             return True
         if clean in blocked_modules or root in blocked_modules:
             return False
@@ -12352,12 +12360,148 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
             if node.func.id in ("open", "exec", "eval", "compile", "__import__", "input"):
                 return False, f"Bezpečnostné obmedzenie: funkcia `{node.func.id}()` nie je v pieskovisku povolená."
 
+    log_buf_ref: List[Optional[io.StringIO]] = [None]
+
+    def _build_sandbox_logging() -> Any:
+        log_mod = _types_mod.ModuleType("logging")
+        log_mod.NOTSET = 0
+        log_mod.DEBUG = 10
+        log_mod.INFO = 20
+        log_mod.WARNING = 30
+        log_mod.WARN = 30
+        log_mod.ERROR = 40
+        log_mod.CRITICAL = 50
+        log_mod.FATAL = 50
+        log_mod.BASIC_FORMAT = "%(levelname)s:%(name)s:%(message)s"
+        lvl_names = {10: "DEBUG", 20: "INFO", 30: "WARNING", 40: "ERROR", 50: "CRITICAL"}
+        state = {"level": 20}
+        loggers: Dict[str, Any] = {}
+
+        class _Handler:
+            def __init__(self, *a: Any, **kw: Any) -> None:
+                self.level = 0
+                self.formatter = None
+
+            def setLevel(self, lvl: int) -> None:
+                self.level = int(lvl) if isinstance(lvl, int) else 20
+
+            def setFormatter(self, fmt: Any) -> None:
+                self.formatter = fmt
+
+        class _Formatter:
+            def __init__(self, fmt: str = "%(levelname)s:%(name)s:%(message)s", datefmt: Optional[str] = None) -> None:
+                self.fmt = fmt
+                self.datefmt = datefmt
+
+        class _Filter:
+            def filter(self, record: Any) -> bool:
+                return True
+
+        class _SandboxLogger:
+            def __init__(self, name: str) -> None:
+                self.name = name or "root"
+                self.level = 0
+                self.handlers: List[Any] = []
+                self.propagate = True
+
+            def setLevel(self, lvl: Any) -> None:
+                if isinstance(lvl, str):
+                    self.level = getattr(log_mod, lvl.upper(), 20)
+                else:
+                    self.level = int(lvl)
+
+            def getEffectiveLevel(self) -> int:
+                return self.level or state["level"]
+
+            def isEnabledFor(self, lvl: int) -> bool:
+                return int(lvl) >= self.getEffectiveLevel()
+
+            def addHandler(self, h: Any) -> None:
+                self.handlers.append(h)
+
+            def removeHandler(self, h: Any) -> None:
+                if h in self.handlers:
+                    self.handlers.remove(h)
+
+            def log(self, lvl: int, msg: Any, *args: Any, **kwargs: Any) -> None:
+                if not self.isEnabledFor(lvl):
+                    return
+                txt = str(msg)
+                if args:
+                    try:
+                        txt = txt % args
+                    except Exception:
+                        txt = " ".join([txt] + [str(a) for a in args])
+                lbl = lvl_names.get(int(lvl), f"LVL{lvl}")
+                line = f"[{lbl}] {self.name}: {txt}"
+                target = log_buf_ref[0]
+                if target is not None:
+                    target.write(line + "\n")
+                else:
+                    print(line)
+
+            def debug(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(10, msg, *a, **kw)
+
+            def info(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(20, msg, *a, **kw)
+
+            def warning(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(30, msg, *a, **kw)
+
+            def warn(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(30, msg, *a, **kw)
+
+            def error(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(40, msg, *a, **kw)
+
+            def exception(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(40, msg, *a, **kw)
+
+            def critical(self, msg: Any, *a: Any, **kw: Any) -> None:
+                self.log(50, msg, *a, **kw)
+
+        def _get_logger(name: Optional[str] = None) -> _SandboxLogger:
+            key = str(name or "root")
+            if key not in loggers:
+                loggers[key] = _SandboxLogger(key)
+            return loggers[key]
+
+        def _basic_config(**kw: Any) -> None:
+            lvl = kw.get("level")
+            if isinstance(lvl, str):
+                state["level"] = getattr(log_mod, lvl.upper(), 20)
+            elif isinstance(lvl, int):
+                state["level"] = lvl
+
+        root_logger = _get_logger("root")
+        log_mod.Logger = _SandboxLogger
+        log_mod.StreamHandler = _Handler
+        log_mod.NullHandler = _Handler
+        log_mod.Formatter = _Formatter
+        log_mod.Filter = _Filter
+        log_mod.getLogger = _get_logger
+        log_mod.basicConfig = _basic_config
+        log_mod.debug = root_logger.debug
+        log_mod.info = root_logger.info
+        log_mod.warning = root_logger.warning
+        log_mod.warn = root_logger.warn
+        log_mod.error = root_logger.error
+        log_mod.exception = root_logger.exception
+        log_mod.critical = root_logger.critical
+        log_mod.log = root_logger.log
+        return log_mod
+
+    sandbox_logging = _build_sandbox_logging()
+
     def _safe_import(name: str, globals_arg: Any = None, locals_arg: Any = None, fromlist: Any = (), level: int = 0) -> Any:
         if level != 0:
             raise ImportError("Relatívny import nie je v pieskovisku povolený.")
         from_items = tuple(str(x) for x in (fromlist or ()))
         if not _is_module_allowed(name, from_items):
             raise ImportError(f"Modul `{name}` nie je v pieskovisku povolený.")
+        if name == "logging":
+            return sandbox_logging
         try:
             return _py_builtins.__import__(name, globals_arg, locals_arg, fromlist, level)
         except ModuleNotFoundError as mnf:
@@ -12373,30 +12517,36 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
         "__import__": _safe_import,
         "abs": abs, "all": all, "any": any, "ascii": ascii, "bin": bin,
         "bool": bool, "bytearray": bytearray, "bytes": bytes, "callable": callable,
-        "chr": chr, "classmethod": classmethod, "complex": complex, "dict": dict,
-        "dir": dir, "divmod": divmod, "enumerate": enumerate, "filter": filter,
-        "float": float, "format": format, "frozenset": frozenset,
+        "chr": chr, "classmethod": classmethod, "complex": complex, "delattr": delattr,
+        "dict": dict, "dir": dir, "divmod": divmod, "enumerate": enumerate,
+        "filter": filter, "float": float, "format": format, "frozenset": frozenset,
         "getattr": _safe_getattr, "hasattr": hasattr, "hash": hash, "hex": hex,
         "id": id, "int": int, "isinstance": isinstance, "issubclass": issubclass,
-        "len": len, "list": list, "map": map, "max": max, "min": min,
-        "next": next, "object": object, "oct": oct, "ord": ord, "pow": pow,
-        "print": print, "property": property, "range": range, "repr": repr,
-        "reversed": reversed, "round": round, "set": set, "setattr": setattr,
-        "slice": slice, "sorted": sorted, "staticmethod": staticmethod,
-        "str": str, "sum": sum, "super": super, "tuple": tuple, "type": type,
-        "zip": zip,
+        "len": len, "list": list, "map": map, "max": max, "memoryview": memoryview,
+        "min": min, "next": next, "object": object, "oct": oct, "ord": ord,
+        "pow": pow, "print": print, "property": property, "range": range,
+        "repr": repr, "reversed": reversed, "round": round, "set": set,
+        "setattr": setattr, "slice": slice, "sorted": sorted,
+        "staticmethod": staticmethod, "str": str, "sum": sum, "super": super,
+        "tuple": tuple, "type": type, "zip": zip,
         "ArithmeticError": ArithmeticError, "AssertionError": AssertionError,
-        "AttributeError": AttributeError, "Exception": Exception,
-        "ImportError": ImportError, "IndexError": IndexError,
-        "KeyError": KeyError, "LookupError": LookupError,
-        "ModuleNotFoundError": ModuleNotFoundError, "NameError": NameError,
-        "NotImplementedError": NotImplementedError, "OverflowError": OverflowError,
+        "AttributeError": AttributeError, "DeprecationWarning": DeprecationWarning,
+        "EOFError": EOFError, "Exception": Exception,
+        "FileNotFoundError": FileNotFoundError, "ImportError": ImportError,
+        "IndexError": IndexError, "KeyError": KeyError, "LookupError": LookupError,
+        "MemoryError": MemoryError, "ModuleNotFoundError": ModuleNotFoundError,
+        "NameError": NameError, "NotImplementedError": NotImplementedError,
+        "OSError": OSError, "OverflowError": OverflowError,
+        "PermissionError": PermissionError, "RecursionError": RecursionError,
         "RuntimeError": RuntimeError, "StopIteration": StopIteration,
-        "TypeError": TypeError, "ValueError": ValueError,
+        "TypeError": TypeError, "UnicodeDecodeError": UnicodeDecodeError,
+        "UnicodeEncodeError": UnicodeEncodeError, "UnicodeError": UnicodeError,
+        "UserWarning": UserWarning, "ValueError": ValueError, "Warning": Warning,
         "ZeroDivisionError": ZeroDivisionError,
     }
     exec_ns: Dict[str, Any] = {
         "__name__": "__main__",
+        "__doc__": None,
         "__builtins__": safe_builtins,
         "math": math,
         "statistics": statistics,
@@ -12407,6 +12557,7 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
         "itertools": itertools,
         "collections": collections,
         "random": random,
+        "logging": sandbox_logging,
     }
     if HAS_PANDAS and pd is not None:
         exec_ns["pandas"] = pd
@@ -12414,6 +12565,7 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
 
     def _run_target() -> Tuple[bool, str]:
         buf = io.StringIO()
+        log_buf_ref[0] = buf
         try:
             with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
                 exec(compile(tree, "<vesper_studio>", "exec"), exec_ns, exec_ns)
@@ -12422,6 +12574,8 @@ def execute_python_sandbox(code_str: str, timeout_sec: float = 5.0) -> Tuple[boo
             out_txt = buf.getvalue().strip()
             err_line = f"{type(run_exc).__name__}: {run_exc}"
             return False, (f"{out_txt}\n{err_line}".strip() if out_txt else err_line)
+        finally:
+            log_buf_ref[0] = None
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         fut = pool.submit(_run_target)
