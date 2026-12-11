@@ -6307,7 +6307,7 @@ def ensure_dynamic_locale_pack(lang_code: str, api_keys: List[str]) -> None:
 # 5. INTELIGENTNÁ DETEKCIA, DIAGNOSTIKA A ROTÁCIA API KĽÚČOV
 # ==============================================================================
 def extract_keys_from_obj(obj: Any, depth: int = 0) -> List[str]:
-    """Rekurzívne nájde všetky platné API kľúče v zoznamoch, slovníkoch aj reťazcoch."""
+    """Rekurzívne nájde všetky platné Gemini API kľúče v zoznamoch, slovníkoch aj reťazcoch."""
     found: List[str] = []
     if obj is None or depth > 6:
         return found
@@ -6352,7 +6352,7 @@ def extract_keys_from_obj(obj: Any, depth: int = 0) -> List[str]:
 
 
 def get_all_gemini_api_keys() -> List[str]:
-    """Zozbiera unikátne Gemini API kľúče zo session, kódu, os.environ a st.secrets."""
+    """Zozbiera unikátne Gemini API kľúče z manuálneho vstupu, env premenných a st.secrets."""
     collected: List[str] = []
 
     session_key = st.session_state.get("session_api_key", "")
@@ -11536,6 +11536,75 @@ def build_api_contents(messages: List[Dict[str, Any]], fast_mode: bool = True) -
     return formatted
 
 
+def _compact_gemini_err(err_str: str) -> Tuple[str, str]:
+    """Vytvorí stručný popis chyby Gemini API bez dlhých JSON blokov a vráti (kategória, popis)."""
+    raw = str(err_str or "").strip()
+    low = raw.lower()
+    if "429" in low or "resource_exhausted" in low or "quota" in low:
+        if "limit: 0" in low or "limit:0" in low:
+            return "429_limit0", "429 RESOURCE_EXHAUSTED — platený model (Free Tier limit: 0)"
+        m_retry = re.search(r"retry\s+in\s+([0-9]+h[0-9]+m|[0-9]+m[0-9]+s|[0-9]+s)", raw, flags=re.I)
+        wait_hint = f" (reset o {m_retry.group(1)})" if m_retry else ""
+        return "429_quota", f"429 RESOURCE_EXHAUSTED — vyčerpaná kvóta kľúča{wait_hint}"
+    if "503" in low or "unavailable" in low or "overloaded" in low or "high demand" in low:
+        return "503", "503 UNAVAILABLE — dočasné preťaženie modelu na serveri"
+    if "timeout" in low or "timed out" in low or "deadline" in low:
+        return "timeout", "TIMEOUT — spojenie neodpovedalo včas"
+    if "404" in low or "not_found" in low or "is not found" in low:
+        return "404", "404 NOT_FOUND — model nie je pre tento kľúč dostupný"
+    if "403" in low or "api_key_invalid" in low or "permission_denied" in low or "expired" in low:
+        return "403", "403 PERMISSION_DENIED — neplatný alebo expirovaný API kľúč"
+    first_line = raw.splitlines()[0].strip() if raw else "Neznáma chyba"
+    if len(first_line) > 160:
+        first_line = first_line[:157] + "..."
+    return "other", first_line
+
+
+def _prune_dead_models_ttl(ttl_sec: float = 180.0) -> set:
+    """Načíta dočasne nedostupné (404) modely s automatickým vypršaním po TTL."""
+    now = time.time()
+    ts_map = st.session_state.get("vesper_dead_models_ts")
+    if not isinstance(ts_map, dict):
+        ts_map = {}
+    cleaned_map: Dict[str, float] = {
+        str(k): float(v)
+        for k, v in ts_map.items()
+        if isinstance(v, (int, float)) and (now - float(v)) < ttl_sec
+    }
+    raw_list = st.session_state.get("vesper_dead_models", [])
+    if isinstance(raw_list, list):
+        for m in raw_list:
+            ms = str(m)
+            if ms and ms not in cleaned_map and ms not in ts_map:
+                cleaned_map[ms] = now
+    st.session_state["vesper_dead_models_ts"] = cleaned_map
+    dead_set = set(cleaned_map.keys())
+    st.session_state.vesper_dead_models = list(dead_set)
+    return dead_set
+
+
+def _mark_dead_model_ttl(model_name: str, dead_models: set) -> None:
+    """Označí model ako dočasne nedostupný (404) na 3 minúty."""
+    now = time.time()
+    dead_models.add(model_name)
+    ts_map = st.session_state.get("vesper_dead_models_ts")
+    if not isinstance(ts_map, dict):
+        ts_map = {}
+    ts_map[model_name] = now
+    st.session_state["vesper_dead_models_ts"] = ts_map
+    st.session_state.vesper_dead_models = list(dead_models)
+
+
+def _clear_dead_model_ttl(model_name: str, dead_models: set) -> None:
+    """Odstráni model zo zoznamu nedostupných po úspešnej odpovedi."""
+    dead_models.discard(model_name)
+    ts_map = st.session_state.get("vesper_dead_models_ts")
+    if isinstance(ts_map, dict):
+        ts_map.pop(model_name, None)
+        st.session_state["vesper_dead_models_ts"] = ts_map
+    st.session_state.vesper_dead_models = list(dead_models)
+
+
 def robust_stream_gemini(
     api_keys: List[str],
     selected_model: str,
@@ -11549,10 +11618,10 @@ def robust_stream_gemini(
 ) -> Generator[Tuple[str, Any, str, Optional[str]], None, None]:
     """
     Rýchly a odolný streamovací generátor (< 5s optimalizácia):
-      - Opätovne používa cachovaného Gemini klienta (HTTP keep-alive)
+      - Opätovne používa cachovaného Gemini klienta (HTTP keep-alive + timeout)
       - Vypína pomalé interné premýšľanie (thinking_budget=0) v štandardných režimoch
-      - Pamätá si nedostupné modely v session_state, aby sa nestrácal čas opakovaným zlyhaním
-      - Skúša dostupné API kľúče pri 429 a prepína záložné modely pri 503/404
+      - Používa TTL cache nedostupných modelov a cooldown vyčerpaných (model, kľúč) dvojíc
+      - Pri špičke 503 prepína na ďalšie modely a pri zlyhaní skúša čerstvé kľúče bez 429
     """
     if not HAS_GENAI or genai is None or types is None:
         yield (
@@ -11563,7 +11632,7 @@ def robust_stream_gemini(
         )
         return
 
-    dead_models = set(st.session_state.get("vesper_dead_models", []))
+    dead_models = _prune_dead_models_ttl(ttl_sec=180.0)
     preferred_working = st.session_state.get("vesper_preferred_working_model")
 
     fallback_order = [
@@ -11587,6 +11656,7 @@ def robust_stream_gemini(
 
     if not candidate_models:
         # Ak by boli všetky označené ako nedostupné, resetujeme cache a skúsime odznova
+        st.session_state["vesper_dead_models_ts"] = {}
         st.session_state.vesper_dead_models = []
         dead_models.clear()
         candidate_models = [selected_model] + [m for m in fallback_order if m != selected_model]
@@ -11673,11 +11743,42 @@ def robust_stream_gemini(
     req_timeout_ms = 24000 if fast_mode else 45000
     full_pass_models = list(candidate_models)
     dead_tail = [m_dead for m_dead in fallback_order if m_dead not in full_pass_models]
+    cooldowns = st.session_state.get("vesper_key_cooldowns")
+    if not isinstance(cooldowns, dict):
+        cooldowns = {}
+        st.session_state["vesper_key_cooldowns"] = cooldowns
+
+    seen_err_tags: set = set()
+    exhausted_by_model: Dict[str, set] = {}
+    paid_blocked_models: set = set()
+
+    def _ordered_key_indices(m_name: str) -> List[int]:
+        now_k = time.time()
+        fresh: List[int] = []
+        cooled: List[int] = []
+        for idx_k, k_val in enumerate(api_keys):
+            exp = cooldowns.get(f"{m_name}::{k_val}", 0.0)
+            if isinstance(exp, (int, float)) and exp > now_k:
+                cooled.append(idx_k)
+            else:
+                fresh.append(idx_k)
+        return fresh if fresh else cooled[:2]
+
+    def _record_err(m_name: str, key_num: int, err_str: str) -> str:
+        cat, short_msg = _compact_gemini_err(err_str)
+        tag = f"{m_name}:{cat}"
+        if tag not in seen_err_tags:
+            seen_err_tags.add(tag)
+            error_log.append(f"Model `{m_name}` (kľúč #{key_num}): {short_msg}")
+        return cat
 
     def _run_model_pass(models_seq: List[str]) -> Generator[Tuple[str, Any, str, Optional[str]], None, bool]:
         nonlocal seen_503
         for model_idx, model_name in enumerate(models_seq):
-            for key_idx, key in enumerate(api_keys):
+            limit0_hits = 0
+            key_order = _ordered_key_indices(model_name)
+            for key_idx in key_order:
+                key = api_keys[key_idx]
                 try:
                     client = get_cached_genai_client(key, timeout_ms=req_timeout_ms) or genai.Client(api_key=key)
                     cfg_kwargs = _build_cfg_kwargs(model_name)
@@ -11690,13 +11791,14 @@ def robust_stream_gemini(
                         note = f"Primárny API kľúč dosiahol limit — Vesper automaticky prepol na kľúč #{key_idx + 1}."
 
                     if model_name in dead_models:
-                        dead_models.discard(model_name)
-                        st.session_state.vesper_dead_models = list(dead_models)
+                        _clear_dead_model_ttl(model_name, dead_models)
+                    cooldowns.pop(f"{model_name}::{key}", None)
                     st.session_state.vesper_preferred_working_model = model_name
-                    st.session_state.vesper_key_stats["requests"] += 1
-                    st.session_state.vesper_key_stats["last_model"] = model_name
+                    kstats = st.session_state.setdefault("vesper_key_stats", {"requests": 0, "fallbacks": 0, "last_model": ""})
+                    kstats["requests"] = int(kstats.get("requests", 0)) + 1
+                    kstats["last_model"] = model_name
                     if model_idx > 0 or key_idx > 0:
-                        st.session_state.vesper_key_stats["fallbacks"] += 1
+                        kstats["fallbacks"] = int(kstats.get("fallbacks", 0)) + 1
 
                     yield ("chunk", first_chunk, model_name, note)
                     for next_chunk in stream_iter:
@@ -11705,19 +11807,28 @@ def robust_stream_gemini(
 
                 except Exception as outer_err:
                     err_str = str(outer_err)
-                    err_low = err_str.lower()
-                    if not any(f"`{model_name}`" in e and ("503" in e or "unavailable" in e.lower()) for e in error_log):
-                        error_log.append(f"Model `{model_name}` (kľúč #{key_idx + 1}): {err_str}")
-                    if "429" in err_low or "resource_exhausted" in err_low or "quota" in err_low:
+                    cat = _record_err(model_name, key_idx + 1, err_str)
+                    if cat == "429_limit0":
+                        exhausted_by_model.setdefault(model_name, set()).add(key)
+                        cooldowns[f"{model_name}::{key}"] = time.time() + 1800.0
+                        limit0_hits += 1
+                        if limit0_hits >= 2:
+                            paid_blocked_models.add(model_name)
+                            break
                         continue
-                    if "403" in err_low or "api_key_invalid" in err_low or "permission_denied" in err_low or "expired" in err_low:
+                    if cat == "429_quota":
+                        exhausted_by_model.setdefault(model_name, set()).add(key)
+                        cd_sec = 600.0 if ("perday" in err_str.lower() or "per day" in err_str.lower()) else 90.0
+                        cooldowns[f"{model_name}::{key}"] = time.time() + cd_sec
                         continue
-                    if "404" in err_low or "not_found" in err_low or "is not found" in err_low:
-                        if model_name not in dead_models:
-                            dead_models.add(model_name)
-                            st.session_state.vesper_dead_models = list(dead_models)
+                    if cat == "403":
+                        exhausted_by_model.setdefault(model_name, set()).add(key)
+                        cooldowns[f"{model_name}::{key}"] = time.time() + 1800.0
+                        continue
+                    if cat == "404":
+                        _mark_dead_model_ttl(model_name, dead_models)
                         break
-                    if any(tok in err_low for tok in ("503", "unavailable", "overloaded", "high demand", "timeout", "timed out", "deadline", "502", "504")):
+                    if cat in ("503", "timeout"):
                         seen_503 = True
                         # Rýchle prepnutie na ďalší model na 1. pokus bez čakania na ďalšie kľúče
                         break
@@ -11728,18 +11839,28 @@ def robust_stream_gemini(
     if succeeded:
         return
 
-    # Záložný pokus bez streamovania pri globálnej 503 špičke alebo zlyhaní živých kandidátov
+    # Záložný pokus pri globálnej 503 špičke alebo po vypršaní dead_tail: použije čerstvé kľúče bez 429
     if (seen_503 or dead_tail) and api_keys:
         if seen_503:
-            time.sleep(0.35)
+            time.sleep(0.85)
         retry_models: List[str] = []
-        for rm in ("gemini-2.5-flash", "gemini-2.5-flash-lite", selected_model, *dead_tail):
-            if rm and rm not in retry_models:
+        for rm in (selected_model, "gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-3.5-flash-lite", "gemini-4-hydrogen", *dead_tail):
+            if rm and rm not in retry_models and rm not in paid_blocked_models:
                 retry_models.append(rm)
-        for rm in retry_models[:5]:
-            for key_idx, key in enumerate(api_keys[:2]):
+        for rm in retry_models[:6]:
+            bad_keys = exhausted_by_model.get(rm, set())
+            now_r = time.time()
+            healthy_keys = [
+                (k_i, k_v)
+                for k_i, k_v in enumerate(api_keys)
+                if k_v not in bad_keys and not (isinstance(cooldowns.get(f"{rm}::{k_v}", 0.0), (int, float)) and cooldowns.get(f"{rm}::{k_v}", 0.0) > now_r)
+            ]
+            # Začni od 2. zdravého kľúča ak je dostupný (vyhne sa práve preťaženému primárnemu uzlu)
+            if len(healthy_keys) > 1:
+                healthy_keys = healthy_keys[1:] + healthy_keys[:1]
+            for key_idx, key in healthy_keys[:3]:
                 try:
-                    client = get_cached_genai_client(key, timeout_ms=24000) or genai.Client(api_key=key)
+                    client = get_cached_genai_client(key, timeout_ms=26000) or genai.Client(api_key=key)
                     cfg_kw = _build_cfg_kwargs(rm)
                     cfg_kw.pop("thinking_config", None)
                     resp = client.models.generate_content(
@@ -11754,15 +11875,19 @@ def robust_stream_gemini(
                             else None
                         )
                         if rm in dead_models:
-                            dead_models.discard(rm)
-                            st.session_state.vesper_dead_models = list(dead_models)
+                            _clear_dead_model_ttl(rm, dead_models)
                         st.session_state.vesper_preferred_working_model = rm
-                        st.session_state.vesper_key_stats["requests"] += 1
-                        st.session_state.vesper_key_stats["last_model"] = rm
-                        st.session_state.vesper_key_stats["fallbacks"] += 1
+                        kstats = st.session_state.setdefault("vesper_key_stats", {"requests": 0, "fallbacks": 0, "last_model": ""})
+                        kstats["requests"] = int(kstats.get("requests", 0)) + 1
+                        kstats["last_model"] = rm
+                        kstats["fallbacks"] = int(kstats.get("fallbacks", 0)) + 1
                         yield ("chunk", resp, rm, note)
                         return
-                except Exception:
+                except Exception as rec_exc:
+                    rec_cat = _record_err(rm, key_idx + 1, str(rec_exc))
+                    if rec_cat == "404":
+                        _mark_dead_model_ttl(rm, dead_models)
+                        break
                     continue
 
     summary = "\n".join(f"- {item}" for item in error_log[:12])
@@ -12900,8 +13025,10 @@ def run_single_gemini_reply(
             tools = [{"google_search": {}}]
 
     err_list: List[str] = []
+    seen_tags: set = set()
     for m_cand in candidates:
         is_g4 = m_cand.startswith("gemini-4-")
+        limit0_hits = 0
         for k_idx, key in enumerate(api_keys):
             try:
                 client = get_cached_genai_client(key, timeout_ms=35000) or genai.Client(api_key=key)
@@ -12953,14 +13080,19 @@ def run_single_gemini_reply(
                     }
             except Exception as exc:
                 msg = str(exc)
-                err_l = msg.lower()
-                if not any(f"`{m_cand}`" in e for e in err_list):
-                    err_list.append(f"Model `{m_cand}` (kľúč #{k_idx + 1}): {msg}")
-                if "429" in err_l or "quota" in err_l or "resource_exhausted" in err_l or "403" in err_l or "api_key_invalid" in err_l:
+                cat, short_msg = _compact_gemini_err(msg)
+                tag = f"{m_cand}:{cat}"
+                if tag not in seen_tags:
+                    seen_tags.add(tag)
+                    err_list.append(f"Model `{m_cand}` (kľúč #{k_idx + 1}): {short_msg}")
+                if cat == "429_limit0":
+                    limit0_hits += 1
+                    if limit0_hits >= 2:
+                        break
                     continue
-                if "404" in err_l or "not_found" in err_l or "is not found" in err_l:
-                    break
-                if "503" in err_l or "unavailable" in err_l or "overloaded" in err_l:
+                if cat in ("429_quota", "403"):
+                    continue
+                if cat in ("404", "503", "timeout"):
                     break
                 break
     return {
@@ -12968,7 +13100,7 @@ def run_single_gemini_reply(
         "model": model_name,
         "text": "",
         "latency_sec": round(max(0.1, time.perf_counter() - t0), 2),
-        "error": "\n".join(f"- {e}" for e in err_list[:10]) or "Nepodarilo sa získať odpoveď.",
+        "error": "\n".join(f"- {e}" for e in err_list[:12]) or "Nepodarilo sa získať odpoveď.",
     }
 
 
@@ -21670,7 +21802,8 @@ def main() -> None:
     t = get_i18n(locale)
 
     inject_vesper_theme_css(theme)
-    if _read_query_page() == "privacy":
+    page_qp = _read_query_page()
+    if page_qp == "privacy":
         _inject_offline_guard(locale)
         render_privacy_policy_view(locale)
         return
@@ -22777,6 +22910,10 @@ def main() -> None:
         if st.session_state.get("vesper_pii_shield", False):
             model_user_prompt, pii_map = _anonymize_pii_text(model_user_prompt)
 
+        force_img = bool(st.session_state.pop("vesper_force_image_mode", False))
+        is_video_req = should_handle_as_video_request(raw_prompt)
+        is_image_req = False if is_video_req else should_handle_as_image_request(raw_prompt, force_flag=force_img)
+
         user_msg = {
             "id": f"u_{int(time.time() * 1000)}",
             "role": "user",
@@ -22798,10 +22935,6 @@ def main() -> None:
 
         if not is_incognito:
             _write_query_params(get_active_workspace_id(), active_id)
-
-        force_img = bool(st.session_state.pop("vesper_force_image_mode", False))
-        is_video_req = should_handle_as_video_request(raw_prompt)
-        is_image_req = False if is_video_req else should_handle_as_image_request(raw_prompt, force_flag=force_img)
 
         with chat_col:
             with st.chat_message("user"):
